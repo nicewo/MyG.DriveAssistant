@@ -12,7 +12,7 @@
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 240},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 480}
   ],
-  "communication": {"factoryDefault": "9600 8N1 RTU, kapalı (9802 = 0)", "factorySlave": 1, "connector": "FMBA-01 (X1)", "stoppedCheckAddress": "0x0004", "saveAddress": "0x0646", "outputFrequencyRegister": "40005 (0004H, 0.1 Hz)", "frequencyCommand": "40002 (0001H), 20000 = 1105’teki frekans, FC06", "note": "Dahili RS-485 yoktur; FMBA-01 Modbus kartı takılı olmalı."},
+  "communication": {"factoryDefault": "9600 8N1 RTU, kapalı (9802 = 0)", "factorySlave": 1, "connector": "FMBA-01 (X1)", "stoppedCheckAddress": "0x0066", "saveAddress": "0x0646", "outputFrequencyRegister": "40103 (0066H, 0.1 Hz)", "frequencyCommand": "40002 (0001H), 20000 = 1105’teki frekans, FC06", "note": "Dahili RS-485 yoktur; FMBA-01 Modbus kartı takılı olmalı."},
   "parameters": [
     {"code": "9902", "role": "macro", "name": "Uygulama makrosu", "group": "command", "address": "0x26AD", "min": 1, "max": 31, "default": 1, "options": [{"value": 1, "key": "standard", "text": "ABB STANDARD"}], "note": "Diğer ayarları makro değerlerine döndürür; ilk bunu gir.", "panelOnly": true},
     {"code": "9904", "role": "controlMode", "name": "Motor kontrol şekli", "group": "motor", "address": "0x26AF", "options": [{"value": 1, "key": "vector", "text": "VECTOR: SPEED"}, {"value": 2, "key": "torque", "text": "VECTOR: TORQ"}, {"value": 3, "key": "vf", "text": "SCALAR: FREQ"}]},
@@ -66,7 +66,7 @@
     {"address": "0x0000", "name": "Kontrol kelimesi 40001 (yaz)", "runCommand": true, "description": "Sırayla 0476H → 0477H → 047FH çalıştırır; 0477H durdurur. Bit 7 arıza reset. Bit tablosunu kılavuzdan doğrula."},
     {"address": "0x0001", "name": "Referans 40002 (yaz)", "description": "20000 = parametre 1105 (tam hız); eksi değer geri yön"},
     {"address": "0x0003", "name": "Durum kelimesi 40004 (oku)", "description": "Bit 3 arıza · bit 8 hedef hızda"},
-    {"address": "0x0004", "name": "Gerçek değer 40005 (oku)", "description": "Fabrikada çıkış frekansı (5310 = 103)"}
+    {"address": "0x0066", "name": "Çıkış frekansı 40103 (oku)", "description": "× 0.1 Hz (parametre 0103)"}
   ],
   "manuals": [
     {"title": "ACS355 User’s Manual (EN)", "url": "https://library.e.abb.com/public/805f31a82d524d8aa8a750011e2cd001/EN_ACS355_UM_E_A5.pdf"}

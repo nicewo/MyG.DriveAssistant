@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "yaskawa-ga500",
+  "brand": "Yaskawa",
+  "series": "GA500",
+  "description": "Kompakt vektör sürücü; V1000’in yerine geçen seri",
+  "source": "GA500 kısa kılavuzu (klemensler) ve H5 tablosu; öteki parametreler V1000 ile ortak kabul edildi, ilk kullanımda panelden karşılaştır. SC köprüsünün yeri kılavuzdan doğrulanmalı. Gerçek sürücüde henüz denenmedi.",
+  "factoryReset": "A1-03 = 2220 (2 telli kumanda)",
+  "potValue": "2 kΩ",
+  "faultContactNote": "Arızada açılır, sağlamken kapalıdır. Sürücü enerjisizken de kapalı kalır: enerji kesilmesini PLC haberleşme hatasından anlar.",
+  "voltageClasses": [
+    {"id": "230", "name": "200 V sınıfı", "maxMotorVoltage": 240},
+    {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 480}
+  ],
+  "communication": {"factoryDefault": "9600 8N1 RTU, adres 1F (31)", "factorySlave": 31, "connector": "Klemens D+ / D−", "outputFrequencyRegister": "0024H (kılavuzdan doğrula)", "frequencyCommand": "0002H, × 0.01 Hz (50.00 Hz = 5000), FC06; register’ı teknik kılavuzdan doğrula"},
+  "parameters": [
+    {"code": "A1-02", "role": "controlMode", "name": "Kontrol yöntemi", "group": "motor", "default": 0, "options": [{"value": 0, "key": "vf", "text": "V/f"}, {"value": 2, "key": "svc", "text": "Açık çevrim vektör"}, {"value": 5, "key": "pm", "text": "PM motor"}]},
+    {"code": "E1-04", "role": "maxFrequency", "name": "En yüksek çıkış frekansı", "group": "motor", "decimals": 1, "unit": "Hz", "min": 40, "max": 590},
+    {"code": "E1-05", "role": "baseVoltage", "name": "En yüksek çıkış gerilimi (motor gerilimi)", "group": "motor", "decimals": 1, "unit": "V", "min": 0, "max": 510},
+    {"code": "E1-06", "role": "baseFrequency", "name": "Motor anma frekansı", "group": "motor", "decimals": 1, "unit": "Hz", "min": 0, "max": 590},
+    {"code": "E2-01", "role": "motorCurrent", "name": "Motor anma akımı", "group": "motor", "decimals": 2, "unit": "A", "min": 0.01, "max": 655.35, "note": "Sürücü anma akımının %10–200 aralığında olmalı."},
+    {"code": "E2-04", "role": "motorPoles", "name": "Motor kutup sayısı", "group": "motor", "min": 2, "max": 48, "default": 4},
+    {"code": "L1-01", "role": "thermalMode", "name": "Motor aşırı yük koruması", "group": "protection", "default": 1, "options": [{"value": 0, "key": "off", "text": "Kapalı"}, {"value": 1, "key": "standard", "text": "Standart fanlı motor"}, {"value": 2, "key": "forcedCooling", "text": "Frekans konvertör motoru 1:10"}, {"value": 3, "key": "vector", "text": "Vektör motoru 1:100"}, {"value": 4, "key": "pm", "text": "PM motor"}]},
+    {"code": "C1-01", "role": "accelTime", "name": "Hızlanma süresi 1", "group": "ramp", "decimals": 1, "unit": "s", "min": 0, "max": 6000},
+    {"code": "C1-02", "role": "decelTime", "name": "Yavaşlama süresi 1", "group": "ramp", "decimals": 1, "unit": "s", "min": 0, "max": 6000},
+    {"code": "b1-03", "role": "stopMethod", "name": "Duruş şekli", "group": "command", "default": 0, "options": [{"value": 0, "key": "ramp", "text": "Rampayla dur"}, {"value": 1, "key": "coast", "text": "Serbest duruş"}, {"value": 2, "key": "dc", "text": "DC frenle dur"}, {"value": 3, "key": "coastTimer", "text": "Zamanlı serbest duruş"}]},
+    {"code": "b1-04", "role": "direction", "name": "Geri yön", "group": "command", "default": 0, "options": [{"value": 0, "key": "both", "text": "Geri yön serbest"}, {"value": 1, "key": "forwardOnly", "text": "Geri yön yasak"}]},
+    {"code": "d2-02", "role": "lowerLimitPercent", "name": "Alt frekans sınırı", "group": "motor", "decimals": 1, "unit": "%", "min": 0, "max": 110, "default": 0, "note": "E1-04 en yüksek frekansın yüzdesi"},
+    {"code": "d1-02", "role": "step1", "name": "2. hız referansı (1. sabit hız)", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 590, "default": 0},
+    {"code": "d1-03", "role": "step2", "name": "3. hız referansı (2. sabit hız)", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 590, "default": 0},
+    {"code": "d1-04", "role": "step3", "name": "4. hız referansı (3. sabit hız)", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 590, "default": 0},
+    {"code": "H3-01", "role": "aviType", "name": "A1 sinyal tipi", "group": "input", "default": 0, "options": [{"value": 0, "key": "0-10V", "text": "0–10 V"}, {"value": 1, "key": "bipolar", "text": "0–10 V, iki yönlü"}]},
+    {"code": "H1-01", "role": "di1", "name": "S1 görevi", "group": "input", "min": 0, "max": 159, "default": 64, "options": [{"value": 3, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 4, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 5, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 15, "key": "none", "text": "Görevsiz (F)"}, {"value": 20, "key": "reset", "text": "Arıza reset"}, {"value": 64, "key": "runForward", "text": "İleri çalış (2 telli)"}, {"value": 65, "key": "runReverse", "text": "Geri çalış (2 telli)"}], "hex": true},
+    {"code": "H1-02", "role": "di2", "name": "S2 görevi", "group": "input", "min": 0, "max": 159, "default": 65, "options": [{"value": 3, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 4, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 5, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 15, "key": "none", "text": "Görevsiz (F)"}, {"value": 20, "key": "reset", "text": "Arıza reset"}, {"value": 64, "key": "runForward", "text": "İleri çalış (2 telli)"}, {"value": 65, "key": "runReverse", "text": "Geri çalış (2 telli)"}], "hex": true},
+    {"code": "H1-04", "role": "resetInput", "name": "S4 görevi", "group": "input", "min": 0, "max": 159, "default": 20, "options": [{"value": 3, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 4, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 5, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 15, "key": "none", "text": "Görevsiz (F)"}, {"value": 20, "key": "reset", "text": "Arıza reset"}, {"value": 64, "key": "runForward", "text": "İleri çalış (2 telli)"}, {"value": 65, "key": "runReverse", "text": "Geri çalış (2 telli)"}], "hex": true},
+    {"code": "H1-05", "role": "di3", "name": "S5 görevi", "group": "input", "min": 0, "max": 159, "default": 3, "options": [{"value": 3, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 4, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 5, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 15, "key": "none", "text": "Görevsiz (F)"}, {"value": 20, "key": "reset", "text": "Arıza reset"}, {"value": 64, "key": "runForward", "text": "İleri çalış (2 telli)"}, {"value": 65, "key": "runReverse", "text": "Geri çalış (2 telli)"}], "hex": true},
+    {"code": "H1-06", "role": "di4", "name": "S6 görevi", "group": "input", "min": 0, "max": 159, "default": 4, "options": [{"value": 3, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 4, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 5, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 15, "key": "none", "text": "Görevsiz (F)"}, {"value": 20, "key": "reset", "text": "Arıza reset"}, {"value": 64, "key": "runForward", "text": "İleri çalış (2 telli)"}, {"value": 65, "key": "runReverse", "text": "Geri çalış (2 telli)"}], "hex": true},
+    {"code": "H2-01", "role": "faultRelay", "name": "MA-MB-MC röle görevi", "group": "input", "min": 0, "max": 402, "default": 14, "options": [{"value": 14, "key": "fault", "text": "Arıza (E)"}, {"value": 15, "key": "none", "text": "Görevsiz (F)"}, {"value": 0, "key": "run", "text": "Çalışıyor"}], "hex": true},
+    {"code": "H5-01", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "min": 0, "max": 255, "default": 31, "note": "Panelde onaltılık yazılır (10 → A).", "hex": true},
+    {"code": "H5-02", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "min": 0, "max": 8, "default": 3, "options": [{"value": 3, "key": "9600", "text": "9600 bps"}, {"value": 4, "key": "19200", "text": "19200 bps"}, {"value": 5, "key": "38400", "text": "38400 bps"}]},
+    {"code": "H5-03", "role": "commFormat", "name": "Parite", "group": "communication", "default": 0, "options": [{"value": 0, "key": "rtu-8N1", "text": "Yok (8N1)"}, {"value": 1, "key": "rtu-8E1", "text": "Çift (8E1)"}, {"value": 2, "key": "rtu-8O1", "text": "Tek (8O1)"}]},
+    {"code": "H5-09", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "decimals": 1, "unit": "s", "min": 0, "max": 10, "default": 2, "options": [{"value": 2, "key": "off", "text": "Fabrika değeri; tepkiyi H5-04 belirler"}]},
+    {"code": "H5-04", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "default": 3, "options": [{"value": 0, "key": "ramp", "text": "Arıza ver, rampayla dur", "aliases": ["trip"]}, {"value": 1, "key": "coast", "text": "Arıza ver, serbest dur"}, {"value": 2, "key": "fast", "text": "Arıza ver, hızlı dur"}, {"value": 3, "key": "ignore", "text": "Yalnız alarm, devam et"}]},
+    {"code": "b1-01", "role": "freqSource", "name": "Frekans referans kaynağı", "group": "command", "default": 1, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "analog", "text": "Klemens (A1)"}, {"value": 2, "key": "rs485", "text": "RS-485"}, {"value": 3, "key": "commCard", "text": "Seçenek kartı"}, {"value": 4, "key": "pulse", "text": "Darbe girişi"}]},
+    {"code": "b1-02", "role": "runSource", "name": "Çalıştırma komut kaynağı", "group": "command", "default": 1, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "terminals", "text": "Klemens"}, {"value": 2, "key": "rs485", "text": "RS-485"}, {"value": 3, "key": "commCard", "text": "Seçenek kartı"}]}
+  ],
+  "terminals": [
+    {"name": "S1", "role": "di1", "kind": "digitalInput", "description": "İleri çalış"},
+    {"name": "S2", "role": "di2", "kind": "digitalInput", "description": "Geri çalış"},
+    {"name": "S4", "role": "resetInput", "kind": "digitalInput", "description": "Fabrikada arıza reset"},
+    {"name": "S5", "role": "di3", "kind": "digitalInput", "description": "Sabit hız biti 1"},
+    {"name": "S6", "role": "di4", "kind": "digitalInput", "description": "Sabit hız biti 2"},
+    {"name": "+V", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi, 10.5 V, en çok 20 mA"},
+    {"name": "A1", "role": "analogIn", "kind": "analogInput", "description": "0–10 V, 20 kΩ"},
+    {"name": "AC", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "MA", "role": "relayNo", "kind": "relay", "description": "Arıza rölesi NO"},
+    {"name": "MB", "role": "faultContact", "kind": "relay", "description": "Arıza rölesi NC"},
+    {"name": "MC", "role": "faultCommon", "kind": "relay", "description": "Röle ortak"},
+    {"name": "H1", "role": "sto1", "kind": "safety", "description": "Safe Disable girişi; fabrikada HC ile köprülü"},
+    {"name": "SN (0 V)", "role": "digitalCommon", "kind": "common", "description": "Kontakların ortağı (NPN; SC–SP köprülü)"},
+    {"name": "D+", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 artı"},
+    {"name": "D−", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 eksi"}
+  ],
+  "registers": [
+    {"address": "0x0001", "name": "Komut (yaz)", "runCommand": true, "description": "Bit 0 ileri · bit 1 geri. Kılavuzdan doğrula."},
+    {"address": "0x0002", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz"}
+  ],
+  "manuals": [
+    {"title": "GA500 Quick Start (EN)", "url": "https://yaskawa.de/_downloads/download_d10877"}
+  ],
+  "notes": ["H1 / H2 Safe Disable köprülerine bu program dokunmaz; pano projesine göre sen karar verirsin.", "Aynı görev iki girişe birden verilirse sürücü oPE arızası gösterir; başka girişleri değiştirdiysen kontrol et."],
+  "inputJumper": {"from": "SC", "to": "SP (+24 V)", "note": "NPN bağlantı. PNP istenirse köprü SC–SN’ye alınır ve kontaklar SP’ye bağlanır; iki köprüyü aynı anda takma."}
+}

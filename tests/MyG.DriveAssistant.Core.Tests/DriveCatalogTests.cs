@@ -31,7 +31,7 @@ public class DriveCatalogTests
     [Fact]
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
-        Assert.Equal(["abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "siemens-v20", "veichi-ac310", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["abb-acs310", "abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "ls-s100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "siemens-v20", "veichi-ac310", "yaskawa-ga500", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
         Assert.Equal(["terminal-run-modbus-speed", "two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
@@ -148,6 +148,16 @@ public class DriveCatalogTests
         Assert.Equal((1m, 1m, 0m, 3m, 0m, 3.4m), (Value(fuji, "H30"), Value(fuji, "F02"), Value(fuji, "y10"), Value(fuji, "y08"), Value(fuji, "y02"), Value(fuji, "F11")));
         Assert.Equal(3m, Value(Plan("fuji-frenic-mini-c2", "modbus-control"), "H30"));
         Assert.DoesNotContain(Plan("fuji-frenic-mini-c2", "two-wire-pot").Items, i => i.Code == "H30");
+    }
+
+    /// <summary>ABB'de 40005 kullanıcı ayarına (5310) bağlıdır: 0 iken motor dönse de "duruyor" okunur. Denetim parametre 0103'ü okumalı.</summary>
+    [Fact]
+    public void Abb_stopped_check_does_not_depend_on_mapping()
+    {
+        Assert.Equal("0x0066", Drive("abb-acs355").Communication.StoppedCheckAddress);
+        Assert.False(Drive("abb-acs310").SupportsLink);
+        Assert.Contains(Plan("yaskawa-ga500", "terminal-run-modbus-speed").Connections, c => c is { From: "SC", To: "SP (+24 V)", Kind: ConnectionKind.Bridge });
+        Assert.Equal((3m, 6m), (Value(Plan("ls-s100", "terminal-run-modbus-speed"), "In-67"), Value(Plan("ls-s100", "terminal-run-modbus-speed"), "Frq")));
     }
 
     private static ushort Raw(SetupPlan plan, string code) => plan.Items.Single(i => i.Code == code).Raw;
