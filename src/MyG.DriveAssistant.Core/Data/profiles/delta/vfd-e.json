@@ -9,7 +9,9 @@
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
   ],
-  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "RJ45", "note": "RJ45 pin 1 ve 2 kopyalama panelinin beslemesidir; RS-485 için kullanma. Ethernet ya da telefon hattı takma."},
+  "factoryReset": "00.02 = 9 (50 Hz)",
+  "potValue": "5 kΩ",
+  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "RJ45", "outputFrequencyRegister": "2103H", "note": "RJ45 pin 1 ve 2 kopyalama panelinin beslemesidir; RS-485 için kullanma. Ethernet ya da telefon hattı takma."},
   "parameters": [
     {"code": "00.00", "role": "identity", "name": "Sürücü kimlik kodu", "group": "info", "address": "0x0000", "readOnly": true},
     {"code": "00.01", "role": "ratedCurrent", "name": "Sürücü anma akımı", "group": "info", "address": "0x0001", "decimals": 1, "unit": "A", "readOnly": true},
@@ -34,7 +36,7 @@
     {"code": "05.00", "role": "step1", "name": "1. sabit hız", "group": "command", "address": "0x0500", "decimals": 2, "unit": "Hz", "min": 0, "max": 599, "default": 0},
     {"code": "05.01", "role": "step2", "name": "2. sabit hız", "group": "command", "address": "0x0501", "decimals": 2, "unit": "Hz", "min": 0, "max": 599, "default": 0},
     {"code": "05.02", "role": "step3", "name": "3. sabit hız", "group": "command", "address": "0x0502", "decimals": 2, "unit": "Hz", "min": 0, "max": 599, "default": 0},
-    {"code": "06.06", "role": "thermalMode", "name": "Motor termik koruması", "group": "protection", "address": "0x0606", "default": 2, "options": [{"value": 0, "key": "standard", "text": "Standart motor (mile bağlı fan)"}, {"value": 1, "key": "forcedCooling", "text": "Harici fanlı motor"}, {"value": 2, "key": "off", "text": "Kapalı"}]},
+    {"code": "06.06", "role": "thermalMode", "name": "Motor termik koruması", "group": "protection", "address": "0x0606", "default": 2, "options": [{"value": 0, "key": "standard", "text": "Standart motor (mile bağlı fan)"}, {"value": 1, "key": "forcedCooling", "text": "Harici fanlı motor"}, {"value": 2, "key": "off", "text": "Kapalı"}], "note": "Fabrikada kapalıdır; açılmazsa motoru aşırı yükten sürücü korumaz."},
     {"code": "07.00", "role": "motorCurrent", "name": "Motor anma akımı", "group": "motor", "address": "0x0700", "decimals": 1, "unit": "A", "min": 0.1, "max": 6553.5, "note": "Sürücü anma akımının %30–120 aralığında olmalı."},
     {"code": "09.00", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "address": "0x0900", "min": 1, "max": 254, "default": 1},
     {"code": "09.01", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "address": "0x0901", "default": 1, "options": [{"value": 0, "key": "4800", "text": "4800 bps"}, {"value": 1, "key": "9600", "text": "9600 bps"}, {"value": 2, "key": "19200", "text": "19200 bps"}, {"value": 3, "key": "38400", "text": "38400 bps"}]},

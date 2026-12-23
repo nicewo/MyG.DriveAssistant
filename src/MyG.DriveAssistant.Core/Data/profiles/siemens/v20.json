@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "siemens-v20",
+  "brand": "Siemens",
+  "series": "SINAMICS V20",
+  "description": "Temel sürücü; pompa, fan, konveyör",
+  "source": "V20 Operating Instructions, bölüm 5 ve parametre listesi. Klemens numaraları, P1016 ikili seçim ve Modbus register’ları kılavuzdan tekrar kontrol edilmeli. Gerçek sürücüde henüz denenmedi.",
+  "factoryReset": "P0010 = 30, ardından P0970 = 1",
+  "potValue": "5 kΩ",
+  "voltageClasses": [
+    {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 240},
+    {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 480}
+  ],
+  "communication": {"factoryDefault": "9600 8E1, USS (P2023 = 1)", "factorySlave": 1, "connector": "Klemens 6 (P+) / 7 (N−)", "outputFrequencyRegister": "40111 (006EH)", "note": "Parametreler Modbus’tan genel adresle yazılmaz; bu seride panelden girilir."},
+  "parameters": [
+    {"code": "P0003", "role": "paramAccess", "name": "Parametre erişim seviyesi", "group": "info", "min": 0, "max": 4, "default": 1, "options": [{"value": 3, "key": "all", "text": "Uzman: bütün parametreler"}], "enterFirst": true},
+    {"code": "P0700", "role": "runSource", "name": "Komut kaynağı", "group": "command", "default": 1, "options": [{"value": 0, "key": "factory", "text": "Fabrika"}, {"value": 1, "key": "keypad", "text": "Panel"}, {"value": 2, "key": "terminals", "text": "Klemens"}, {"value": 5, "key": "rs485", "text": "RS-485 (USS / Modbus)"}], "note": "Dijital giriş ayarlarını sıfırlar; P0701–P0704’ten önce gir.", "enterFirst": true},
+    {"code": "P0304", "role": "baseVoltage", "name": "Motor anma gerilimi", "group": "motor", "unit": "V", "min": 10, "max": 2000, "default": 400},
+    {"code": "P0305", "role": "motorCurrent", "name": "Motor anma akımı", "group": "motor", "decimals": 2, "unit": "A", "min": 0.01, "max": 655.35},
+    {"code": "P0307", "role": "motorPower", "name": "Motor anma gücü", "group": "motor", "decimals": 2, "unit": "kW", "min": 0.01, "max": 655.35, "note": "P0100 = 0 (Avrupa, kW, 50 Hz) iken kW’tır."},
+    {"code": "P0310", "role": "baseFrequency", "name": "Motor anma frekansı", "group": "motor", "decimals": 2, "unit": "Hz", "min": 12, "max": 550, "default": 50},
+    {"code": "P0311", "role": "motorSpeed", "name": "Motor anma devri", "group": "motor", "unit": "d/dk", "min": 0, "max": 40000},
+    {"code": "P0335", "role": "thermalMode", "name": "Motor soğutması", "group": "protection", "default": 0, "options": [{"value": 0, "key": "standard", "text": "Mile bağlı fan"}, {"value": 1, "key": "forcedCooling", "text": "Ayrı beslenen fan"}, {"value": 2, "key": "internalFan", "text": "Dahili fan"}, {"value": 3, "key": "forcedInternal", "text": "Ayrı ve dahili fan"}], "note": "Termik (I²t) hesabı buna göre yapılır; P0610 = 6 fabrikada arızaya geçirir."},
+    {"code": "P1080", "role": "lowerLimitHz", "name": "En düşük frekans", "group": "motor", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 0},
+    {"code": "P1082", "role": "maxFrequency", "name": "En yüksek frekans", "group": "motor", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 50},
+    {"code": "P2000", "role": "referenceMax", "name": "Referans frekansı", "group": "command", "decimals": 2, "unit": "Hz", "min": 1, "max": 550, "default": 50, "note": "Potun ve Modbus referansının %100 karşılığı"},
+    {"code": "P1120", "role": "accelTime", "name": "Hızlanma süresi", "group": "ramp", "decimals": 2, "unit": "s", "min": 0, "max": 650, "default": 10},
+    {"code": "P1121", "role": "decelTime", "name": "Yavaşlama süresi", "group": "ramp", "decimals": 2, "unit": "s", "min": 0, "max": 650, "default": 10},
+    {"code": "P1000", "role": "freqSource", "name": "Frekans kaynağı", "group": "command", "min": 0, "max": 77, "default": 1, "options": [{"value": 1, "key": "keypad", "text": "Panel (MOP)"}, {"value": 2, "key": "analog", "text": "AI1"}, {"value": 3, "key": "multiStep", "text": "Sabit frekans"}, {"value": 5, "key": "rs485", "text": "RS-485"}, {"value": 23, "key": "analogWithSteps", "text": "Sabit frekans + AI1"}]},
+    {"code": "P0701", "role": "di1", "name": "DI1 görevi", "group": "input", "min": 0, "max": 99, "default": 0, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "ON / OFF1: ileri çalış"}, {"value": 2, "key": "runReverse", "text": "ON geri / OFF1"}, {"value": 9, "key": "reset", "text": "Arıza onay"}, {"value": 12, "key": "reverse", "text": "Yön çevir"}, {"value": 15, "key": "multiStep1", "text": "Sabit frekans biti 0"}, {"value": 16, "key": "multiStep2", "text": "Sabit frekans biti 1"}, {"value": 17, "key": "multiStep3", "text": "Sabit frekans biti 2"}, {"value": 18, "key": "multiStep4", "text": "Sabit frekans biti 3"}, {"value": 29, "key": "externalFault", "text": "Harici arıza"}]},
+    {"code": "P0702", "role": "di2", "name": "DI2 görevi", "group": "input", "min": 0, "max": 99, "default": 0, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "ON / OFF1: ileri çalış"}, {"value": 2, "key": "runReverse", "text": "ON geri / OFF1"}, {"value": 9, "key": "reset", "text": "Arıza onay"}, {"value": 12, "key": "reverse", "text": "Yön çevir"}, {"value": 15, "key": "multiStep1", "text": "Sabit frekans biti 0"}, {"value": 16, "key": "multiStep2", "text": "Sabit frekans biti 1"}, {"value": 17, "key": "multiStep3", "text": "Sabit frekans biti 2"}, {"value": 18, "key": "multiStep4", "text": "Sabit frekans biti 3"}, {"value": 29, "key": "externalFault", "text": "Harici arıza"}]},
+    {"code": "P0703", "role": "di3", "name": "DI3 görevi", "group": "input", "min": 0, "max": 99, "default": 9, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "ON / OFF1: ileri çalış"}, {"value": 2, "key": "runReverse", "text": "ON geri / OFF1"}, {"value": 9, "key": "reset", "text": "Arıza onay"}, {"value": 12, "key": "reverse", "text": "Yön çevir"}, {"value": 15, "key": "multiStep1", "text": "Sabit frekans biti 0"}, {"value": 16, "key": "multiStep2", "text": "Sabit frekans biti 1"}, {"value": 17, "key": "multiStep3", "text": "Sabit frekans biti 2"}, {"value": 18, "key": "multiStep4", "text": "Sabit frekans biti 3"}, {"value": 29, "key": "externalFault", "text": "Harici arıza"}]},
+    {"code": "P0704", "role": "di4", "name": "DI4 görevi", "group": "input", "min": 0, "max": 99, "default": 15, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "ON / OFF1: ileri çalış"}, {"value": 2, "key": "runReverse", "text": "ON geri / OFF1"}, {"value": 9, "key": "reset", "text": "Arıza onay"}, {"value": 12, "key": "reverse", "text": "Yön çevir"}, {"value": 15, "key": "multiStep1", "text": "Sabit frekans biti 0"}, {"value": 16, "key": "multiStep2", "text": "Sabit frekans biti 1"}, {"value": 17, "key": "multiStep3", "text": "Sabit frekans biti 2"}, {"value": 18, "key": "multiStep4", "text": "Sabit frekans biti 3"}, {"value": 29, "key": "externalFault", "text": "Harici arıza"}]},
+    {"code": "P0756", "role": "aviType", "name": "AI1 sinyal tipi", "group": "input", "default": 0, "options": [{"value": 0, "key": "0-10V", "text": "0–10 V"}, {"value": 1, "key": "0-10Vmon", "text": "0–10 V, denetimli"}, {"value": 2, "key": "0-20mA", "text": "0–20 mA"}, {"value": 3, "key": "0-20mAmon", "text": "0–20 mA, denetimli"}, {"value": 4, "key": "bipolar", "text": "−10…+10 V"}]},
+    {"code": "P1016", "role": "stepMode", "name": "Sabit frekans seçim şekli", "group": "command", "default": 1, "options": [{"value": 1, "key": "direct", "text": "Doğrudan (toplanır)"}, {"value": 2, "key": "binary", "text": "İkili"}]},
+    {"code": "P1020", "role": "stepBit0Source", "name": "Sabit frekans biti 0 kaynağı", "group": "input", "decimals": 1, "min": 0, "max": 6553.5, "default": 722.3, "options": [{"value": 722.2, "key": "di3", "text": "DI3"}]},
+    {"code": "P1021", "role": "stepBit1Source", "name": "Sabit frekans biti 1 kaynağı", "group": "input", "decimals": 1, "min": 0, "max": 6553.5, "default": 722.4, "options": [{"value": 722.3, "key": "di4", "text": "DI4"}]},
+    {"code": "P1074", "role": "extraSetpointOff", "name": "Ek referansı kapatma", "group": "command", "decimals": 1, "min": 0, "max": 6553.5, "default": 0, "options": [{"value": 1025.0, "key": "whenStep", "text": "Sabit hız seçiliyken"}], "note": "Sabit hız seçiliyken AI1 değeri üstüne eklenmesin."},
+    {"code": "P1001", "role": "step1", "name": "1. sabit frekans", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 10},
+    {"code": "P1002", "role": "step2", "name": "2. sabit frekans", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 15},
+    {"code": "P1003", "role": "step3", "name": "3. sabit frekans", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 25},
+    {"code": "P2023", "role": "commEnable", "name": "RS-485 protokolü", "group": "communication", "min": 0, "max": 3, "default": 1, "options": [{"value": 1, "key": "uss", "text": "USS"}, {"value": 2, "key": "modbus", "text": "Modbus RTU"}]},
+    {"code": "P2021", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "min": 1, "max": 247, "default": 1},
+    {"code": "P2010", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "min": 6, "max": 12, "default": 6, "options": [{"value": 6, "key": "9600", "text": "9600 bps"}, {"value": 7, "key": "19200", "text": "19200 bps"}, {"value": 8, "key": "38400", "text": "38400 bps"}]},
+    {"code": "P2034", "role": "commParity", "name": "Modbus paritesi", "group": "communication", "default": 2, "options": [{"value": 0, "key": "none", "text": "Yok", "aliases": ["rtu-8N1", "rtu-8N2"]}, {"value": 1, "key": "odd", "text": "Tek", "aliases": ["rtu-8O1"]}, {"value": 2, "key": "even", "text": "Çift", "aliases": ["rtu-8E1"]}]},
+    {"code": "P2035", "role": "commStopBits", "name": "Modbus stop biti", "group": "communication", "default": 1, "options": [{"value": 1, "key": "one", "text": "1", "aliases": ["rtu-8N1", "rtu-8E1", "rtu-8O1"]}, {"value": 2, "key": "two", "text": "2", "aliases": ["rtu-8N2"]}]},
+    {"code": "P2014", "role": "commTimeoutMs", "name": "Telegram bekleme süresi", "group": "communication", "unit": "ms", "min": 0, "max": 65535, "default": 2000, "note": "Süre dolunca sürücü arızaya geçer."}
+  ],
+  "terminals": [
+    {"name": "8 (DI1)", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş 1"},
+    {"name": "9 (DI2)", "role": "di2", "kind": "digitalInput", "description": "Dijital giriş 2"},
+    {"name": "10 (DI3)", "role": "di3", "kind": "digitalInput", "description": "Dijital giriş 3"},
+    {"name": "11 (DI4)", "role": "di4", "kind": "digitalInput", "description": "Dijital giriş 4"},
+    {"name": "13 (24V)", "role": "digitalCommon", "kind": "supply", "description": "Kontakların ortağı (PNP bağlantı)"},
+    {"name": "1 (10V)", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi"},
+    {"name": "2 (AI1)", "role": "analogIn", "kind": "analogInput", "description": "0–10 V"},
+    {"name": "5 (0V)", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "6 (P+)", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 artı"},
+    {"name": "7 (N−)", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 eksi"}
+  ],
+  "registers": [
+    {"address": "0x0063", "name": "Kontrol kelimesi 40100 (yaz)", "description": "047EH dur / hazır · 047FH ileri çalış · 0C7FH geri çalış. Kılavuzun Modbus tablosuyla karşılaştır."},
+    {"address": "0x0064", "name": "Hız referansı 40101 (yaz)", "description": "4000H (16384) = P2000 referans frekansı"},
+    {"address": "0x006D", "name": "Durum kelimesi 40110 (oku)", "description": "Bit 2 çalışıyor · bit 3 arıza"},
+    {"address": "0x006E", "name": "Gerçek hız 40111 (oku)", "description": "4000H = P2000"}
+  ],
+  "manuals": [
+    {"title": "V20 Operating Instructions (EN)", "url": "https://cache.industry.siemens.com/dl/files/056/104426056/att_70877/v1/v20_operating_instructions_complete_en-US_en-US.pdf"}
+  ],
+  "entrySteps": ["V20: motor verilerinden (P0304–P0335) önce P0010 = 1 yap, liste bitince P0010 = 0’a al. P0010 = 1 kalırsa sürücü çalışmaz."],
+  "notes": ["Dijital girişler PNP: 12 (DIC) – 14 (0V) köprülenir, kontak 13 (24V) ile girişin arasına bağlanır.", "Yön kilidi bu listede yoktur: geri yön kullanılmayacaksa DI2 boşa alınır; Modbus’ta PLC geri komutu göndermemeli."]
+}

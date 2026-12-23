@@ -65,6 +65,30 @@ public class WizardViewModelTests
     }
 
     [Fact]
+    public void Unsupported_choice_falls_back_when_drive_changes()
+    {
+        var w = Filled("delta-ms300", "modbus-control");
+        var format = w.Inputs.Single(i => i.Key == "format");
+        format.Value = "rtu-8N1";
+        Assert.True(w.IsReady);
+        w.SelectedDrive = w.Drives.Single(d => d.Id == "mitsubishi-fr-d700");
+        Assert.Contains(format.Options, o => o.Key == format.Value);
+        Assert.NotEqual("rtu-8N1", format.Value);
+        Assert.True(w.IsReady);
+    }
+
+    [Fact]
+    public void Brand_filters_series_and_clears_other_brands_drive()
+    {
+        var w = Filled();
+        Assert.All(w.BrandDrives, d => Assert.Equal("Delta", d.Brand));
+        w.SelectedBrand = "ABB";
+        Assert.Null(w.SelectedDrive);
+        Assert.False(w.IsReady);
+        Assert.Contains(w.BrandDrives, d => d.Id == "abb-acs355");
+    }
+
+    [Fact]
     public void Report_escapes_text_and_counts_unconfirmed_parameters()
     {
         var w = Filled("delta-vfd-el", "modbus-control");

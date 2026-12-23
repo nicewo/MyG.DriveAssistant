@@ -39,7 +39,7 @@ public sealed class DriveCatalog
 
     public static DriveCatalog Create(IEnumerable<DriveProfile> profiles, IEnumerable<Recipe> recipes)
     {
-        var drives = profiles.OrderBy(d => d.Brand, StringComparer.Ordinal).ToList();
+        var drives = profiles.OrderBy(d => d.Brand, StringComparer.Ordinal).ThenBy(d => d.Series, StringComparer.Ordinal).ToList();
         var all = recipes.ToList();
         var errors = new List<string>();
         errors.AddRange(Duplicates(drives.Select(d => d.Id)).Select(id => $"Profil kimliği iki kez: {id}"));

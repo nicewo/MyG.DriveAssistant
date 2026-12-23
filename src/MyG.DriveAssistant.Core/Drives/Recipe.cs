@@ -47,7 +47,7 @@ public sealed record InputOption
     public required string Text { get; init; }
 }
 
-/// <summary>Bir role değer verir: <see cref="Set"/> (seçenek adı; "{baud}" gibi girişten de gelebilir) ya da <see cref="Formula"/>.</summary>
+/// <summary>Bir role değer verir: <see cref="Set"/> (seçenek adı; "{baud}" gibi girişten gelebilir, "ramp|coast" ilk bulunanı seçer) ya da <see cref="Formula"/>.</summary>
 public sealed record RecipeAssignment
 {
     public required string Role { get; init; }
@@ -57,6 +57,8 @@ public sealed record RecipeAssignment
     /// <summary>Sürücüde bu rol yoksa atlanır. Yoksa tarif o sürücüde desteklenmez.</summary>
     public bool Optional { get; init; }
     public string? Note { get; init; }
+    /// <summary>Sürücüde <see cref="Role"/> yoksa bunun yerine denenir (ör. Hz yerine yüzde isteyen sabit hız).</summary>
+    public RecipeAssignment? Alternative { get; init; }
 }
 
 public sealed record RecipeConnection
@@ -71,7 +73,7 @@ public sealed record RecipeConnection
     public bool Optional { get; init; }
 }
 
-/// <summary>Metinde {t:rol} klemens adına, {p:rol} parametre koduna, {i:giriş} girilen değere çevrilir.</summary>
+/// <summary>Metinde {t:rol} klemens adına, {p:rol} parametre koduna, {i:giriş} girilen değere, {d:reset|pot|freqRegister} sürücü bilgisine çevrilir.</summary>
 public sealed record RecipeText
 {
     public required string Text { get; init; }

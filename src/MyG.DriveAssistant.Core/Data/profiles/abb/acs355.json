@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "abb-acs355",
+  "brand": "ABB",
+  "series": "ACS355",
+  "description": "Makine sürücüsü; Modbus için FMBA-01 kartı gerekir",
+  "source": "ACS355 User’s Manual rev E, parametre grupları 10–55 ve 99. X1A klemens numaralarını sürücü kapağındaki şemayla karşılaştır. Gerçek sürücüde henüz denenmedi.",
+  "factoryReset": "9902 = 1 (ABB STANDARD)",
+  "potValue": "5 kΩ",
+  "voltageClasses": [
+    {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 240},
+    {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 480}
+  ],
+  "communication": {"factoryDefault": "9600 8N1 RTU, kapalı (9802 = 0)", "factorySlave": 1, "connector": "FMBA-01 (X1)", "outputFrequencyRegister": "40005 (0004H, 0.1 Hz)", "note": "Dahili RS-485 yoktur; FMBA-01 Modbus kartı takılı olmalı."},
+  "parameters": [
+    {"code": "9902", "role": "macro", "name": "Uygulama makrosu", "group": "command", "address": "0x26AD", "min": 1, "max": 31, "default": 1, "options": [{"value": 1, "key": "standard", "text": "ABB STANDARD"}], "note": "Diğer ayarları makro değerlerine döndürür; ilk bunu gir."},
+    {"code": "9904", "role": "controlMode", "name": "Motor kontrol şekli", "group": "motor", "address": "0x26AF", "options": [{"value": 1, "key": "vector", "text": "VECTOR: SPEED"}, {"value": 2, "key": "torque", "text": "VECTOR: TORQ"}, {"value": 3, "key": "vf", "text": "SCALAR: FREQ"}]},
+    {"code": "9905", "role": "baseVoltage", "name": "Motor anma gerilimi", "group": "motor", "address": "0x26B0", "unit": "V", "min": 46, "max": 600},
+    {"code": "9906", "role": "motorCurrent", "name": "Motor anma akımı", "group": "motor", "address": "0x26B1", "decimals": 1, "unit": "A", "min": 0.1, "max": 6553.5, "note": "Sürücü I2N akımının 0.2–2.0 katı aralığında olmalı."},
+    {"code": "9907", "role": "baseFrequency", "name": "Motor anma frekansı", "group": "motor", "address": "0x26B2", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 50},
+    {"code": "9908", "role": "motorSpeed", "name": "Motor anma devri", "group": "motor", "address": "0x26B3", "unit": "d/dk", "min": 50, "max": 30000},
+    {"code": "9909", "role": "motorPower", "name": "Motor anma gücü", "group": "motor", "address": "0x26B4", "decimals": 1, "unit": "kW", "min": 0.1, "max": 6553.5},
+    {"code": "1001", "role": "runSource", "name": "EXT1 start/dur/yön kaynağı", "group": "command", "address": "0x03E8", "min": 0, "max": 26, "default": 2, "options": [{"value": 0, "key": "none", "text": "NOT SEL"}, {"value": 2, "key": "terminalsDir", "text": "DI1 çalış, DI2 yön"}, {"value": 8, "key": "keypad", "text": "Panel"}, {"value": 9, "key": "terminals", "text": "DI1 ileri, DI2 geri"}, {"value": 10, "key": "rs485", "text": "Haberleşme"}]},
+    {"code": "1003", "role": "direction", "name": "Yön", "group": "command", "address": "0x03EA", "default": 3, "options": [{"value": 1, "key": "forwardOnly", "text": "FORWARD: yalnız ileri"}, {"value": 2, "key": "reverseOnly", "text": "REVERSE: yalnız geri"}, {"value": 3, "key": "both", "text": "REQUEST: komuta göre"}]},
+    {"code": "1102", "role": "extSelect", "name": "EXT1 / EXT2 seçimi", "group": "command", "address": "0x044D", "min": 0, "max": 12, "default": 0, "options": [{"value": 0, "key": "ext1", "text": "EXT1"}]},
+    {"code": "1103", "role": "freqSource", "name": "REF1 kaynağı", "group": "command", "address": "0x044E", "min": 0, "max": 36, "default": 1, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "analog", "text": "AI1"}, {"value": 2, "key": "analogCurrent", "text": "AI2"}, {"value": 8, "key": "rs485", "text": "Haberleşme"}]},
+    {"code": "1105", "role": "referenceMax", "name": "REF1 en yüksek değer", "group": "command", "address": "0x0450", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 50, "note": "Potun (ya da Modbus referansının) tam değerdeki karşılığı"},
+    {"code": "1201", "role": "multiSpeedSelect", "name": "Sabit hız seçimi", "group": "input", "address": "0x04B0", "min": 0, "max": 19, "default": 9, "options": [{"value": 0, "key": "off", "text": "Kapalı"}, {"value": 9, "key": "on", "text": "DI3 ve DI4"}]},
+    {"code": "1202", "role": "step1", "name": "1. sabit hız", "group": "command", "address": "0x04B1", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 5},
+    {"code": "1203", "role": "step2", "name": "2. sabit hız", "group": "command", "address": "0x04B2", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 10},
+    {"code": "1204", "role": "step3", "name": "3. sabit hız", "group": "command", "address": "0x04B3", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 15},
+    {"code": "1604", "role": "faultResetSource", "name": "Arıza reset kaynağı", "group": "input", "address": "0x0643", "min": 0, "max": 8, "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Yalnız panel"}, {"value": 3, "key": "di3", "text": "DI3"}, {"value": 8, "key": "comm", "text": "Haberleşme"}]},
+    {"code": "2007", "role": "lowerLimitHz", "name": "En düşük frekans", "group": "motor", "address": "0x07D6", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 0},
+    {"code": "2008", "role": "maxFrequency", "name": "En yüksek frekans", "group": "motor", "address": "0x07D7", "decimals": 1, "unit": "Hz", "min": 0, "max": 599, "default": 50},
+    {"code": "2102", "role": "stopMethod", "name": "Duruş şekli", "group": "command", "address": "0x0835", "min": 1, "max": 5, "default": 1, "options": [{"value": 1, "key": "coast", "text": "Serbest duruş"}, {"value": 2, "key": "ramp", "text": "Rampayla dur"}]},
+    {"code": "2202", "role": "accelTime", "name": "Hızlanma süresi 1", "group": "ramp", "address": "0x0899", "decimals": 1, "unit": "s", "min": 0, "max": 1800, "default": 5},
+    {"code": "2203", "role": "decelTime", "name": "Yavaşlama süresi 1", "group": "ramp", "address": "0x089A", "decimals": 1, "unit": "s", "min": 0, "max": 1800, "default": 5},
+    {"code": "3005", "role": "thermalEnable", "name": "Motor termik koruması", "group": "protection", "address": "0x0BBC", "default": 1, "options": [{"value": 0, "key": "off", "text": "Kapalı"}, {"value": 1, "key": "on", "text": "Arıza ver"}, {"value": 2, "key": "alarm", "text": "Yalnız alarm"}], "note": "Motor harici fanlıysa yük eğrisini (3006–3009) motora göre ayrıca ayarla."},
+    {"code": "9802", "role": "commEnable", "name": "Haberleşme protokolü", "group": "communication", "address": "0x2649", "min": 0, "max": 10, "default": 0, "options": [{"value": 0, "key": "off", "text": "Kapalı"}, {"value": 1, "key": "modbus", "text": "STD MODBUS (FMBA-01)"}]},
+    {"code": "5302", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "address": "0x14B5", "min": 0, "max": 247, "default": 1},
+    {"code": "5303", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "address": "0x14B6", "decimals": 1, "unit": "kbps", "min": 1.2, "max": 115.2, "default": 9.6, "options": [{"value": 9.6, "key": "9600", "text": "9600 bps"}, {"value": 19.2, "key": "19200", "text": "19200 bps"}, {"value": 38.4, "key": "38400", "text": "38400 bps"}]},
+    {"code": "5304", "role": "commFormat", "name": "Parite", "group": "communication", "address": "0x14B7", "default": 0, "options": [{"value": 0, "key": "rtu-8N1", "text": "8N1 RTU"}, {"value": 1, "key": "rtu-8N2", "text": "8N2 RTU"}, {"value": 2, "key": "rtu-8E1", "text": "8E1 RTU"}, {"value": 3, "key": "rtu-8O1", "text": "8O1 RTU"}]},
+    {"code": "3018", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0BC9", "default": 0, "options": [{"value": 0, "key": "ignore", "text": "Tepki yok"}, {"value": 1, "key": "coast", "text": "Arıza ver, serbest dur"}, {"value": 2, "key": "constSpeed7", "text": "Sabit hız 7"}, {"value": 3, "key": "lastSpeed", "text": "Son hızda devam"}]},
+    {"code": "3019", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0BCA", "decimals": 1, "unit": "s", "min": 0, "max": 600, "default": 3}
+  ],
+  "terminals": [
+    {"name": "12 (DI1)", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş 1"},
+    {"name": "13 (DI2)", "role": "di2", "kind": "digitalInput", "description": "Dijital giriş 2"},
+    {"name": "14 (DI3)", "role": "di3", "kind": "digitalInput", "description": "Dijital giriş 3"},
+    {"name": "15 (DI4)", "role": "di4", "kind": "digitalInput", "description": "Dijital giriş 4"},
+    {"name": "16 (DI5)", "role": "di5", "kind": "digitalInput", "description": "Dijital giriş 5"},
+    {"name": "9 (+24V)", "role": "digitalCommon", "kind": "supply", "description": "Kontakların ortağı (PNP bağlantı)"},
+    {"name": "4 (+10V)", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi"},
+    {"name": "2 (AI1)", "role": "analogIn", "kind": "analogInput", "description": "0–10 V"},
+    {"name": "3 (GND)", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "FMBA-01 X1: B (+)", "role": "rs485Plus", "kind": "rs485", "description": "ABB’de B artı uçtur"},
+    {"name": "FMBA-01 X1: A (−)", "role": "rs485Minus", "kind": "rs485", "description": "ABB’de A eksi uçtur"},
+    {"name": "FMBA-01 X1: AGND", "role": "rs485Ground", "kind": "rs485", "description": "Haberleşme şasesi"}
+  ],
+  "registers": [
+    {"address": "0x0000", "name": "Kontrol kelimesi 40001 (yaz)", "description": "Sırayla 0476H → 0477H → 047FH çalıştırır; 0477H durdurur. Bit 7 arıza reset. Bit tablosunu kılavuzdan doğrula."},
+    {"address": "0x0001", "name": "Referans 40002 (yaz)", "description": "20000 = parametre 1105 (tam hız); eksi değer geri yön"},
+    {"address": "0x0003", "name": "Durum kelimesi 40004 (oku)", "description": "Bit 3 arıza · bit 8 hedef hızda"},
+    {"address": "0x0004", "name": "Gerçek değer 40005 (oku)", "description": "Fabrikada çıkış frekansı (5310 = 103)"}
+  ],
+  "manuals": [
+    {"title": "ACS355 User’s Manual (EN)", "url": "https://library.e.abb.com/public/805f31a82d524d8aa8a750011e2cd001/EN_ACS355_UM_E_A5.pdf"}
+  ],
+  "notes": ["Dijital girişler PNP: 10 (GND) – 11 (DCOM) köprülenir, kontak 9 (+24V) ile girişin arasına bağlanır.", "Panel LOC konumundayken klemens ve Modbus komutları çalışmaz; LOC/REM tuşuyla REM’e al."]
+}

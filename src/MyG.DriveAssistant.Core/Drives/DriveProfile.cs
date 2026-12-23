@@ -22,6 +22,12 @@ public sealed record DriveProfile
     public IReadOnlyList<DriveRegister> Registers { get; init; } = [];
     public IReadOnlyList<ManualLink> Manuals { get; init; } = [];
     public IReadOnlyList<string> Notes { get; init; } = [];
+    /// <summary>Yalnız bu seriye özgü giriş adımları (ör. V20'de P0010 = 1 / 0).</summary>
+    public IReadOnlyList<string> EntrySteps { get; init; } = [];
+    /// <summary>Fabrika ayarına dönüş, ör. "00-02 = 9 (50 Hz)".</summary>
+    public required string FactoryReset { get; init; }
+    /// <summary>Hız potu değeri, ör. "5 kΩ". Sürücünün pot beslemesine göre değişir.</summary>
+    public required string PotValue { get; init; }
 
     public DriveParameter? ParameterByRole(string role) => Parameters.FirstOrDefault(p => p.Role == role);
     public DriveTerminal? TerminalByRole(string role) => Terminals.FirstOrDefault(t => t.Role == role);
@@ -43,6 +49,8 @@ public sealed record DriveCommunication
     public required byte FactorySlave { get; init; }
     public required string Connector { get; init; }
     public string? Note { get; init; }
+    /// <summary>PLC'nin ilk okuma denemesi: çıkış frekansı register'ı, ör. "2103H".</summary>
+    public required string OutputFrequencyRegister { get; init; }
 }
 
 public enum ParameterGroup { Motor, Ramp, Command, Input, Protection, Communication, Info }
@@ -54,8 +62,8 @@ public sealed record DriveParameter
     public required string Role { get; init; }
     public required string Name { get; init; }
     public required ParameterGroup Group { get; init; }
-    /// <summary>Modbus adresi (0 tabanlı), "0x0014".</summary>
-    public required string Address { get; init; }
+    /// <summary>Modbus adresi (0 tabanlı), "0x0014". Boşsa parametre yalnız panelden girilir.</summary>
+    public string? Address { get; init; }
     /// <summary>Hattaki tam sayı = değer × 10^Decimals.</summary>
     public int Decimals { get; init; }
     public string? Unit { get; init; }
@@ -66,8 +74,10 @@ public sealed record DriveParameter
     /// <summary>Adlandırılmış değerler. Min/Max yoksa yalnız bunlar geçerlidir.</summary>
     public IReadOnlyList<ParameterOption> Options { get; init; } = [];
     public string? Note { get; init; }
+    /// <summary>Yazılınca başka parametreleri sıfırlar (ör. V20 P0700): listede en öne alınır.</summary>
+    public bool EnterFirst { get; init; }
 
-    public ushort RegisterAddress => TryParseAddress(Address, out var a) ? a : throw new FormatException($"{Code}: geçersiz adres '{Address}'.");
+    public ushort? RegisterAddress => Address is null ? null : TryParseAddress(Address, out var a) ? a : throw new FormatException($"{Code}: geçersiz adres '{Address}'.");
 
     public static bool TryParseAddress(string text, out ushort address)
     {
@@ -76,7 +86,7 @@ public sealed record DriveParameter
             && ushort.TryParse(text.AsSpan(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out address);
     }
 
-    public ParameterOption? OptionByKey(string key) => Options.FirstOrDefault(o => o.Key == key);
+    public ParameterOption? OptionByKey(string key) => Options.FirstOrDefault(o => o.Key == key || o.Aliases.Contains(key));
     public ParameterOption? OptionByValue(decimal value) => Options.FirstOrDefault(o => o.Value == value);
 
     public decimal Round(decimal value) => Math.Round(value, Decimals, MidpointRounding.AwayFromZero);
@@ -111,6 +121,8 @@ public sealed record ParameterOption
     /// <summary>Tarifin kullandığı marka bağımsız ad ("rs485", "multiStep1"…).</summary>
     public required string Key { get; init; }
     public required string Text { get; init; }
+    /// <summary>Aynı değere giden başka adlar (ör. parite "yok" → rtu-8N1 ve rtu-8N2).</summary>
+    public IReadOnlyList<string> Aliases { get; init; } = [];
 }
 
 public enum TerminalKind { DigitalInput, AnalogInput, Common, Supply, Relay, Rs485, Safety }

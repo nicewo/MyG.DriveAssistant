@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "invt-gd20",
+  "brand": "INVT",
+  "series": "GD20",
+  "description": "Goodrive20 mikro sürücü; genel makine",
+  "source": "GD20 V1.9 kılavuzu, bölüm 6 ve 7. Klemens yerleşimini sürücü üstündeki etiketle karşılaştır. Gerçek sürücüde henüz denenmedi.",
+  "factoryReset": "P00.18 = 1",
+  "potValue": "5 kΩ",
+  "voltageClasses": [
+    {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
+    {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
+  ],
+  "communication": {"factoryDefault": "19200 8E1 RTU", "factorySlave": 1, "connector": "Klemens 485+ / 485−", "outputFrequencyRegister": "3000H"},
+  "parameters": [
+    {"code": "P00.00", "role": "controlMode", "name": "Kontrol yöntemi", "group": "motor", "address": "0x0000", "default": 2, "options": [{"value": 0, "key": "svc", "text": "SVC 0"}, {"value": 1, "key": "svc1", "text": "SVC 1"}, {"value": 2, "key": "vf", "text": "SVPWM (V/f)"}]},
+    {"code": "P00.01", "role": "runSource", "name": "Çalıştırma komut kaynağı", "group": "command", "address": "0x0001", "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "terminals", "text": "Klemens"}, {"value": 2, "key": "rs485", "text": "Haberleşme"}]},
+    {"code": "P00.03", "role": "maxFrequency", "name": "En yüksek çıkış frekansı", "group": "motor", "address": "0x0003", "decimals": 2, "unit": "Hz", "min": 10, "max": 630, "default": 50},
+    {"code": "P00.04", "role": "upperLimitHz", "name": "Üst frekans sınırı", "group": "motor", "address": "0x0004", "decimals": 2, "unit": "Hz", "min": 0, "max": 630, "default": 50},
+    {"code": "P00.05", "role": "lowerLimitHz", "name": "Alt frekans sınırı", "group": "motor", "address": "0x0005", "decimals": 2, "unit": "Hz", "min": 0, "max": 630, "default": 0},
+    {"code": "P00.06", "role": "freqSource", "name": "A frekans kaynağı", "group": "command", "address": "0x0006", "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "keypadPot", "text": "AI1: panel potansiyometresi"}, {"value": 2, "key": "analog", "text": "AI2"}, {"value": 3, "key": "analog3", "text": "AI3"}, {"value": 4, "key": "pulse", "text": "HDI darbe"}, {"value": 5, "key": "plc", "text": "Basit PLC"}, {"value": 6, "key": "multiStep", "text": "Sabit hızlar"}, {"value": 7, "key": "pid", "text": "PID"}, {"value": 8, "key": "rs485", "text": "Modbus"}]},
+    {"code": "P00.11", "role": "accelTime", "name": "Hızlanma süresi 1", "group": "ramp", "address": "0x000B", "decimals": 1, "unit": "s", "min": 0, "max": 3600},
+    {"code": "P00.12", "role": "decelTime", "name": "Yavaşlama süresi 1", "group": "ramp", "address": "0x000C", "decimals": 1, "unit": "s", "min": 0, "max": 3600},
+    {"code": "P00.13", "role": "direction", "name": "Çalışma yönü", "group": "command", "address": "0x000D", "default": 0, "options": [{"value": 0, "key": "both", "text": "Varsayılan yön, geri serbest"}, {"value": 1, "key": "inverted", "text": "Ters yön"}, {"value": 2, "key": "forwardOnly", "text": "Geri yön yasak"}]},
+    {"code": "P00.18", "role": "reset", "name": "Parametre geri yükleme", "group": "info", "address": "0x0012", "min": 0, "max": 6, "default": 0},
+    {"code": "P01.08", "role": "stopMethod", "name": "Duruş şekli", "group": "command", "address": "0x0108", "default": 0, "options": [{"value": 0, "key": "ramp", "text": "Rampayla dur"}, {"value": 1, "key": "coast", "text": "Serbest duruş"}]},
+    {"code": "P02.01", "role": "motorPower", "name": "Motor anma gücü", "group": "motor", "address": "0x0201", "decimals": 1, "unit": "kW", "min": 0.1, "max": 3000},
+    {"code": "P02.02", "role": "baseFrequency", "name": "Motor anma frekansı", "group": "motor", "address": "0x0202", "decimals": 2, "unit": "Hz", "min": 0.01, "max": 630, "default": 50},
+    {"code": "P02.03", "role": "motorSpeed", "name": "Motor anma devri", "group": "motor", "address": "0x0203", "unit": "d/dk", "min": 1, "max": 60000},
+    {"code": "P02.04", "role": "baseVoltage", "name": "Motor anma gerilimi", "group": "motor", "address": "0x0204", "unit": "V", "min": 0, "max": 1200},
+    {"code": "P02.05", "role": "motorCurrent", "name": "Motor anma akımı", "group": "motor", "address": "0x0205", "decimals": 1, "unit": "A", "min": 0.8, "max": 6000},
+    {"code": "P02.26", "role": "thermalMode", "name": "Motor aşırı yük koruması", "group": "protection", "address": "0x021A", "default": 2, "options": [{"value": 0, "key": "off", "text": "Kapalı"}, {"value": 1, "key": "standard", "text": "Standart motor (düşük devirde sıkı)"}, {"value": 2, "key": "forcedCooling", "text": "Frekans konvertör motoru / harici fan"}]},
+    {"code": "P05.01", "role": "di1", "name": "S1 görevi", "group": "input", "address": "0x0501", "min": 0, "max": 63, "default": 1, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "İleri çalış"}, {"value": 2, "key": "runReverse", "text": "Geri çalış"}, {"value": 3, "key": "threeWire", "text": "3 telli"}, {"value": 7, "key": "reset", "text": "Arıza reset"}, {"value": 9, "key": "externalFault", "text": "Harici arıza"}, {"value": 16, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 17, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 18, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 19, "key": "multiStep4", "text": "Sabit hız biti 4"}]},
+    {"code": "P05.02", "role": "di2", "name": "S2 görevi", "group": "input", "address": "0x0502", "min": 0, "max": 63, "default": 4, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "İleri çalış"}, {"value": 2, "key": "runReverse", "text": "Geri çalış"}, {"value": 3, "key": "threeWire", "text": "3 telli"}, {"value": 7, "key": "reset", "text": "Arıza reset"}, {"value": 9, "key": "externalFault", "text": "Harici arıza"}, {"value": 16, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 17, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 18, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 19, "key": "multiStep4", "text": "Sabit hız biti 4"}]},
+    {"code": "P05.03", "role": "di3", "name": "S3 görevi", "group": "input", "address": "0x0503", "min": 0, "max": 63, "default": 7, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "İleri çalış"}, {"value": 2, "key": "runReverse", "text": "Geri çalış"}, {"value": 3, "key": "threeWire", "text": "3 telli"}, {"value": 7, "key": "reset", "text": "Arıza reset"}, {"value": 9, "key": "externalFault", "text": "Harici arıza"}, {"value": 16, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 17, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 18, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 19, "key": "multiStep4", "text": "Sabit hız biti 4"}]},
+    {"code": "P05.04", "role": "di4", "name": "S4 görevi", "group": "input", "address": "0x0504", "min": 0, "max": 63, "default": 0, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "runForward", "text": "İleri çalış"}, {"value": 2, "key": "runReverse", "text": "Geri çalış"}, {"value": 3, "key": "threeWire", "text": "3 telli"}, {"value": 7, "key": "reset", "text": "Arıza reset"}, {"value": 9, "key": "externalFault", "text": "Harici arıza"}, {"value": 16, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 17, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 18, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 19, "key": "multiStep4", "text": "Sabit hız biti 4"}]},
+    {"code": "P05.13", "role": "wireMode", "name": "Klemens kumanda şekli", "group": "input", "address": "0x050D", "default": 0, "options": [{"value": 0, "key": "twoWireFwdRev", "text": "2 telli 1: ileri/dur, geri/dur"}, {"value": 1, "key": "twoWireRunDir", "text": "2 telli 2: çalış/dur, yön"}, {"value": 2, "key": "threeWire", "text": "3 telli 1"}, {"value": 3, "key": "threeWire2", "text": "3 telli 2"}]},
+    {"code": "P10.04", "role": "step1Percent", "name": "1. sabit hız", "group": "command", "address": "0x0A04", "decimals": 1, "unit": "%", "min": 0, "max": 100, "default": 0, "note": "En yüksek frekansın (P00.03) yüzdesi"},
+    {"code": "P10.06", "role": "step2Percent", "name": "2. sabit hız", "group": "command", "address": "0x0A06", "decimals": 1, "unit": "%", "min": 0, "max": 100, "default": 0, "note": "En yüksek frekansın yüzdesi"},
+    {"code": "P10.08", "role": "step3Percent", "name": "3. sabit hız", "group": "command", "address": "0x0A08", "decimals": 1, "unit": "%", "min": 0, "max": 100, "default": 0, "note": "En yüksek frekansın yüzdesi"},
+    {"code": "P14.00", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "address": "0x0E00", "min": 1, "max": 247, "default": 1},
+    {"code": "P14.01", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "address": "0x0E01", "default": 4, "options": [{"value": 0, "key": "1200", "text": "1200 bps"}, {"value": 1, "key": "2400", "text": "2400 bps"}, {"value": 2, "key": "4800", "text": "4800 bps"}, {"value": 3, "key": "9600", "text": "9600 bps"}, {"value": 4, "key": "19200", "text": "19200 bps"}, {"value": 5, "key": "38400", "text": "38400 bps"}, {"value": 6, "key": "57600", "text": "57600 bps"}]},
+    {"code": "P14.02", "role": "commFormat", "name": "Veri formatı", "group": "communication", "address": "0x0E02", "min": 0, "max": 17, "default": 1, "options": [{"value": 0, "key": "rtu-8N1", "text": "8N1 RTU"}, {"value": 1, "key": "rtu-8E1", "text": "8E1 RTU"}, {"value": 2, "key": "rtu-8O1", "text": "8O1 RTU"}, {"value": 3, "key": "rtu-8N2", "text": "8N2 RTU"}, {"value": 4, "key": "rtu-8E2", "text": "8E2 RTU"}, {"value": 5, "key": "rtu-8O2", "text": "8O2 RTU"}]},
+    {"code": "P14.04", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0E04", "decimals": 1, "unit": "s", "min": 0, "max": 60, "default": 0, "note": "0.0 = denetim kapalı"},
+    {"code": "P14.05", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0E05", "default": 0, "options": [{"value": 0, "key": "coast", "text": "Alarm ver, serbest dur"}, {"value": 1, "key": "ignore", "text": "Alarmsız devam et"}, {"value": 2, "key": "ramp", "text": "P01.08 duruş şekliyle dur"}, {"value": 3, "key": "stopAlways", "text": "Her kumandada P01.08 ile dur"}]}
+  ],
+  "terminals": [
+    {"name": "S1", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş, P05.01"},
+    {"name": "S2", "role": "di2", "kind": "digitalInput", "description": "Dijital giriş, P05.02"},
+    {"name": "S3", "role": "di3", "kind": "digitalInput", "description": "Dijital giriş, P05.03"},
+    {"name": "S4", "role": "di4", "kind": "digitalInput", "description": "Dijital giriş, P05.04"},
+    {"name": "COM", "role": "digitalCommon", "kind": "common", "description": "Dijital ortak (NPN; fabrikada +24V–PW köprülü)"},
+    {"name": "+24V", "role": "plus24", "kind": "supply", "description": "24 V DC"},
+    {"name": "+10V", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi"},
+    {"name": "AI2", "role": "analogIn", "kind": "analogInput", "description": "0–10 V / 0–20 mA, köprüyle seçilir"},
+    {"name": "GND", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "485+", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 A hattı"},
+    {"name": "485−", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 B hattı"}
+  ],
+  "registers": [
+    {"address": "0x2000", "name": "Komut (yaz)", "description": "0001H ileri · 0002H geri · 0005H dur · 0007H arıza reset"},
+    {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 10.00 Hz = 1000"},
+    {"address": "0x2100", "name": "Durum (oku)", "description": "1 ileri çalışıyor · 2 geri çalışıyor · 3 duruyor · 4 arıza"},
+    {"address": "0x3000", "name": "Çalışma frekansı (oku)", "description": "× 0.01 Hz"}
+  ],
+  "manuals": [
+    {"title": "Goodrive20 Manual V1.9 (EN)", "url": "https://www.invt.com/uploads/file1/20230629/GD20%20Series%20VFD%20Manual_V1.9.pdf"}
+  ],
+  "notes": ["AI2 köprüsü gerilim (0–10 V) konumunda olmalı."]
+}

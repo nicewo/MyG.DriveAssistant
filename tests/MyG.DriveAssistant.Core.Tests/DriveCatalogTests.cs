@@ -15,8 +15,13 @@ public class DriveCatalogTests
     {
         var m = motor ?? Motor;
         var inputs = PlanBuilder.DefaultInputs(Recipe(recipe), m);
-        foreach (var (k, v) in changes) inputs[k] = v;
         var d = Drive(drive);
+        foreach (var i in Recipe(recipe).Inputs.Where(i => i.Kind == InputKind.Choice))
+        {
+            var options = PlanBuilder.SupportedOptions(d, Recipe(recipe), i);
+            if (options.All(o => o.Key != inputs[i.Key])) inputs[i.Key] = options[0].Key;
+        }
+        foreach (var (k, v) in changes) inputs[k] = v;
         return PlanBuilder.Build(d, d.VoltageClasses.Single(v => v.Id == "460"), Recipe(recipe), m, inputs);
     }
 
@@ -25,7 +30,7 @@ public class DriveCatalogTests
     [Fact]
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
-        Assert.Equal(["delta-me300", "delta-ms300", "delta-vfd-e", "delta-vfd-el"], Catalog.Drives.Select(d => d.Id).Order());
+        Assert.Equal(["abb-acs355", "delta-c200", "delta-c2000", "delta-me300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "invt-gd20", "mitsubishi-fr-d700", "siemens-v20"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
         Assert.Equal(["two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
@@ -35,7 +40,7 @@ public class DriveCatalogTests
         foreach (var p in Catalog.Drives.Where(d => d.Brand == "Delta").SelectMany(d => d.Parameters))
         {
             var parts = p.Code.Split('-', '.');
-            Assert.Equal((int.Parse(parts[0], CultureInfo.InvariantCulture) << 8) | int.Parse(parts[1], CultureInfo.InvariantCulture), p.RegisterAddress);
+            Assert.Equal<int?>((int.Parse(parts[0], CultureInfo.InvariantCulture) << 8) | int.Parse(parts[1], CultureInfo.InvariantCulture), p.RegisterAddress);
         }
     }
 
@@ -57,7 +62,7 @@ public class DriveCatalogTests
         var variants = new List<(string, string)[]> { Array.Empty<(string, string)>() };
         foreach (var i in Recipe(recipe).Inputs.Where(i => i.Kind != InputKind.Number))
         {
-            string[] values = i.Kind == InputKind.Bool ? ["true", "false"] : [.. i.Options.Select(o => o.Key)];
+            string[] values = i.Kind == InputKind.Bool ? ["true", "false"] : [.. PlanBuilder.SupportedOptions(Drive(drive), Recipe(recipe), i).Select(o => o.Key)];
             variants = [.. variants.SelectMany(v => values.Select(x => v.Append((i.Key, x)).ToArray()))];
         }
         foreach (var v in variants)
@@ -66,7 +71,9 @@ public class DriveCatalogTests
             Assert.False(plan.HasErrors, string.Join(" | ", plan.Messages.Select(m => m.Text)));
             Assert.Equal(plan.Items.Count, plan.Items.Select(i => i.Code).Distinct().Count());
             Assert.All(plan.Items, i => Assert.Null(i.Parameter.Check(i.Value)));
-            Assert.Equal("runSource", plan.Items[^1].Parameter.Role); // komut kaynağı hep en son
+            // Komut kaynağı hep en sonda; başka ayarları sıfırladığı seride (V20) ise en başta
+            var run = plan.Items.Single(i => i.Parameter.Role == "runSource");
+            Assert.True(run.Parameter.EnterFirst ? plan.Items.TakeWhile(i => i.Parameter.EnterFirst).Contains(run) : plan.Items[^1] == run);
             Assert.NotEmpty(plan.Connections);
             var texts = plan.Steps.Concat(plan.Messages.Select(m => m.Text)).Concat(plan.Items.Select(i => i.Note ?? "")).Concat(plan.Connections.Select(c => c.Note ?? ""));
             Assert.All(texts, t => Assert.DoesNotContain("{", t, StringComparison.Ordinal));
@@ -115,8 +122,9 @@ public class DriveCatalogTests
         foreach (var d in Catalog.Drives)
         {
             var plan = Plan(d.Id, "modbus-control");
-            Assert.Equal("ramp", plan.Items.Where(i => i.Parameter.Role == "commFaultAction").Select(i => i.Parameter.OptionByValue(i.Value)!.Key).Single());
-            Assert.True(plan.Items.Single(i => i.Parameter.Role == "commTimeout").Value > 0);
+            Assert.True(plan.Items.Single(i => i.Parameter.Role is "commTimeout" or "commTimeoutMs").Value > 0);
+            if (d.ParameterByRole("commFaultAction") is null) continue; // V20 zaman aşımında zaten arızaya geçer
+            Assert.Contains(plan.Items.Where(i => i.Parameter.Role == "commFaultAction").Select(i => i.Parameter.OptionByValue(i.Value)!.Key).Single(), new[] { "ramp", "coast" });
         }
     }
 
@@ -126,6 +134,76 @@ public class DriveCatalogTests
         var plan = Plan("delta-me300", "multi-speed", null, ("step1", "12,5"));
         Assert.Contains(plan.Connections, c => c.From == "AVI" && c.To == "ACM");
         Assert.Equal(1250, plan.Items.Single(i => i.Code == "04-00").Raw);
+    }
+
+    private static ushort Raw(SetupPlan plan, string code) => plan.Items.Single(i => i.Code == code).Raw;
+
+    [Fact]
+    public void Invt_uses_percent_speeds_and_own_input_codes()
+    {
+        var plan = Plan("invt-gd20", "multi-speed", null, ("step1", "15"), ("reverse", "true"));
+        Assert.Equal(300, Raw(plan, "P10.04")); // 15 / 50 Hz = %30.0
+        Assert.Equal(1, Raw(plan, "P05.01"));
+        Assert.Equal(2, Raw(plan, "P05.02"));
+        Assert.Equal(16, Raw(plan, "P05.03"));
+        Assert.Equal<int?>(0x0505 - 1, plan.Items.Single(i => i.Code == "P05.04").Parameter.RegisterAddress);
+        Assert.Equal(1, Raw(Plan("invt-gd20", "modbus-control"), "P14.02")); // 8E1
+    }
+
+    [Fact]
+    public void Abb_selects_speeds_with_one_parameter_and_resets_from_di3()
+    {
+        var multi = Plan("abb-acs355", "multi-speed");
+        Assert.Equal(9, Raw(multi, "1201"));
+        Assert.Equal(9, Raw(multi, "1001"));
+        Assert.Equal<int?>(1102, multi.Items.Single(i => i.Code == "1103").Parameter.RegisterAddress); // 41103 → 1102
+        var pot = Plan("abb-acs355", "two-wire-pot", null, ("resetInput", "true"));
+        Assert.Equal(0, Raw(pot, "1201"));
+        Assert.Equal(3, Raw(pot, "1604"));
+        Assert.Equal(500, Raw(pot, "1105"));
+        Assert.Equal("9902", pot.Items[0].Code);
+        Assert.Equal(1, Raw(Plan("abb-acs355", "modbus-control"), "3018"));
+    }
+
+    [Fact]
+    public void V20_enters_command_source_before_inputs_and_splits_format()
+    {
+        var plan = Plan("siemens-v20", "multi-speed", null, ("reverse", "true"));
+        var codes = plan.Items.Select(i => i.Code).ToList();
+        Assert.True(codes.IndexOf("P0700") < codes.IndexOf("P0701"));
+        Assert.Equal(23, Value(plan, "P1000"));
+        Assert.Equal(722.2m, Value(plan, "P1020"));
+        Assert.Equal(2, Value(plan, "P0702"));
+        Assert.All(plan.Items, i => Assert.Equal("—", i.AddressText));
+        Assert.Contains(plan.Steps, s => s.Contains("P0010", StringComparison.Ordinal));
+        var bus = Plan("siemens-v20", "modbus-control", null, ("format", "rtu-8N2"));
+        Assert.Equal(0, Value(bus, "P2034"));
+        Assert.Equal(2, Value(bus, "P2035"));
+        Assert.Equal(3000, Value(bus, "P2014"));
+    }
+
+    [Fact]
+    public void Mitsubishi_uses_operation_mode_and_hides_8N1()
+    {
+        var plan = Plan("mitsubishi-fr-d700", "multi-speed");
+        Assert.Equal(2, Value(plan, "Pr.79"));
+        Assert.Equal("Pr.79", plan.Items[^1].Code);
+        Assert.Equal(["Pr.6", "Pr.5", "Pr.24"], plan.Items.Where(i => i.Parameter.Role.StartsWith("step", StringComparison.Ordinal)).Select(i => i.Code));
+        Assert.Equal<int?>(1078, plan.Items[^1].Parameter.RegisterAddress);
+        Assert.Contains(Plan("mitsubishi-fr-d700", "two-wire-pot").Connections, c => c.Via.Contains("1 kΩ", StringComparison.Ordinal));
+        var r = Recipe("modbus-control");
+        var formats = PlanBuilder.SupportedOptions(Drive("mitsubishi-fr-d700"), r, r.Inputs.Single(i => i.Key == "format"));
+        Assert.DoesNotContain(formats, o => o.Key == "rtu-8N1");
+    }
+
+    [Fact]
+    public void C2000_run_inputs_are_separate_terminals()
+    {
+        var plan = Plan("delta-c2000", "multi-speed");
+        Assert.Equal(1, Value(plan, "02-01"));
+        Assert.Contains(plan.Connections, c => c.From == "FWD" && c.To == "DCM");
+        Assert.Contains(plan.Connections, c => c.From == "MI1");
+        Assert.Equal(0, Value(plan, "02-00"));
     }
 
     [Fact]
@@ -179,9 +257,9 @@ public class DriveCatalogTests
     public void Loader_rejects_unknown_missing_and_inconsistent_data()
     {
         const string ok = """
-            {"schema":1,"id":"x","brand":"X","series":"1","description":"d","source":"s",
+            {"schema":1,"id":"x","brand":"X","series":"1","description":"d","source":"s","factoryReset":"r","potValue":"p",
              "voltageClasses":[{"id":"230","name":"230","maxMotorVoltage":255}],
-             "communication":{"factoryDefault":"9600","factorySlave":1,"connector":"RJ45"},
+             "communication":{"factoryDefault":"9600","factorySlave":1,"connector":"RJ45","outputFrequencyRegister":"1"},
              "parameters":[{"code":"1","role":"a","name":"A","group":"info","address":"0x0001","min":0,"max":10,"default":5},
                            {"code":"2","role":"b","name":"B","group":"info","address":"0x0002","min":0,"max":10}],
              "terminals":[]}

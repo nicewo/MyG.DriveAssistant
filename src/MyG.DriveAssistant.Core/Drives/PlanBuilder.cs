@@ -9,7 +9,7 @@ public static partial class PlanBuilder
     /// <summary>Tarifte "{motor.cooling}": etiketteki soğutma bilgisinden "standard" / "forcedCooling".</summary>
     internal const string MotorCooling = "motor.cooling";
 
-    [GeneratedRegex(@"\{(?<kind>[tpi]):(?<name>[A-Za-z0-9]+)\}")]
+    [GeneratedRegex(@"\{(?<kind>[tpid]):(?<name>[A-Za-z0-9]+)\}")]
     private static partial Regex Placeholder();
 
     /// <summary>Tarifin bu sürücüde neden kullanılamayacağını listeler; boşsa kullanılabilir.</summary>
@@ -19,9 +19,33 @@ public static partial class PlanBuilder
         ArgumentNullException.ThrowIfNull(recipe);
         return
         [
-            .. recipe.Assignments.Where(a => !a.Optional && drive.ParameterByRole(a.Role) is null).Select(a => a.Role),
+            .. recipe.Assignments.Where(a => !a.Optional && Pick(drive, a) is null).Select(a => a.Role),
             .. recipe.Connections.Where(c => !c.Optional).SelectMany(c => c.To is null ? new[] { c.From } : [c.From, c.To]).Where(r => drive.TerminalByRole(r) is null).Distinct(),
         ];
+    }
+
+    /// <summary>Rolü bu sürücüde bulunan ilk seçenek (atamanın kendisi, yoksa alternatifleri); hiçbiri yoksa null.</summary>
+    private static (RecipeAssignment Assignment, DriveParameter Parameter)? Pick(DriveProfile drive, RecipeAssignment a)
+    {
+        for (var x = a; x is not null; x = x.Alternative)
+        {
+            if (drive.ParameterByRole(x.Role) is { } p) return (x, p);
+        }
+        return null;
+    }
+
+    /// <summary>Seçim girişinin bu sürücüde geçerli seçenekleri. Sürücü ayarı hiç bilmiyorsa yalnız varsayılan kalır.</summary>
+    public static IReadOnlyList<InputOption> SupportedOptions(DriveProfile? drive, Recipe recipe, RecipeInput input)
+    {
+        ArgumentNullException.ThrowIfNull(recipe);
+        ArgumentNullException.ThrowIfNull(input);
+        if (drive is null || input.Kind != InputKind.Choice) return input.Options;
+        var token = "{" + input.Key + "}";
+        var uses = recipe.Assignments.Where(a => a.Set == token).ToList();
+        if (uses.Count == 0) return input.Options;
+        var picks = uses.Select(a => Pick(drive, a)).ToList();
+        if (picks.All(p => p?.Assignment.Set != token)) return [.. input.Options.Where(o => o.Key == input.Default)];
+        return [.. input.Options.Where(o => picks.All(p => p?.Assignment.Set != token || p.Value.Parameter.OptionByKey(o.Key) is not null))];
     }
 
     /// <summary>Girişlerin varsayılanları (sayı formülleri motor etiketiyle hesaplanır).</summary>
@@ -73,12 +97,18 @@ public static partial class PlanBuilder
         var items = new List<PlanItem>();
         foreach (var a in recipe.Assignments.Where(a => IsActive(a.When, inputs)))
         {
-            if (drive.ParameterByRole(a.Role) is not { } p) continue; // isteğe bağlı rol, bu seride yok
+            if (Pick(drive, a) is not var (used, p)) continue; // isteğe bağlı rol, bu seride yok
             try
             {
-                var value = p.Round(Resolve(a, p, motor, inputs));
+                var value = p.Round(Resolve(used, p, motor, inputs));
+                if (items.Find(i => i.Parameter == p) is { } same)
+                {
+                    // İki rol aynı parametreye çıkabilir (ABB 1201: iki seçim girişi tek kod); değer aynıysa tek satır
+                    if (same.Value != value) messages.Add(new(MessageLevel.Error, $"{p.Code}: tarif iki farklı değer istiyor."));
+                    continue;
+                }
                 if (p.Check(value) is { } error) messages.Add(new(MessageLevel.Error, $"{p.Name}: {error}"));
-                else items.Add(new PlanItem(p, value, a.Note is null ? p.Note : Expand(a.Note, drive, inputs)));
+                else items.Add(new PlanItem(p, value, used.Note is null ? p.Note : Expand(used.Note, drive, inputs)));
             }
             catch (FormatException ex)
             {
@@ -97,9 +127,12 @@ public static partial class PlanBuilder
             .Where(c => IsActive(c.When, inputs))
             .Select(c => (c, from: drive.TerminalByRole(c.From), to: c.To is null ? null : drive.TerminalByRole(c.To)))
             .Where(x => x.from is not null && (x.c.To is null || x.to is not null))
-            .Select(x => new PlanConnection(x.from!.Name, x.to?.Name, x.c.Via, x.c.Note is null ? null : Expand(x.c.Note, drive, inputs)))
+            .Select(x => new PlanConnection(x.from!.Name, x.to?.Name, Expand(x.c.Via, drive, inputs), x.c.Note is null ? null : Expand(x.c.Note, drive, inputs)))
             .ToList();
+        // Başkalarını sıfırlayan en önce, çalıştırma kaynağı en sonda; OrderBy kalan sırayı korur
+        items = [.. items.OrderBy(i => i.Parameter.EnterFirst ? 0 : i.Parameter.Role == "runSource" ? 2 : 1)];
         var steps = recipe.Steps.Where(s => IsActive(s.When, inputs)).Select(s => Expand(s.Text, drive, inputs)).ToList();
+        steps.InsertRange(Math.Min(4, steps.Count), drive.EntrySteps);
 
         // Tek bir geçersiz değer varsa da liste verilmez
         if (messages.Any(m => m.Level == MessageLevel.Error)) items.Clear();
@@ -151,7 +184,7 @@ public static partial class PlanBuilder
     {
         if (a.Set is not { } key) return FormulaEvaluator.Evaluate(a.Formula!, n => Variable(n, motor, inputs));
         if (key is ['{', .. var name, '}']) key = name == MotorCooling ? (motor.ForcedCooling ? "forcedCooling" : "standard") : inputs[name];
-        return p.OptionByKey(key)?.Value ?? throw new FormatException($"bu seride '{key}' seçeneği yok.");
+        return key.Split('|').Select(p.OptionByKey).FirstOrDefault(o => o is not null)?.Value ?? throw new FormatException($"bu seride '{key}' seçeneği yok.");
     }
 
     private static decimal? Variable(string name, MotorNameplate m, IReadOnlyDictionary<string, string> inputs) => name switch
@@ -173,6 +206,13 @@ public static partial class PlanBuilder
             {
                 "t" => drive.TerminalByRole(name)?.Name,
                 "p" => drive.ParameterByRole(name)?.Code,
+                "d" => name switch
+                {
+                    "reset" => drive.FactoryReset,
+                    "pot" => drive.PotValue,
+                    "freqRegister" => drive.Communication.OutputFrequencyRegister,
+                    _ => null,
+                },
                 _ => inputs.TryGetValue(name, out var v) ? v : null,
             } ?? "—";
         });

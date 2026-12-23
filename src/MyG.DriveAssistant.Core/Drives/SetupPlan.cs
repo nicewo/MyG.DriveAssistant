@@ -15,7 +15,7 @@ public sealed record PlanItem(DriveParameter Parameter, decimal Value, string? N
     public string DefaultText => Parameter.Default is { } d ? Parameter.Format(d) : "—";
     /// <summary>Fabrika değerinden farklı mı (fabrika değeri modele göre değişiyorsa da true).</summary>
     public bool Changed => Parameter.Default != Value;
-    public string AddressText => $"{Parameter.RegisterAddress:X4}H";
+    public string AddressText => Parameter.RegisterAddress is { } a ? $"{a:X4}H" : "—";
 }
 
 public sealed record PlanConnection(string From, string? To, string Via, string? Note);

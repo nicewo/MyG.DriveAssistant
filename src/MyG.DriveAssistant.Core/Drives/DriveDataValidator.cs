@@ -8,7 +8,7 @@ public static partial class DriveDataValidator
     [GeneratedRegex(@"\{[^}]*\}")]
     private static partial Regex Braces();
 
-    [GeneratedRegex(@"^\{(?:[tpi]):[A-Za-z0-9]+\}$")]
+    [GeneratedRegex(@"^\{(?:[tpid]):[A-Za-z0-9]+\}$")]
     private static partial Regex ValidPlaceholder();
 
     public static IReadOnlyList<string> Check(DriveProfile p)
@@ -19,11 +19,11 @@ public static partial class DriveDataValidator
         if (p.VoltageClasses.Count == 0) e.Add("gerilim sınıfı yok");
         e.AddRange(DriveCatalog.Duplicates(p.Parameters.Select(x => x.Code)).Select(c => $"parametre kodu iki kez: {c}"));
         e.AddRange(DriveCatalog.Duplicates(p.Parameters.Select(x => x.Role)).Select(c => $"parametre rolü iki kez: {c}"));
-        e.AddRange(DriveCatalog.Duplicates(p.Parameters.Select(x => x.Address.ToUpperInvariant())).Select(c => $"Modbus adresi iki kez: {c}"));
+        e.AddRange(DriveCatalog.Duplicates(p.Parameters.Where(x => x.Address is not null).Select(x => x.Address!.ToUpperInvariant())).Select(c => $"Modbus adresi iki kez: {c}"));
         e.AddRange(DriveCatalog.Duplicates(p.Terminals.Select(x => x.Role)).Select(c => $"klemens rolü iki kez: {c}"));
         foreach (var x in p.Parameters)
         {
-            if (!DriveParameter.TryParseAddress(x.Address, out _)) e.Add($"{x.Code}: geçersiz adres '{x.Address}'");
+            if (x.Address is not null && !DriveParameter.TryParseAddress(x.Address, out _)) e.Add($"{x.Code}: geçersiz adres '{x.Address}'");
             if (x.Decimals is < 0 or > 3)
             {
                 e.Add($"{x.Code}: decimals 0–3 olmalı");
@@ -32,7 +32,7 @@ public static partial class DriveDataValidator
             if (x.Min is null != x.Max is null) e.Add($"{x.Code}: min ve max birlikte verilmeli");
             if (x.Min > x.Max) e.Add($"{x.Code}: min > max");
             if (!x.ReadOnly && x.Min is null && x.Options.Count == 0) e.Add($"{x.Code}: yazılabilir ama aralık ya da seçenek yok");
-            e.AddRange(DriveCatalog.Duplicates(x.Options.Select(o => o.Key)).Select(k => $"{x.Code}: seçenek adı iki kez: {k}"));
+            e.AddRange(DriveCatalog.Duplicates(x.Options.SelectMany(o => o.Aliases.Append(o.Key))).Select(k => $"{x.Code}: seçenek adı iki kez: {k}"));
             if (x.Options.Select(o => o.Value).Distinct().Count() != x.Options.Count) e.Add($"{x.Code}: seçenek değeri iki kez");
             foreach (var o in x.Options)
             {
@@ -82,10 +82,17 @@ public static partial class DriveDataValidator
             if (a.Set is null == a.Formula is null) e.Add($"atama {a.Role}: set ya da formula, yalnız biri verilmeli");
             if (a.Set is ['{', .. var name, '}'] && name != PlanBuilder.MotorCooling && !defaults.ContainsKey(name)) e.Add($"atama {a.Role}: '{name}' girişi yok");
             CheckText(a.Note, $"atama {a.Role}");
+            for (var x = a.Alternative; x is not null; x = x.Alternative)
+            {
+                if (x.Set is null == x.Formula is null) e.Add($"alternatif {x.Role}: set ya da formula, yalnız biri verilmeli");
+                if (x.When is not null || x.Optional) e.Add($"alternatif {x.Role}: when/optional yalnız asıl atamada olur");
+                CheckText(x.Note, $"alternatif {x.Role}");
+            }
         }
         foreach (var c in r.Connections)
         {
             CheckWhen(c.When, $"bağlantı {c.From}-{c.To}");
+            CheckText(c.Via, $"bağlantı {c.From}-{c.To}");
             CheckText(c.Note, $"bağlantı {c.From}-{c.To}");
         }
         foreach (var t in r.Steps.Concat(r.Warnings))

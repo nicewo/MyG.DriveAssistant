@@ -24,6 +24,9 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - Metin yer tutucuları: `{t:rol}` klemens, `{p:rol}` parametre kodu, `{i:giriş}` girilen değer.
 - Atama sırası = girme sırası. `runSource` hep en sonda (test bunu denetler).
 - Yükleyici katıdır: tanınmayan/eksik alan, adres ya da rol çakışması, aralık dışı değer açılışta ve testte hatadır. Her tarif × her sürücü × her seçenek testte denenir.
+- `alternative`: sürücüde rol yoksa başka rol/formül denenir (INVT sabit hız %, ABB 1201 tek parametreyle seçim, V20 parite + stop biti ayrı). `set: "ramp|coast"` ilk bulunan seçeneği alır.
+- Seçenek `aliases`: aynı değere giden başka adlar. Sürücünün desteklemediği seçim ekranda gösterilmez (`SupportedOptions`).
+- `enterFirst`: yazılınca başkalarını sıfırlayan parametre (V20 P0700) en öne alınır. `address` yoksa parametre yalnız panelden girilir (V20).
 - Tek hata varsa plan boş döner; yarım parametre listesi gösterilmez.
 
 ### Arayüz denetimi
@@ -31,6 +34,8 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 
 ### Sürücü verisinde dikkat
 - Harici arıza (EF) giriş kodu MS300/ME300'de 10, VFD-E/VFD-EL'de 14.
+- Hiçbir seri gerçek sürücüde denenmedi. Her profilin `source` alanı neyin ayrıca doğrulanacağını yazar.
+- V20: klemens numaraları, P1016 ikili seçim ve Modbus register'ları; FR-D700: Pr.24/79/340/502 anlamları ve register'lar; ACS355: X1A numaraları ve kontrol kelimesi sırası; C2000/C200: klemens adları — kılavuzdan ikinci kez okunacak.
 - VFD-E/EL: `01.19` rampa birimi ve `07.00` ondalığı (0.1 A) ilk gerçek bağlantıda doğrulanacak.
 
 ## MVP
@@ -46,8 +51,9 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 ## Durum
 - [x] Repo, iskelet uygulama, oto güncelleme, CI release (0.1.x)
 - [x] Profil/tarif veri modeli + yükleyici + testler
-- [x] İlk 4 profil (Delta MS300, ME300, VFD-E, VFD-EL), 3 tarif — kılavuzdan, gerçek sürücüde denenmedi
+- [x] 10 profil (Delta MS300, ME300, C2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700; INVT GD20), 3 tarif — kılavuzdan, gerçek sürücüde denenmedi
 - [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
+- [ ] Sıradaki profiller: Veichi AC310 (F01.02 Modbus kaynağı, F01 frekans sınırları, F05.0x sabit hız kodları, F05.20, F10.55 okunacak), Delta CP2000 / MH300 / VFD-M, Siemens G120, ABB ACS310 / ACS380 / ACS580, Mitsubishi FR-E700 / E800, Schneider ATV12 / ATV320, Yaskawa V1000, LS, Danfoss, Fuji
 - [ ] Şema çizimi
 - [ ] Modbus ile yedekle / yaz / doğrula
 - [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)

@@ -27,6 +27,19 @@ public sealed partial class RecipeInputViewModel : ObservableObject
     public bool IsChoice => Input.Kind == InputKind.Choice;
     public bool IsBool => Input.Kind == InputKind.Bool;
 
+    /// <summary>Seçili sürücüde geçerli seçenekler.</summary>
+    [ObservableProperty] public partial IReadOnlyList<InputOption> Options { get; private set; } = [];
+
+    public void SetOptions(IReadOnlyList<InputOption> options)
+    {
+        if (Options.SequenceEqual(options)) return;
+        var value = Value;
+        _quiet = true;
+        Options = options; // ComboBox, listede olmayan değeri boşaltabilir
+        Value = options.Any(o => o.Key == value) ? value : options.FirstOrDefault()?.Key ?? "";
+        _quiet = false;
+    }
+
     /// <summary>Kullanıcı elle değiştirdi: motor etiketi değişince üzerine yazılmaz.</summary>
     public bool IsTouched { get; private set; }
 
@@ -47,6 +60,8 @@ public sealed partial class RecipeInputViewModel : ObservableObject
 
     partial void OnValueChanged(string value)
     {
+        // ComboBox seçenek listesi değişirken null gönderebilir
+        if (value is null) return;
         OnPropertyChanged(nameof(Flag));
         if (_quiet) return;
         IsTouched = true;
@@ -76,6 +91,8 @@ public sealed partial class WizardViewModel : ObservableObject
         ArgumentNullException.ThrowIfNull(catalog);
         Drives = catalog.Drives;
         Recipes = catalog.Recipes;
+        Brands = [.. Drives.Select(d => d.Brand).Distinct()];
+        SelectedBrand = Brands.Contains("Delta") ? "Delta" : Brands.FirstOrDefault();
         Rebuild();
     }
 
@@ -87,6 +104,9 @@ public sealed partial class WizardViewModel : ObservableObject
     public event Action? Changed;
 
     // 1 — sürücü
+    public IReadOnlyList<string> Brands { get; }
+    [ObservableProperty] public partial string? SelectedBrand { get; set; }
+    [ObservableProperty] public partial IReadOnlyList<DriveProfile> BrandDrives { get; private set; } = [];
     [ObservableProperty] public partial DriveProfile? SelectedDrive { get; set; }
     [ObservableProperty] public partial IReadOnlyList<VoltageClass> Supplies { get; private set; } = [];
     [ObservableProperty] public partial VoltageClass? SelectedSupply { get; set; }
@@ -134,11 +154,18 @@ public sealed partial class WizardViewModel : ObservableObject
     public string ListAsText() => Plan is null ? "" : string.Join(Environment.NewLine,
         Plan.Items.Select(i => $"{i.Code} = {i.ValueText}   {i.Name}{(i.Meaning.Length > 0 ? $" ({i.Meaning})" : "")}").Prepend($"{Plan.Drive} — {Plan.Recipe.Name}"));
 
+    partial void OnSelectedBrandChanged(string? value)
+    {
+        BrandDrives = [.. Drives.Where(d => d.Brand == value)];
+        if (SelectedDrive is { } d && d.Brand != value) SelectedDrive = null;
+    }
+
     partial void OnSelectedDriveChanged(DriveProfile? value)
     {
         var keep = SelectedSupply?.Id;
         Supplies = value?.VoltageClasses ?? [];
         SelectedSupply = Supplies.FirstOrDefault(s => s.Id == keep);
+        FilterOptions();
         Rebuild();
     }
 
@@ -158,8 +185,15 @@ public sealed partial class WizardViewModel : ObservableObject
                 Inputs.Add(vm);
                 if (old.TryGetValue(i.Key, out var v)) vm.Value = v;
             }
+            FilterOptions();
         }
         Rebuild();
+    }
+
+    private void FilterOptions()
+    {
+        if (SelectedRecipe is not { } r) return;
+        foreach (var i in Inputs) i.SetOptions(PlanBuilder.SupportedOptions(SelectedDrive, r, i.Input));
     }
 
     partial void OnMotorPowerChanged(string value) => Rebuild();
