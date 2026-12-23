@@ -107,6 +107,37 @@ public static class DriveTuner
         return new DriveComparison(changes, messages);
     }
 
+    /// <summary>
+    /// Yedekteki değerlerden sürücüde farklı olanları yazma sırasıyla verir (yedeğe dönme ya da aynı seri başka sürücüye kopyalama).
+    /// Reset, haberleşme ve çalışma modu parametreleri kopyalanmaz.
+    /// </summary>
+    /// <exception cref="FormatException">Yedek bu sürücüye yüklenemez.</exception>
+    public static IReadOnlyList<WriteStep> RestoreSteps(DriveProfile drive, DriveBackup backup, IReadOnlyDictionary<string, ushort> current, bool simulated)
+    {
+        ArgumentNullException.ThrowIfNull(drive);
+        ArgumentNullException.ThrowIfNull(backup);
+        ArgumentNullException.ThrowIfNull(current);
+        if (backup.Schema != 1 || backup.Entries is null) throw new FormatException("Bu dosya MyG Drive Assistant yedeği değil.");
+        if (backup.DriveId != drive.Id) throw new FormatException($"Yedek {backup.Drive} sürücüsünden alınmış; {drive} sürücüsüne yüklenmez.");
+        if (backup.Simulated && !simulated) throw new FormatException("Bu yedek simülasyondan alınmış; gerçek sürücüye yüklenmez.");
+        var saved = backup.Entries.Where(e => e.Raw is not null).GroupBy(e => e.Code, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().Raw!.Value, StringComparer.Ordinal);
+
+        // Motor akımı ve koruma sürücü gücüne bağlı: farklı güçteki sürücüye kopyalanmaz
+        if (drive.ParameterByRole("ratedCurrent") is { } rated
+            && saved.TryGetValue(rated.Code, out var from) && current.TryGetValue(rated.Code, out var to) && from != to)
+        {
+            throw new FormatException($"Güçler farklı: yedek {rated.FromRaw(from):0.##} A, bağlı sürücü {rated.FromRaw(to):0.##} A. Bu yedek yüklenmez.");
+        }
+        return
+        [
+            .. drive.Parameters
+                .Where(p => !p.ReadOnly && p.Role != "reset" && !IsPanelOnly(p))
+                .Where(p => saved.TryGetValue(p.Code, out var raw) && current.TryGetValue(p.Code, out var now) && raw != now && p.Check(p.FromRaw(raw)) is null)
+                .OrderBy(p => p.Role switch { "timeUnit" => 0, "freqSource" => 2, "runSource" => 3, _ => 1 })
+                .Select(p => new WriteStep(p, saved[p.Code])),
+        ];
+    }
+
     public static async Task EnsureStoppedAsync(IRegisterLink link, DriveProfile drive, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(link);

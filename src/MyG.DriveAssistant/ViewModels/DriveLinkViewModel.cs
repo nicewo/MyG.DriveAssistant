@@ -20,6 +20,8 @@ public interface IDriveLinkHost
     Task<DriveLine> OpenAsync(string port, ScanCombo combo, Action<string> lost);
     /// <summary>Yedeği yazar, dosya yolunu döndürür.</summary>
     string SaveBackup(DriveBackup backup);
+    /// <summary>Yedek dosyası seçtirir ve içeriğini (JSON) verir; vazgeçilirse null.</summary>
+    string? OpenBackup();
     bool Confirm(string title, string text);
     void Log(string text, bool error);
 }
@@ -77,7 +79,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
     [ObservableProperty] public partial string PanelText { get; private set; } = "";
 
     /// <summary>Teknisyenin beyanı: start girişleri açık, makine çevresi boş. Her yazmadan sonra yeniden istenir.</summary>
-    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(WriteCommand), nameof(UndoCommand), nameof(ChangeLineCommand))] public partial bool IsSafe { get; set; }
+    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(WriteCommand), nameof(UndoCommand), nameof(ChangeLineCommand), nameof(RestoreCommand))] public partial bool IsSafe { get; set; }
 
     [RelayCommand]
     public async Task RefreshPortsAsync()
@@ -173,6 +175,40 @@ public sealed partial class DriveLinkViewModel : ObservableObject
             .OrderBy(p => p.Role == "runSource" ? 1 : 0).ToList();
         var text = string.Join(Environment.NewLine, items.Select(p => $"{p.Code} → {p.Format(p.FromRaw(_original[p.Code]))}   {p.Name}"));
         return WriteStepsAsync("Yedekteki değerlere dön", text, [.. items.Select(p => new WriteStep(p, _original[p.Code]))]);
+    }
+
+    private bool CanRestore() => !IsBusy && IsConnected && IsSafe && _comparison is { Blocked: false };
+
+    /// <summary>Seçilen yedek dosyasını sürücüye yükler: eski ayara dönme ya da aynı seri ve güçte başka sürücüye kopyalama.</summary>
+    [RelayCommand(CanExecute = nameof(CanRestore))]
+    private async Task RestoreAsync()
+    {
+        IReadOnlyList<WriteStep> steps;
+        DriveBackup backup;
+        try
+        {
+            if (_host.OpenBackup() is not { } json) return;
+            backup = DriveBackup.FromJson(json);
+            steps = DriveTuner.RestoreSteps(_drive!, backup, _current, IsSimulated);
+        }
+        catch (Exception ex) when (ex is FormatException or System.Text.Json.JsonException or IOException or UnauthorizedAccessException)
+        {
+            Status = ex is System.Text.Json.JsonException ? "Dosya okunamadı: MyG Drive Assistant yedeği (.json) seç." : ex.Message;
+            return;
+        }
+        if (steps.Count == 0)
+        {
+            Status = "Sürücüdeki değerler yedekle aynı; yazılacak bir şey yok.";
+            return;
+        }
+        var text = string.Join(Environment.NewLine, steps.Select(s => $"{s.Parameter.Code}  {Shown(s.Parameter, _current[s.Parameter.Code])} → {Shown(s.Parameter, s.Raw)}   {s.Parameter.Name}"));
+        if (_drive!.ParameterByRole("ratedCurrent") is null)
+        {
+            text += $"{Environment.NewLine}{Environment.NewLine}Bu seride sürücü gücü okunamıyor: yedeğin alındığı sürücüyle aynı güçte olduğunu etiketten kontrol et.";
+        }
+        await WriteStepsAsync($"Yedekten yükle ({backup.Time:dd.MM.yyyy HH:mm})", text, steps);
+
+        static string Shown(DriveParameter p, ushort raw) => p.Format(p.FromRaw(raw));
     }
 
     private Task WriteStepsAsync(string title, string text, IReadOnlyList<WriteStep> steps) => RunAsync(async ct =>
@@ -306,6 +342,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         WriteCommand.NotifyCanExecuteChanged();
         UndoCommand.NotifyCanExecuteChanged();
         ChangeLineCommand.NotifyCanExecuteChanged();
+        RestoreCommand.NotifyCanExecuteChanged();
     }
 
     /// <summary>Tarifteki adres / hız / format varsa taramaya onunla başlanır.</summary>

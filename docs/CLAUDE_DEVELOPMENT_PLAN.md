@@ -72,5 +72,5 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - [ ] Şema çizimi
 - [x] Modbus ile bul / yedekle / karşılaştır / yaz / doğrula / geri al (`Core/Link`) — simülasyonla test edildi, gerçek sürücüde denenmedi
 - [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)
-- [ ] Yedek dosyasından geri yükleme (şimdilik yalnız aynı oturumda geri alma)
+- [x] Yedek dosyasından yükleme / aynı seri ve güçteki sürücüye kopyalama (reset, hat ayarı ve `panelOnly` hariç)
 - [ ] Model kimliğinden seriyi tanıma (bulma yalnız hat ayarı ve adresi bulur)

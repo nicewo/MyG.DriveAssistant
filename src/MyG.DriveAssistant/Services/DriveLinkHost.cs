@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO.Ports;
 using System.Text;
 using System.Windows;
+using Microsoft.Win32;
 using MyG.DriveAssistant.Core.Link;
 using MyG.DriveAssistant.Core.Modbus;
 using MyG.DriveAssistant.ViewModels;
@@ -25,9 +26,17 @@ public sealed class DriveLinkHost(AppLog log) : IDriveLinkHost
         return new DriveLine(combo, master, session.WriteAsync, session.DisposeAsync);
     }
 
+    private static string BackupFolder => Path.Combine(AppPaths.DataFolder, "yedek");
+
+    public string? OpenBackup()
+    {
+        var dialog = new OpenFileDialog { Title = "Yedekten yükle", Filter = "Sürücü yedeği (*.json)|*.json", InitialDirectory = BackupFolder };
+        return dialog.ShowDialog() == true ? File.ReadAllText(dialog.FileName) : null;
+    }
+
     public string SaveBackup(DriveBackup backup)
     {
-        var folder = Path.Combine(AppPaths.DataFolder, "yedek");
+        var folder = BackupFolder;
         Directory.CreateDirectory(folder);
         var name = $"{backup.Time.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture)}_{backup.DriveId}{(backup.Simulated ? "_simulasyon" : "")}";
         var path = Path.Combine(folder, name);

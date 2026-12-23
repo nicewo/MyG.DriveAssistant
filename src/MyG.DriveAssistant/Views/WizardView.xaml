@@ -336,6 +336,7 @@
                                             <Button Command="{Binding ChangeLineCommand}" Content="4. Haberleşmeyi değiştir ve yeniden bağlan" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8"
                                                     Visibility="{Binding HasLineChange, Converter={StaticResource BoolToVis}}" />
                                             <Button Command="{Binding UndoCommand}" Content="Yazılanları geri al" Margin="0,0,8,8" />
+                                            <Button Command="{Binding RestoreCommand}" Content="Yedekten yükle / kopyala…" Margin="0,0,8,8" />
                                         </WrapPanel>
                                         <TextBlock Text="{Binding LineText}" Style="{StaticResource Note}" />
                                         <TextBlock Text="{Binding PanelText}" Style="{StaticResource Note}" />

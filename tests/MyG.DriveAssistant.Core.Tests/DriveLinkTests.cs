@@ -151,6 +151,36 @@ public class DriveLinkTests
         Assert.Equal(1234, await link.ReadAsync(0x010C, Ct));
     }
 
+    /// <summary>Ayarlı sürücünün yedeği aynı seri ve güçteki yeni sürücüye yüklenince ikisi aynı olmalı (hat ayarı hariç).</summary>
+    [Theory]
+    [MemberData(nameof(Linkable))]
+    public async Task Backup_clones_to_same_series_and_power(string id)
+    {
+        var d = Drive(id);
+        var source = new SimulatedDrive(d, 5);
+        await DriveTuner.WriteAsync(source, d, Steps(DriveTuner.Compare(Plan(d), await ReadAll(source, d))), _ => { }, Ct);
+        var backup = await DriveTuner.BackupAsync(source, d, "COM3", false, null, Ct);
+        var fresh = new SimulatedDrive(d, 5);
+        var steps = DriveTuner.RestoreSteps(d, backup, await ReadAll(fresh, d), simulated: false);
+        Assert.NotEmpty(steps);
+        Assert.DoesNotContain(steps.SkipLast(1), s => s.Parameter.Role == "runSource"); // yazılacaksa en sonda
+        Assert.DoesNotContain(steps, s => s.Parameter.Role == "reset" || DriveTuner.IsPanelOnly(s.Parameter));
+        await DriveTuner.WriteAsync(fresh, d, steps, r => Assert.Equal(WriteResult.Verified, r.Result), Ct);
+        Assert.Empty(DriveTuner.RestoreSteps(d, backup, await ReadAll(fresh, d), simulated: false));
+    }
+
+    [Fact]
+    public async Task Backup_is_refused_for_other_series_power_or_simulation()
+    {
+        var d = Drive("delta-ms300");
+        var backup = await DriveTuner.BackupAsync(new SimulatedDrive(d, 5), d, "COM3", false, null, Ct);
+        var bigger = await ReadAll(new SimulatedDrive(d, 11), d);
+        var same = await ReadAll(new SimulatedDrive(d, 5), d);
+        Assert.Throws<FormatException>(() => DriveTuner.RestoreSteps(d, backup, bigger, false));
+        Assert.Throws<FormatException>(() => DriveTuner.RestoreSteps(Drive("delta-me300"), backup, same, false));
+        Assert.Throws<FormatException>(() => DriveTuner.RestoreSteps(d, backup with { Simulated = true }, same, false));
+    }
+
     private static LineSetting Factory(DriveProfile d) => new(DriveFinder.ParseFactory(d.Communication.FactoryDefault) ?? DriveFinder.Combo(19200, "8E1", false), Math.Max((byte)1, d.Communication.FactorySlave));
 
     private static List<WriteStep> LineSteps(DriveProfile d, int baud, string format, int slave)
@@ -233,6 +263,8 @@ public class DriveLinkTests
         public Task<IReadOnlyList<PortChoice>> GetPortsAsync() => Task.FromResult<IReadOnlyList<PortChoice>>([]);
         public Task<DriveLine> OpenAsync(string port, ScanCombo combo, Action<string> lost) => throw new IOException("port yok");
         public string SaveBackup(DriveBackup backup) { Backups.Add(backup); return "yedek.csv"; }
+        public string? BackupJson { get; set; }
+        public string? OpenBackup() => BackupJson;
         public bool Confirm(string title, string text) => Answer;
         public void Log(string text, bool error) { }
     }
@@ -276,6 +308,17 @@ public class DriveLinkTests
         link.IsSafe = true;
         await link.UndoCommand.ExecuteAsync(null);
         Assert.Equal("0", w.Rows.Single(r => r.Item.Code == "00-21").CurrentText);
+        // Yedekten yükleme: değiştir, sonra ilk yedeğe dön
+        link.IsSafe = true;
+        await link.WriteCommand.ExecuteAsync(null);
+        host.BackupJson = host.Backups[0].ToJson();
+        link.IsSafe = true;
+        await link.RestoreCommand.ExecuteAsync(null);
+        Assert.Equal("0", w.Rows.Single(r => r.Item.Code == "00-21").CurrentText);
+        host.BackupJson = "bozuk";
+        link.IsSafe = true;
+        await link.RestoreCommand.ExecuteAsync(null);
+        Assert.Contains("okunamadı", link.Status, StringComparison.Ordinal);
         w.SelectedDrive = w.Drives.Single(d => d.Id == "delta-me300");
         Assert.False(link.IsConnected);
     }
