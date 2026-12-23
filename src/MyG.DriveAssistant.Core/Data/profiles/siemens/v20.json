@@ -4,14 +4,15 @@
   "brand": "Siemens",
   "series": "SINAMICS V20",
   "description": "Temel sürücü; pompa, fan, konveyör",
-  "source": "V20 Operating Instructions, bölüm 5 ve parametre listesi. Klemens numaraları, P1016 ikili seçim ve Modbus register’ları kılavuzdan tekrar kontrol edilmeli. Gerçek sürücüde henüz denenmedi.",
+  "source": "V20 Operating Instructions, bölüm 5 ve parametre listesi. P1016 ikili seçim ve Modbus register’ları kılavuzdan tekrar kontrol edilmeli. Gerçek sürücüde henüz denenmedi.",
   "factoryReset": "P0010 = 30, ardından P0970 = 1",
   "potValue": "5 kΩ",
+  "faultContactNote": "Röle sağlamken çekilidir: bu kontak arızada da enerji kesilince de açılır. PLC’de NC kontak mantığıyla aynı okunur.",
   "voltageClasses": [
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 240},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 480}
   ],
-  "communication": {"factoryDefault": "9600 8E1, USS (P2023 = 1)", "factorySlave": 1, "connector": "Klemens 6 (P+) / 7 (N−)", "outputFrequencyRegister": "40111 (006EH)", "note": "Parametreler Modbus’tan genel adresle yazılmaz; bu seride panelden girilir."},
+  "communication": {"factoryDefault": "9600 8E1, USS (P2023 = 1)", "factorySlave": 1, "connector": "Klemens 6 (P+) / 7 (N−)", "outputFrequencyRegister": "40111 (006EH)", "frequencyCommand": "40101 (0064H), 16384 = P2000 frekansı; önce 40100’e 047EH yaz (referansın kabul edilmesi için). Register’ları kılavuzdan doğrula", "note": "Parametreler Modbus’tan genel adresle yazılmaz; bu seride panelden girilir."},
   "parameters": [
     {"code": "P0003", "role": "paramAccess", "name": "Parametre erişim seviyesi", "group": "info", "min": 0, "max": 4, "default": 1, "options": [{"value": 3, "key": "all", "text": "Uzman: bütün parametreler"}], "enterFirst": true},
     {"code": "P0700", "role": "runSource", "name": "Komut kaynağı", "group": "command", "default": 1, "options": [{"value": 0, "key": "factory", "text": "Fabrika"}, {"value": 1, "key": "keypad", "text": "Panel"}, {"value": 2, "key": "terminals", "text": "Klemens"}, {"value": 5, "key": "rs485", "text": "RS-485 (USS / Modbus)"}], "note": "Dijital giriş ayarlarını sıfırlar; P0701–P0704’ten önce gir.", "enterFirst": true},
@@ -39,12 +40,13 @@
     {"code": "P1001", "role": "step1", "name": "1. sabit frekans", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 10},
     {"code": "P1002", "role": "step2", "name": "2. sabit frekans", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 15},
     {"code": "P1003", "role": "step3", "name": "3. sabit frekans", "group": "command", "decimals": 2, "unit": "Hz", "min": 0, "max": 550, "default": 25},
+    {"code": "P0732", "role": "faultRelay", "name": "DO2 röle görevi", "group": "input", "decimals": 1, "min": 0, "max": 6553.5, "default": 52.7, "options": [{"value": 52.3, "key": "fault", "text": "Arıza (sağlamken çekili)"}], "note": "Bu bit çıkışta terslenir; P0748 fabrika değerinde (0) kalmalı."},
     {"code": "P2023", "role": "commEnable", "name": "RS-485 protokolü", "group": "communication", "min": 0, "max": 3, "default": 1, "options": [{"value": 1, "key": "uss", "text": "USS"}, {"value": 2, "key": "modbus", "text": "Modbus RTU"}]},
     {"code": "P2021", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "min": 1, "max": 247, "default": 1},
     {"code": "P2010", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "min": 6, "max": 12, "default": 6, "options": [{"value": 6, "key": "9600", "text": "9600 bps"}, {"value": 7, "key": "19200", "text": "19200 bps"}, {"value": 8, "key": "38400", "text": "38400 bps"}]},
     {"code": "P2034", "role": "commParity", "name": "Modbus paritesi", "group": "communication", "default": 2, "options": [{"value": 0, "key": "none", "text": "Yok", "aliases": ["rtu-8N1", "rtu-8N2"]}, {"value": 1, "key": "odd", "text": "Tek", "aliases": ["rtu-8O1"]}, {"value": 2, "key": "even", "text": "Çift", "aliases": ["rtu-8E1"]}]},
     {"code": "P2035", "role": "commStopBits", "name": "Modbus stop biti", "group": "communication", "default": 1, "options": [{"value": 1, "key": "one", "text": "1", "aliases": ["rtu-8N1", "rtu-8E1", "rtu-8O1"]}, {"value": 2, "key": "two", "text": "2", "aliases": ["rtu-8N2"]}]},
-    {"code": "P2014", "role": "commTimeoutMs", "name": "Telegram bekleme süresi", "group": "communication", "unit": "ms", "min": 0, "max": 65535, "default": 2000, "note": "Süre dolunca sürücü arızaya geçer."}
+    {"code": "P2014", "role": "commTimeoutMs", "name": "Telegram bekleme süresi", "group": "communication", "unit": "ms", "min": 0, "max": 65535, "default": 2000, "options": [{"value": 0, "key": "off", "text": "Denetim kapalı"}], "note": "Süre dolunca sürücü arızaya geçer."}
   ],
   "terminals": [
     {"name": "8 (DI1)", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş 1"},
@@ -55,6 +57,8 @@
     {"name": "1 (10V)", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi"},
     {"name": "2 (AI1)", "role": "analogIn", "kind": "analogInput", "description": "0–10 V"},
     {"name": "5 (0V)", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "18 (DO2 NO)", "role": "faultContact", "kind": "relay", "description": "Röle NO; P0732 = 52.3 iken sağlamken kapalı"},
+    {"name": "19 (DO2 C)", "role": "faultCommon", "kind": "relay", "description": "Röle ortak"},
     {"name": "6 (P+)", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 artı"},
     {"name": "7 (N−)", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 eksi"}
   ],

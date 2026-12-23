@@ -210,6 +210,8 @@ public static partial class PlanBuilder
                 {
                     "reset" => drive.FactoryReset,
                     "pot" => drive.PotValue,
+                    "freqCommand" => drive.Communication.FrequencyCommand,
+                    "faultContact" => drive.FaultContactNote,
                     "freqRegister" => drive.Communication.OutputFrequencyRegister,
                     _ => null,
                 },

@@ -4,14 +4,15 @@
   "brand": "INVT",
   "series": "GD20",
   "description": "Goodrive20 mikro sürücü; genel makine",
-  "source": "GD20 V1.9 kılavuzu, bölüm 6 ve 7. Klemens yerleşimini sürücü üstündeki etiketle karşılaştır. Gerçek sürücüde henüz denenmedi.",
+  "source": "GD20 V1.9 kılavuzu, bölüm 6 ve 7. Röle klemens adlarını (RO1A/B/C) sürücü üstündeki etiketle karşılaştır. Gerçek sürücüde henüz denenmedi.",
   "factoryReset": "P00.18 = 1",
   "potValue": "5 kΩ",
+  "faultContactNote": "Arızada açılır, sağlamken kapalıdır. Sürücü enerjisizken de kapalı kalır: enerji kesilmesini PLC haberleşme hatasından anlar.",
   "voltageClasses": [
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
   ],
-  "communication": {"factoryDefault": "19200 8E1 RTU", "factorySlave": 1, "connector": "Klemens 485+ / 485−", "outputFrequencyRegister": "3000H"},
+  "communication": {"factoryDefault": "19200 8E1 RTU", "factorySlave": 1, "connector": "Klemens 485+ / 485−", "outputFrequencyRegister": "3000H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06"},
   "parameters": [
     {"code": "P00.00", "role": "controlMode", "name": "Kontrol yöntemi", "group": "motor", "address": "0x0000", "default": 2, "options": [{"value": 0, "key": "svc", "text": "SVC 0"}, {"value": 1, "key": "svc1", "text": "SVC 1"}, {"value": 2, "key": "vf", "text": "SVPWM (V/f)"}]},
     {"code": "P00.01", "role": "runSource", "name": "Çalıştırma komut kaynağı", "group": "command", "address": "0x0001", "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "terminals", "text": "Klemens"}, {"value": 2, "key": "rs485", "text": "Haberleşme"}]},
@@ -38,11 +39,12 @@
     {"code": "P10.04", "role": "step1Percent", "name": "1. sabit hız", "group": "command", "address": "0x0A04", "decimals": 1, "unit": "%", "min": 0, "max": 100, "default": 0, "note": "En yüksek frekansın (P00.03) yüzdesi"},
     {"code": "P10.06", "role": "step2Percent", "name": "2. sabit hız", "group": "command", "address": "0x0A06", "decimals": 1, "unit": "%", "min": 0, "max": 100, "default": 0, "note": "En yüksek frekansın yüzdesi"},
     {"code": "P10.08", "role": "step3Percent", "name": "3. sabit hız", "group": "command", "address": "0x0A08", "decimals": 1, "unit": "%", "min": 0, "max": 100, "default": 0, "note": "En yüksek frekansın yüzdesi"},
+    {"code": "P06.03", "role": "faultRelay", "name": "RO1 röle görevi", "group": "input", "address": "0x0603", "min": 0, "max": 30, "default": 1, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "run", "text": "Çalışıyor"}, {"value": 5, "key": "fault", "text": "Arıza"}]},
     {"code": "P14.00", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "address": "0x0E00", "min": 1, "max": 247, "default": 1},
     {"code": "P14.01", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "address": "0x0E01", "default": 4, "options": [{"value": 0, "key": "1200", "text": "1200 bps"}, {"value": 1, "key": "2400", "text": "2400 bps"}, {"value": 2, "key": "4800", "text": "4800 bps"}, {"value": 3, "key": "9600", "text": "9600 bps"}, {"value": 4, "key": "19200", "text": "19200 bps"}, {"value": 5, "key": "38400", "text": "38400 bps"}, {"value": 6, "key": "57600", "text": "57600 bps"}]},
     {"code": "P14.02", "role": "commFormat", "name": "Veri formatı", "group": "communication", "address": "0x0E02", "min": 0, "max": 17, "default": 1, "options": [{"value": 0, "key": "rtu-8N1", "text": "8N1 RTU"}, {"value": 1, "key": "rtu-8E1", "text": "8E1 RTU"}, {"value": 2, "key": "rtu-8O1", "text": "8O1 RTU"}, {"value": 3, "key": "rtu-8N2", "text": "8N2 RTU"}, {"value": 4, "key": "rtu-8E2", "text": "8E2 RTU"}, {"value": 5, "key": "rtu-8O2", "text": "8O2 RTU"}]},
-    {"code": "P14.04", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0E04", "decimals": 1, "unit": "s", "min": 0, "max": 60, "default": 0, "note": "0.0 = denetim kapalı"},
-    {"code": "P14.05", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0E05", "default": 0, "options": [{"value": 0, "key": "coast", "text": "Alarm ver, serbest dur"}, {"value": 1, "key": "ignore", "text": "Alarmsız devam et"}, {"value": 2, "key": "ramp", "text": "P01.08 duruş şekliyle dur"}, {"value": 3, "key": "stopAlways", "text": "Her kumandada P01.08 ile dur"}]}
+    {"code": "P14.04", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0E04", "decimals": 1, "unit": "s", "min": 0, "max": 60, "default": 0, "options": [{"value": 0, "key": "off", "text": "Denetim kapalı"}]},
+    {"code": "P14.05", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0E05", "default": 0, "options": [{"value": 0, "key": "coast", "text": "Alarm ver, serbest dur", "aliases": ["trip"]}, {"value": 1, "key": "ignore", "text": "Alarmsız devam et"}, {"value": 2, "key": "ramp", "text": "P01.08 duruş şekliyle dur"}, {"value": 3, "key": "stopAlways", "text": "Her kumandada P01.08 ile dur"}]}
   ],
   "terminals": [
     {"name": "S1", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş, P05.01"},
@@ -54,11 +56,13 @@
     {"name": "+10V", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi"},
     {"name": "AI2", "role": "analogIn", "kind": "analogInput", "description": "0–10 V / 0–20 mA, köprüyle seçilir"},
     {"name": "GND", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "RO1B", "role": "faultContact", "kind": "relay", "description": "Röle 1 NC"},
+    {"name": "RO1C", "role": "faultCommon", "kind": "relay", "description": "Röle 1 ortak"},
     {"name": "485+", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 A hattı"},
     {"name": "485−", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 B hattı"}
   ],
   "registers": [
-    {"address": "0x2000", "name": "Komut (yaz)", "description": "0001H ileri · 0002H geri · 0005H dur · 0007H arıza reset"},
+    {"address": "0x2000", "name": "Komut (yaz)", "runCommand": true, "description": "0001H ileri · 0002H geri · 0005H dur · 0007H arıza reset"},
     {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 10.00 Hz = 1000"},
     {"address": "0x2100", "name": "Durum (oku)", "description": "1 ileri çalışıyor · 2 geri çalışıyor · 3 duruyor · 4 arıza"},
     {"address": "0x3000", "name": "Çalışma frekansı (oku)", "description": "× 0.01 Hz"}

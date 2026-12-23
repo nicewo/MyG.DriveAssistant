@@ -4,14 +4,15 @@
   "brand": "Delta",
   "series": "C2000",
   "description": "Yüksek performanslı vektör; vinç, ekstruder, ağır yük",
-  "source": "C2000 kullanım kılavuzu, parametre özeti. Klemens adları seri bilgisinden yazıldı, sürücü üstündeki etiketle karşılaştır. Gerçek sürücüde henüz denenmedi.",
+  "source": "C2000 kullanım kılavuzu, parametre özeti. Klemens adları C200’den alındı, sürücü üstündeki etiketle karşılaştır. Gerçek sürücüde henüz denenmedi.",
   "voltageClasses": [
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
   ],
   "factoryReset": "00-02 = 9 (50 Hz)",
   "potValue": "5 kΩ",
-  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "Klemens SG+ / SG− ve RJ45", "outputFrequencyRegister": "2103H", "note": "RJ45 pin 8 panel beslemesidir (+10 V); RS-485 dönüştürücüye bağlama. Ethernet kartına takma."},
+  "faultContactNote": "Arızada açılır, sağlamken kapalıdır. Sürücü enerjisizken de kapalı kalır: enerji kesilmesini PLC haberleşme hatasından anlar.",
+  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "Klemens SG+ / SG− ve RJ45", "outputFrequencyRegister": "2103H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06", "note": "RJ45 pin 8 panel beslemesidir (+10 V); RS-485 dönüştürücüye bağlama. Ethernet kartına takma."},
   "parameters": [
     {"code": "00-00", "role": "identity", "name": "Sürücü kimlik kodu", "group": "info", "address": "0x0000", "readOnly": true},
     {"code": "00-01", "role": "ratedCurrent", "name": "Sürücü anma akımı", "group": "info", "address": "0x0001", "decimals": 2, "unit": "A", "readOnly": true},
@@ -42,10 +43,11 @@
     {"code": "05-03", "role": "motorSpeed", "name": "Motor anma devri", "group": "motor", "address": "0x0503", "unit": "d/dk", "min": 0, "max": 65535},
     {"code": "05-04", "role": "motorPoles", "name": "Motor kutup sayısı", "group": "motor", "address": "0x0504", "min": 2, "max": 20, "default": 4},
     {"code": "06-13", "role": "thermalMode", "name": "Motor termik koruması", "group": "protection", "address": "0x060D", "default": 2, "options": [{"value": 0, "key": "forcedCooling", "text": "Harici fanlı motor"}, {"value": 1, "key": "standard", "text": "Standart motor (mile bağlı fan)"}, {"value": 2, "key": "off", "text": "Kapalı"}], "note": "Fabrikada kapalıdır; açılmazsa motoru aşırı yükten sürücü korumaz."},
+    {"code": "02-13", "role": "faultRelay", "name": "Röle çıkışı görevi", "group": "input", "address": "0x020D", "min": 0, "max": 80, "default": 11, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 11, "key": "fault", "text": "Arıza"}]},
     {"code": "09-00", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "address": "0x0900", "min": 1, "max": 254, "default": 1},
     {"code": "09-01", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "address": "0x0901", "decimals": 1, "unit": "kbps", "min": 4.8, "max": 115.2, "default": 9.6, "options": [{"value": 9.6, "key": "9600", "text": "9600 bps"}, {"value": 19.2, "key": "19200", "text": "19200 bps"}, {"value": 38.4, "key": "38400", "text": "38400 bps"}]},
-    {"code": "09-02", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0902", "default": 3, "options": [{"value": 0, "key": "warn", "text": "Uyar, çalışmaya devam et"}, {"value": 1, "key": "ramp", "text": "Hata ver, rampayla dur"}, {"value": 2, "key": "coast", "text": "Hata ver, serbest dur"}, {"value": 3, "key": "ignore", "text": "Uyarma, devam et"}]},
-    {"code": "09-03", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0903", "decimals": 1, "unit": "s", "min": 0, "max": 100, "default": 0, "note": "0.0 = denetim kapalı"},
+    {"code": "09-02", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0902", "default": 3, "options": [{"value": 0, "key": "warn", "text": "Uyar, çalışmaya devam et"}, {"value": 1, "key": "ramp", "text": "Hata ver, rampayla dur", "aliases": ["trip"]}, {"value": 2, "key": "coast", "text": "Hata ver, serbest dur"}, {"value": 3, "key": "ignore", "text": "Uyarma, devam et"}]},
+    {"code": "09-03", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0903", "decimals": 1, "unit": "s", "min": 0, "max": 100, "default": 0, "options": [{"value": 0, "key": "off", "text": "Denetim kapalı"}]},
     {"code": "09-04", "role": "commFormat", "name": "Protokol ve format", "group": "communication", "address": "0x0904", "default": 1, "options": [{"value": 0, "key": "ascii-7N1", "text": "7N1 ASCII"}, {"value": 1, "key": "ascii-7N2", "text": "7N2 ASCII"}, {"value": 2, "key": "ascii-7E1", "text": "7E1 ASCII"}, {"value": 3, "key": "ascii-7O1", "text": "7O1 ASCII"}, {"value": 4, "key": "ascii-7E2", "text": "7E2 ASCII"}, {"value": 5, "key": "ascii-7O2", "text": "7O2 ASCII"}, {"value": 6, "key": "ascii-8N1", "text": "8N1 ASCII"}, {"value": 7, "key": "ascii-8N2", "text": "8N2 ASCII"}, {"value": 8, "key": "ascii-8E1", "text": "8E1 ASCII"}, {"value": 9, "key": "ascii-8O1", "text": "8O1 ASCII"}, {"value": 10, "key": "ascii-8E2", "text": "8E2 ASCII"}, {"value": 11, "key": "ascii-8O2", "text": "8O2 ASCII"}, {"value": 12, "key": "rtu-8N1", "text": "8N1 RTU"}, {"value": 13, "key": "rtu-8N2", "text": "8N2 RTU"}, {"value": 14, "key": "rtu-8E1", "text": "8E1 RTU"}, {"value": 15, "key": "rtu-8O1", "text": "8O1 RTU"}, {"value": 16, "key": "rtu-8E2", "text": "8E2 RTU"}, {"value": 17, "key": "rtu-8O2", "text": "8O2 RTU"}]}
   ],
   "terminals": [
@@ -65,11 +67,14 @@
     {"name": "AVI", "role": "analogIn", "kind": "analogInput", "description": "0–10 V, 20 kΩ"},
     {"name": "ACI", "role": "currentIn", "kind": "analogInput", "description": "4–20 mA, 250 Ω"},
     {"name": "ACM", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
-    {"name": "SG+", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 A/D+"},
-    {"name": "SG−", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 B/D−"}
+    {"name": "RA1", "role": "relayNo", "kind": "relay", "description": "Röle 1 NO"},
+    {"name": "RB1", "role": "faultContact", "kind": "relay", "description": "Röle 1 NC"},
+    {"name": "RC1", "role": "faultCommon", "kind": "relay", "description": "Röle 1 ortak"},
+    {"name": "SG+", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 A/D+ (RJ45 pin 5)"},
+    {"name": "SG−", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 B/D− (RJ45 pin 4)"}
   ],
   "registers": [
-    {"address": "0x2000", "name": "Komut (yaz)", "description": "0001H dur · 0012H ileri çalış · 0022H geri çalış. 2002H bit 1 arıza reset."},
+    {"address": "0x2000", "name": "Komut (yaz)", "runCommand": true, "description": "0001H dur · 0012H ileri çalış · 0022H geri çalış. 2002H bit 1 arıza reset."},
     {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 25.00 Hz = 2500"},
     {"address": "0x2100", "name": "Arıza kodu (oku)", "description": "0 = arıza yok; kod karşılığı kılavuzda"},
     {"address": "0x2102", "name": "Frekans komutu (oku)", "description": "× 0.01 Hz"},
@@ -78,5 +83,5 @@
   "manuals": [
     {"title": "C2000 User Manual (EN)", "url": "https://www.e-motionsupply.com/v/C2000-UserManual.pdf"}
   ],
-  "notes": ["FWD ve REV ayrı klemenstir; MI1’den başlayan girişler hız seçimi ve reset içindir.", "Emniyet (STO) klemenslerinin fabrika köprülerine bu program dokunmaz; pano projesine göre sen karar verirsin."]
+  "notes": ["Fabrikada +24V–COM köprülüdür (NPN): kontaklar DCM’ye bağlanır.", "FWD ve REV ayrı klemenstir; MI1’den başlayan girişler hız seçimi ve reset içindir.", "Emniyet (STO) klemenslerinin fabrika köprülerine bu program dokunmaz; pano projesine göre sen karar verirsin."]
 }

@@ -35,7 +35,10 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 ### Sürücü verisinde dikkat
 - Harici arıza (EF) giriş kodu MS300/ME300'de 10, VFD-E/VFD-EL'de 14.
 - Hiçbir seri gerçek sürücüde denenmedi. Her profilin `source` alanı neyin ayrıca doğrulanacağını yazar.
-- V20: klemens numaraları, P1016 ikili seçim ve Modbus register'ları; FR-D700: Pr.24/79/340/502 anlamları ve register'lar; ACS355: X1A numaraları ve kontrol kelimesi sırası; C2000/C200: klemens adları — kılavuzdan ikinci kez okunacak.
+- Kılavuzdan ikinci kez okunacak: V20 P1016 ikili seçim ve Modbus register'ları; FR-D700 Pr.24/79/192/340; ACS355 kontrol kelimesi sırası; C2000 klemens adları; GD20 röle klemens adları.
+- **En sık saha kullanımı (kullanıcı):** ileri/geri/reset klemensten, frekans Modbus'tan, arıza NC röleden → `terminal-run-modbus-speed`, listede ilk sırada. Yeni profilde `di3`, `faultRelay`, `faultContact`, `faultCommon` rolleri bu yüzden zorunlu.
+- Arıza kontağı: PLC her seride "sağlam = 1, arıza = 0" okur. ABB ve V20'de röle sağlamken çekili olduğundan NO kontak kullanılır (enerji kesilmesini de yakalar); diğerlerinde NC.
+- FR-D700 Pr.122: 0 bırakılırsa ağ moduna geçince E.PUE; denetimsiz için 9999 (hatta 65535 → seçenek `raw`).
 - VFD-E/EL: `01.19` rampa birimi ve `07.00` ondalığı (0.1 A) ilk gerçek bağlantıda doğrulanacak.
 
 ## MVP
@@ -51,7 +54,7 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 ## Durum
 - [x] Repo, iskelet uygulama, oto güncelleme, CI release (0.1.x)
 - [x] Profil/tarif veri modeli + yükleyici + testler
-- [x] 10 profil (Delta MS300, ME300, C2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700; INVT GD20), 3 tarif — kılavuzdan, gerçek sürücüde denenmedi
+- [x] 10 profil (Delta MS300, ME300, C2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700; INVT GD20), 4 tarif — kılavuzdan, gerçek sürücüde denenmedi
 - [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
 - [ ] Sıradaki profiller: Veichi AC310 (F01.02 Modbus kaynağı, F01 frekans sınırları, F05.0x sabit hız kodları, F05.20, F10.55 okunacak), Delta CP2000 / MH300 / VFD-M, Siemens G120, ABB ACS310 / ACS380 / ACS580, Mitsubishi FR-E700 / E800, Schneider ATV12 / ATV320, Yaskawa V1000, LS, Danfoss, Fuji
 - [ ] Şema çizimi

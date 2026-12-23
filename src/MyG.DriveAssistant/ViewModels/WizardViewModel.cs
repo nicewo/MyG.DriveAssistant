@@ -43,6 +43,9 @@ public sealed partial class RecipeInputViewModel : ObservableObject
     /// <summary>Kullanıcı elle değiştirdi: motor etiketi değişince üzerine yazılmaz.</summary>
     public bool IsTouched { get; private set; }
 
+    /// <summary>Koşulu sağlanmayan giriş gizlenir (denetim kapalıyken bekleme süresi).</summary>
+    [ObservableProperty] public partial bool IsVisible { get; set; } = true;
+
     [ObservableProperty] public partial string Value { get; set; } = "";
 
     public bool Flag
@@ -230,20 +233,23 @@ public sealed partial class WizardViewModel : ObservableObject
                 ? $"{motor.Poles} kutup · senkron {motor.SynchronousSpeed:0} d/dk"
                 : "";
 
+            var values = Inputs.ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal);
+            foreach (var i in Inputs) i.IsVisible = PlanBuilder.IsActive(i.Input.When, values);
+
             var missing = new List<PlanMessage>();
             if (SelectedDrive is null) missing.Add(new(MessageLevel.Error, "1. adım: sürücü serisini seç."));
             if (SelectedDrive is not null && SelectedSupply is null) missing.Add(new(MessageLevel.Error, "1. adım: sürücünün besleme sınıfını seç."));
             if (SelectedRecipe is null) missing.Add(new(MessageLevel.Error, "2. adım: uygulamayı seç."));
 
             Plan = SelectedDrive is { } d && SelectedSupply is { } s && SelectedRecipe is { } r
-                ? PlanBuilder.Build(d, s, r, motor, Inputs.ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal))
+                ? PlanBuilder.Build(d, s, r, motor, values)
                 : null;
 
             var messages = Plan?.Messages ?? missing;
             Problems = [.. messages.Where(m => m.Level == MessageLevel.Error)];
             Advice = [.. messages.Where(m => m.Level != MessageLevel.Error)];
             IsReady = Plan is { HasErrors: false };
-            HasRegisters = IsReady && Plan!.Recipe.ShowRegisters;
+            HasRegisters = IsReady && Plan!.Registers.Count > 0;
 
             // Değeri değişmeyen satırların işareti kalır; değişen satır yeniden girilmeli
             var done = Rows.Where(x => x.IsDone).Select(x => (x.Item.Code, x.Item.Value, x.Item.Parameter)).ToHashSet();

@@ -4,41 +4,21 @@
   "order": 3,
   "name": "Modbus’tan kontrol",
   "description": "Start, dur ve hız PLC ya da HMI’dan RS-485 ile",
-  "includes": ["motor"],
+  "includes": ["motor", "modbus"],
   "showRegisters": true,
   "inputs": [
-    {"key": "slave", "label": "Modbus adresi", "kind": "number", "unit": "", "default": "1", "min": 1, "max": 247},
-    {"key": "baud", "label": "Haberleşme hızı", "kind": "choice", "default": "9600", "options": [{"key": "9600", "text": "9600"}, {"key": "19200", "text": "19200"}, {"key": "38400", "text": "38400"}]},
-    {"key": "format", "label": "Format", "kind": "choice", "default": "rtu-8E1", "options": [{"key": "rtu-8N1", "text": "RTU 8N1"}, {"key": "rtu-8E1", "text": "RTU 8E1"}, {"key": "rtu-8N2", "text": "RTU 8N2"}, {"key": "rtu-8O1", "text": "RTU 8O1"}]},
-    {"key": "timeout", "label": "Haberleşme koparsa bekleme", "kind": "number", "unit": "s", "default": "3", "min": 0.5, "max": 60, "help": "PLC susarsa sürücü bu süre sonunda motoru durdurur. PLC sorgu aralığından uzun olmalı"},
     {"key": "reverse", "label": "Geri yön kullanılacak", "kind": "bool", "default": "false"}
   ],
   "assignments": [
     {"role": "direction", "set": "forwardOnly", "when": "!reverse", "optional": true},
     {"role": "direction", "set": "both", "when": "reverse", "optional": true},
-    {"role": "multiSpeedSelect", "set": "off", "optional": true},
-    {"role": "commEnable", "set": "modbus", "optional": true},
-    {"role": "commAddress", "formula": "slave"},
-    {"role": "commBaud", "set": "{baud}"},
-    {"role": "commFormat", "set": "{format}", "alternative": {"role": "commParity", "set": "{format}"}},
-    {"role": "commStopBits", "set": "{format}", "optional": true},
-    {"role": "commTimeout", "formula": "timeout", "alternative": {"role": "commTimeoutMs", "formula": "timeout * 1000"}},
-    {"role": "commFaultAction", "set": "ramp|coast", "optional": true, "note": "Kablo koparsa motorun son hızda dönmeye devam etmesini önler."},
-    {"role": "networkStart", "set": "on", "optional": true},
-    {"role": "extSelect", "set": "ext1", "optional": true},
+    {"role": "networkRunFrom", "set": "network", "optional": true},
     {"role": "freqSource", "set": "rs485", "alternative": {"role": "runSource", "set": "rs485"}},
     {"role": "runSource", "set": "rs485"}
   ],
-  "connections": [
-    {"from": "rs485Plus", "via": "PLC RS-485 A / D+"},
-    {"from": "rs485Minus", "via": "PLC RS-485 B / D−"},
-    {"from": "rs485Ground", "via": "PLC RS-485 GND", "optional": true, "note": "Uzun hatta ve farklı panolarda şase farkını giderir."}
-  ],
   "steps": [
-    {"text": "Bükümlü çift ekranlı kablo kullan. Hattın iki ucundaki cihazda 120 Ω sonlandırma olsun, aradakilerde olmasın."},
-    {"text": "Haberleşme parametrelerinden sonra sürücünün enerjisini kesip ver."},
     {"text": "PLC’den önce çıkış frekansını {d:freqRegister} oku; okuma geliyorsa frekans komutunu düşük ver, sonra start komutunu PLC programından gönder."},
-    {"text": "Motor düşük hızda dönerken RS-485 fişini çek: sürücü {i:timeout} s içinde durmalı."}
+    {"text": "Motor düşük hızda dönerken RS-485 fişini çek: sürücü {i:timeout} s içinde durmaya başlamalı.", "when": "watch"}
   ],
   "warnings": [
     {"text": "Acil stop Modbus’a bırakılmaz; donanım devresi (kontaktör ya da STO) ayrıca olmalı."}

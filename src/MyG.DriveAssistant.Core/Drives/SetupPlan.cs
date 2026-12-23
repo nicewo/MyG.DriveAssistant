@@ -26,5 +26,9 @@ public sealed record SetupPlan(
     IReadOnlyList<PlanItem> Items, IReadOnlyList<PlanConnection> Connections,
     IReadOnlyList<string> Steps, IReadOnlyList<PlanMessage> Messages)
 {
+    /// <summary>PLC programcısına gösterilecek register'lar.</summary>
+    public IReadOnlyList<DriveRegister> Registers =>
+        !Recipe.ShowRegisters ? [] : [.. Drive.Registers.Where(r => !(r.RunCommand && Recipe.RunFromTerminals))];
+
     public bool HasErrors => Messages.Any(m => m.Level == MessageLevel.Error);
 }

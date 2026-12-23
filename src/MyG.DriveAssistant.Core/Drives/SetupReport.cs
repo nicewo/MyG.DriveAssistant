@@ -59,10 +59,10 @@ public static class SetupReport
         }
         b.Append("</table>");
 
-        if (plan.Recipe.ShowRegisters)
+        if (plan.Registers.Count > 0)
         {
             b.Append("<h2>PLC register’ları</h2><table><thead><tr><th>Adres</th><th>Ad</th><th>Açıklama</th></tr></thead>");
-            foreach (var r in plan.Drive.Registers) Cells(("c", r.Address), ("", r.Name), ("", r.Description));
+            foreach (var r in plan.Registers) Cells(("c", r.Address), ("", r.Name), ("", r.Description));
             b.Append("</table>");
         }
 

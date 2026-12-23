@@ -28,6 +28,8 @@ public sealed record DriveProfile
     public required string FactoryReset { get; init; }
     /// <summary>Hız potu değeri, ör. "5 kΩ". Sürücünün pot beslemesine göre değişir.</summary>
     public required string PotValue { get; init; }
+    /// <summary>Arıza kontağının sağlam / arıza / enerjisiz durumdaki davranışı.</summary>
+    public required string FaultContactNote { get; init; }
 
     public DriveParameter? ParameterByRole(string role) => Parameters.FirstOrDefault(p => p.Role == role);
     public DriveTerminal? TerminalByRole(string role) => Terminals.FirstOrDefault(t => t.Role == role);
@@ -51,6 +53,8 @@ public sealed record DriveCommunication
     public string? Note { get; init; }
     /// <summary>PLC'nin ilk okuma denemesi: çıkış frekansı register'ı, ör. "2103H".</summary>
     public required string OutputFrequencyRegister { get; init; }
+    /// <summary>PLC frekansı nereye, hangi ölçekle yazar.</summary>
+    public required string FrequencyCommand { get; init; }
 }
 
 public enum ParameterGroup { Motor, Ramp, Command, Input, Protection, Communication, Info }
@@ -95,6 +99,7 @@ public sealed record DriveParameter
     public string? Check(decimal value)
     {
         if (Round(value) != value) return $"{Code} en fazla {Decimals} ondalık basamak alır.";
+        if (OptionByValue(value)?.Raw is not null) return null; // aralık dışındaki özel değer
         if (Min is null && Max is null && Options.Count > 0)
         {
             return OptionByValue(value) is null ? $"{Code} için {Format(value)} geçerli bir seçenek değil." : null;
@@ -105,9 +110,9 @@ public sealed record DriveParameter
     }
 
     public ushort ToRaw(decimal value) =>
-        Check(value) is { } error ? throw new ArgumentOutOfRangeException(nameof(value), error) : (ushort)(value * Scale);
+        Check(value) is { } error ? throw new ArgumentOutOfRangeException(nameof(value), error) : OptionByValue(value)?.Raw ?? (ushort)(value * Scale);
 
-    public decimal FromRaw(ushort raw) => raw / Scale;
+    public decimal FromRaw(ushort raw) => Options.FirstOrDefault(o => o.Raw == raw)?.Value ?? raw / Scale;
 
     /// <summary>Panelde görüldüğü gibi (nokta ondalık ayraçlı).</summary>
     public string Format(decimal value) => value.ToString("F" + Decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
@@ -123,6 +128,8 @@ public sealed record ParameterOption
     public required string Text { get; init; }
     /// <summary>Aynı değere giden başka adlar (ör. parite "yok" → rtu-8N1 ve rtu-8N2).</summary>
     public IReadOnlyList<string> Aliases { get; init; } = [];
+    /// <summary>Hattaki değer ölçekten çıkmıyorsa (Mitsubishi 9999 → 65535).</summary>
+    public ushort? Raw { get; init; }
 }
 
 public enum TerminalKind { DigitalInput, AnalogInput, Common, Supply, Relay, Rs485, Safety }
@@ -141,6 +148,8 @@ public sealed record DriveRegister
     public required string Address { get; init; }
     public required string Name { get; init; }
     public required string Description { get; init; }
+    /// <summary>Start / dur komutu: start klemensten verilen tariflerde gösterilmez.</summary>
+    public bool RunCommand { get; init; }
 }
 
 public sealed record ManualLink

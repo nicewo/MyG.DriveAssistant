@@ -31,7 +31,7 @@ public class DriveCatalogTests
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
         Assert.Equal(["abb-acs355", "delta-c200", "delta-c2000", "delta-me300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "invt-gd20", "mitsubishi-fr-d700", "siemens-v20"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
-        Assert.Equal(["two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
+        Assert.Equal(["terminal-run-modbus-speed", "two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
     [Fact]
@@ -206,6 +206,48 @@ public class DriveCatalogTests
         Assert.Equal(0, Value(plan, "02-00"));
     }
 
+    /// <summary>En sık kullanım: ileri/geri/reset klemensten, frekans Modbus'tan, arıza röleden.</summary>
+    [Theory]
+    [InlineData("delta-ms300", "00-21=1 00-20=1 02-00=1 02-03=5 02-13=11 09-02=1", "RB")]
+    [InlineData("delta-me300", "00-21=1 00-20=1 02-00=1 02-03=5 02-13=11 09-02=1", "RB")]
+    [InlineData("delta-c200", "00-21=1 00-20=1 02-00=0 02-01=5 02-13=11 09-02=1", "RB1")]
+    [InlineData("delta-c2000", "00-21=1 00-20=1 02-00=0 02-01=5 02-13=11 09-02=1", "RB1")]
+    [InlineData("delta-vfd-e", "02.01=1 02.00=3 04.04=0 04.05=5 03.00=8 09.02=1", "RB")]
+    [InlineData("delta-vfd-el", "02.01=1 02.00=3 04.04=0 04.05=5 03.00=8 09.02=1", "RB")]
+    [InlineData("invt-gd20", "P00.01=1 P00.06=8 P05.01=1 P05.02=2 P05.03=7 P06.03=5 P14.05=0", "RO1B")]
+    [InlineData("abb-acs355", "1001=9 1103=8 1604=3 1401=3 3018=1 9802=1", "19 (RONO)")]
+    [InlineData("siemens-v20", "P0700=2 P1000=5 P0701=1 P0702=2 P0703=9 P0732=52.3 P2023=2", "18 (DO2 NO)")]
+    [InlineData("mitsubishi-fr-d700", "Pr.79=0 Pr.340=1 Pr.338=1 Pr.339=0 Pr.178=60 Pr.179=61 Pr.180=62 Pr.192=99 Pr.502=1", "B")]
+    public void Terminal_run_with_modbus_speed(string drive, string expected, string faultContact)
+    {
+        var plan = Plan(drive, "terminal-run-modbus-speed");
+        var actual = plan.Items.ToDictionary(i => i.Code, i => i.Value);
+        foreach (var pair in expected.Split(' ').Select(x => x.Split('=')))
+        {
+            Assert.Equal((pair[0], decimal.Parse(pair[1], CultureInfo.InvariantCulture)), (pair[0], actual[pair[0]]));
+        }
+        Assert.Contains(plan.Connections, c => c.From == faultContact && c.To is null);
+        Assert.DoesNotContain(plan.Registers, r => r.RunCommand);
+        Assert.NotEmpty(plan.Registers);
+    }
+
+    [Fact]
+    public void Communication_watch_can_be_switched_off()
+    {
+        foreach (var d in Catalog.Drives)
+        {
+            var plan = Plan(d.Id, "terminal-run-modbus-speed", null, ("watch", "false"), ("timeout", "bos"));
+            Assert.False(plan.HasErrors);
+            var p = plan.Items.Single(i => i.Parameter.Role is "commTimeout" or "commTimeoutMs");
+            Assert.Equal("off", p.Parameter.OptionByValue(p.Value)!.Key);
+            Assert.Contains(plan.Messages, m => m.Text.Contains("denetimi kapalı", StringComparison.Ordinal));
+        }
+        var special = Plan("mitsubishi-fr-d700", "modbus-control", null, ("watch", "false")).Items.Single(i => i.Code == "Pr.122");
+        Assert.Equal(9999, special.Value);
+        Assert.Equal(65535, special.Raw);
+        Assert.Equal(9999, special.Parameter.FromRaw(65535));
+    }
+
     [Fact]
     public void Invalid_input_gives_error_and_no_partial_list()
     {
@@ -257,9 +299,9 @@ public class DriveCatalogTests
     public void Loader_rejects_unknown_missing_and_inconsistent_data()
     {
         const string ok = """
-            {"schema":1,"id":"x","brand":"X","series":"1","description":"d","source":"s","factoryReset":"r","potValue":"p",
+            {"schema":1,"id":"x","brand":"X","series":"1","description":"d","source":"s","factoryReset":"r","potValue":"p","faultContactNote":"n",
              "voltageClasses":[{"id":"230","name":"230","maxMotorVoltage":255}],
-             "communication":{"factoryDefault":"9600","factorySlave":1,"connector":"RJ45","outputFrequencyRegister":"1"},
+             "communication":{"factoryDefault":"9600","factorySlave":1,"connector":"RJ45","outputFrequencyRegister":"1","frequencyCommand":"f"},
              "parameters":[{"code":"1","role":"a","name":"A","group":"info","address":"0x0001","min":0,"max":10,"default":5},
                            {"code":"2","role":"b","name":"B","group":"info","address":"0x0002","min":0,"max":10}],
              "terminals":[]}

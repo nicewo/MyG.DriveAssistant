@@ -104,7 +104,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="{x:Type vm:RecipeInputViewModel}">
-            <StackPanel Width="290" Margin="0,0,20,6">
+            <StackPanel Width="290" Margin="0,0,20,6" Visibility="{Binding IsVisible, Converter={StaticResource BoolToVis}}">
                 <TextBlock Text="{Binding Label}" Style="{StaticResource FieldLabel}" Visibility="{Binding IsNumber, Converter={StaticResource BoolToVis}}" />
                 <TextBox Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding IsNumber, Converter={StaticResource BoolToVis}}" />
                 <TextBlock Text="{Binding Label}" Style="{StaticResource FieldLabel}" Visibility="{Binding IsChoice, Converter={StaticResource BoolToVis}}" />
@@ -353,7 +353,7 @@
                         <StackPanel Visibility="{Binding Wizard.HasRegisters, Converter={StaticResource BoolToVis}}" Margin="0,18,0,0">
                             <TextBlock Style="{StaticResource Section}" Text="PLC tarafında kullanılacak register’lar" />
                             <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" Text="Okuma FC03, yazma FC06 / FC10. Adresler 0 tabanlıdır. Bu program komut register’ına yazmaz." />
-                            <ItemsControl ItemsSource="{Binding Wizard.Plan.Drive.Registers}">
+                            <ItemsControl ItemsSource="{Binding Wizard.Plan.Registers}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource Line}">

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "modbus",
+  "name": "Haberleşme",
+  "description": "Modbus hattı ayarları",
+  "fragment": true,
+  "inputs": [
+    {"key": "slave", "label": "Modbus adresi", "kind": "number", "unit": "", "default": "1", "min": 1, "max": 247},
+    {"key": "baud", "label": "Haberleşme hızı", "kind": "choice", "default": "9600", "options": [{"key": "9600", "text": "9600"}, {"key": "19200", "text": "19200"}, {"key": "38400", "text": "38400"}]},
+    {"key": "format", "label": "Format", "kind": "choice", "default": "rtu-8E1", "options": [{"key": "rtu-8N1", "text": "RTU 8N1"}, {"key": "rtu-8E1", "text": "RTU 8E1"}, {"key": "rtu-8N2", "text": "RTU 8N2"}, {"key": "rtu-8O1", "text": "RTU 8O1"}]},
+    {"key": "watch", "label": "Haberleşme kopunca motoru durdur", "kind": "bool", "default": "true", "help": "PLC sürekli sorguluyorsa açık kalsın. PLC yalnız değer değişince yazıyorsa kapat; yoksa sürücü boş yere arızaya geçer"},
+    {"key": "timeout", "label": "Haberleşme koparsa bekleme", "kind": "number", "unit": "s", "default": "3", "min": 0.5, "max": 60, "when": "watch", "help": "PLC sorgu aralığından uzun olmalı"}
+  ],
+  "assignments": [
+    {"role": "multiSpeedSelect", "set": "off", "optional": true},
+    {"role": "commEnable", "set": "modbus", "optional": true},
+    {"role": "commAddress", "formula": "slave"},
+    {"role": "commBaud", "set": "{baud}"},
+    {"role": "commFormat", "set": "{format}", "alternative": {"role": "commParity", "set": "{format}"}},
+    {"role": "commStopBits", "set": "{format}", "optional": true},
+    {"role": "commTimeout", "formula": "timeout", "when": "watch", "alternative": {"role": "commTimeoutMs", "formula": "timeout * 1000"}},
+    {"role": "commTimeout", "set": "off", "when": "!watch", "alternative": {"role": "commTimeoutMs", "set": "off"}},
+    {"role": "commFaultAction", "set": "trip", "when": "watch", "optional": true, "note": "Kablo koparsa motorun son hızda dönmeye devam etmesini önler."},
+    {"role": "commFaultAction", "set": "ignore|coast", "when": "!watch", "optional": true},
+    {"role": "networkStart", "set": "on", "optional": true},
+    {"role": "networkFreqFrom", "set": "network", "optional": true},
+    {"role": "extSelect", "set": "ext1", "optional": true}
+  ],
+  "connections": [
+    {"from": "rs485Plus", "via": "PLC RS-485 A / D+"},
+    {"from": "rs485Minus", "via": "PLC RS-485 B / D−"},
+    {"from": "rs485Ground", "via": "PLC RS-485 GND", "optional": true, "note": "Uzun hatta ve farklı panolarda şase farkını giderir."}
+  ],
+  "steps": [
+    {"text": "Bükümlü çift ekranlı kablo kullan. Hattın iki ucundaki cihazda 120 Ω sonlandırma olsun, aradakilerde olmasın."},
+    {"text": "Haberleşme parametrelerinden sonra sürücünün enerjisini kesip ver."}
+  ],
+  "warnings": [
+    {"text": "Haberleşme denetimi kapalı: kablo koparsa motor son frekansta dönmeye devam eder.", "when": "!watch"}
+  ]
+}

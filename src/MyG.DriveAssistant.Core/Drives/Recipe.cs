@@ -20,6 +20,8 @@ public sealed record Recipe
     public IReadOnlyList<RecipeText> Warnings { get; init; } = [];
     /// <summary>PLC için komut / durum register tablosu gösterilsin mi.</summary>
     public bool ShowRegisters { get; init; }
+    /// <summary>Start klemensten: PLC tablosunda start komutu register'ı gizlenir.</summary>
+    public bool RunFromTerminals { get; init; }
 
     public override string ToString() => Name;
 }
@@ -73,7 +75,7 @@ public sealed record RecipeConnection
     public bool Optional { get; init; }
 }
 
-/// <summary>Metinde {t:rol} klemens adına, {p:rol} parametre koduna, {i:giriş} girilen değere, {d:reset|pot|freqRegister} sürücü bilgisine çevrilir.</summary>
+/// <summary>Metinde {t:rol} klemens adına, {p:rol} parametre koduna, {i:giriş} girilen değere, {d:reset|pot|freqRegister|freqCommand|faultContact} sürücü bilgisine çevrilir.</summary>
 public sealed record RecipeText
 {
     public required string Text { get; init; }
