@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/build.yml" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="docs/CLAUDE_DEVELOPMENT_PLAN.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MyG.DriveAssistant.Core/MyG.DriveAssistant.Core.csproj" />
+    <Project Path="src/MyG.DriveAssistant/MyG.DriveAssistant.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MyG.DriveAssistant.Core.Tests/MyG.DriveAssistant.Core.Tests.csproj" />
+  </Folder>
+</Solution>

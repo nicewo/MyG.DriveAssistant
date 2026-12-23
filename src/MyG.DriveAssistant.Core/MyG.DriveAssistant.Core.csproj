@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Arayüzden bağımsız mantık: Modbus RTU/ASCII, sürücü profilleri, tarifler. Testler Linux'ta da koşar. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MyG.DriveAssistant.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

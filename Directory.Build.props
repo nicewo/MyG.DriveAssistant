@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Company>MYG TECH</Company>
+    <Product>MyG Drive Assistant</Product>
+    <Copyright>© MYG TECH</Copyright>
+    <!-- CI her main push'unda 0.1.<çalıştırma no> sürümünü verir; yerel derleme 0.1.0 -->
+    <Version>0.1.0</Version>
+    <!-- WPF projesinin Windows dışı makinelerde (CI/Linux) de derlenebilmesi için -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>
