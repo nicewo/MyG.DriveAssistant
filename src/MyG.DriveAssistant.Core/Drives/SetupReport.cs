@@ -48,6 +48,7 @@ public static class SetupReport
         Row("Yapan", info.Technician);
         b.Append("</table>");
 
+        b.Append("<h2>Bağlantı çizimi</h2><div style=\"break-inside:avoid\">").Append(WiringDrawing.From(plan).ToSvg()).Append("</div>");
         b.Append("<h2>Bağlantılar</h2><table><thead><tr><th>Klemens</th><th>Arada / karşı uç</th><th>Klemens</th><th>Not</th></tr></thead>");
         foreach (var c in plan.Connections) Cells(("c", c.From), ("", c.Via), ("c", c.To ?? "—"), ("", c.Note ?? ""));
         b.Append("</table>");

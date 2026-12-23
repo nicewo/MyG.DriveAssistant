@@ -88,6 +88,35 @@ public class WizardViewModelTests
         Assert.Contains(w.BrandDrives, d => d.Id == "abb-acs355");
     }
 
+    /// <summary>Her sürücü × tarif: planın her klemensi çizimde olmalı, şekiller kâğıttan taşmamalı.</summary>
+    [Fact]
+    public void Drawing_shows_every_terminal_inside_the_page()
+    {
+        var w = Filled("delta-ms300", "modbus-control");
+        foreach (var (drive, recipe) in w.Drives.ToList().SelectMany(d => w.Recipes.ToList().Select(r => (d.Id, r.Id))))
+        {
+            var plan = Filled(drive, recipe).Plan!;
+            var d = WiringDrawing.From(plan);
+            var labels = d.Shapes.OfType<DrawLabel>().ToList();
+            Assert.All(plan.Connections, c => Assert.Contains(labels, l => l.Text == c.From && l.Style == LabelStyle.Terminal));
+            Assert.All(plan.Connections, c => Assert.Contains(labels, l => l.Text == c.Via));
+            Assert.All(plan.Connections.Where(c => c.To is not null), c => Assert.Contains(labels, l => l.Text == c.To));
+            Assert.All(labels, l => Assert.InRange(l.Y, 0, d.Height));
+            Assert.All(labels.Where(l => l.AlignRight), l => Assert.True(l.Text.Length <= 28, l.Text));
+            Assert.All(labels.Where(l => !l.AlignRight), l => Assert.True(l.X + (l.Text.Length * 7) <= d.Width, l.Text));
+            Assert.Contains("<svg", d.ToSvg(), StringComparison.Ordinal);
+        }
+    }
+
+    [Theory]
+    [InlineData("abb-acs355", "11 (DCOM)")]
+    [InlineData("siemens-v20", "14 (0V)")]
+    public void Input_jumper_is_listed_only_when_contacts_are_used(string id, string to)
+    {
+        Assert.Contains(Filled(id, "terminal-run-modbus-speed").Plan!.Connections, c => c.To == to && c.Kind == ConnectionKind.Bridge);
+        Assert.DoesNotContain(Filled(id, "modbus-control").Plan!.Connections, c => c.To == to);
+    }
+
     [Fact]
     public void Report_escapes_text_and_counts_unconfirmed_parameters()
     {

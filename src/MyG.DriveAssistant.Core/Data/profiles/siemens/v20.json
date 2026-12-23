@@ -48,6 +48,7 @@
     {"code": "P2035", "role": "commStopBits", "name": "Modbus stop biti", "group": "communication", "default": 1, "options": [{"value": 1, "key": "one", "text": "1", "aliases": ["rtu-8N1", "rtu-8E1", "rtu-8O1"]}, {"value": 2, "key": "two", "text": "2", "aliases": ["rtu-8N2"]}]},
     {"code": "P2014", "role": "commTimeoutMs", "name": "Telegram bekleme süresi", "group": "communication", "unit": "ms", "min": 0, "max": 65535, "default": 2000, "options": [{"value": 0, "key": "off", "text": "Denetim kapalı"}], "note": "Süre dolunca sürücü arızaya geçer."}
   ],
+  "inputJumper": {"from": "12 (DIC)", "to": "14 (0V)", "note": "Bu köprü olmadan dijital girişler çalışmaz (PNP bağlantı)."},
   "terminals": [
     {"name": "8 (DI1)", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş 1"},
     {"name": "9 (DI2)", "role": "di2", "kind": "digitalInput", "description": "Dijital giriş 2"},

@@ -19,6 +19,8 @@ public sealed record DriveProfile
     public required DriveCommunication Communication { get; init; }
     public required IReadOnlyList<DriveParameter> Parameters { get; init; }
     public required IReadOnlyList<DriveTerminal> Terminals { get; init; }
+    /// <summary>Dijital girişlerin çalışması için takılması gereken köprü; kontak kullanılan her tarifte bağlantılara eklenir.</summary>
+    public InputJumper? InputJumper { get; init; }
     public IReadOnlyList<DriveRegister> Registers { get; init; } = [];
     public IReadOnlyList<ManualLink> Manuals { get; init; } = [];
     public IReadOnlyList<string> Notes { get; init; } = [];
@@ -162,6 +164,13 @@ public sealed record DriveTerminal
     public required string Role { get; init; }
     public required TerminalKind Kind { get; init; }
     public required string Description { get; init; }
+}
+
+public sealed record InputJumper
+{
+    public required string From { get; init; }
+    public required string To { get; init; }
+    public required string Note { get; init; }
 }
 
 /// <summary>PLC programcısı için bilgi satırı. Program bu register'lara yazmaz.</summary>

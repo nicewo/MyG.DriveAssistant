@@ -45,6 +45,7 @@
     {"code": "3018", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0BC9", "default": 0, "options": [{"value": 0, "key": "ignore", "text": "Tepki yok"}, {"value": 1, "key": "coast", "text": "Arıza ver, serbest dur", "aliases": ["trip"]}, {"value": 2, "key": "constSpeed7", "text": "Sabit hız 7"}, {"value": 3, "key": "lastSpeed", "text": "Son hızda devam"}]},
     {"code": "3019", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0BCA", "decimals": 1, "unit": "s", "min": 0, "max": 600, "default": 3, "options": [{"value": 3, "key": "off", "text": "Fabrika değeri; denetimi 3018 açar"}]}
   ],
+  "inputJumper": {"from": "10 (GND)", "to": "11 (DCOM)", "note": "Bu köprü olmadan dijital girişler çalışmaz (PNP bağlantı)."},
   "terminals": [
     {"name": "12 (DI1)", "role": "di1", "kind": "digitalInput", "description": "Dijital giriş 1"},
     {"name": "13 (DI2)", "role": "di2", "kind": "digitalInput", "description": "Dijital giriş 2"},

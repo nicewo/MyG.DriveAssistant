@@ -127,8 +127,14 @@ public static partial class PlanBuilder
             .Where(c => IsActive(c.When, inputs))
             .Select(c => (c, from: drive.TerminalByRole(c.From), to: c.To is null ? null : drive.TerminalByRole(c.To)))
             .Where(x => x.from is not null && (x.c.To is null || x.to is not null))
-            .Select(x => new PlanConnection(x.from!.Name, x.to?.Name, Expand(x.c.Via, drive, inputs), x.c.Note is null ? null : Expand(x.c.Note, drive, inputs)))
+            .Select(x => new PlanConnection(x.from!.Name, x.to?.Name, Expand(x.c.Via, drive, inputs), x.c.Note is null ? null : Expand(x.c.Note, drive, inputs),
+                x.c.Bridge ? ConnectionKind.Bridge : x.to is not null ? ConnectionKind.Contact
+                : x.from.Kind switch { TerminalKind.Relay => ConnectionKind.Relay, TerminalKind.Rs485 => ConnectionKind.Rs485, _ => ConnectionKind.Pot }))
             .ToList();
+        if (drive.InputJumper is { } jumper && connections.FindLastIndex(c => c.Kind == ConnectionKind.Contact) is var last and >= 0)
+        {
+            connections.Insert(last + 1, new PlanConnection(jumper.From, jumper.To, "Köprü", jumper.Note, ConnectionKind.Bridge));
+        }
         // Başkalarını sıfırlayan en önce, çalıştırma kaynağı en sonda; OrderBy kalan sırayı korur
         items = [.. items.OrderBy(i => i.Parameter.EnterFirst ? 0 : i.Parameter.Role == "runSource" ? 2 : 1)];
         var steps = recipe.Steps.Where(s => IsActive(s.When, inputs)).Select(s => Expand(s.Text, drive, inputs)).ToList();

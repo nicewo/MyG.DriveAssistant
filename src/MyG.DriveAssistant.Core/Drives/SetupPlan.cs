@@ -18,7 +18,10 @@ public sealed record PlanItem(DriveParameter Parameter, decimal Value, string? N
     public string AddressText => Parameter.RegisterAddress is { } a ? $"{a:X4}H" : "—";
 }
 
-public sealed record PlanConnection(string From, string? To, string Via, string? Note);
+/// <summary>Çizimdeki sembol.</summary>
+public enum ConnectionKind { Contact, Bridge, Relay, Rs485, Pot }
+
+public sealed record PlanConnection(string From, string? To, string Via, string? Note, ConnectionKind Kind);
 
 /// <summary>Sürücü + tarif + motor etiketi + girişlerden çıkan iş listesi.</summary>
 public sealed record SetupPlan(

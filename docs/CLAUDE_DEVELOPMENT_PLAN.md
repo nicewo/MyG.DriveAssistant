@@ -69,7 +69,7 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - [x] 16 profil (Delta MS300, MH300, ME300, C2000, CP2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700, FR-E700; INVT GD20; Veichi AC310; Yaskawa V1000; LS iG5A), 4 tarif — kılavuzdan, gerçek sürücüde denenmedi
 - [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
 - [ ] Sıradaki profiller: Schneider ATV12 (panelde kısaltma gösterir: seçeneklere panel metni alanı gerekir; R1 rölesi sağlamken çekili) ve ATV320, Siemens G120, ABB ACS310 / ACS380 / ACS580, Mitsubishi FR-E800, Delta VFD-M, Danfoss, Fuji, LS G100 / S100
-- [ ] Şema çizimi
+- [x] Bağlantı çizimi: `WiringDrawing` plandan şekil üretir, ekran (`WiringView`) ve rapor (SVG) aynı şekilleri çizer. Yeni sürücü için ayrıca çizim yapılmaz; girişler köprü istiyorsa profile `inputJumper` yazılır
 - [x] Modbus ile bul / yedekle / karşılaştır / yaz / doğrula / geri al (`Core/Link`) — simülasyonla test edildi, gerçek sürücüde denenmedi
 - [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)
 - [x] Yedek dosyasından yükleme / aynı seri ve güçteki sürücüye kopyalama (reset, hat ayarı ve `panelOnly` hariç)

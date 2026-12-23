@@ -245,6 +245,7 @@
                 <!-- ================= 4 Bağlantı ================= -->
                 <StackPanel Visibility="{Binding SelectedStep.Number, Converter={StaticResource StepVis}, ConverterParameter=4}">
                     <StackPanel Visibility="{Binding Wizard.IsReady, Converter={StaticResource BoolToVis}}">
+                        <views:WiringView Plan="{Binding Wizard.Plan}" HorizontalAlignment="Left" Margin="0,0,0,18" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="170" />

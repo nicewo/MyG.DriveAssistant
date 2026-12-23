@@ -38,7 +38,7 @@
     {"from": "di2", "to": "digitalCommon", "via": "Geri çalıştırma anahtarı (NO)", "when": "reverse", "note": "İleri ve geri kontakları birbirini kilitlesin."},
     {"from": "di3", "to": "digitalCommon", "via": "Hız seçimi A (NO)", "note": "Yalnız A kapalı: 1. hız ({i:step1} Hz)"},
     {"from": "di4", "to": "digitalCommon", "via": "Hız seçimi B (NO)", "note": "Yalnız B kapalı: 2. hız ({i:step2} Hz). A ve B birlikte: 3. hız ({i:step3} Hz)"},
-    {"from": "analogIn", "to": "analogCommon", "via": "Köprü", "note": "Hız seçilmeden start verilirse ana hız 0 Hz kalsın."}
+    {"from": "analogIn", "to": "analogCommon", "via": "Köprü", "bridge": true, "note": "Hız seçilmeden start verilirse ana hız 0 Hz kalsın."}
   ],
   "steps": [
     {"text": "Önce 1. hızı seç ({t:di3} kapalı), sonra start ver. Üç hızı da panel göstergesinden doğrula: {i:step1} / {i:step2} / {i:step3} Hz."}

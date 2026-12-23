@@ -70,6 +70,8 @@ public sealed record RecipeConnection
     public string? To { get; init; }
     /// <summary>Aradaki eleman: "Start/ileri anahtarı (NO)", "Köprü"…</summary>
     public required string Via { get; init; }
+    /// <summary>İki klemens arasında kontak değil düz tel var.</summary>
+    public bool Bridge { get; init; }
     public string? Note { get; init; }
     public string? When { get; init; }
     public bool Optional { get; init; }
