@@ -1,0 +1,138 @@
+using System.Globalization;
+
+namespace MyG.DriveAssistant.Core.Drives;
+
+/// <summary>
+/// Bir sürücü serisinin teknik tanımı (Data/profiles/&lt;marka&gt;/&lt;seri&gt;.json). Tarifler parametre kodunu bilmez;
+/// yalnız <b>rol</b> adını kullanır ("freqSource", "accelTime"…). Rolü bu serinin koduna profil çevirir.
+/// </summary>
+public sealed record DriveProfile
+{
+    public required int Schema { get; init; }
+    public required string Id { get; init; }
+    public required string Brand { get; init; }
+    public required string Series { get; init; }
+    public required string Description { get; init; }
+    /// <summary>Verinin hangi kılavuzdan alındığı ve neyin sahada henüz denenmediği.</summary>
+    public required string Source { get; init; }
+    public required IReadOnlyList<VoltageClass> VoltageClasses { get; init; }
+    public required DriveCommunication Communication { get; init; }
+    public required IReadOnlyList<DriveParameter> Parameters { get; init; }
+    public required IReadOnlyList<DriveTerminal> Terminals { get; init; }
+    public IReadOnlyList<DriveRegister> Registers { get; init; } = [];
+    public IReadOnlyList<ManualLink> Manuals { get; init; } = [];
+    public IReadOnlyList<string> Notes { get; init; } = [];
+
+    public DriveParameter? ParameterByRole(string role) => Parameters.FirstOrDefault(p => p.Role == role);
+    public DriveTerminal? TerminalByRole(string role) => Terminals.FirstOrDefault(t => t.Role == role);
+    public override string ToString() => $"{Brand} {Series}";
+}
+
+/// <summary>Besleme sınıfı. Motor gerilimi <see cref="MaxMotorVoltage"/> değerini aşamaz.</summary>
+public sealed record VoltageClass
+{
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public required decimal MaxMotorVoltage { get; init; }
+}
+
+public sealed record DriveCommunication
+{
+    /// <summary>Fabrika çıkışı hat ayarı, ör. "9600 7N2 ASCII".</summary>
+    public required string FactoryDefault { get; init; }
+    public required byte FactorySlave { get; init; }
+    public required string Connector { get; init; }
+    public string? Note { get; init; }
+}
+
+public enum ParameterGroup { Motor, Ramp, Command, Input, Protection, Communication, Info }
+
+public sealed record DriveParameter
+{
+    /// <summary>Paneldeki kod, ör. "00-20" ya da "02.00".</summary>
+    public required string Code { get; init; }
+    public required string Role { get; init; }
+    public required string Name { get; init; }
+    public required ParameterGroup Group { get; init; }
+    /// <summary>Modbus adresi (0 tabanlı), "0x0014".</summary>
+    public required string Address { get; init; }
+    /// <summary>Hattaki tam sayı = değer × 10^Decimals.</summary>
+    public int Decimals { get; init; }
+    public string? Unit { get; init; }
+    public decimal? Min { get; init; }
+    public decimal? Max { get; init; }
+    public decimal? Default { get; init; }
+    public bool ReadOnly { get; init; }
+    /// <summary>Adlandırılmış değerler. Min/Max yoksa yalnız bunlar geçerlidir.</summary>
+    public IReadOnlyList<ParameterOption> Options { get; init; } = [];
+    public string? Note { get; init; }
+
+    public ushort RegisterAddress => TryParseAddress(Address, out var a) ? a : throw new FormatException($"{Code}: geçersiz adres '{Address}'.");
+
+    public static bool TryParseAddress(string text, out ushort address)
+    {
+        address = 0;
+        return text.StartsWith("0x", StringComparison.Ordinal)
+            && ushort.TryParse(text.AsSpan(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out address);
+    }
+
+    public ParameterOption? OptionByKey(string key) => Options.FirstOrDefault(o => o.Key == key);
+    public ParameterOption? OptionByValue(decimal value) => Options.FirstOrDefault(o => o.Value == value);
+
+    public decimal Round(decimal value) => Math.Round(value, Decimals, MidpointRounding.AwayFromZero);
+
+    /// <summary>Değer uygun değilse Türkçe açıklama, uygunsa null.</summary>
+    public string? Check(decimal value)
+    {
+        if (Round(value) != value) return $"{Code} en fazla {Decimals} ondalık basamak alır.";
+        if (Min is null && Max is null && Options.Count > 0)
+        {
+            return OptionByValue(value) is null ? $"{Code} için {Format(value)} geçerli bir seçenek değil." : null;
+        }
+        if (value < Min || value > Max) return $"{Code} aralığı {Format(Min ?? 0)}–{Format(Max ?? 0)} {Unit}".TrimEnd() + $"; {Format(value)} olamaz.";
+        var raw = value * Scale;
+        return raw is < 0 or > ushort.MaxValue ? $"{Code}: {Format(value)} 16 bit register'a sığmıyor." : null;
+    }
+
+    public ushort ToRaw(decimal value) =>
+        Check(value) is { } error ? throw new ArgumentOutOfRangeException(nameof(value), error) : (ushort)(value * Scale);
+
+    public decimal FromRaw(ushort raw) => raw / Scale;
+
+    /// <summary>Panelde görüldüğü gibi (nokta ondalık ayraçlı).</summary>
+    public string Format(decimal value) => value.ToString("F" + Decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+
+    private decimal Scale => Decimals switch { 0 => 1m, 1 => 10m, 2 => 100m, 3 => 1000m, _ => throw new InvalidOperationException("Decimals 0–3 olmalı.") };
+}
+
+public sealed record ParameterOption
+{
+    public required decimal Value { get; init; }
+    /// <summary>Tarifin kullandığı marka bağımsız ad ("rs485", "multiStep1"…).</summary>
+    public required string Key { get; init; }
+    public required string Text { get; init; }
+}
+
+public enum TerminalKind { DigitalInput, AnalogInput, Common, Supply, Relay, Rs485, Safety }
+
+public sealed record DriveTerminal
+{
+    public required string Name { get; init; }
+    public required string Role { get; init; }
+    public required TerminalKind Kind { get; init; }
+    public required string Description { get; init; }
+}
+
+/// <summary>PLC programcısı için bilgi satırı. Program bu register'lara yazmaz.</summary>
+public sealed record DriveRegister
+{
+    public required string Address { get; init; }
+    public required string Name { get; init; }
+    public required string Description { get; init; }
+}
+
+public sealed record ManualLink
+{
+    public required string Title { get; init; }
+    public required string Url { get; init; }
+}

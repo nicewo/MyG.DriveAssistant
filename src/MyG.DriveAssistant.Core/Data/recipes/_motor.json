@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "motor",
+  "name": "Motor ve rampa",
+  "description": "Bütün tariflerin ortak motor, rampa ve koruma ayarları",
+  "fragment": true,
+  "inputs": [
+    {"key": "maxHz", "label": "En yüksek frekans", "kind": "number", "unit": "Hz", "default": "motor.frequency", "min": 50, "max": 120, "help": "Normalde motor etiketindeki frekans"},
+    {"key": "accel", "label": "Hızlanma süresi", "kind": "number", "unit": "s", "default": "10", "min": 0.1, "max": 600},
+    {"key": "decel", "label": "Yavaşlama süresi", "kind": "number", "unit": "s", "default": "10", "min": 0.1, "max": 600, "help": "Volanı ağır yükte kısa süre aşırı gerilim (OV) hatası verir; süreyi uzat ya da fren direnci tak"},
+    {"key": "stop", "label": "Duruş şekli", "kind": "choice", "default": "ramp", "options": [{"key": "ramp", "text": "Rampayla"}, {"key": "coast", "text": "Serbest"}]}
+  ],
+  "assignments": [
+    {"role": "controlMode", "set": "vf", "optional": true},
+    {"role": "maxFrequency", "formula": "maxHz"},
+    {"role": "baseFrequency", "formula": "motor.frequency"},
+    {"role": "baseVoltage", "formula": "motor.voltage"},
+    {"role": "motorCurrent", "formula": "motor.current"},
+    {"role": "motorPower", "formula": "motor.power", "optional": true},
+    {"role": "motorSpeed", "formula": "motor.speed", "optional": true},
+    {"role": "motorPoles", "formula": "motor.poles", "optional": true},
+    {"role": "thermalMode", "set": "{motor.cooling}", "note": "Fabrikada kapalıdır; açılmazsa motoru aşırı yükten sürücü korumaz."},
+    {"role": "timeUnit", "set": "standard", "note": "Rampa sürelerinden önce gir; süre birimini belirler."},
+    {"role": "accelTime", "formula": "accel"},
+    {"role": "decelTime", "formula": "decel"},
+    {"role": "stopMethod", "set": "{stop}"}
+  ],
+  "steps": [
+    {"text": "Sürücünün enerjisini kes, DC bara boşalana kadar bekle (CHARGE lambası sönmeli). Motoru U/V/W çıkışına, şebekeyi R/S/T girişine bağla; topraklamayı yap."},
+    {"text": "Motorun yıldız/üçgen köprüsünün, girdiğin gerilim ve akım satırıyla aynı olduğunu kontrol et."},
+    {"text": "Kumanda klemenslerini bağlantı listesine göre bağla. Start anahtarı AÇIK (dur) konumda olsun."},
+    {"text": "Enerji ver. Sürücü daha önce kullanıldıysa önce {p:reset} = 9 ile 50 Hz fabrika ayarına dön; eski ayarlar silinir, gerekiyorsa önce not al."},
+    {"text": "Parametreleri listedeki sırayla gir. Komut kaynağı bilerek en sondadır; yine de bütün giriş boyunca start anahtarı açık kalsın."}
+  ],
+  "warnings": [
+    {"text": "Devreye alma boyunca makinenin çevresini boşalt; ilk dönüşte yön ters olabilir."}
+  ]
+}

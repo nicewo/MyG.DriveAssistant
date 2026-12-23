@@ -16,10 +16,19 @@ Sahadaki teknisyenin inverter devreye almasını hızlandırmak ve hatayı azalt
 5. STO ve emniyet fonksiyonları sihirbazla değiştirilmez, yalnız tarif edilir.
 6. Fabrika ayarına döndürme gibi geri alınamaz işlemler ayrı ve açık onaylı.
 
-## Veri modeli (taslak)
-- **Sürücü profili** (`profiles/<marka>/<seri>.json`): marka, seri, model aralığı, haberleşme (protokol, varsayılan baud/format/slave, RS485'i panelden açmak için gereken parametreler), kimlik okuma (FC43 ya da register), parametreler [kod, ad, Modbus adresi, ölçek, birim, min/max, seçenekler, okunur/yazılır, yazmak için sürücü durması gerekir mi], klemensler [ad, tip (DI/AI/AO/DO/röle/24V/COM), açıklama], kılavuz URL'leri.
-- **Uygulama tarifi**: ad, açıklama, gerekli girişler (motor etiketi, hız kaynağı, rampa süreleri…), parametre atamaları (sabit değer ya da motor etiketinden formül), klemens bağlantıları (şema çizimi için), adım adım yapılacaklar ve uyarılar.
-- Profil ve tarifler JSON şema doğrulamalı; Core'da yükleyici + birim testleri (her profil dosyası şemaya uymalı, adresler çakışmamalı).
+## Veri modeli
+Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives`.
+- **Rol yaklaşımı:** tarif parametre kodu bilmez, rol adı kullanır (`freqSource`, `accelTime`, `di3`…). Profil rolü kendi koduna, seçenek adını (`rs485`, `reset`…) kendi sayısına çevirir. Yeni sürücü = yalnız yeni profil JSON'u; bütün tarifler kendiliğinden çalışır.
+- **Profil** (`profiles/<marka>/<seri>.json`): gerilim sınıfları, haberleşme, parametreler (kod, rol, adres, ondalık, aralık, fabrika değeri, seçenekler), klemensler, PLC register bilgisi, kılavuz URL'leri, `source` (verinin kaynağı ve sahada denenip denenmediği).
+- **Tarif** (`recipes/*.json`): girişler, atamalar (`set` seçenek adı ya da `formula`), bağlantılar, adımlar, uyarılar; hepsinde `when` koşulu. `_motor.json` bütün tariflerin ortak parçası (`includes`).
+- Metin yer tutucuları: `{t:rol}` klemens, `{p:rol}` parametre kodu, `{i:giriş}` girilen değer.
+- Atama sırası = girme sırası. `runSource` hep en sonda (test bunu denetler).
+- Yükleyici katıdır: tanınmayan/eksik alan, adres ya da rol çakışması, aralık dışı değer açılışta ve testte hatadır. Her tarif × her sürücü × her seçenek testte denenir.
+- Tek hata varsa plan boş döner; yarım parametre listesi gösterilmez.
+
+### Sürücü verisinde dikkat
+- Harici arıza (EF) giriş kodu MS300/ME300'de 10, VFD-E/VFD-EL'de 14.
+- VFD-E/EL: `01.19` rampa birimi ve `07.00` ondalığı (0.1 A) ilk gerçek bağlantıda doğrulanacak.
 
 ## MVP
 - 2 sürücü serisi (kullanıcının elinde test edilebilen; ör. Delta MS300 / VFD-E, Siemens V20 ya da Veichi AC310 — sor).
@@ -33,8 +42,8 @@ Sahadaki teknisyenin inverter devreye almasını hızlandırmak ve hatayı azalt
 
 ## Durum
 - [x] Repo, iskelet uygulama, oto güncelleme, CI release (0.1.x)
-- [ ] Profil/tarif veri modeli + yükleyici + testler
-- [ ] İlk 2 profil, 3 tarif
+- [x] Profil/tarif veri modeli + yükleyici + testler
+- [x] İlk 4 profil (Delta MS300, ME300, VFD-E, VFD-EL), 3 tarif — kılavuzdan, gerçek sürücüde denenmedi
 - [ ] Sihirbaz ekranları
 - [ ] Şema çizimi
 - [ ] Modbus ile yedekle / yaz / doğrula

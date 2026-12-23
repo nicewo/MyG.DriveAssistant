@@ -4,4 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>MyG.DriveAssistant.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Kaynak adı dosya yolunun kendisi: "profiles/delta/ms300.json" -->
+    <EmbeddedResource Include="Data/**/*.json" LogicalName="$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

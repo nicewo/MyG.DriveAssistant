@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "two-wire-pot",
+  "order": 1,
+  "name": "2 telli start + pot ile hız",
+  "description": "Kalıcı anahtar ya da kontakla çalış/dur, hız potansiyometreden",
+  "includes": ["motor"],
+  "inputs": [
+    {"key": "pot", "label": "Hız ayarı", "kind": "choice", "default": "analog", "options": [{"key": "analog", "text": "Pano kapağında potansiyometre"}, {"key": "keypadPot", "text": "Sürücü panelindeki potansiyometre"}], "help": "Panel potu yalnız üzerinde ayar düğmesi olan panellerde vardır"},
+    {"key": "minHz", "label": "En düşük frekans", "kind": "number", "unit": "Hz", "default": "0", "min": 0, "max": 60, "help": "Pot sıfırdayken motorun döneceği en düşük hız; 0 = durur"},
+    {"key": "reverse", "label": "Geri yön kullanılacak", "kind": "bool", "default": "false"},
+    {"key": "resetInput", "label": "Uzaktan arıza reset butonu", "kind": "bool", "default": "false"}
+  ],
+  "assignments": [
+    {"role": "lowerLimitHz", "formula": "minHz", "optional": true},
+    {"role": "lowerLimitPercent", "formula": "minHz / maxHz * 100", "optional": true},
+    {"role": "direction", "set": "forwardOnly", "when": "!reverse"},
+    {"role": "direction", "set": "both", "when": "reverse"},
+    {"role": "wireMode", "set": "twoWireFwdRev"},
+    {"role": "di3", "set": "none", "when": "!resetInput", "note": "Kullanılmayan giriş boşa alınır."},
+    {"role": "di3", "set": "reset", "when": "resetInput"},
+    {"role": "aviFunction", "set": "frequency", "when": "pot=analog", "optional": true},
+    {"role": "aviType", "set": "0-10V", "when": "pot=analog", "optional": true},
+    {"role": "freqSource", "set": "{pot}"},
+    {"role": "runSource", "set": "terminals"}
+  ],
+  "connections": [
+    {"from": "di1", "to": "digitalCommon", "via": "İleri çalıştırma anahtarı (NO)"},
+    {"from": "di2", "to": "digitalCommon", "via": "Geri çalıştırma anahtarı (NO)", "when": "reverse", "note": "İleri ve geri kontakları birbirini kilitlesin."},
+    {"from": "di3", "to": "digitalCommon", "via": "Reset butonu (NO)", "when": "resetInput"},
+    {"from": "plus10", "via": "Pot (5 kΩ) 1. uç", "when": "pot=analog"},
+    {"from": "analogIn", "via": "Pot orta uç", "when": "pot=analog", "note": "Ekranlı kablo kullan; ekranı yalnız sürücü tarafında toprakla."},
+    {"from": "analogCommon", "via": "Pot 3. uç", "when": "pot=analog"}
+  ],
+  "steps": [
+    {"text": "Potu en düşüğe al, ileri anahtarını kapat, hızı yavaşça artır. Yön tersse enerjiyi kes ve motorun iki fazını (U–V) değiştir."}
+  ],
+  "warnings": [
+    {"text": "Start anahtarı kapalıyken enerji gelirse motorun kendiliğinden kalkıp kalkmayacağını yüksüz dene. Kalkması tehlikeliyse kalıcı anahtar yerine kontaktörlü kumanda kullan."},
+    {"text": "En düşük frekans 0’dan büyük: pot sıfırda olsa da motor {i:minHz} Hz döner.", "when": "minHz!=0"},
+    {"text": "Reset butonuna basmadan önce start anahtarını aç; reset sonrası motor çalışabilir.", "when": "resetInput"}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "multi-speed",
+  "order": 2,
+  "name": "3 sabit hız",
+  "description": "Start anahtarı ve iki seçim girişiyle üç hazır hız",
+  "includes": ["motor"],
+  "inputs": [
+    {"key": "step1", "label": "1. hız", "kind": "number", "unit": "Hz", "default": "15", "min": 0.5, "max": 120},
+    {"key": "step2", "label": "2. hız", "kind": "number", "unit": "Hz", "default": "30", "min": 0.5, "max": 120},
+    {"key": "step3", "label": "3. hız", "kind": "number", "unit": "Hz", "default": "motor.frequency", "min": 0.5, "max": 120},
+    {"key": "reverse", "label": "Geri yön kullanılacak", "kind": "bool", "default": "false"}
+  ],
+  "assignments": [
+    {"role": "direction", "set": "forwardOnly", "when": "!reverse"},
+    {"role": "direction", "set": "both", "when": "reverse"},
+    {"role": "wireMode", "set": "twoWireFwdRev"},
+    {"role": "di3", "set": "multiStep1"},
+    {"role": "di4", "set": "multiStep2"},
+    {"role": "step1", "formula": "step1"},
+    {"role": "step2", "formula": "step2"},
+    {"role": "step3", "formula": "step3"},
+    {"role": "aviFunction", "set": "frequency", "optional": true},
+    {"role": "aviType", "set": "0-10V", "optional": true},
+    {"role": "freqSource", "set": "analog", "note": "Hiçbir hız seçilmezse geçerli olan ana hız. {t:analogIn}–{t:analogCommon} köprüsüyle 0 Hz olur."},
+    {"role": "runSource", "set": "terminals"}
+  ],
+  "connections": [
+    {"from": "di1", "to": "digitalCommon", "via": "İleri çalıştırma anahtarı (NO)"},
+    {"from": "di2", "to": "digitalCommon", "via": "Geri çalıştırma anahtarı (NO)", "when": "reverse", "note": "İleri ve geri kontakları birbirini kilitlesin."},
+    {"from": "di3", "to": "digitalCommon", "via": "Hız seçimi A (NO)", "note": "Yalnız A kapalı: 1. hız ({i:step1} Hz)"},
+    {"from": "di4", "to": "digitalCommon", "via": "Hız seçimi B (NO)", "note": "Yalnız B kapalı: 2. hız ({i:step2} Hz). A ve B birlikte: 3. hız ({i:step3} Hz)"},
+    {"from": "analogIn", "to": "analogCommon", "via": "Köprü", "note": "Hız seçilmeden start verilirse ana hız 0 Hz kalsın."}
+  ],
+  "steps": [
+    {"text": "Önce 1. hızı seç ({t:di3} kapalı), sonra start ver. Üç hızı da panel göstergesinden doğrula: {i:step1} / {i:step2} / {i:step3} Hz."}
+  ],
+  "warnings": [
+    {"text": "{t:analogIn}–{t:analogCommon} köprüsünü atlama: bağlı değilken giriş gürültüyle motoru yavaş döndürebilir."},
+    {"text": "Start anahtarı kapalıyken enerji gelirse motorun kendiliğinden kalkıp kalkmayacağını yüksüz dene."}
+  ]
+}
