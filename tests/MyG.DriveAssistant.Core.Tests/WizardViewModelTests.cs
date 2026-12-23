@@ -9,10 +9,10 @@ public class WizardViewModelTests
     {
         var w = new WizardViewModel(DriveCatalog.LoadEmbedded());
         w.SelectedDrive = w.Drives.Single(d => d.Id == drive);
-        w.SelectedSupply = w.Supplies.Single(s => s.Id == "460");
+        w.SelectedSupply = w.Supplies[^1];
         w.SelectedRecipe = w.Recipes.Single(r => r.Id == recipe);
         w.MotorPower = "1,5";
-        w.MotorVoltage = "400";
+        w.MotorVoltage = w.SelectedSupply.Id == "460" ? "400" : "230";
         w.MotorCurrent = "3,4";
         w.MotorSpeed = "1420";
         return w;

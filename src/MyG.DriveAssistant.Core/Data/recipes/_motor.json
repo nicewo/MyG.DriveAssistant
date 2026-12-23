@@ -14,6 +14,7 @@
     {"role": "paramAccess", "set": "all", "optional": true},
     {"role": "macro", "set": "standard", "optional": true},
     {"role": "controlMode", "set": "vf", "optional": true},
+    {"role": "mainsFrequency", "set": "50", "optional": true},
     {"role": "maxFrequency", "formula": "maxHz"},
     {"role": "limitSelect", "set": "on", "optional": true},
     {"role": "upperLimitHz", "formula": "maxHz", "optional": true},
@@ -29,6 +30,10 @@
     {"role": "timeUnit", "set": "standard", "optional": true, "note": "Rampa sürelerinden önce gir; süre birimini belirler."},
     {"role": "accelTime", "formula": "accel"},
     {"role": "decelTime", "formula": "decel"},
+    {"role": "thermalCurrent", "formula": "motor.current", "optional": true},
+    {"role": "analogMax", "formula": "maxHz", "optional": true},
+    {"role": "ref2Source", "set": "none", "optional": true},
+    {"role": "ref3Source", "set": "none", "optional": true},
     {"role": "stopMethod", "set": "{stop}", "optional": true}
   ],
   "steps": [

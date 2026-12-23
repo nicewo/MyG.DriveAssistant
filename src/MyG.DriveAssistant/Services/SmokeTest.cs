@@ -44,7 +44,7 @@ public static class SmokeTest
                     w.SelectedDrive = drive;
                     w.SelectedSupply = w.Supplies[^1];
                     w.SelectedRecipe = recipe;
-                    (w.MotorPower, w.MotorVoltage, w.MotorCurrent, w.MotorSpeed) = ("1.5", "400", "3.4", "1420");
+                    (w.MotorPower, w.MotorVoltage, w.MotorCurrent, w.MotorSpeed) = ("1.5", w.SelectedSupply?.Id == "460" ? "400" : "230", "3.4", "1420");
                     if (w.SelectedDrive != drive || w.SelectedSupply is null) report.Add($"{drive}: seçim ekranda kayboldu");
                     if (!w.IsReady) report.Add($"{drive} / {recipe}: plan hazır değil: {string.Join(" | ", w.Problems.Select(p => p.Text))}");
                     foreach (var step in vm.Steps)

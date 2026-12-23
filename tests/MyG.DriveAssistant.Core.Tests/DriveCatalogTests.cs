@@ -13,7 +13,8 @@ public class DriveCatalogTests
 
     private static SetupPlan Plan(string drive, string recipe, MotorNameplate? motor = null, params (string Key, string Value)[] changes)
     {
-        var m = motor ?? Motor;
+        // Yalnız 230 V üretilen seride (M100) motor üçgen bağlanır
+        var m = motor ?? (Drive(drive).VoltageClasses.Any(v => v.Id == "460") ? Motor : Motor with { Voltage = 230 });
         var inputs = PlanBuilder.DefaultInputs(Recipe(recipe), m);
         var d = Drive(drive);
         foreach (var i in Recipe(recipe).Inputs.Where(i => i.Kind == InputKind.Choice))
@@ -22,7 +23,7 @@ public class DriveCatalogTests
             if (options.All(o => o.Key != inputs[i.Key])) inputs[i.Key] = options[0].Key;
         }
         foreach (var (k, v) in changes) inputs[k] = v;
-        return PlanBuilder.Build(d, d.VoltageClasses.Single(v => v.Id == "460"), Recipe(recipe), m, inputs);
+        return PlanBuilder.Build(d, d.VoltageClasses[^1], Recipe(recipe), m, inputs);
     }
 
     private static decimal Value(SetupPlan plan, string code) => plan.Items.Single(i => i.Code == code).Value;
@@ -30,7 +31,7 @@ public class DriveCatalogTests
     [Fact]
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
-        Assert.Equal(["abb-acs355", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "invt-gd20", "ls-ig5a", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "siemens-v20", "veichi-ac310", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "siemens-v20", "veichi-ac310", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
         Assert.Equal(["terminal-run-modbus-speed", "two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
@@ -124,7 +125,7 @@ public class DriveCatalogTests
             var plan = Plan(d.Id, "modbus-control");
             Assert.True(plan.Items.Single(i => i.Parameter.Role is "commTimeout" or "commTimeoutMs").Value > 0);
             if (d.ParameterByRole("commFaultAction") is null) continue; // V20 zaman aşımında zaten arızaya geçer
-            Assert.Contains(plan.Items.Where(i => i.Parameter.Role == "commFaultAction").Select(i => i.Parameter.OptionByValue(i.Value)!.Key).Single(), new[] { "ramp", "coast" });
+            Assert.Contains(plan.Items.Where(i => i.Parameter.Role == "commFaultAction").Select(i => i.Parameter.OptionByValue(i.Value)!.Key).Single(), new[] { "ramp", "coast", "trip" });
         }
     }
 
@@ -134,6 +135,19 @@ public class DriveCatalogTests
         var plan = Plan("delta-me300", "multi-speed", null, ("step1", "12,5"));
         Assert.Contains(plan.Connections, c => c.From == "AVI" && c.To == "ACM");
         Assert.Equal(1250, plan.Items.Single(i => i.Code == "04-00").Raw);
+    }
+
+    /// <summary>Fabrikada hıza eklenen ya da kapalı gelen ayarlar listede olmalı.</summary>
+    [Fact]
+    public void Factory_traps_of_new_series_are_covered()
+    {
+        var fc51 = Plan("danfoss-fc51", "terminal-run-modbus-speed");
+        Assert.Equal((11m, 0m, 0m, 2m, 9m, 0m), (Value(fc51, "3-15"), Value(fc51, "3-16"), Value(fc51, "3-17"), Value(fc51, "8-30"), Value(fc51, "5-40"), Value(fc51, "8-01")));
+        Assert.Equal(1m, Value(Plan("ls-g100", "two-wire-pot"), "bA-10"));
+        var fuji = Plan("fuji-frenic-mini-c2", "terminal-run-modbus-speed");
+        Assert.Equal((1m, 1m, 0m, 3m, 0m, 3.4m), (Value(fuji, "H30"), Value(fuji, "F02"), Value(fuji, "y10"), Value(fuji, "y08"), Value(fuji, "y02"), Value(fuji, "F11")));
+        Assert.Equal(3m, Value(Plan("fuji-frenic-mini-c2", "modbus-control"), "H30"));
+        Assert.DoesNotContain(Plan("fuji-frenic-mini-c2", "two-wire-pot").Items, i => i.Code == "H30");
     }
 
     private static ushort Raw(SetupPlan plan, string code) => plan.Items.Single(i => i.Code == code).Raw;
