@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:MyG.DriveAssistant.ViewModels"
+        xmlns:views="clr-namespace:MyG.DriveAssistant.Views"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="MyG Drive Assistant" Icon="Assets/app.ico"
@@ -112,13 +113,9 @@
                             <Setter Property="Background" Value="#23272D" />
                             <Setter Property="BorderBrush" Value="#3A4048" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding State}" Value="Connected">
+                                <DataTrigger Binding="{Binding Wizard.IsReady}" Value="True">
                                     <Setter Property="Background" Value="#12301F" />
                                     <Setter Property="BorderBrush" Value="{StaticResource Green}" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding State}" Value="Reconnecting">
-                                    <Setter Property="Background" Value="#2B2112" />
-                                    <Setter Property="BorderBrush" Value="{StaticResource Orange}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -129,11 +126,8 @@
                                 <Style TargetType="Ellipse">
                                     <Setter Property="Fill" Value="{StaticResource Muted}" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding State}" Value="Connected">
+                                        <DataTrigger Binding="{Binding Wizard.IsReady}" Value="True">
                                             <Setter Property="Fill" Value="{StaticResource Green}" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding State}" Value="Reconnecting">
-                                            <Setter Property="Fill" Value="{StaticResource Orange}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -180,7 +174,7 @@
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Top" Style="{StaticResource CardTitle}" Text="Devreye alma adımları" />
                         <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="0,0,0,10"
-                                   Text="Sürücüyü seç, uygulamayı seç; şema ve parametreler hazır gelsin." />
+                                   Text="Sürücüyü seç, uygulamayı seç; bağlantılar ve parametreler hazır gelsin." />
                         <ListBox ItemsSource="{Binding Steps}" SelectedItem="{Binding SelectedStep}" Background="Transparent" BorderThickness="0"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                             <ListBox.ItemContainerStyle>
@@ -230,32 +224,7 @@
 
                 <!-- ================= SAĞ: adım içeriği ================= -->
                 <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="24">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
-                            <TextBlock FontSize="22" FontWeight="SemiBold">
-                                <Run Text="{Binding SelectedStep.Number, Mode=OneWay}" Foreground="{StaticResource Orange}" />
-                                <Run Text="·" Foreground="{StaticResource Dim}" />
-                                <Run Text="{Binding SelectedStep.Title, Mode=OneWay}" />
-                            </TextBlock>
-                            <TextBlock Text="{Binding SelectedStep.Description}" Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,20" />
-
-                            <Border Padding="16" CornerRadius="10" Background="#1A1E23" BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
-                                <StackPanel>
-                                    <TextBlock Text="Yapım aşamasında" FontWeight="SemiBold" Foreground="{StaticResource Yellow}" Margin="0,0,0,6" />
-                                    <TextBlock Style="{StaticResource Hint}" FontSize="13" TextWrapping="Wrap"
-                                               Text="Bu ilk sürüm uygulamanın iskeleti: kurulum, otomatik güncelleme ve tasarım hazır. Sürücü profilleri (Delta, Veichi, Siemens, ABB, Mitsubishi), uygulama tarifleri, bağlantı şeması ve Modbus ile otomatik ayar sonraki sürümlerde gelecek; program kendini otomatik güncelleyecek." />
-                                </StackPanel>
-                            </Border>
-
-                            <TextBlock Text="Güvenlik ilkeleri" FontWeight="SemiBold" Margin="0,24,0,8" />
-                            <StackPanel TextElement.FontSize="13">
-                                <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="•  Parametre yazmadan önce mevcut ayarlar otomatik yedeklenir; yazılacak fark gösterilip onay alınır." />
-                                <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="•  Yazılan her değer geri okunup doğrulanır." />
-                                <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="•  Program motoru asla kendiliğinden çalıştırmaz (start komutu vermez)." />
-                                <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="•  STO / emniyet fonksiyonları sihirbazla değiştirilmez, yalnız tarif edilir." />
-                            </StackPanel>
-                        </StackPanel>
-                    </ScrollViewer>
+                    <views:WizardView />
                 </Border>
             </Grid>
         </Grid>

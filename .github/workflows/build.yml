@@ -48,6 +48,24 @@ jobs:
       - name: Test
         run: dotnet test --solution MyG.DriveAssistant.slnx -c Release --no-build --output Detailed
 
+      # Bozuk XAML yayınlanırsa program açılmaz ve kendini güncelleyemez: yayından önce gerçekten açıp her adımı çiz
+      - name: Arayüz denetimi
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem src/MyG.DriveAssistant/bin/Release -Recurse -Filter MyG.DriveAssistant.exe | Select-Object -First 1
+          $p = Start-Process $exe.FullName -ArgumentList '--smoke', "$pwd\smoke" -PassThru
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); throw 'Arayüz denetimi 3 dakikada bitmedi' }
+          if (Test-Path smoke/sonuc.txt) { Get-Content smoke/sonuc.txt }
+          if ($p.ExitCode -ne 0) { throw "Arayüz denetimi başarısız (kod $($p.ExitCode))" }
+
+      - name: Ekran görüntüleri
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arayuz
+          path: smoke
+          retention-days: 7
+
       - name: Release gerekli mi? (uygulama dosyaları değişti mi)
         id: changes
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

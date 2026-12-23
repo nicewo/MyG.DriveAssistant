@@ -19,6 +19,11 @@ public partial class App : Application
         var vm = new MainViewModel(_log, new UpdateService(_log));
         var window = new MainWindow(vm);
         MainWindow = window;
+        if (e.Args is ["--smoke", var folder])
+        {
+            Shutdown(SmokeTest.Run(window, vm, folder));
+            return;
+        }
         window.Show();
     }
 

@@ -1,0 +1,87 @@
+using System.Globalization;
+using System.Net;
+using System.Text;
+
+namespace MyG.DriveAssistant.Core.Drives;
+
+/// <summary>Rapor başlığı. Boş alan raporda elle doldurulacak çizgi olarak çıkar.</summary>
+public sealed record ReportInfo(string Customer, string Machine, string DriveSerial, string Technician, DateTime Date);
+
+/// <summary>Devreye alma belgesi: tek dosya HTML (yazdırınca A4, tarayıcıdan PDF alınır).</summary>
+public static class SetupReport
+{
+    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+
+    public static string ToHtml(SetupPlan plan, ReportInfo info, IReadOnlySet<string> doneCodes, string version)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        ArgumentNullException.ThrowIfNull(info);
+        ArgumentNullException.ThrowIfNull(doneCodes);
+        if (plan.HasErrors) throw new InvalidOperationException("Hatalı plandan rapor üretilmez.");
+
+        var m = plan.Motor;
+        var done = plan.Items.Count(i => doneCodes.Contains(i.Code));
+        var b = new StringBuilder();
+        b.Append("""
+            <!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Devreye alma raporu</title><style>
+            @page{size:A4;margin:14mm}
+            body{font:11pt/1.4 "Segoe UI",Arial,sans-serif;color:#16191d;max-width:190mm;margin:10mm auto;padding:0 4mm}
+            h1{font-size:18pt;margin:0}h2{font-size:12.5pt;margin:16pt 0 5pt;border-bottom:2px solid #2d9cff;padding-bottom:2pt}
+            table{border-collapse:collapse;width:100%;font-size:10pt}th,td{border:1px solid #c4cad1;padding:3pt 5pt;text-align:left;vertical-align:top}
+            th{background:#eef2f6}tr{break-inside:avoid}h2{break-after:avoid}thead{display:table-header-group}
+            .c{font-family:Consolas,monospace;white-space:nowrap}.v{font-weight:600}small{color:#5a636d}
+            .open{color:#b45309;font-weight:600}.sign td{height:16mm}
+            </style></head><body>
+            """);
+        b.Append("<h1>Devreye alma raporu</h1><small>MyG Drive Assistant ").Append(H(version)).Append("</small>");
+
+        b.Append("<h2>Genel</h2><table>");
+        Row("Müşteri", info.Customer);
+        Row("Makine", info.Machine);
+        Row("Sürücü", $"{plan.Drive} · {plan.Supply.Name}");
+        Row("Sürücü seri no", info.DriveSerial);
+        Row("Uygulama", plan.Recipe.Name);
+        Row("Motor", string.Create(Tr, $"{m.Power:0.##} kW · {m.Voltage:0.#} V · {m.Current:0.##} A · {m.Frequency:0.##} Hz · {m.Speed:0} d/dk ({m.Poles} kutup)"));
+        Row("Tarih", info.Date.ToString("dd.MM.yyyy", Tr));
+        Row("Yapan", info.Technician);
+        b.Append("</table>");
+
+        b.Append("<h2>Bağlantılar</h2><table><thead><tr><th>Klemens</th><th>Arada / karşı uç</th><th>Klemens</th><th>Not</th></tr></thead>");
+        foreach (var c in plan.Connections) Cells(("c", c.From), ("", c.Via), ("c", c.To ?? "—"), ("", c.Note ?? ""));
+        b.Append("</table>");
+
+        b.Append("<h2>Parametreler</h2><p").Append(done == plan.Items.Count ? ">" : " class=\"open\">")
+            .Append(Tr, $"{plan.Items.Count} parametreden {done} tanesi girildi olarak işaretlendi. İşaret teknisyenin beyanıdır; sürücüden okunmadı.</p>");
+        b.Append("<table><thead><tr><th></th><th>Kod</th><th>Parametre</th><th>Değer</th><th>Anlamı</th><th>Fabrika</th></tr></thead>");
+        foreach (var i in plan.Items)
+        {
+            Cells(("", doneCodes.Contains(i.Code) ? "☑" : "☐"), ("c", i.Code), ("", i.Name), ("c v", i.ValueText), ("", i.Meaning), ("c", i.DefaultText));
+        }
+        b.Append("</table>");
+
+        if (plan.Recipe.ShowRegisters)
+        {
+            b.Append("<h2>PLC register’ları</h2><table><thead><tr><th>Adres</th><th>Ad</th><th>Açıklama</th></tr></thead>");
+            foreach (var r in plan.Drive.Registers) Cells(("c", r.Address), ("", r.Name), ("", r.Description));
+            b.Append("</table>");
+        }
+
+        b.Append("<h2>Uyarılar</h2><ul>");
+        foreach (var w in plan.Messages) b.Append("<li>").Append(H(w.Text)).Append("</li>");
+        b.Append("</ul><h2>Teslim</h2><table class=\"sign\"><tr><td>Devreye alan (ad, imza)</td><td>Teslim alan (ad, imza)</td></tr></table>");
+        b.Append("<p><small>Veri kaynağı: ").Append(H(plan.Drive.Source)).Append("</small></p></body></html>");
+        return b.ToString();
+
+        void Row(string name, string value) =>
+            b.Append("<tr><th style=\"width:32%\">").Append(H(name)).Append("</th><td>").Append(string.IsNullOrWhiteSpace(value) ? "&nbsp;" : H(value)).Append("</td></tr>");
+
+        void Cells(params ReadOnlySpan<(string Css, string Text)> cells)
+        {
+            b.Append("<tr>");
+            foreach (var (css, text) in cells) b.Append("<td class=\"").Append(css).Append("\">").Append(H(text)).Append("</td>");
+            b.Append("</tr>");
+        }
+    }
+
+    private static string H(string s) => WebUtility.HtmlEncode(s);
+}

@@ -1,6 +1,9 @@
 using System.Diagnostics;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Win32;
+using MyG.DriveAssistant.Core.Drives;
 using MyG.DriveAssistant.Services;
 
 namespace MyG.DriveAssistant.ViewModels;
@@ -18,25 +21,90 @@ public sealed partial class MainViewModel : ObservableObject
         _log = log;
         _updates = updates;
         VersionText = $"v{_updates.CurrentVersion}";
+        Wizard = new WizardViewModel(DriveCatalog.LoadEmbedded());
+        Wizard.Changed += UpdateState;
         SelectedStep = Steps[0];
+        UpdateState();
     }
+
+    public WizardViewModel Wizard { get; }
 
     public IReadOnlyList<WizardStep> Steps { get; } =
     [
-        new(1, "Sürücü", "Marka / model seç ya da RS485 üzerinden otomatik bul"),
-        new(2, "Uygulama", "Ne çalıştıracaksın: 2 telli start + pot hız, sabit hızlar, PID pompa, Modbus kontrol…"),
-        new(3, "Motor etiketi", "Güç, gerilim, akım, frekans, devir: motor parametreleri buradan hesaplanır"),
-        new(4, "Bağlantı şeması", "Klemens bağlantıları ve kontrol devresi, uygulamaya göre çizilir"),
-        new(5, "Parametreler", "Yedekle → farkı gör → yaz → geri oku ve doğrula; ya da panelden girilecek liste"),
-        new(6, "Devreye alma raporu", "Yapılan ayarlar, şema ve yedekle teslim belgesi (PDF)"),
+        new(1, "Sürücü", "Sürücü serisini ve besleme gerilimini seç"),
+        new(2, "Uygulama", "Motor nereden start alacak, hızı ne belirleyecek"),
+        new(3, "Motor etiketi", "Etiketteki değerleri, motorun bağlandığı yıldız/üçgen satırından gir"),
+        new(4, "Bağlantılar", "Kumanda klemenslerine ne bağlanacak"),
+        new(5, "Parametreler", "Sürücü panelinden sırayla gir, girdikçe işaretle"),
+        new(6, "Devreye alma raporu", "Ayarlar ve bağlantılarla teslim belgesi"),
     ];
 
-    [ObservableProperty] public partial WizardStep? SelectedStep { get; set; }
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(NextCommand), nameof(BackCommand))]
+    public partial WizardStep? SelectedStep { get; set; }
     [ObservableProperty] public partial string VersionText { get; set; } = "";
     [ObservableProperty] public partial bool IsUpdateReady { get; set; }
     [ObservableProperty] public partial string UpdateText { get; set; } = "";
     [ObservableProperty] public partial string StateText { get; set; } = "Sürücü seçilmedi";
     [ObservableProperty] public partial string StateDetail { get; set; } = "1. adımdan başla";
+
+    private void UpdateState()
+    {
+        StateText = Wizard.SelectedDrive?.ToString() ?? "Sürücü seçilmedi";
+        StateDetail = Wizard.IsReady
+            ? $"{Wizard.SelectedRecipe!.Name} · {Wizard.ProgressText}"
+            : Wizard.Problems.Count > 0 ? Wizard.Problems[0].Text : "";
+    }
+
+    private bool CanGoNext() => SelectedStep is { } s && s.Number < Steps.Count;
+    private bool CanGoBack() => SelectedStep is { Number: > 1 };
+
+    [RelayCommand(CanExecute = nameof(CanGoNext))]
+    private void Next() => SelectedStep = Steps[SelectedStep!.Number];
+
+    [RelayCommand(CanExecute = nameof(CanGoBack))]
+    private void Back() => SelectedStep = Steps[SelectedStep!.Number - 2];
+
+    [RelayCommand]
+    private void CopyList()
+    {
+        try
+        {
+            Clipboard.SetText(Wizard.ListAsText());
+        }
+        catch (System.Runtime.InteropServices.ExternalException ex)
+        {
+            // Pano başka programda açık kalmış olabilir
+            _log.Warn($"Liste panoya kopyalanamadı: {ex.Message}");
+            MessageBox.Show("Pano şu an başka bir programda. Tekrar dene.", "MyG Drive Assistant", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    [RelayCommand]
+    private void SaveReport()
+    {
+        if (Wizard.Plan is not { HasErrors: false } plan) return;
+        var info = Wizard.ReportInfo;
+        var name = $"{info.Machine} {plan.Drive.Series} {info.Date:yyyy-MM-dd}".Trim();
+        var dialog = new SaveFileDialog
+        {
+            Title = "Devreye alma raporu",
+            Filter = "Rapor (*.html)|*.html",
+            FileName = string.Join("_", name.Split(Path.GetInvalidFileNameChars())) + ".html",
+        };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            File.WriteAllText(dialog.FileName, SetupReport.ToHtml(plan, info, Wizard.DoneCodes, VersionText));
+            _log.Success($"Rapor kaydedildi: {dialog.FileName}");
+            Process.Start(new ProcessStartInfo(dialog.FileName) { UseShellExecute = true })?.Dispose();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+        {
+            _log.Error($"Rapor: {ex.Message}");
+            MessageBox.Show($"Rapor kaydedilemedi ya da açılamadı:\n{ex.Message}", "MyG Drive Assistant", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
 
     public Task InitializeAsync()
     {

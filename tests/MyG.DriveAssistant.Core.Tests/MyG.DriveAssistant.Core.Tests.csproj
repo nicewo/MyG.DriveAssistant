@@ -7,6 +7,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <!-- Sihirbaz mantığı WPF türü kullanmaz; Linux'ta da test edilsin diye kaynak olarak eklenir -->
+    <Compile Include="..\..\src\MyG.DriveAssistant\ViewModels\WizardViewModel.cs" Link="WizardViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

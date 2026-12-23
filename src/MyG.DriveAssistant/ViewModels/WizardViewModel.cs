@@ -1,0 +1,232 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MyG.DriveAssistant.Core.Drives;
+
+namespace MyG.DriveAssistant.ViewModels;
+
+/// <summary>Tarif girişi (sayı / seçim / evet-hayır). Değer her zaman metin olarak tutulur.</summary>
+public sealed partial class RecipeInputViewModel : ObservableObject
+{
+    private readonly Action _changed;
+    private bool _quiet;
+
+    public RecipeInputViewModel(RecipeInput input, string value, Action changed)
+    {
+        Input = input;
+        _changed = changed;
+        SetDefault(value);
+    }
+
+    public RecipeInput Input { get; }
+    public string Key => Input.Key;
+    public string Label => string.IsNullOrEmpty(Input.Unit) ? Input.Label : $"{Input.Label} ({Input.Unit})";
+    public string Help => Input.Help ?? "";
+    public bool HasHelp => Input.Help is not null;
+    public bool IsNumber => Input.Kind == InputKind.Number;
+    public bool IsChoice => Input.Kind == InputKind.Choice;
+    public bool IsBool => Input.Kind == InputKind.Bool;
+
+    /// <summary>Kullanıcı elle değiştirdi: motor etiketi değişince üzerine yazılmaz.</summary>
+    public bool IsTouched { get; private set; }
+
+    [ObservableProperty] public partial string Value { get; set; } = "";
+
+    public bool Flag
+    {
+        get => Value == "true";
+        set => Value = value ? "true" : "false";
+    }
+
+    public void SetDefault(string value)
+    {
+        _quiet = true;
+        Value = value;
+        _quiet = false;
+    }
+
+    partial void OnValueChanged(string value)
+    {
+        OnPropertyChanged(nameof(Flag));
+        if (_quiet) return;
+        IsTouched = true;
+        _changed();
+    }
+}
+
+/// <summary>Panelden girilecek parametre satırı; teknisyen girdikçe işaretler.</summary>
+public sealed partial class PlanRowViewModel(PlanItem item, bool done, Action changed) : ObservableObject
+{
+    public PlanItem Item { get; } = item;
+    [ObservableProperty] public partial bool IsDone { get; set; } = done;
+
+    partial void OnIsDoneChanged(bool value) => changed();
+}
+
+/// <summary>
+/// Sihirbazın durumu. Her değişiklikte plan baştan hesaplanır; eski plan ekranda kalmaz.
+/// WPF türü kullanmaz (testlerde de derlenir).
+/// </summary>
+public sealed partial class WizardViewModel : ObservableObject
+{
+    private bool _rebuilding;
+
+    public WizardViewModel(DriveCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        Drives = catalog.Drives;
+        Recipes = catalog.Recipes;
+        Rebuild();
+    }
+
+    public IReadOnlyList<DriveProfile> Drives { get; }
+    public IReadOnlyList<Recipe> Recipes { get; }
+    public ObservableCollection<RecipeInputViewModel> Inputs { get; } = [];
+
+    /// <summary>Plan değişti (durum hapı için).</summary>
+    public event Action? Changed;
+
+    // 1 — sürücü
+    [ObservableProperty] public partial DriveProfile? SelectedDrive { get; set; }
+    [ObservableProperty] public partial IReadOnlyList<VoltageClass> Supplies { get; private set; } = [];
+    [ObservableProperty] public partial VoltageClass? SelectedSupply { get; set; }
+
+    // 2 — tarif
+    [ObservableProperty] public partial Recipe? SelectedRecipe { get; set; }
+
+    // 3 — motor etiketi (bilerek boş başlar: örnek değer yanlışlıkla sürücüye girilmesin)
+    [ObservableProperty] public partial string MotorPower { get; set; } = "";
+    [ObservableProperty] public partial string MotorVoltage { get; set; } = "";
+    [ObservableProperty] public partial string MotorCurrent { get; set; } = "";
+    [ObservableProperty] public partial string MotorFrequency { get; set; } = "50";
+    [ObservableProperty] public partial string MotorSpeed { get; set; } = "";
+    [ObservableProperty] public partial bool ForcedCooling { get; set; }
+    [ObservableProperty] public partial string MotorSummary { get; private set; } = "";
+
+    // 4–6 — sonuç
+    [ObservableProperty] public partial SetupPlan? Plan { get; private set; }
+    [ObservableProperty] public partial bool IsReady { get; private set; }
+    [ObservableProperty] public partial bool HasRegisters { get; private set; }
+    [ObservableProperty] public partial IReadOnlyList<PlanMessage> Problems { get; private set; } = [];
+    [ObservableProperty] public partial IReadOnlyList<PlanMessage> Advice { get; private set; } = [];
+    [ObservableProperty] public partial IReadOnlyList<PlanRowViewModel> Rows { get; private set; } = [];
+    [ObservableProperty] public partial string ProgressText { get; private set; } = "";
+
+    [ObservableProperty] public partial string Customer { get; set; } = "";
+    [ObservableProperty] public partial string Machine { get; set; } = "";
+    [ObservableProperty] public partial string DriveSerial { get; set; } = "";
+    [ObservableProperty] public partial string Technician { get; set; } = "";
+
+    public MotorNameplate Motor => new()
+    {
+        Power = Number(MotorPower),
+        Voltage = Number(MotorVoltage),
+        Current = Number(MotorCurrent),
+        Frequency = Number(MotorFrequency),
+        Speed = Number(MotorSpeed),
+        ForcedCooling = ForcedCooling,
+    };
+
+    public ReportInfo ReportInfo => new(Customer, Machine, DriveSerial, Technician, DateTime.Now);
+    public IReadOnlySet<string> DoneCodes => Rows.Where(r => r.IsDone).Select(r => r.Item.Code).ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>Panoya: "00-20 = 2   Frekans komut kaynağı (Analog giriş)".</summary>
+    public string ListAsText() => Plan is null ? "" : string.Join(Environment.NewLine,
+        Plan.Items.Select(i => $"{i.Code} = {i.ValueText}   {i.Name}{(i.Meaning.Length > 0 ? $" ({i.Meaning})" : "")}").Prepend($"{Plan.Drive} — {Plan.Recipe.Name}"));
+
+    partial void OnSelectedDriveChanged(DriveProfile? value)
+    {
+        var keep = SelectedSupply?.Id;
+        Supplies = value?.VoltageClasses ?? [];
+        SelectedSupply = Supplies.FirstOrDefault(s => s.Id == keep);
+        Rebuild();
+    }
+
+    partial void OnSelectedSupplyChanged(VoltageClass? value) => Rebuild();
+
+    partial void OnSelectedRecipeChanged(Recipe? value)
+    {
+        // Tarif değişince ortak girişlere (rampa, frekans) elle yazılanlar korunur
+        var old = Inputs.Where(i => i.IsTouched).ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal);
+        Inputs.Clear();
+        if (value is not null)
+        {
+            var defaults = PlanBuilder.DefaultInputs(value, Motor);
+            foreach (var i in value.Inputs)
+            {
+                var vm = new RecipeInputViewModel(i, defaults[i.Key], Rebuild);
+                Inputs.Add(vm);
+                if (old.TryGetValue(i.Key, out var v)) vm.Value = v;
+            }
+        }
+        Rebuild();
+    }
+
+    partial void OnMotorPowerChanged(string value) => Rebuild();
+    partial void OnMotorVoltageChanged(string value) => Rebuild();
+    partial void OnMotorCurrentChanged(string value) => Rebuild();
+    partial void OnMotorSpeedChanged(string value) => Rebuild();
+    partial void OnForcedCoolingChanged(bool value) => Rebuild();
+
+    partial void OnMotorFrequencyChanged(string value)
+    {
+        if (SelectedRecipe is { } r)
+        {
+            var defaults = PlanBuilder.DefaultInputs(r, Motor);
+            foreach (var i in Inputs.Where(i => !i.IsTouched)) i.SetDefault(defaults[i.Key]);
+        }
+        Rebuild();
+    }
+
+    [RelayCommand]
+    private void MarkAll()
+    {
+        var all = Rows.All(r => r.IsDone);
+        foreach (var r in Rows) r.IsDone = !all;
+    }
+
+    private void Rebuild()
+    {
+        if (_rebuilding) return;
+        _rebuilding = true;
+        try
+        {
+            var motor = Motor;
+            MotorSummary = motor.Poles is >= 2 and <= 20
+                ? $"{motor.Poles} kutup · senkron {motor.SynchronousSpeed:0} d/dk"
+                : "";
+
+            var missing = new List<PlanMessage>();
+            if (SelectedDrive is null) missing.Add(new(MessageLevel.Error, "1. adım: sürücü serisini seç."));
+            if (SelectedDrive is not null && SelectedSupply is null) missing.Add(new(MessageLevel.Error, "1. adım: sürücünün besleme sınıfını seç."));
+            if (SelectedRecipe is null) missing.Add(new(MessageLevel.Error, "2. adım: uygulamayı seç."));
+
+            Plan = SelectedDrive is { } d && SelectedSupply is { } s && SelectedRecipe is { } r
+                ? PlanBuilder.Build(d, s, r, motor, Inputs.ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal))
+                : null;
+
+            var messages = Plan?.Messages ?? missing;
+            Problems = [.. messages.Where(m => m.Level == MessageLevel.Error)];
+            Advice = [.. messages.Where(m => m.Level != MessageLevel.Error)];
+            IsReady = Plan is { HasErrors: false };
+            HasRegisters = IsReady && Plan!.Recipe.ShowRegisters;
+
+            // Değeri değişmeyen satırların işareti kalır; değişen satır yeniden girilmeli
+            var done = Rows.Where(x => x.IsDone).Select(x => (x.Item.Code, x.Item.Value, x.Item.Parameter)).ToHashSet();
+            Rows = [.. (Plan?.Items ?? []).Select(i => new PlanRowViewModel(i, done.Contains((i.Code, i.Value, i.Parameter)), UpdateProgress))];
+        }
+        finally
+        {
+            _rebuilding = false;
+        }
+        UpdateProgress();
+    }
+
+    private void UpdateProgress()
+    {
+        ProgressText = $"{Rows.Count(r => r.IsDone)} / {Rows.Count} girildi";
+        Changed?.Invoke();
+    }
+
+    private static decimal Number(string text) => PlanBuilder.TryParseNumber(text, out var v) ? v : 0;
+}

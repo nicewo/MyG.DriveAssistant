@@ -26,6 +26,9 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - Yükleyici katıdır: tanınmayan/eksik alan, adres ya da rol çakışması, aralık dışı değer açılışta ve testte hatadır. Her tarif × her sürücü × her seçenek testte denenir.
 - Tek hata varsa plan boş döner; yarım parametre listesi gösterilmez.
 
+### Arayüz denetimi
+`MyG.DriveAssistant.exe --smoke <klasör>` bütün seri × tarif × adım ekranlarını açıp PNG'ye çizer; XAML/binding hatasında kod 1. CI yayından önce çalıştırır (artifact: `arayuz`).
+
 ### Sürücü verisinde dikkat
 - Harici arıza (EF) giriş kodu MS300/ME300'de 10, VFD-E/VFD-EL'de 14.
 - VFD-E/EL: `01.19` rampa birimi ve `07.00` ondalığı (0.1 A) ilk gerçek bağlantıda doğrulanacak.
@@ -44,7 +47,8 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - [x] Repo, iskelet uygulama, oto güncelleme, CI release (0.1.x)
 - [x] Profil/tarif veri modeli + yükleyici + testler
 - [x] İlk 4 profil (Delta MS300, ME300, VFD-E, VFD-EL), 3 tarif — kılavuzdan, gerçek sürücüde denenmedi
-- [ ] Sihirbaz ekranları
+- [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
 - [ ] Şema çizimi
 - [ ] Modbus ile yedekle / yaz / doğrula
-- [ ] PDF rapor
+- [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)
+- [ ] RS485’ten otomatik bulma
