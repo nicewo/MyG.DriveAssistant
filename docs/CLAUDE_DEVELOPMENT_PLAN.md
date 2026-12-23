@@ -32,7 +32,8 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 ### RS-485 (`Core/Link`)
 - `DriveFinder`: tarifteki ayar → fabrika ayarı → genel tarama; yalnız FC03 okur. `DriveTuner`: yedek, karşılaştırma, yazma. `SimulatedDrive`: cihaz yokken deneme ve test.
 - Güvenlik: her yazmadan önce çıkış frekansı 0 mı bakılır; her değer geri okunur; bir hata olursa `freqSource`/`runSource` yazılmaz; start komutu register'ına hiç yazılmaz (test bunu bütün seri × tariflerde denetler).
-- Haberleşme ayarları ve `panelOnly` parametreler (Pr.79/338/339/340, ABB 9902) haberleşmeden yazılmaz, "en son panelden gir" diye listelenir.
+- `LineChanger`: format → hız → adres sırasıyla yazar; her yazmadan sonra sürücüyü eski ve yeni ayarda arar. Hemen geçmeyen sürücüde enerji kesip verme ister ve yeni ayarla bekler. Hedef adres doluysa hiç yazmaz. Farklar yazılmadan açılmaz.
+- `panelOnly` parametreler (Pr.79/338/339/340, ABB 9902) haberleşmeden yazılmaz, "en son panelden gir" diye listelenir.
 - `stoppedCheckAddress` olmayan seriye bağlanılmaz (V20, V1000, iG5A). `writeOffset`: Veichi 1xxxH kalıcı bellek. `saveAddress`: ABB 1607.
 - Seri uyuşmazlığı: okunan parametrelerin %20'den fazlası okunamaz ya da aralık dışıysa yazma kilitlenir. Motor akımı sürücü akımının %120'sini aşarsa da kilitlenir.
 - FR-D700/E700 parametre yazmayı yalnız ağ modunda ya da Pr.77 = 2 iken kabul edebilir; ilk bağlantıda bakılacak.

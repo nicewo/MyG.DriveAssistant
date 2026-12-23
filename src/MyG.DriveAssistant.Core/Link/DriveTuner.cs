@@ -9,6 +9,8 @@ public enum ChangeState
     Different,
     /// <summary>Haberleşmeden yazılmaz: hattı koparır ya da çalışma modunu değiştirir.</summary>
     PanelOnly,
+    /// <summary>Hat ayarı: <see cref="LineChanger"/> ile yazılıp yeniden bağlanılır.</summary>
+    LineChange,
     Unreadable,
 }
 
@@ -99,7 +101,7 @@ public static class DriveTuner
         var changes = plan.Items.Select(i =>
         {
             ushort? now = current.TryGetValue(i.Code, out var raw) ? raw : null;
-            var state = now == i.Raw ? ChangeState.Same : IsPanelOnly(i.Parameter) ? ChangeState.PanelOnly : now is null ? ChangeState.Unreadable : ChangeState.Different;
+            var state = now == i.Raw ? ChangeState.Same : now is not null && LineChanger.IsLineSetting(i.Parameter) ? ChangeState.LineChange : IsPanelOnly(i.Parameter) ? ChangeState.PanelOnly : now is null ? ChangeState.Unreadable : ChangeState.Different;
             return new DriveChange(i, now, state);
         }).ToList();
         return new DriveComparison(changes, messages);
@@ -177,7 +179,7 @@ public static class DriveTuner
     }
 
     /// <summary>ABB: haberleşmeden yazılanlar ayrıca kaydedilmezse enerji kesilince kaybolur.</summary>
-    private static async Task SaveAsync(IRegisterLink link, DriveProfile drive)
+    internal static async Task SaveAsync(IRegisterLink link, DriveProfile drive)
     {
         if (drive.Communication.Save is not { } address) return;
         try

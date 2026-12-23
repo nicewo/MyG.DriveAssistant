@@ -79,6 +79,11 @@ public static class SmokeTest
             Capture("1-karsilastir");
             Wait(vm.Link.WriteCommand.ExecuteAsync(null));
             Capture("2-yazildi");
+            vm.Link.IsSafe = true;
+            if (!vm.Link.ChangeLineCommand.CanExecute(null)) report.Add("simülasyon: haberleşme değiştirme açılmadı");
+            Wait(vm.Link.ChangeLineCommand.ExecuteAsync(null));
+            Capture("3-yeniden-baglandi");
+            if (!vm.Link.IsConnected || vm.Link.HasLineChange) report.Add($"simülasyon: yeni ayarla bağlanmadı ({vm.Link.Status})");
             if (vm.Link.SelectedPort is null) report.Add("port seçimi kayboldu");
             if (w.Rows.Any(r => r.LinkState == "yazılacak")) report.Add($"simülasyon: yazılmayan satır kaldı ({vm.Link.Status})");
             Wait(vm.Link.CloseAsync());

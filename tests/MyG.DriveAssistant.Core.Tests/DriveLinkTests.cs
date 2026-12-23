@@ -151,6 +151,75 @@ public class DriveLinkTests
         Assert.Equal(1234, await link.ReadAsync(0x010C, Ct));
     }
 
+    private static LineSetting Factory(DriveProfile d) => new(DriveFinder.ParseFactory(d.Communication.FactoryDefault) ?? DriveFinder.Combo(19200, "8E1", false), Math.Max((byte)1, d.Communication.FactorySlave));
+
+    private static List<WriteStep> LineSteps(DriveProfile d, int baud, string format, int slave)
+    {
+        WriteStep Step(string role, decimal value) => new(d.ParameterByRole(role)!, d.ParameterByRole(role)!.ToRaw(value));
+        decimal Option(string role, string key) => d.ParameterByRole(role)!.OptionByKey(key)!.Value;
+        return [Step("commAddress", slave), Step("commBaud", Option("commBaud", baud.ToString(System.Globalization.CultureInfo.InvariantCulture))), Step("commFormat", Option("commFormat", format))];
+    }
+
+    public static TheoryData<string, bool> LinkableBothWays()
+    {
+        var data = new TheoryData<string, bool>();
+        foreach (var d in Catalog.Drives.Where(d => d.SupportsLink))
+        {
+            data.Add(d.Id, false);
+            data.Add(d.Id, true);
+        }
+        return data;
+    }
+
+    /// <summary>Hemen geçen ve enerji kesilince geçen sürücüde de yeni ayarla bağlanmalı.</summary>
+    [Theory]
+    [MemberData(nameof(LinkableBothWays))]
+    public async Task Line_change_reconnects_with_new_setting(string id, bool afterPowerCycle)
+    {
+        var d = Drive(id);
+        var sim = new SimulatedDrive(d, 5) { Line = Factory(d), AppliesAfterPowerCycle = afterPowerCycle };
+        var asked = 0;
+        var done = new List<string>();
+        var changer = new LineChanger(d, s => Task.FromResult(sim.Connect(s))) { WaitDelay = TimeSpan.Zero, Settle = TimeSpan.Zero, WaitAttempts = 5 };
+        var line = await changer.ChangeAsync(Factory(d), LineSteps(d, 38400, "rtu-8O1", 7), s =>
+        {
+            if (!s.Contains("enerjisini kes", StringComparison.Ordinal)) return;
+            asked++;
+            sim.PowerCycle();
+        }, (p, _) => done.Add(p.Role), Ct);
+        Assert.Equal(new LineSetting(DriveFinder.Combo(38400, "8O1", false), 7), line);
+        Assert.Equal(sim.Line, line);
+        Assert.Equal(["commFormat", "commBaud", "commAddress"], done);
+        Assert.Equal(afterPowerCycle ? 1 : 0, asked);
+        if (d.Brand == "ABB") Assert.Contains(sim.Writes, w => w.Address == 1606);
+    }
+
+    [Fact]
+    public async Task Line_change_refuses_occupied_address_and_turning_motor()
+    {
+        var d = Drive("delta-ms300");
+        var sim = new SimulatedDrive(d, 5) { Line = Factory(d) };
+        var other = new SimulatedDrive(d, 5) { Line = Factory(d) with { Slave = 7 } };
+        var busy = new LineChanger(d, s => Task.FromResult(s.Slave == 7 ? other.Connect(s) : sim.Connect(s)));
+        await Assert.ThrowsAsync<DriveLineException>(() => busy.ChangeAsync(Factory(d), LineSteps(d, 9600, "rtu-8E1", 7), _ => { }, (_, _) => { }, Ct));
+        Assert.Empty(sim.Writes);
+
+        sim.Registers[0x2103] = 1000;
+        var turning = new LineChanger(d, s => Task.FromResult(sim.Connect(s)));
+        await Assert.ThrowsAsync<DriveLineException>(() => turning.ChangeAsync(Factory(d), LineSteps(d, 9600, "rtu-8E1", 3), _ => { }, (_, _) => { }, Ct));
+        Assert.Empty(sim.Writes);
+    }
+
+    [Fact]
+    public async Task Line_change_gives_up_with_instructions_when_drive_stays_silent()
+    {
+        var d = Drive("delta-ms300");
+        var sim = new SimulatedDrive(d, 5) { Line = Factory(d), AppliesAfterPowerCycle = true };
+        var changer = new LineChanger(d, s => Task.FromResult(sim.Connect(s))) { WaitDelay = TimeSpan.Zero, Settle = TimeSpan.Zero, WaitAttempts = 3 };
+        var ex = await Assert.ThrowsAsync<DriveLineException>(() => changer.ChangeAsync(Factory(d), LineSteps(d, 9600, "rtu-8E1", 1), _ => { }, (_, _) => { }, Ct));
+        Assert.Contains("Bul ve bağlan", ex.Message, StringComparison.Ordinal);
+    }
+
     private static byte[] Crc(byte[] body)
     {
         var crc = Checksums.Crc16Modbus(body);
@@ -196,7 +265,13 @@ public class DriveLinkTests
         Assert.DoesNotContain(w.Rows, r => r.LinkState == "yazılacak");
         Assert.False(link.IsSafe); // her yazmada yeniden istenir
         Assert.Empty(w.VerifiedCodes); // simülasyon rapora "doğrulandı" diye geçmez
-        Assert.Contains("09-04", link.PanelText, StringComparison.Ordinal);
+        Assert.True(link.HasLineChange);
+        link.IsSafe = true;
+        await link.ChangeLineCommand.ExecuteAsync(null);
+        Assert.True(link.IsConnected, link.Status);
+        Assert.Contains("9600 8E1 Modbus RTU, adres 1", link.Status, StringComparison.Ordinal);
+        Assert.False(link.HasLineChange);
+        Assert.False(link.IsSafe);
 
         link.IsSafe = true;
         await link.UndoCommand.ExecuteAsync(null);

@@ -38,6 +38,9 @@ public sealed partial class DriveLinkViewModel : ObservableObject
     private DriveLine? _line;
     private DriveProfile? _drive;
     private string _lineText = "";
+    private string? _port;
+    private LineSetting? _setting;
+    private SimulatedDrive? _simulation;
     private bool _compared;
     private DriveComparison? _comparison;
 
@@ -69,10 +72,12 @@ public sealed partial class DriveLinkViewModel : ObservableObject
     [ObservableProperty] public partial string BackupText { get; private set; } = "";
     [ObservableProperty] public partial IReadOnlyList<PlanMessage> Messages { get; private set; } = [];
     [ObservableProperty] public partial string WriteText { get; private set; } = "Farkları yaz";
+    [ObservableProperty] public partial string LineText { get; private set; } = "";
+    [ObservableProperty] public partial bool HasLineChange { get; private set; }
     [ObservableProperty] public partial string PanelText { get; private set; } = "";
 
     /// <summary>Teknisyenin beyanı: start girişleri açık, makine çevresi boş. Her yazmadan sonra yeniden istenir.</summary>
-    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(WriteCommand), nameof(UndoCommand))] public partial bool IsSafe { get; set; }
+    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(WriteCommand), nameof(UndoCommand), nameof(ChangeLineCommand))] public partial bool IsSafe { get; set; }
 
     [RelayCommand]
     public async Task RefreshPortsAsync()
@@ -93,8 +98,10 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         var port = SelectedPort!;
         if (port.IsSimulation)
         {
-            _link = new SimulatedDrive(drive, _wizard.Motor.Current > 0 ? _wizard.Motor.Current * 1.25m : 5) { DelayMs = 15 };
-            _lineText = "simülasyon";
+            _setting = new LineSetting(DriveFinder.ParseFactory(drive.Communication.FactoryDefault) ?? DriveFinder.Combo(19200, "8E1", ascii: false), Math.Max((byte)1, drive.Communication.FactorySlave));
+            _simulation = new SimulatedDrive(drive, _wizard.Motor.Current > 0 ? _wizard.Motor.Current * 1.25m : 5) { DelayMs = 15, Line = _setting };
+            _link = _simulation.Connect(_setting);
+            _lineText = $"simülasyon · {_setting}";
         }
         else
         {
@@ -109,7 +116,9 @@ public sealed partial class DriveLinkViewModel : ObservableObject
             }
             _line = found.Line;
             _link = new ModbusRegisterLink(found.Line, found.Slave);
-            _lineText = $"{port.Port} · {found.Text}";
+            _port = port.Port;
+            _setting = new LineSetting(found.Line.Combo, found.Slave);
+            _lineText = $"{port.Port} · {_setting}";
         }
         _drive = drive;
         IsSimulated = port.IsSimulation;
@@ -206,6 +215,57 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         }
     });
 
+    private IReadOnlyList<DriveChange> LineChanges => _comparison is { Blocked: false } c ? [.. c.Changes.Where(x => x.State == ChangeState.LineChange)] : [];
+
+    private LineSetting? TargetLine => _setting is null || LineChanges.Count == 0
+        ? null
+        : LineChanges.Aggregate(_setting, (line, c) => line.With(c.Item.Parameter, c.Item.Raw));
+
+    // Önce öteki parametreler: yeni ayarda bağlantı kurulamazsa eksik kalan yalnız hat ayarı olsun
+    private bool CanChangeLine() => !IsBusy && IsConnected && IsSafe && Pending.Count == 0 && LineChanges.Count > 0;
+
+    /// <summary>Haberleşme ayarını sürücüye yazar ve yeni ayarla yeniden bağlanır.</summary>
+    [RelayCommand(CanExecute = nameof(CanChangeLine))]
+    private Task ChangeLineAsync() => RunAsync(async ct =>
+    {
+        var changes = LineChanges;
+        var target = TargetLine!;
+        var text = string.Join(Environment.NewLine, changes.Select(c => $"{c.Item.Code}  {c.CurrentText} → {c.Item.ValueText}   {c.Item.Meaning}"));
+        if (!_host.Confirm("Haberleşme ayarını değiştir", $"{_drive}{(IsSimulated ? " (simülasyon)" : "")}{Environment.NewLine}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}Şimdiki: {_setting}{Environment.NewLine}Yeni: {target}{Environment.NewLine}{Environment.NewLine}Ayar yazılıp yeni ayarla yeniden bağlanılsın mı?")) return;
+        var changer = new LineChanger(_drive!, ConnectLineAsync);
+        try
+        {
+            _setting = await changer.ChangeAsync(_setting!, [.. changes.Select(c => new WriteStep(c.Item.Parameter, c.Item.Raw))],
+                s => Status = s, (p, raw) => _current[p.Code] = raw, ct);
+        }
+        catch (Exception ex) when (ex is DriveLineException or DriveRejectedException or OperationCanceledException or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            // Hattın hangi ayarda kaldığı belli değil; yarım bağlantıyla devam edilmez
+            _host.Log($"{_drive}: haberleşme ayarı: {ex.Message}", error: true);
+            await CloseAsync(ex is OperationCanceledException ? "Durduruldu. Sürücünün enerjisini kesip ver, sonra “Bul ve bağlan” de." : ex.Message);
+            return;
+        }
+        _lineText = IsSimulated ? $"simülasyon · {_setting}" : $"{_port} · {_setting}";
+        IsSafe = false;
+        Status = $"Yeni ayarla bağlandı: {_lineText}";
+        _host.Log($"{_drive}: {Status}", error: false);
+        Apply();
+    });
+
+    /// <summary>Portu verilen ayarla yeniden açar. Aynı ayarda açık olan port kapatılmaz.</summary>
+    private async Task<IRegisterLink> ConnectLineAsync(LineSetting setting)
+    {
+        if (_simulation is { } sim) return _link = sim.Connect(setting);
+        if (_line?.Combo != setting.Combo)
+        {
+            var old = _line;
+            _line = null;
+            if (old is not null) await old.DisposeAsync();
+            _line = await _host.OpenAsync(_port!, setting.Combo, OnLost);
+        }
+        return _link = new ModbusRegisterLink(_line!, setting.Slave);
+    }
+
     /// <summary>Uzun işlemlerin ortak çerçevesi: tek seferde bir işlem, iptal, hatayı durum satırına yazma.</summary>
     private async Task RunAsync(Func<CancellationToken, Task> work)
     {
@@ -245,6 +305,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         CompareCommand.NotifyCanExecuteChanged();
         WriteCommand.NotifyCanExecuteChanged();
         UndoCommand.NotifyCanExecuteChanged();
+        ChangeLineCommand.NotifyCanExecuteChanged();
     }
 
     /// <summary>Tarifteki adres / hız / format varsa taramaya onunla başlanır.</summary>
@@ -263,6 +324,8 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         var line = _line;
         _line = null;
         _link = null;
+        _simulation = null;
+        _setting = null;
         _compared = false;
         _comparison = null;
         _written.Clear();
@@ -295,6 +358,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
             {
                 ChangeState.Same => IsSimulated ? "aynı (simülasyon)" : "doğrulandı",
                 ChangeState.Different => "yazılacak",
+                ChangeState.LineChange => "4. adımda",
                 ChangeState.PanelOnly => "panelden gir",
                 _ => "okunamadı",
             };
@@ -302,8 +366,10 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         }
         Messages = _comparison?.Messages ?? [];
         WriteText = Pending.Count > 0 ? $"Farkları yaz ({Pending.Count})" : "Farkları yaz";
+        HasLineChange = TargetLine is not null;
+        LineText = TargetLine is { } line ? $"Haberleşme: {_setting} → {line}. Önce farklar yazılır, sonra ayar değişir ve program yeni ayarla bağlanır." : "";
         var panel = _comparison?.Changes.Where(c => c.State == ChangeState.PanelOnly).Select(c => c.Item.Code).ToList() ?? [];
-        PanelText = panel.Count == 0 ? "" : $"En son panelden gir: {string.Join(", ", panel)}. Bunlar hattı ya da çalışma modunu değiştirdiği için haberleşmeden yazılmaz.";
+        PanelText = panel.Count == 0 ? "" : $"En son panelden gir: {string.Join(", ", panel)}. Bunlar çalışma modunu değiştirdiği için haberleşmeden yazılmaz.";
         NotifyCommands();
     }
 }
