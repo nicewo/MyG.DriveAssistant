@@ -9,7 +9,7 @@ public static partial class PlanBuilder
     /// <summary>Tarifte "{motor.cooling}": etiketteki soğutma bilgisinden "standard" / "forcedCooling".</summary>
     internal const string MotorCooling = "motor.cooling";
 
-    [GeneratedRegex(@"\{(?<kind>[tpid]):(?<name>[A-Za-z0-9]+)\}")]
+    [GeneratedRegex(@"\{(?<kind>[tpid]):(?<name>[A-Za-z0-9|]+)\}")]
     private static partial Regex Placeholder();
 
     /// <summary>Tarifin bu sürücüde neden kullanılamayacağını listeler; boşsa kullanılabilir.</summary>

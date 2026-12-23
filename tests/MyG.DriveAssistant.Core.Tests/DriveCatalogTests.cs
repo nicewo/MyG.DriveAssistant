@@ -30,7 +30,7 @@ public class DriveCatalogTests
     [Fact]
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
-        Assert.Equal(["abb-acs355", "delta-c200", "delta-c2000", "delta-me300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "invt-gd20", "mitsubishi-fr-d700", "siemens-v20"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["abb-acs355", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "invt-gd20", "ls-ig5a", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "siemens-v20", "veichi-ac310", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
         Assert.Equal(["terminal-run-modbus-speed", "two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
@@ -218,6 +218,12 @@ public class DriveCatalogTests
     [InlineData("abb-acs355", "1001=9 1103=8 1604=3 1401=3 3018=1 9802=1", "19 (RONO)")]
     [InlineData("siemens-v20", "P0700=2 P1000=5 P0701=1 P0702=2 P0703=9 P0732=52.3 P2023=2", "18 (DO2 NO)")]
     [InlineData("mitsubishi-fr-d700", "Pr.79=0 Pr.340=1 Pr.338=1 Pr.339=0 Pr.178=60 Pr.179=61 Pr.180=62 Pr.192=99 Pr.502=1", "B")]
+    [InlineData("mitsubishi-fr-e700", "Pr.79=0 Pr.340=1 Pr.338=1 Pr.178=60 Pr.179=61 Pr.184=62 Pr.192=99", "B")]
+    [InlineData("delta-mh300", "00-21=1 00-20=1 02-00=1 02-03=5 02-13=11", "RB")]
+    [InlineData("delta-cp2000", "00-21=1 00-20=1 02-00=0 02-01=5 02-13=11", "RB1")]
+    [InlineData("veichi-ac310", "F01.01=1 F01.02=6 F05.00=1 F05.01=2 F05.02=8 F06.22=4 F12.07=1", "TB")]
+    [InlineData("yaskawa-v1000", "b1-02=1 b1-01=2 H1-01=64 H1-02=65 H1-04=20 H2-01=14 H5-04=0", "MB")]
+    [InlineData("ls-ig5a", "drv=1 Frq=7 I17=0 I18=1 I20=3 I55=17 I62=2", "3B (30B)")]
     public void Terminal_run_with_modbus_speed(string drive, string expected, string faultContact)
     {
         var plan = Plan(drive, "terminal-run-modbus-speed");
@@ -246,6 +252,28 @@ public class DriveCatalogTests
         Assert.Equal(9999, special.Value);
         Assert.Equal(65535, special.Raw);
         Assert.Equal(9999, special.Parameter.FromRaw(65535));
+    }
+
+    [Fact]
+    public void Hex_values_are_shown_as_on_the_keypad()
+    {
+        var plan = Plan("yaskawa-v1000", "terminal-run-modbus-speed", null, ("slave", "10"));
+        string Text(string code) => plan.Items.Single(i => i.Code == code).ValueText;
+        Assert.Equal(("40", "41", "14", "E", "A"), (Text("H1-01"), Text("H1-02"), Text("H1-04"), Text("H2-01"), Text("H5-01")));
+        Assert.Contains(plan.Connections, c => c.From == "S4" && c.To == "SC");
+        Assert.Equal("10", Plan("veichi-ac310", "two-wire-pot").Items.Single(i => i.Code == "F07.05").ValueText);
+        Assert.Contains(Plan("mitsubishi-fr-e700", "terminal-run-modbus-speed").Connections, c => c.From == "RES");
+    }
+
+    /// <summary>Yaskawa aynı görevi iki girişte görürse oPE verir; plan içinde de aynı giriş görevi iki kez olmamalı.</summary>
+    [Theory]
+    [MemberData(nameof(Combinations))]
+    public void No_input_function_is_assigned_twice(string drive, string recipe)
+    {
+        var used = Plan(drive, recipe, null, ("reverse", "true")).Items
+            .Where(i => i.Parameter.Role is "di1" or "di2" or "di3" or "di4" or "resetInput")
+            .Select(i => i.Parameter.OptionByValue(i.Value)!.Key).Where(k => k != "none").ToList();
+        Assert.Equal(used.Distinct(), used);
     }
 
     [Fact]

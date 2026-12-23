@@ -32,7 +32,9 @@ public sealed record DriveProfile
     public required string FaultContactNote { get; init; }
 
     public DriveParameter? ParameterByRole(string role) => Parameters.FirstOrDefault(p => p.Role == role);
-    public DriveTerminal? TerminalByRole(string role) => Terminals.FirstOrDefault(t => t.Role == role);
+    /// <summary>"resetInput|di3" gibi listede ilk bulunan klemens.</summary>
+    public DriveTerminal? TerminalByRole(string role) =>
+        role.Split('|').Select(r => Terminals.FirstOrDefault(t => t.Role == r)).FirstOrDefault(t => t is not null);
     public override string ToString() => $"{Brand} {Series}";
 }
 
@@ -75,6 +77,8 @@ public sealed record DriveParameter
     public decimal? Max { get; init; }
     public decimal? Default { get; init; }
     public bool ReadOnly { get; init; }
+    /// <summary>Panelde onaltılık görünür (Yaskawa H1-xx, Veichi F07.05).</summary>
+    public bool Hex { get; init; }
     /// <summary>Adlandırılmış değerler. Min/Max yoksa yalnız bunlar geçerlidir.</summary>
     public IReadOnlyList<ParameterOption> Options { get; init; } = [];
     public string? Note { get; init; }
@@ -115,7 +119,7 @@ public sealed record DriveParameter
     public decimal FromRaw(ushort raw) => Options.FirstOrDefault(o => o.Raw == raw)?.Value ?? raw / Scale;
 
     /// <summary>Panelde görüldüğü gibi (nokta ondalık ayraçlı).</summary>
-    public string Format(decimal value) => value.ToString("F" + Decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+    public string Format(decimal value) => Hex ? ((int)value).ToString("X", CultureInfo.InvariantCulture) : value.ToString("F" + Decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
 
     private decimal Scale => Decimals switch { 0 => 1m, 1 => 10m, 2 => 100m, 3 => 1000m, _ => throw new InvalidOperationException("Decimals 0–3 olmalı.") };
 }

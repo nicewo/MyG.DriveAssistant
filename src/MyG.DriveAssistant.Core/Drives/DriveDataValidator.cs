@@ -8,7 +8,7 @@ public static partial class DriveDataValidator
     [GeneratedRegex(@"\{[^}]*\}")]
     private static partial Regex Braces();
 
-    [GeneratedRegex(@"^\{(?:[tpid]):[A-Za-z0-9]+\}$")]
+    [GeneratedRegex(@"^\{(?:[tpid]):[A-Za-z0-9|]+\}$")]
     private static partial Regex ValidPlaceholder();
 
     public static IReadOnlyList<string> Check(DriveProfile p)
@@ -29,6 +29,7 @@ public static partial class DriveDataValidator
                 e.Add($"{x.Code}: decimals 0–3 olmalı");
                 continue;
             }
+            if (x.Hex && x.Decimals > 0) e.Add($"{x.Code}: onaltılık değerde ondalık olmaz");
             if (x.Min is null != x.Max is null) e.Add($"{x.Code}: min ve max birlikte verilmeli");
             if (x.Min > x.Max) e.Add($"{x.Code}: min > max");
             if (!x.ReadOnly && x.Min is null && x.Options.Count == 0) e.Add($"{x.Code}: yazılabilir ama aralık ya da seçenek yok");

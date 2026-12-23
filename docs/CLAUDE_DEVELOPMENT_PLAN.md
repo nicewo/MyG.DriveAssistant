@@ -38,6 +38,9 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - Kılavuzdan ikinci kez okunacak: V20 P1016 ikili seçim ve Modbus register'ları; FR-D700 Pr.24/79/192/340; ACS355 kontrol kelimesi sırası; C2000 klemens adları; GD20 röle klemens adları.
 - **En sık saha kullanımı (kullanıcı):** ileri/geri/reset klemensten, frekans Modbus'tan, arıza NC röleden → `terminal-run-modbus-speed`, listede ilk sırada. Yeni profilde `di3`, `faultRelay`, `faultContact`, `faultCommon` rolleri bu yüzden zorunlu.
 - Arıza kontağı: PLC her seride "sağlam = 1, arıza = 0" okur. ABB ve V20'de röle sağlamken çekili olduğundan NO kontak kullanılır (enerji kesilmesini de yakalar); diğerlerinde NC.
+- MH300 parametre özeti MS300 ile, CP2000 C2000 ile, FR-E700 haberleşmesi FR-D700 ile ortak kabul edildi; Yaskawa V1000 H5-xx kodları ve register'lar, Veichi 2101H, LS adres kayması (−1) doğrulanacak.
+- `hex: true`: değer panelde onaltılık görünür (Yaskawa H1/H2/H5-01, Veichi F07.05). `"resetInput|di3"`: ilk bulunan klemens; ayrı reset klemensi olan seride (V1000 S4, FR-E700 RES) o kullanılır.
+- LS iG5A: haberleşme kopunca motor durur ama arıza rölesi açılmayabilir.
 - FR-D700 Pr.122: 0 bırakılırsa ağ moduna geçince E.PUE; denetimsiz için 9999 (hatta 65535 → seçenek `raw`).
 - VFD-E/EL: `01.19` rampa birimi ve `07.00` ondalığı (0.1 A) ilk gerçek bağlantıda doğrulanacak.
 
@@ -54,9 +57,9 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 ## Durum
 - [x] Repo, iskelet uygulama, oto güncelleme, CI release (0.1.x)
 - [x] Profil/tarif veri modeli + yükleyici + testler
-- [x] 10 profil (Delta MS300, ME300, C2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700; INVT GD20), 4 tarif — kılavuzdan, gerçek sürücüde denenmedi
+- [x] 16 profil (Delta MS300, MH300, ME300, C2000, CP2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700, FR-E700; INVT GD20; Veichi AC310; Yaskawa V1000; LS iG5A), 4 tarif — kılavuzdan, gerçek sürücüde denenmedi
 - [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
-- [ ] Sıradaki profiller: Veichi AC310 (F01.02 Modbus kaynağı, F01 frekans sınırları, F05.0x sabit hız kodları, F05.20, F10.55 okunacak), Delta CP2000 / MH300 / VFD-M, Siemens G120, ABB ACS310 / ACS380 / ACS580, Mitsubishi FR-E700 / E800, Schneider ATV12 / ATV320, Yaskawa V1000, LS, Danfoss, Fuji
+- [ ] Sıradaki profiller: Schneider ATV12 (panelde kısaltma gösterir: seçeneklere panel metni alanı gerekir; R1 rölesi sağlamken çekili) ve ATV320, Siemens G120, ABB ACS310 / ACS380 / ACS580, Mitsubishi FR-E800, Delta VFD-M, Danfoss, Fuji, LS G100 / S100
 - [ ] Şema çizimi
 - [ ] Modbus ile yedekle / yaz / doğrula
 - [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)

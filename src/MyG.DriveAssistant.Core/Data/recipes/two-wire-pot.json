@@ -17,8 +17,8 @@
     {"role": "direction", "set": "both", "when": "reverse", "optional": true},
     {"role": "wireMode", "set": "twoWireFwdRev", "optional": true},
     {"role": "multiSpeedSelect", "set": "off", "optional": true},
-    {"role": "di3", "set": "none", "when": "!resetInput", "note": "Kullanılmayan giriş boşa alınır.", "alternative": {"role": "faultResetSource", "set": "keypad"}},
-    {"role": "di3", "set": "reset", "when": "resetInput", "alternative": {"role": "faultResetSource", "set": "di3"}},
+    {"role": "resetInput", "set": "none", "when": "!resetInput", "note": "Kullanılmayan giriş boşa alınır.", "alternative": {"role": "di3", "set": "none", "alternative": {"role": "faultResetSource", "set": "keypad"}}},
+    {"role": "resetInput", "set": "reset", "when": "resetInput", "alternative": {"role": "di3", "set": "reset", "alternative": {"role": "faultResetSource", "set": "di3"}}},
     {"role": "aviFunction", "set": "frequency", "when": "pot=analog", "optional": true},
     {"role": "aviType", "set": "pot|0-10V", "when": "pot=analog", "optional": true},
     {"role": "freqSource", "set": "{pot}", "alternative": {"role": "runSource", "set": "terminals"}},
@@ -31,7 +31,7 @@
   "connections": [
     {"from": "di1", "to": "digitalCommon", "via": "İleri çalıştırma anahtarı (NO)"},
     {"from": "di2", "to": "digitalCommon", "via": "Geri çalıştırma anahtarı (NO)", "when": "reverse", "note": "İleri ve geri kontakları birbirini kilitlesin."},
-    {"from": "di3", "to": "digitalCommon", "via": "Reset butonu (NO)", "when": "resetInput"},
+    {"from": "resetInput|di3", "to": "digitalCommon", "via": "Reset butonu (NO)", "when": "resetInput"},
     {"from": "plus10", "via": "Pot ({d:pot}) 1. uç", "when": "pot=analog"},
     {"from": "analogIn", "via": "Pot orta uç", "when": "pot=analog", "note": "Ekranlı kablo kullan; ekranı yalnız sürücü tarafında toprakla."},
     {"from": "analogCommon", "via": "Pot 3. uç", "when": "pot=analog"}
