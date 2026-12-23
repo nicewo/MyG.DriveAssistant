@@ -278,13 +278,7 @@
                         </ItemsControl>
                         <TextBlock Style="{StaticResource Section}" Text="Dikkat" Margin="0,18,0,8" />
                         <ItemsControl ItemsSource="{Binding Wizard.Advice}" />
-                    </StackPanel>
-                </StackPanel>
-
-                <!-- ================= 5 Parametreler ================= -->
-                <StackPanel Visibility="{Binding SelectedStep.Number, Converter={StaticResource StepVis}, ConverterParameter=5}">
-                    <StackPanel Visibility="{Binding Wizard.IsReady, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Style="{StaticResource Section}" Text="Sıra" />
+                        <TextBlock Style="{StaticResource Section}" Text="Yapılış sırası" Margin="0,14,0,8" />
                         <ItemsControl ItemsSource="{Binding Wizard.Plan.Steps}" Margin="0,0,0,14">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -295,6 +289,57 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- ================= 5 Parametreler ================= -->
+                <StackPanel Visibility="{Binding SelectedStep.Number, Converter={StaticResource StepVis}, ConverterParameter=5}">
+                    <StackPanel Visibility="{Binding Wizard.IsReady, Converter={StaticResource BoolToVis}}">
+                        <!-- RS-485: isteğe bağlı; bağlanmadan da liste panelden girilir -->
+                        <Border Background="#1A1E23" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,18"
+                                DataContext="{Binding Link}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Section}" Text="RS-485 ile yaz (isteğe bağlı)" />
+                                <TextBlock Text="Bu seride parametreler haberleşmeden yazılmıyor; listeyi panelden gir.">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSupported}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <StackPanel Visibility="{Binding IsSupported, Converter={StaticResource BoolToVis}}">
+                                    <WrapPanel>
+                                        <ComboBox Width="250" Margin="0,0,8,8" ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <Button Style="{StaticResource IconButton}" Content="&#xE72C;" ToolTip="Portları yenile" AutomationProperties.Name="Portları yenile" Command="{Binding RefreshPortsCommand}" Margin="0,0,8,8" />
+                                        <Button Content="1. Bul ve bağlan" Command="{Binding ConnectCommand}" Margin="0,0,8,8" />
+                                        <Button Content="2. Yedekle ve karşılaştır" Command="{Binding CompareCommand}" Margin="0,0,8,8" />
+                                        <Button Content="Durdur" Command="{Binding CancelCommand}" Margin="0,0,8,8" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+                                        <Button Content="Bağlantıyı kes" Command="{Binding DisconnectCommand}" Margin="0,0,8,8" Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding BackupText}" Style="{StaticResource Note}" />
+                                    <ItemsControl ItemsSource="{Binding Messages}" Margin="0,8,0,0" />
+                                    <StackPanel Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}">
+                                        <CheckBox IsChecked="{Binding IsSafe}" Content="Start girişleri açık, motor duruyor, makinenin çevresi boş" Margin="0,8,0,8" />
+                                        <WrapPanel>
+                                            <Button Command="{Binding WriteCommand}" Content="{Binding WriteText}" ContentStringFormat="3. {0}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" />
+                                            <Button Command="{Binding UndoCommand}" Content="Yazılanları geri al" Margin="0,0,8,8" />
+                                        </WrapPanel>
+                                        <TextBlock Text="{Binding PanelText}" Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
                         <DockPanel Margin="0,0,0,10" LastChildFill="False">
                             <TextBlock DockPanel.Dock="Left" Style="{StaticResource Section}" Margin="0,8,0,0" Text="{Binding Wizard.ProgressText}" />
                             <Button DockPanel.Dock="Right" Content="Listeyi kopyala" Command="{Binding CopyListCommand}" />
@@ -305,15 +350,17 @@
                                 <ColumnDefinition Width="34" />
                                 <ColumnDefinition Width="74" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="170" />
-                                <ColumnDefinition Width="80" />
-                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="66" />
+                                <ColumnDefinition Width="62" />
+                                <ColumnDefinition Width="110" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="1" Style="{StaticResource Head}" Text="Kod" />
                             <TextBlock Grid.Column="2" Style="{StaticResource Head}" Text="Parametre" />
                             <TextBlock Grid.Column="3" Style="{StaticResource Head}" Text="Girilecek" />
                             <TextBlock Grid.Column="4" Style="{StaticResource Head}" Text="Fabrika" />
                             <TextBlock Grid.Column="5" Style="{StaticResource Head}" Text="Modbus" />
+                            <TextBlock Grid.Column="6" Style="{StaticResource Head}" Text="Sürücüde" />
                         </Grid>
                         <ItemsControl ItemsSource="{Binding Wizard.Rows}">
                             <ItemsControl.ItemTemplate>
@@ -324,9 +371,10 @@
                                 <ColumnDefinition Width="34" />
                                 <ColumnDefinition Width="74" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="170" />
-                                <ColumnDefinition Width="80" />
-                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="66" />
+                                <ColumnDefinition Width="62" />
+                                <ColumnDefinition Width="110" />
                                             </Grid.ColumnDefinitions>
                                             <CheckBox IsChecked="{Binding IsDone}" VerticalAlignment="Top" AutomationProperties.Name="{Binding Item.Code}" />
                                             <TextBlock Grid.Column="1" Style="{StaticResource Code}" Text="{Binding Item.Code, Mode=OneWay}" />
@@ -340,11 +388,24 @@
                                             </StackPanel>
                                             <TextBlock Grid.Column="4" Style="{StaticResource Code}" FontWeight="Normal" Foreground="{StaticResource Muted}" Text="{Binding Item.DefaultText, Mode=OneWay}" />
                                             <TextBlock Grid.Column="5" Style="{StaticResource Code}" FontWeight="Normal" Foreground="{StaticResource Muted}" Text="{Binding Item.AddressText, Mode=OneWay}" />
+                                            <StackPanel Grid.Column="6">
+                                                <TextBlock Style="{StaticResource Code}" FontWeight="Normal" Text="{Binding CurrentText}" />
+                                                <TextBlock x:Name="S" Style="{StaticResource Note}" Text="{Binding LinkState}" />
+                                            </StackPanel>
                                         </Grid>
                                     </Border>
                                     <DataTemplate.Triggers>
                                         <DataTrigger Binding="{Binding IsDone}" Value="True">
                                             <Setter TargetName="L" Property="Opacity" Value="0.55" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding LinkState}" Value="yazılacak">
+                                            <Setter TargetName="S" Property="Foreground" Value="{StaticResource Yellow}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsVerified}" Value="True">
+                                            <Setter TargetName="S" Property="Foreground" Value="{StaticResource Green}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                            <Setter TargetName="S" Property="Foreground" Value="{StaticResource Red}" />
                                         </DataTrigger>
                                     </DataTemplate.Triggers>
                                 </DataTemplate>

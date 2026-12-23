@@ -4,7 +4,7 @@
   "brand": "Veichi",
   "series": "AC310",
   "description": "Genel amaçlı vektör sürücü",
-  "source": "AC310 V1.6 kılavuzu (F00–F14) ve teknik kılavuz bölüm 3 ve 5. Çıkış frekansı register’ı kılavuzdan doğrulanmalı. Gerçek sürücüde henüz denenmedi.",
+  "source": "AC310 V1.6 kılavuzu (F00–F14) ve teknik kılavuz bölüm 3 ve 5. Kalıcı yazma adresi (1xxxH) ilk bağlantıda doğrulanmalı. Gerçek sürücüde henüz denenmedi.",
   "factoryReset": "F00.03 = 22",
   "potValue": "5 kΩ",
   "faultContactNote": "Arızada açılır, sağlamken kapalıdır. Sürücü enerjisizken de kapalı kalır: enerji kesilmesini PLC haberleşme hatasından anlar.",
@@ -12,7 +12,7 @@
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
   ],
-  "communication": {"factoryDefault": "9600 8N1 RTU", "factorySlave": 1, "connector": "Klemens A+ / B−", "outputFrequencyRegister": "2101H (C00.01; kılavuzdan doğrula)", "frequencyCommand": "2000H, × 0.01 Hz (50.00 Hz = 5000), FC06", "note": "120 Ω sonlandırma sürücüdeki DIP anahtarla açılır."},
+  "communication": {"factoryDefault": "9600 8N1 RTU", "factorySlave": 1, "connector": "Klemens A+ / B−", "stoppedCheckAddress": "0x2101", "writeOffset": "0x1000", "outputFrequencyRegister": "2101H (C00.01)", "frequencyCommand": "2000H, × 0.01 Hz (50.00 Hz = 5000), FC06", "note": "120 Ω sonlandırma sürücüdeki DIP anahtarla açılır."},
   "parameters": [
     {"code": "F01.00", "role": "controlMode", "name": "Kontrol yöntemi", "group": "motor", "address": "0x0100", "min": 0, "max": 12, "default": 0, "options": [{"value": 0, "key": "vf", "text": "V/f"}, {"value": 1, "key": "svc", "text": "Sensörsüz vektör (SVC)"}, {"value": 2, "key": "foc", "text": "Enkoderli vektör"}]},
     {"code": "F01.10", "role": "maxFrequency", "name": "En yüksek frekans", "group": "motor", "address": "0x010A", "decimals": 2, "unit": "Hz", "min": 0.01, "max": 500, "default": 50},

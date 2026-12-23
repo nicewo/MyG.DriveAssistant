@@ -16,7 +16,7 @@ public partial class App : Application
         DispatcherUnhandledException += OnUnhandled;
         UiHangDetector.Start(Dispatcher, _log);
 
-        var vm = new MainViewModel(_log, new UpdateService(_log));
+        var vm = new MainViewModel(_log, new UpdateService(_log), new DriveLinkHost(_log) { AutoConfirm = e.Args is ["--smoke", _] });
         var window = new MainWindow(vm);
         MainWindow = window;
         if (e.Args is ["--smoke", var folder])

@@ -12,15 +12,17 @@ public static class SetupReport
 {
     private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
 
-    public static string ToHtml(SetupPlan plan, ReportInfo info, IReadOnlySet<string> doneCodes, string version)
+    public static string ToHtml(SetupPlan plan, ReportInfo info, IReadOnlySet<string> doneCodes, IReadOnlySet<string> verifiedCodes, string version)
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(info);
         ArgumentNullException.ThrowIfNull(doneCodes);
+        ArgumentNullException.ThrowIfNull(verifiedCodes);
         if (plan.HasErrors) throw new InvalidOperationException("Hatalı plandan rapor üretilmez.");
 
         var m = plan.Motor;
         var done = plan.Items.Count(i => doneCodes.Contains(i.Code));
+        var verified = plan.Items.Count(i => verifiedCodes.Contains(i.Code));
         var b = new StringBuilder();
         b.Append("""
             <!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Devreye alma raporu</title><style>
@@ -51,11 +53,12 @@ public static class SetupReport
         b.Append("</table>");
 
         b.Append("<h2>Parametreler</h2><p").Append(done == plan.Items.Count ? ">" : " class=\"open\">")
-            .Append(Tr, $"{plan.Items.Count} parametreden {done} tanesi girildi olarak işaretlendi. İşaret teknisyenin beyanıdır; sürücüden okunmadı.</p>");
+            .Append(Tr, $"{plan.Items.Count} parametreden {done} tanesi girildi olarak işaretlendi. ")
+            .Append(Tr, $"{verified} tanesi sürücüden geri okunarak doğrulandı (✔); ☑ işareti teknisyenin beyanıdır.</p>");
         b.Append("<table><thead><tr><th></th><th>Kod</th><th>Parametre</th><th>Değer</th><th>Anlamı</th><th>Fabrika</th></tr></thead>");
         foreach (var i in plan.Items)
         {
-            Cells(("", doneCodes.Contains(i.Code) ? "☑" : "☐"), ("c", i.Code), ("", i.Name), ("c v", i.ValueText), ("", i.Meaning), ("c", i.DefaultText));
+            Cells(("", verifiedCodes.Contains(i.Code) ? "✔" : doneCodes.Contains(i.Code) ? "☑" : "☐"), ("c", i.Code), ("", i.Name), ("c v", i.ValueText), ("", i.Meaning), ("c", i.DefaultText));
         }
         b.Append("</table>");
 

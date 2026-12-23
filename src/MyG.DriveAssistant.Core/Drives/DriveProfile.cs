@@ -31,6 +31,9 @@ public sealed record DriveProfile
     /// <summary>Arıza kontağının sağlam / arıza / enerjisiz durumdaki davranışı.</summary>
     public required string FaultContactNote { get; init; }
 
+    /// <summary>Parametreleri RS-485 üzerinden okunup yazılabilir mi.</summary>
+    public bool SupportsLink => Communication.StoppedCheckAddress is not null;
+
     public DriveParameter? ParameterByRole(string role) => Parameters.FirstOrDefault(p => p.Role == role);
     /// <summary>"resetInput|di3" gibi listede ilk bulunan klemens.</summary>
     public DriveTerminal? TerminalByRole(string role) =>
@@ -57,6 +60,19 @@ public sealed record DriveCommunication
     public required string OutputFrequencyRegister { get; init; }
     /// <summary>PLC frekansı nereye, hangi ölçekle yazar.</summary>
     public required string FrequencyCommand { get; init; }
+    /// <summary>Çıkış frekansı register'ı: 0 = motor duruyor. Yoksa program bu seriye haberleşmeden bağlanmaz.</summary>
+    public string? StoppedCheckAddress { get; init; }
+    /// <summary>Kalıcı belleğe yazmak için adrese eklenen değer (Veichi: 0x1000).</summary>
+    public string? WriteOffset { get; init; }
+    /// <summary>Yazdıktan sonra 1 yazılan "kaydet" register'ı (ABB 1607).</summary>
+    public string? SaveAddress { get; init; }
+
+    internal ushort? StoppedCheck => Address(StoppedCheckAddress);
+    internal ushort? Save => Address(SaveAddress);
+    internal ushort WriteOffsetValue => Address(WriteOffset) ?? 0;
+
+    private static ushort? Address(string? text) =>
+        text is null ? null : DriveParameter.TryParseAddress(text, out var a) ? a : throw new FormatException($"Geçersiz adres '{text}'.");
 }
 
 public enum ParameterGroup { Motor, Ramp, Command, Input, Protection, Communication, Info }
@@ -84,6 +100,8 @@ public sealed record DriveParameter
     public string? Note { get; init; }
     /// <summary>Yazılınca başka parametreleri sıfırlar (ör. V20 P0700): listede en öne alınır.</summary>
     public bool EnterFirst { get; init; }
+    /// <summary>Haberleşmeden yazılmaz: çalışma modunu ya da başka parametreleri değiştirir (Pr.79, ABB 9902).</summary>
+    public bool PanelOnly { get; init; }
 
     public ushort? RegisterAddress => Address is null ? null : TryParseAddress(Address, out var a) ? a : throw new FormatException($"{Code}: geçersiz adres '{Address}'.");
 

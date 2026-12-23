@@ -41,6 +41,10 @@ public static partial class DriveDataValidator
             }
             if (x.Default is { } d && x.Check(d) is { } error) e.Add($"fabrika değeri: {error}");
         }
+        foreach (var a in new[] { p.Communication.StoppedCheckAddress, p.Communication.WriteOffset, p.Communication.SaveAddress })
+        {
+            if (a is not null && !DriveParameter.TryParseAddress(a, out _)) e.Add($"haberleşme: geçersiz adres '{a}'");
+        }
         foreach (var r in p.Registers)
         {
             if (!DriveParameter.TryParseAddress(r.Address, out _)) e.Add($"register {r.Name}: geçersiz adres '{r.Address}'");

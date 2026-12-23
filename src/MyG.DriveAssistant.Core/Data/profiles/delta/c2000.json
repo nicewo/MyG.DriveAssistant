@@ -12,7 +12,7 @@
   "factoryReset": "00-02 = 9 (50 Hz)",
   "potValue": "5 kΩ",
   "faultContactNote": "Arızada açılır, sağlamken kapalıdır. Sürücü enerjisizken de kapalı kalır: enerji kesilmesini PLC haberleşme hatasından anlar.",
-  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "Klemens SG+ / SG− ve RJ45", "outputFrequencyRegister": "2103H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06", "note": "RJ45 pin 8 panel beslemesidir (+10 V); RS-485 dönüştürücüye bağlama. Ethernet kartına takma."},
+  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "Klemens SG+ / SG− ve RJ45", "stoppedCheckAddress": "0x2103", "outputFrequencyRegister": "2103H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06", "note": "RJ45 pin 8 panel beslemesidir (+10 V); RS-485 dönüştürücüye bağlama. Ethernet kartına takma."},
   "parameters": [
     {"code": "00-00", "role": "identity", "name": "Sürücü kimlik kodu", "group": "info", "address": "0x0000", "readOnly": true},
     {"code": "00-01", "role": "ratedCurrent", "name": "Sürücü anma akımı", "group": "info", "address": "0x0001", "decimals": 2, "unit": "A", "readOnly": true},

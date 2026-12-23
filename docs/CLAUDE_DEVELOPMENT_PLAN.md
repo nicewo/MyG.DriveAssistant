@@ -29,6 +29,14 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - `enterFirst`: yazılınca başkalarını sıfırlayan parametre (V20 P0700) en öne alınır. `address` yoksa parametre yalnız panelden girilir (V20).
 - Tek hata varsa plan boş döner; yarım parametre listesi gösterilmez.
 
+### RS-485 (`Core/Link`)
+- `DriveFinder`: tarifteki ayar → fabrika ayarı → genel tarama; yalnız FC03 okur. `DriveTuner`: yedek, karşılaştırma, yazma. `SimulatedDrive`: cihaz yokken deneme ve test.
+- Güvenlik: her yazmadan önce çıkış frekansı 0 mı bakılır; her değer geri okunur; bir hata olursa `freqSource`/`runSource` yazılmaz; start komutu register'ına hiç yazılmaz (test bunu bütün seri × tariflerde denetler).
+- Haberleşme ayarları ve `panelOnly` parametreler (Pr.79/338/339/340, ABB 9902) haberleşmeden yazılmaz, "en son panelden gir" diye listelenir.
+- `stoppedCheckAddress` olmayan seriye bağlanılmaz (V20, V1000, iG5A). `writeOffset`: Veichi 1xxxH kalıcı bellek. `saveAddress`: ABB 1607.
+- Seri uyuşmazlığı: okunan parametrelerin %20'den fazlası okunamaz ya da aralık dışıysa yazma kilitlenir. Motor akımı sürücü akımının %120'sini aşarsa da kilitlenir.
+- FR-D700/E700 parametre yazmayı yalnız ağ modunda ya da Pr.77 = 2 iken kabul edebilir; ilk bağlantıda bakılacak.
+
 ### Arayüz denetimi
 `MyG.DriveAssistant.exe --smoke <klasör>` bütün seri × tarif × adım ekranlarını açıp PNG'ye çizer; XAML/binding hatasında kod 1. CI yayından önce çalıştırır (artifact: `arayuz`).
 
@@ -61,6 +69,7 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
 - [ ] Sıradaki profiller: Schneider ATV12 (panelde kısaltma gösterir: seçeneklere panel metni alanı gerekir; R1 rölesi sağlamken çekili) ve ATV320, Siemens G120, ABB ACS310 / ACS380 / ACS580, Mitsubishi FR-E800, Delta VFD-M, Danfoss, Fuji, LS G100 / S100
 - [ ] Şema çizimi
-- [ ] Modbus ile yedekle / yaz / doğrula
+- [x] Modbus ile bul / yedekle / karşılaştır / yaz / doğrula / geri al (`Core/Link`) — simülasyonla test edildi, gerçek sürücüde denenmedi
 - [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)
-- [ ] RS485’ten otomatik bulma
+- [ ] Yedek dosyasından geri yükleme (şimdilik yalnız aynı oturumda geri alma)
+- [ ] Model kimliğinden seriyi tanıma (bulma yalnız hat ayarı ve adresi bulur)

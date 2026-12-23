@@ -12,7 +12,7 @@
     {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
     {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
   ],
-  "communication": {"factoryDefault": "19200 8E1 RTU", "factorySlave": 1, "connector": "Klemens 485+ / 485−", "outputFrequencyRegister": "3000H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06"},
+  "communication": {"factoryDefault": "19200 8E1 RTU", "factorySlave": 1, "connector": "Klemens 485+ / 485−", "stoppedCheckAddress": "0x3000", "outputFrequencyRegister": "3000H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06"},
   "parameters": [
     {"code": "P00.00", "role": "controlMode", "name": "Kontrol yöntemi", "group": "motor", "address": "0x0000", "default": 2, "options": [{"value": 0, "key": "svc", "text": "SVC 0"}, {"value": 1, "key": "svc1", "text": "SVC 1"}, {"value": 2, "key": "vf", "text": "SVPWM (V/f)"}]},
     {"code": "P00.01", "role": "runSource", "name": "Çalıştırma komut kaynağı", "group": "command", "address": "0x0001", "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "terminals", "text": "Klemens"}, {"value": 2, "key": "rs485", "text": "Haberleşme"}]},

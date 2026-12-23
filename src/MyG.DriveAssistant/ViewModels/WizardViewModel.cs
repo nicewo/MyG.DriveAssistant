@@ -78,6 +78,12 @@ public sealed partial class PlanRowViewModel(PlanItem item, bool done, Action ch
     public PlanItem Item { get; } = item;
     [ObservableProperty] public partial bool IsDone { get; set; } = done;
 
+    /// <summary>Sürücüdeki değer ve durum; bağlı değilken boş.</summary>
+    [ObservableProperty] public partial string CurrentText { get; set; } = "";
+    [ObservableProperty] public partial string LinkState { get; set; } = "";
+    [ObservableProperty] public partial bool IsVerified { get; set; }
+    [ObservableProperty] public partial bool IsFailed { get; set; }
+
     partial void OnIsDoneChanged(bool value) => changed();
 }
 
@@ -152,6 +158,8 @@ public sealed partial class WizardViewModel : ObservableObject
 
     public ReportInfo ReportInfo => new(Customer, Machine, DriveSerial, Technician, DateTime.Now);
     public IReadOnlySet<string> DoneCodes => Rows.Where(r => r.IsDone).Select(r => r.Item.Code).ToHashSet(StringComparer.Ordinal);
+
+    public IReadOnlySet<string> VerifiedCodes => Rows.Where(r => r.IsVerified).Select(r => r.Item.Code).ToHashSet(StringComparer.Ordinal);
 
     /// <summary>Panoya: "00-20 = 2   Frekans komut kaynağı (Analog giriş)".</summary>
     public string ListAsText() => Plan is null ? "" : string.Join(Environment.NewLine,
@@ -252,8 +260,9 @@ public sealed partial class WizardViewModel : ObservableObject
             HasRegisters = IsReady && Plan!.Registers.Count > 0;
 
             // Değeri değişmeyen satırların işareti kalır; değişen satır yeniden girilmeli
+            var verified = Rows.Where(x => x.IsVerified).Select(x => (x.Item.Code, x.Item.Value, x.Item.Parameter)).ToHashSet();
             var done = Rows.Where(x => x.IsDone).Select(x => (x.Item.Code, x.Item.Value, x.Item.Parameter)).ToHashSet();
-            Rows = [.. (Plan?.Items ?? []).Select(i => new PlanRowViewModel(i, done.Contains((i.Code, i.Value, i.Parameter)), UpdateProgress))];
+            Rows = [.. (Plan?.Items ?? []).Select(i => new PlanRowViewModel(i, done.Contains((i.Code, i.Value, i.Parameter)), UpdateProgress) { IsVerified = verified.Contains((i.Code, i.Value, i.Parameter)) })];
         }
         finally
         {

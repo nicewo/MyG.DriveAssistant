@@ -16,18 +16,20 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly AppLog _log;
     private readonly UpdateService _updates;
 
-    public MainViewModel(AppLog log, UpdateService updates)
+    public MainViewModel(AppLog log, UpdateService updates, IDriveLinkHost linkHost)
     {
         _log = log;
         _updates = updates;
         VersionText = $"v{_updates.CurrentVersion}";
         Wizard = new WizardViewModel(DriveCatalog.LoadEmbedded());
         Wizard.Changed += UpdateState;
+        Link = new DriveLinkViewModel(Wizard, linkHost);
         SelectedStep = Steps[0];
         UpdateState();
     }
 
     public WizardViewModel Wizard { get; }
+    public DriveLinkViewModel Link { get; }
 
     public IReadOnlyList<WizardStep> Steps { get; } =
     [
@@ -35,7 +37,7 @@ public sealed partial class MainViewModel : ObservableObject
         new(2, "Uygulama", "Motor nereden start alacak, hızı ne belirleyecek"),
         new(3, "Motor etiketi", "Etiketteki değerleri, motorun bağlandığı yıldız/üçgen satırından gir"),
         new(4, "Bağlantılar", "Kumanda klemenslerine ne bağlanacak"),
-        new(5, "Parametreler", "Sürücü panelinden sırayla gir, girdikçe işaretle"),
+        new(5, "Parametreler", "Panelden sırayla gir ya da RS-485 ile bağlanıp yaz"),
         new(6, "Devreye alma raporu", "Ayarlar ve bağlantılarla teslim belgesi"),
     ];
 
@@ -95,7 +97,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (dialog.ShowDialog() != true) return;
         try
         {
-            File.WriteAllText(dialog.FileName, SetupReport.ToHtml(plan, info, Wizard.DoneCodes, VersionText));
+            File.WriteAllText(dialog.FileName, SetupReport.ToHtml(plan, info, Wizard.DoneCodes, Wizard.VerifiedCodes, VersionText));
             _log.Success($"Rapor kaydedildi: {dialog.FileName}");
             Process.Start(new ProcessStartInfo(dialog.FileName) { UseShellExecute = true })?.Dispose();
         }
@@ -110,13 +112,13 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _log.Info($"MyG Drive Assistant {VersionText} açıldı.");
         _ = CheckForUpdatesCoreAsync(manual: false);
-        return Task.CompletedTask;
+        return Link.RefreshPortsAsync();
     }
 
-    public Task ShutdownAsync()
+    public async Task ShutdownAsync()
     {
+        await Link.CloseAsync();
         _updates.ApplyOnExit();
-        return Task.CompletedTask;
     }
 
     [RelayCommand]

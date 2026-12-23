@@ -94,7 +94,7 @@ public class WizardViewModelTests
         var w = Filled("delta-vfd-el", "modbus-control");
         w.Customer = "<b>A&B</b>";
         w.Rows[0].IsDone = true;
-        var html = SetupReport.ToHtml(w.Plan!, w.ReportInfo, w.DoneCodes, "v0");
+        var html = SetupReport.ToHtml(w.Plan!, w.ReportInfo, w.DoneCodes, w.VerifiedCodes, "v0");
         Assert.Contains("&lt;b&gt;A&amp;B", html, StringComparison.Ordinal);
         Assert.Contains($"{w.Rows.Count} parametreden 1 tanesi", html, StringComparison.Ordinal);
         Assert.Contains("0x2000", html, StringComparison.Ordinal);

@@ -33,6 +33,8 @@ public static class SmokeTest
             window.WindowState = WindowState.Normal;
             window.Show();
             Capture("0-bos");
+            Wait(vm.Link.RefreshPortsAsync());
+            LinkFlow();
             var w = vm.Wizard;
             foreach (var drive in w.Drives)
             {
@@ -60,6 +62,35 @@ public static class SmokeTest
         report.AddRange(bindings.Lines.Distinct());
         File.WriteAllLines(Path.Combine(folder, "sonuc.txt"), report.Count == 0 ? ["TAMAM"] : report);
         return report.Count == 0 ? 0 : 1;
+
+        // Simülasyon sürücüsüyle bağlan → karşılaştır → yaz; onay penceresi yerine otomatik evet
+        void LinkFlow()
+        {
+            var w = vm.Wizard;
+            w.SelectedDrive = w.Drives.First(d => d.Id == "delta-ms300");
+            w.SelectedSupply = w.Supplies[^1];
+            w.SelectedRecipe = w.Recipes[0];
+            (w.MotorPower, w.MotorVoltage, w.MotorCurrent, w.MotorSpeed) = ("1.5", "400", "3.4", "1420");
+            vm.SelectedStep = vm.Steps[4];
+            vm.Link.SelectedPort = PortChoice.Simulation;
+            Wait(vm.Link.ConnectCommand.ExecuteAsync(null));
+            Wait(vm.Link.CompareCommand.ExecuteAsync(null));
+            vm.Link.IsSafe = true;
+            Capture("1-karsilastir");
+            Wait(vm.Link.WriteCommand.ExecuteAsync(null));
+            Capture("2-yazildi");
+            if (vm.Link.SelectedPort is null) report.Add("port seçimi kayboldu");
+            if (w.Rows.Any(r => r.LinkState == "yazılacak")) report.Add($"simülasyon: yazılmayan satır kaldı ({vm.Link.Status})");
+            Wait(vm.Link.CloseAsync());
+        }
+
+        void Wait(Task task)
+        {
+            var frame = new DispatcherFrame();
+            _ = task.ContinueWith(_ => frame.Continue = false, TaskScheduler.FromCurrentSynchronizationContext());
+            Dispatcher.PushFrame(frame);
+            task.GetAwaiter().GetResult();
+        }
 
         void Capture(string name)
         {
