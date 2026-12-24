@@ -83,7 +83,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SaveReport()
+    private async Task SaveReportAsync()
     {
         if (Wizard.Plan is not { HasErrors: false } plan) return;
         var info = Wizard.ReportInfo;
@@ -91,15 +91,33 @@ public sealed partial class MainViewModel : ObservableObject
         var dialog = new SaveFileDialog
         {
             Title = "Devreye alma raporu",
-            Filter = "Rapor (*.html)|*.html",
-            FileName = string.Join("_", name.Split(Path.GetInvalidFileNameChars())) + ".html",
+            Filter = "PDF rapor (*.pdf)|*.pdf|HTML rapor (*.html)|*.html",
+            FilterIndex = 1,
+            FileName = string.Join("_", name.Split(Path.GetInvalidFileNameChars())) + ".pdf",
         };
         if (dialog.ShowDialog() != true) return;
         try
         {
-            File.WriteAllText(dialog.FileName, SetupReport.ToHtml(plan, info, Wizard.DoneCodes, Wizard.VerifiedCodes, VersionText, Wizard.BadgeFor(plan.Drive)));
-            _log.Success($"Rapor kaydedildi: {dialog.FileName}");
-            Process.Start(new ProcessStartInfo(dialog.FileName) { UseShellExecute = true })?.Dispose();
+            var html = SetupReport.ToHtml(plan, info, Wizard.DoneCodes, Wizard.VerifiedCodes, VersionText, Wizard.BadgeFor(plan.Drive));
+            var target = dialog.FileName;
+            if (string.Equals(Path.GetExtension(target), ".html", StringComparison.OrdinalIgnoreCase))
+            {
+                await File.WriteAllTextAsync(target, html);
+            }
+            else
+            {
+                target = Path.ChangeExtension(target, ".pdf");
+                // Edge ayrı işlemde çalışır; arayüz iş parçacığı beklemez
+                var result = await PdfExport.ExportAsync(html, target);
+                target = result.Path;
+                if (result.Message is not null)
+                {
+                    _log.Warn(result.Message);
+                    MessageBox.Show(result.Message, "MyG Drive Assistant", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            _log.Success($"Rapor kaydedildi: {target}");
+            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true })?.Dispose();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {

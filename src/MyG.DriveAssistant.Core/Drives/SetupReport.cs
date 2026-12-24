@@ -26,7 +26,9 @@ public static class SetupReport
         var b = new StringBuilder();
         b.Append("""
             <!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Devreye alma raporu</title><style>
-            @page{size:A4;margin:14mm}
+            @page{size:A4;margin:14mm 12mm}
+            @media print{body{max-width:none;margin:0;padding:0}}
+            svg,.sign,h2+p{break-inside:avoid}svg{max-width:100%;height:auto}
             body{font:11pt/1.4 "Segoe UI",Arial,sans-serif;color:#16191d;max-width:190mm;margin:10mm auto;padding:0 4mm}
             h1{font-size:18pt;margin:0}h2{font-size:12.5pt;margin:16pt 0 5pt;border-bottom:2px solid #2d9cff;padding-bottom:2pt}
             table{border-collapse:collapse;width:100%;font-size:10pt}th,td{border:1px solid #c4cad1;padding:3pt 5pt;text-align:left;vertical-align:top}

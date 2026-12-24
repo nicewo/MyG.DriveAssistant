@@ -58,7 +58,7 @@ Ortak parçalar: motor ve rampa (`_motor`), haberleşme (`_modbus`). PID basın�
 3. **Motor etiketi:** kW, V, A, Hz, rpm girilir; kutup sayısı ve senkron devir hesaplanır ve motor parametreleri buna göre listelenir.
 4. **Bağlantı şeması:** seçilen tarife göre klemens bağlantısı çizilir (ekranda ve raporda).
 5. **Parametreler:** panelden girilecek liste ya da Modbus ile **yedekle → farkı gör → onayla → yaz → geri oku, doğrula**. Yedekten yükleme ve aynı seri/güçteki sürücüye kopyalama da var.
-6. **Devreye alma raporu:** yapılan ayarlar, şema ve yedek bilgisi HTML olarak üretilir. PDF'e tarayıcıdan alınır; doğrudan PDF üretimi henüz yok.
+6. **Devreye alma raporu:** yapılan ayarlar, şema ve yedek bilgisi varsayılan olarak PDF üretilir (Microsoft Edge ile); Edge yoksa ya da PDF oluşmazsa HTML kaydedilir.
 
 ## Modbus ile yedekle / karşılaştır / yaz / doğrula
 - **Yedekle:** yazmadan önce ilgili parametreler CSV/JSON olarak kaydedilir.
@@ -87,7 +87,6 @@ Ayarlar ve günlük: `%AppData%\MYG TECH\DriveAssistant\`
 ## Henüz yok
 - PID basınç (pompa) tarifi
 - Model kimliğinden otomatik seri tanıma
-- Doğrudan PDF rapor (şimdilik HTML)
 - Gerçek sürücüde doğrulama (bkz. yukarıdaki uyarı)
 
 ## Geliştirme

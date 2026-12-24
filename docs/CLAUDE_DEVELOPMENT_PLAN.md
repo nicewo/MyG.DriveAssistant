@@ -72,6 +72,6 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - [ ] Delta’da eklenmeyenler: VFD-G ve VFD-V (eski), VFD-ED / VFD-VL / IED (asansör; bu tariflere uymaz)
 - [x] Bağlantı çizimi: `WiringDrawing` plandan şekil üretir, ekran (`WiringView`) ve rapor (SVG) aynı şekilleri çizer. Yeni sürücü için ayrıca çizim yapılmaz; girişler köprü istiyorsa profile `inputJumper` yazılır
 - [x] Modbus ile bul / yedekle / karşılaştır / yaz / doğrula / geri al (`Core/Link`) — simülasyonla test edildi, gerçek sürücüde denenmedi
-- [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)
+- [x] PDF rapor (Edge headless ile doğrudan PDF; Edge yoksa HTML)
 - [x] Yedek dosyasından yükleme / aynı seri ve güçteki sürücüye kopyalama (reset, hat ayarı ve `panelOnly` hariç)
 - [ ] Model kimliğinden seriyi tanıma (bulma yalnız hat ayarı ve adresi bulur)
