@@ -13,8 +13,8 @@
 <h1 align="center">MyG Drive Assistant</h1>
 
 <p align="center">
-  <b>Delta, Veichi, Siemens, ABB, Mitsubishi inverterler için devreye alma sihirbazı</b><br>
-  Uygulamayı seç → bağlantı şeması ve parametre tarifi hazır gelsin → istersen RS485/Modbus ile sürücüye otomatik yazsın.
+  <b>11 markadan 39 inverter serisi için devreye alma sihirbazı</b><br>
+  Sürücüyü seç → bağlantı şeması ve parametre tarifi hazır gelsin → istersen RS485/Modbus ile sürücüye yazsın, yazdıklarını geri okuyup doğrulasın.
 </p>
 
 <p align="center">
@@ -23,26 +23,71 @@
 
 ---
 
-> **Durum:** Erken geliştirme (0.1.x). Bu sürüm iskelet: kurulum, otomatik güncelleme ve arayüz hazır; sürücü profilleri ve tarifler sonraki sürümlerde gelecek. Yol haritası: [docs/CLAUDE_DEVELOPMENT_PLAN.md](docs/CLAUDE_DEVELOPMENT_PLAN.md).
+> **Durum:** Erken geliştirme (0.1.x). Profiller, tarifler, sihirbaz ekranları ve Modbus akışı (bul, yedekle, karşılaştır, yaz, doğrula, geri al) hazır. **Hiçbir sürücü serisi gerçek sürücüde denenmedi; bu sürüm donanımda doğrulanmadı.** Profil verisi üretici kılavuzlarından çıkarıldı. Her profilin `source` alanı, ilk gerçek kullanımda neyin ayrıca kontrol edileceğini yazar. Yol haritası: [docs/CLAUDE_DEVELOPMENT_PLAN.md](docs/CLAUDE_DEVELOPMENT_PLAN.md).
+
+## Desteklenen markalar ve seriler
+Seri adları, profil dosyalarındaki `brand` ve `series` alanlarından alınmıştır (`src/MyG.DriveAssistant.Core/Data/profiles/<marka>/<seri>.json`).
+
+| Marka | Seriler |
+|---|---|
+| ABB | ACS310, ACS355 |
+| Danfoss | VLT Micro FC 51 |
+| Delta | MS300, MH300, ME300, C2000, C2000 Plus, CP2000, CFP2000, CH2000, CT2000, C200, VFD-E, VFD-EL, VFD-EL-W, VFD-B, VFD-F, VFD-L, VFD-M, VFD-S, VFD-VE |
+| Fuji | FRENIC-Mini (C2) |
+| INVT | GD20, GD200A |
+| LS | G100, iG5A, M100 (Advanced I/O), S100 |
+| Mitsubishi | FR-D700, FR-E700 |
+| Schneider | Altivar ATV12, Altivar ATV320 |
+| Siemens | SINAMICS V20, SINAMICS G120 (CU240E-2), SINAMICS G120C |
+| Veichi | AC310 |
+| Yaskawa | V1000, GA500 |
+
+## Mevcut tarifler
+Tarif, sürücüye hangi bağlantıyla ne ayarlanacağını adım adım anlatır. Her tarif her seride ve her seçenekte testte denenir.
+
+1. **Klemensten ileri / geri / reset, hız Modbus'tan:** sahada en sık kullanım. Listede ilk sırada.
+2. **2 telli start + potansiyometre ile hız**
+3. **3 sabit hız**
+4. **Modbus'tan kontrol**
+
+Ortak parçalar: motor ve rampa (`_motor`), haberleşme (`_modbus`). PID basınç (pompa) tarifi ve ayrı bir 3 telli tarif henüz yok; 3 telli çalışma yalnız parametre seçeneği olarak bulunur.
 
 ## Ne yapacak
-1. **Sürücü:** marka/model seç ya da RS485 üzerinden otomatik bul (baud/parite/slave taraması, model kimliği okuma).
-2. **Uygulama:** 2 telli start + potansiyometre hız, 3 telli, çoklu sabit hız, PID ile basınç (pompa), Modbus'tan kontrol…
-3. **Motor etiketi:** kW, V, A, Hz, rpm → motor parametreleri hesaplanır, autotune tarif edilir.
-4. **Bağlantı şeması:** uygulamaya göre klemens bağlantıları çizilir.
-5. **Parametreler:** panelden girilecek liste ya da Modbus ile **yedekle → farkı gör → yaz → geri oku, doğrula**.
-6. **Devreye alma raporu:** yapılan ayarlar, şema ve yedekle teslim belgesi.
+1. **Sürücü:** marka ve seri seç ya da RS485 üzerinden bul (baud, parite ve slave taraması; tarifteki ayar, fabrika ayarı, sonra genel tarama). Model kimliğinden otomatik seri tanıma henüz yok.
+2. **Tarif:** yukarıdaki tariflerden birini seç.
+3. **Motor etiketi:** kW, V, A, Hz, rpm girilir; kutup sayısı ve senkron devir hesaplanır ve motor parametreleri buna göre listelenir.
+4. **Bağlantı şeması:** seçilen tarife göre klemens bağlantısı çizilir (ekranda ve raporda).
+5. **Parametreler:** panelden girilecek liste ya da Modbus ile **yedekle → farkı gör → onayla → yaz → geri oku, doğrula**. Yedekten yükleme ve aynı seri/güçteki sürücüye kopyalama da var.
+6. **Devreye alma raporu:** yapılan ayarlar, şema ve yedek bilgisi HTML olarak üretilir. PDF'e tarayıcıdan alınır; doğrudan PDF üretimi henüz yok.
+
+## Modbus ile yedekle / karşılaştır / yaz / doğrula
+- **Yedekle:** yazmadan önce ilgili parametreler CSV/JSON olarak kaydedilir.
+- **Karşılaştır:** mevcut değer ile yeni değer farkı (eski → yeni) gösterilir; onay alınmadan yazılmaz.
+- **Yaz:** sürücü durmuş olmalıdır (çıkış frekansı 0 değilse yazılmaz). Hata olursa `freqSource` ve `runSource` yazılmaz.
+- **Doğrula:** yazılan her değer geri okunur; uyuşmayan değer işaretlenir. Geri al: yedekten önceki değerlere döner.
+- **Program motoru asla çalıştırmaz:** start komutu hiçbir register'a yazılmaz.
+- **Panelden girilen parametreler** (ör. Delta Pr.79/338/339/340, ABB 9902) Modbus'tan yazılmaz; listede "en son panelden gir" diye çıkar.
+- **Hat ayarı** (format, hız, adres) sırayla yazılır; her yazmadan sonra sürücü eski ve yeni ayarda aranır. Hedef adres doluysa hiçbir şey yazılmaz.
+
+> **Donanımda doğrulanmadı:** Yukarıdaki akış simülasyonla test edildi. Gerçek sürücüde denenmedi. İlk kullanımda yedek alıp kontrol etmeden yazma yapılmamalı.
 
 ## Güvenlik ilkeleri
 - Yazmadan önce mevcut parametreler otomatik yedeklenir; fark gösterilip onay alınır; yazılanlar geri okunup doğrulanır.
 - Program motoru **asla kendiliğinden çalıştırmaz** (start komutu göndermez).
 - STO / emniyet fonksiyonları sihirbazla değiştirilmez, yalnız tarif edilir.
+- Fabrika ayarına dönme gibi geri alınamayan işlemler ayrı ve açık onayla yapılır.
 - Üretici kılavuzları programa gömülmez; parametre bilgisi kendi açıklamalarımızla veri dosyalarında tutulur, resmi kılavuza bağlantı verilir.
 
 ## Kurulum ve güncelleme
 [Releases](https://github.com/nicewo/MyG.DriveAssistant/releases/latest) sayfasından **`MyG.DriveAssistant-win-Setup.exe`** — yönetici izni istemez, .NET gömülüdür. Açılışta yeni sürüm arka planda indirilir; turuncu banttaki **Şimdi yeniden başlat ve kur** ile ya da program kapanınca kurulur.
 
 Ayarlar ve günlük: `%AppData%\MYG TECH\DriveAssistant\`
+
+## Henüz yok
+- PID basınç (pompa) tarifi
+- Model kimliğinden otomatik seri tanıma
+- Doğrudan PDF rapor (şimdilik HTML)
+- Gerçek sürücüde doğrulama (bkz. yukarıdaki uyarı)
 
 ## Geliştirme
 ```
@@ -51,11 +96,11 @@ dotnet test --solution MyG.DriveAssistant.slnx
 ```
 .NET 10, WPF, CommunityToolkit.Mvvm, System.IO.Ports, Velopack. Modbus RTU/ASCII katmanı [MyG Com Manager](https://github.com/nicewo/MyG.ComManager)'dan alınmıştır (testleriyle).
 
-| Proje | İçerik |
+| Proje / klasör | İçerik |
 |---|---|
-| `src/MyG.DriveAssistant.Core` | Arayüzden bağımsız mantık: Modbus RTU/ASCII master, algılama, toplu okuma/yazma; (gelecek) sürücü profilleri ve tarif motoru |
+| `src/MyG.DriveAssistant.Core` | Arayüzden bağımsız mantık: Modbus RTU/ASCII master, algılama, toplu okuma/yazma, sürücü planı, bağlantı çizimi ve Modbus ile yedek/yazma (`Link`) |
+| `src/MyG.DriveAssistant.Core/Data` | Sürücü profilleri (`profiles/<marka>/<seri>.json`) ve tarifler (`recipes/*.json`) |
 | `src/MyG.DriveAssistant` | WPF uygulaması, oto güncelleme |
 | `tests/MyG.DriveAssistant.Core.Tests` | xUnit v3 (Linux'ta da koşar) |
-| `profiles/` | (gelecek) sürücü profilleri ve uygulama tarifleri (JSON) |
 
 `main`'e her push'ta `src/` değiştiyse GitHub Actions `0.1.<çalıştırma no>` sürümünü yayınlar; kurulu programlar otomatik alır. Elle yayın: *Actions → build → Run workflow*.
