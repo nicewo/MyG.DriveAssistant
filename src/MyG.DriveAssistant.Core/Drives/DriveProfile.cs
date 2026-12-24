@@ -139,7 +139,7 @@ public sealed record DriveParameter
     public decimal FromRaw(ushort raw) => Options.FirstOrDefault(o => o.Raw == raw)?.Value ?? raw / Scale;
 
     /// <summary>Panelde görüldüğü gibi (nokta ondalık ayraçlı).</summary>
-    public string Format(decimal value) => Hex ? ((int)value).ToString("X", CultureInfo.InvariantCulture) : value.ToString("F" + Decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+    public string Format(decimal value) => OptionByValue(value)?.Panel ?? (Hex ? ((int)value).ToString("X", CultureInfo.InvariantCulture) : value.ToString("F" + Decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture));
 
     private decimal Scale => Decimals switch { 0 => 1m, 1 => 10m, 2 => 100m, 3 => 1000m, _ => throw new InvalidOperationException("Decimals 0–3 olmalı.") };
 }
@@ -150,6 +150,8 @@ public sealed record ParameterOption
     /// <summary>Tarifin kullandığı marka bağımsız ad ("rs485", "multiStep1"…).</summary>
     public required string Key { get; init; }
     public required string Text { get; init; }
+    /// <summary>Panel sayı yerine kısaltma gösteriyorsa o yazı (Schneider "Mdb", "SEP"). O zaman Value yalnız sıra numarasıdır; adres verilmez.</summary>
+    public string? Panel { get; init; }
     /// <summary>Aynı değere giden başka adlar (ör. parite "yok" → rtu-8N1 ve rtu-8N2).</summary>
     public IReadOnlyList<string> Aliases { get; init; } = [];
     /// <summary>Hattaki değer ölçekten çıkmıyorsa (Mitsubishi 9999 → 65535).</summary>

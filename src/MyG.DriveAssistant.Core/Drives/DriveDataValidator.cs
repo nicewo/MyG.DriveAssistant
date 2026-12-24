@@ -39,6 +39,7 @@ public static partial class DriveDataValidator
             {
                 if (x.Check(o.Value) is { } bad) e.Add($"seçenek {o.Key}: {bad}");
             }
+            if (x.Address is not null && x.Options.Any(o => o.Panel is not null)) e.Add("panel yazılı seçeneğin hat değeri bilinmez; adres verilmemeli");
             if (x.Default is { } d && x.Check(d) is { } error) e.Add($"fabrika değeri: {error}");
         }
         foreach (var a in new[] { p.Communication.StoppedCheckAddress, p.Communication.WriteOffset, p.Communication.SaveAddress })

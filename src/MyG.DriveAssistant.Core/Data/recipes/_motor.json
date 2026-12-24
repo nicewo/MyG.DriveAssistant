@@ -32,6 +32,7 @@
     {"role": "decelTime", "formula": "decel"},
     {"role": "thermalCurrent", "formula": "motor.current", "optional": true},
     {"role": "analogMax", "formula": "maxHz", "optional": true},
+    {"role": "channelMode", "set": "separate", "optional": true},
     {"role": "ref2Source", "set": "none", "optional": true},
     {"role": "ref3Source", "set": "none", "optional": true},
     {"role": "stopMethod", "set": "{stop}", "optional": true}
