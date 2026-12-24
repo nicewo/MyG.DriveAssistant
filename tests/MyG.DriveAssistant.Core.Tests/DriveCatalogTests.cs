@@ -22,6 +22,7 @@ public class DriveCatalogTests
             var options = PlanBuilder.SupportedOptions(d, Recipe(recipe), i);
             if (options.All(o => o.Key != inputs[i.Key])) inputs[i.Key] = options[0].Key;
         }
+        inputs["driveCurrent"] = "4.2";
         foreach (var (k, v) in changes) inputs[k] = v;
         return PlanBuilder.Build(d, d.VoltageClasses[^1], Recipe(recipe), m, inputs);
     }
@@ -31,14 +32,14 @@ public class DriveCatalogTests
     [Fact]
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
-        Assert.Equal(["abb-acs310", "abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "ls-s100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "schneider-atv12", "schneider-atv320", "siemens-g120-cu240e2", "siemens-g120c", "siemens-v20", "veichi-ac310", "yaskawa-ga500", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["abb-acs310", "abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-c2000-plus", "delta-cfp2000", "delta-ch2000", "delta-cp2000", "delta-ct2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-b", "delta-vfd-e", "delta-vfd-el", "delta-vfd-el-w", "delta-vfd-f", "delta-vfd-l", "delta-vfd-m", "delta-vfd-s", "delta-vfd-ve", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "ls-s100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "schneider-atv12", "schneider-atv320", "siemens-g120-cu240e2", "siemens-g120c", "siemens-v20", "veichi-ac310", "yaskawa-ga500", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
         Assert.Equal(["terminal-run-modbus-speed", "two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
     [Fact]
     public void Delta_addresses_follow_parameter_code()
     {
-        foreach (var p in Catalog.Drives.Where(d => d.Brand == "Delta").SelectMany(d => d.Parameters))
+        foreach (var p in Catalog.Drives.Where(d => d.Brand == "Delta").SelectMany(d => d.Parameters).Where(p => p.Address is not null))
         {
             var parts = p.Code.Split('-', '.');
             Assert.Equal<int?>((int.Parse(parts[0], CultureInfo.InvariantCulture) << 8) | int.Parse(parts[1], CultureInfo.InvariantCulture), p.RegisterAddress);
@@ -192,6 +193,27 @@ public class DriveCatalogTests
         Assert.Contains(plan.Connections, c => c is { From: "28 (GND)", Kind: ConnectionKind.Bridge });
         // Hızın kabulü için 40100'e 047EH yazılmalı; register listesinden düşmemeli
         Assert.Contains(plan.Registers, r => r.Address == "0x0063");
+    }
+
+    /// <summary>Eski Delta serileri motor akımını yüzde ister; sürücü akımı girilmeden liste verilmemeli.</summary>
+    [Theory]
+    [InlineData("delta-vfd-b", "07-00")]
+    [InlineData("delta-vfd-f", "07-02")]
+    [InlineData("delta-vfd-s", "7-00")]
+    [InlineData("delta-vfd-l", "7-00")]
+    public void Percent_motor_current_needs_drive_rating(string id, string code)
+    {
+        Assert.Equal(81m, Value(Plan(id, "two-wire-pot"), code));
+        Assert.True(Plan(id, "two-wire-pot", null, ("driveCurrent", "0")).HasErrors);
+        Assert.False(Plan("delta-ms300", "two-wire-pot", null, ("driveCurrent", "0")).HasErrors);
+    }
+
+    /// <summary>VFD-L rölesi NO: "sağlamken 1" yazan adım PLC programını ters kurdurur.</summary>
+    [Fact]
+    public void Fault_logic_text_follows_the_contact_type()
+    {
+        Assert.Contains(Plan("delta-vfd-l", "terminal-run-modbus-speed").Steps, s => s.Contains("arızada 1 olur", StringComparison.Ordinal));
+        Assert.Contains(Plan("delta-vfd-b", "terminal-run-modbus-speed").Steps, s => s.Contains("sağlamken 1 olmalı", StringComparison.Ordinal));
     }
 
     private static ushort Raw(SetupPlan plan, string code) => plan.Items.Single(i => i.Code == code).Raw;

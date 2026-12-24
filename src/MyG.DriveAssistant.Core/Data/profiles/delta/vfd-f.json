@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "delta-vfd-f",
+  "brand": "Delta",
+  "series": "VFD-F",
+  "description": "Fan ve pompa sürücüsü (eski seri)",
+  "source": "VFD-F kılavuzu, bölüm 5 ve 8. Röle klemens adlarını (RB1 / RC1) ve 09-02 seçeneklerini sürücüden karşılaştır. Gerçek sürücüde henüz denenmedi.",
+  "factoryReset": "Kılavuzdaki reset parametresi (grup 00); numarası doğrulanmadı",
+  "potValue": "5 kΩ",
+  "faultContactNote": "Arızada açılır, sağlamken kapalıdır. Sürücü enerjisizken de kapalı kalır: enerji kesilmesini PLC haberleşme hatasından anlar.",
+  "voltageClasses": [
+    {"id": "230", "name": "230 V sınıfı", "maxMotorVoltage": 255},
+    {"id": "460", "name": "400 V sınıfı", "maxMotorVoltage": 510}
+  ],
+  "communication": {"factoryDefault": "9600 7N2 ASCII", "factorySlave": 1, "connector": "RJ-11", "outputFrequencyRegister": "2103H", "frequencyCommand": "2001H, × 0.01 Hz (50.00 Hz = 5000), FC06", "note": "RJ-11 pin 1 kopyalama panelinin beslemesidir; RS-485 için kullanma. Telefon hattı takma."},
+  "parameters": [
+    {"code": "01-00", "role": "maxFrequency", "name": "En yüksek çıkış frekansı", "group": "motor", "address": "0x0100", "decimals": 2, "unit": "Hz", "min": 50, "max": 120, "default": 60},
+    {"code": "01-01", "role": "baseFrequency", "name": "Motor anma frekansı", "group": "motor", "address": "0x0101", "decimals": 2, "unit": "Hz", "min": 0.1, "max": 120, "default": 60},
+    {"code": "01-02", "role": "baseVoltage", "name": "Motor anma gerilimi", "group": "motor", "address": "0x0102", "decimals": 1, "unit": "V", "min": 0.1, "max": 510},
+    {"code": "01-07", "role": "upperLimitHz", "name": "Üst frekans sınırı", "group": "motor", "address": "0x0107", "decimals": 2, "unit": "Hz", "min": 0, "max": 120, "default": 60},
+    {"code": "01-08", "role": "lowerLimitHz", "name": "Alt frekans sınırı", "group": "motor", "address": "0x0108", "decimals": 2, "unit": "Hz", "min": 0, "max": 120, "default": 0},
+    {"code": "01-09", "role": "accelTime", "name": "Hızlanma süresi 1", "group": "ramp", "address": "0x0109", "decimals": 1, "unit": "s", "min": 0.1, "max": 3600},
+    {"code": "01-10", "role": "decelTime", "name": "Yavaşlama süresi 1", "group": "ramp", "address": "0x010A", "decimals": 1, "unit": "s", "min": 0.1, "max": 3600},
+    {"code": "02-02", "role": "stopMethod", "name": "Duruş şekli", "group": "command", "address": "0x0202", "default": 0, "options": [{"value": 0, "key": "ramp", "text": "Rampayla dur, harici arızada serbest"}, {"value": 1, "key": "coast", "text": "Serbest duruş"}, {"value": 2, "key": "rampBoth", "text": "Her durumda rampayla"}, {"value": 3, "key": "coastRampEf", "text": "Serbest dur, harici arızada rampayla"}]},
+    {"code": "02-04", "role": "direction", "name": "Yön kilidi", "group": "command", "address": "0x0204", "default": 0, "options": [{"value": 0, "key": "both", "text": "İleri ve geri serbest"}, {"value": 1, "key": "forwardOnly", "text": "Geri yön kapalı"}, {"value": 2, "key": "reverseOnly", "text": "İleri yön kapalı"}]},
+    {"code": "02-05", "role": "wireMode", "name": "2 / 3 telli çalışma", "group": "input", "address": "0x0205", "default": 0, "options": [{"value": 0, "key": "twoWireFwdRev", "text": "2 telli: ileri/dur, geri/dur"}, {"value": 1, "key": "twoWireRunDir", "text": "2 telli: çalış/dur, yön"}, {"value": 2, "key": "threeWire", "text": "3 telli"}]},
+    {"code": "04-00", "role": "di3", "name": "MI1 görevi", "group": "input", "address": "0x0400", "min": 0, "max": 33, "default": 1, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 2, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 3, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 4, "key": "multiStep4", "text": "Sabit hız biti 4"}, {"value": 5, "key": "reset", "text": "Arıza reset"}]},
+    {"code": "04-01", "role": "di4", "name": "MI2 görevi", "group": "input", "address": "0x0401", "min": 0, "max": 33, "default": 2, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 1, "key": "multiStep1", "text": "Sabit hız biti 1"}, {"value": 2, "key": "multiStep2", "text": "Sabit hız biti 2"}, {"value": 3, "key": "multiStep3", "text": "Sabit hız biti 3"}, {"value": 4, "key": "multiStep4", "text": "Sabit hız biti 4"}, {"value": 5, "key": "reset", "text": "Arıza reset"}]},
+    {"code": "05-00", "role": "step1", "name": "1. sabit hız", "group": "command", "address": "0x0500", "decimals": 2, "unit": "Hz", "min": 0, "max": 120, "default": 0},
+    {"code": "05-01", "role": "step2", "name": "2. sabit hız", "group": "command", "address": "0x0501", "decimals": 2, "unit": "Hz", "min": 0, "max": 120, "default": 0},
+    {"code": "05-02", "role": "step3", "name": "3. sabit hız", "group": "command", "address": "0x0502", "decimals": 2, "unit": "Hz", "min": 0, "max": 120, "default": 0},
+    {"code": "06-06", "role": "thermalMode", "name": "Motor termik koruması", "group": "protection", "address": "0x0606", "default": 2, "options": [{"value": 0, "key": "off", "text": "Kapalı"}, {"value": 1, "key": "standard", "text": "Standart motor"}, {"value": 2, "key": "forcedCooling", "text": "Vektör motoru (harici fan)"}]},
+    {"code": "07-02", "role": "motorCurrentPercent", "name": "Motor anma akımı", "group": "motor", "address": "0x0702", "unit": "%", "min": 30, "max": 120, "default": 100, "note": "Motor akımı ÷ sürücünün anma akımı × 100. Amper değil, yüzdedir."},
+    {"code": "03-00", "role": "faultRelay", "name": "Çıkış 1 görevi", "group": "input", "address": "0x0300", "min": 0, "max": 37, "default": 0, "options": [{"value": 0, "key": "none", "text": "Görevsiz"}, {"value": 16, "key": "run", "text": "Çalışıyor"}, {"value": 23, "key": "fault", "text": "Arıza"}], "note": "Fabrikada görevsizdir."},
+    {"code": "09-00", "role": "commAddress", "name": "Modbus adresi", "group": "communication", "address": "0x0900", "min": 1, "max": 254, "default": 1},
+    {"code": "09-01", "role": "commBaud", "name": "Haberleşme hızı", "group": "communication", "address": "0x0901", "default": 1, "options": [{"value": 0, "key": "4800", "text": "4800 bps"}, {"value": 1, "key": "9600", "text": "9600 bps"}, {"value": 2, "key": "19200", "text": "19200 bps"}, {"value": 3, "key": "38400", "text": "38400 bps"}]},
+    {"code": "09-04", "role": "commEnable", "name": "Protokol", "group": "communication", "address": "0x0904", "default": 0, "options": [{"value": 0, "key": "ascii7", "text": "ASCII 7 bit"}, {"value": 1, "key": "ascii8", "text": "ASCII 8 bit"}, {"value": 2, "key": "modbus", "text": "RTU 8 bit"}]},
+    {"code": "09-05", "role": "commParity", "name": "Parite ve stop biti", "group": "communication", "address": "0x0905", "default": 0, "options": [{"value": 0, "key": "rtu-8N2", "text": "Yok, 2 stop"}, {"value": 1, "key": "rtu-8E2", "text": "Çift, 2 stop"}, {"value": 2, "key": "rtu-8O2", "text": "Tek, 2 stop"}, {"value": 3, "key": "rtu-8N1", "text": "Yok, 1 stop"}, {"value": 4, "key": "rtu-8E1", "text": "Çift, 1 stop"}, {"value": 5, "key": "rtu-8O1", "text": "Tek, 1 stop"}]},
+    {"code": "09-02", "role": "commFaultAction", "name": "Haberleşme koparsa", "group": "communication", "address": "0x0902", "default": 3, "options": [{"value": 0, "key": "warn", "text": "Uyar, çalışmaya devam et"}, {"value": 1, "key": "ramp", "text": "Uyar, rampayla dur", "aliases": ["trip"]}, {"value": 2, "key": "coast", "text": "Uyar, serbest dur"}, {"value": 3, "key": "ignore", "text": "Uyarma, devam et"}]},
+    {"code": "09-03", "role": "commTimeout", "name": "Haberleşme zaman aşımı", "group": "communication", "address": "0x0903", "unit": "s", "min": 0, "max": 60, "default": 0, "options": [{"value": 0, "key": "off", "text": "Denetim kapalı"}], "note": "Kılavuzun bir yerinde süre, bir yerinde 0 / 1 diye geçiyor; panel yalnız 0 / 1 kabul ederse 1 gir."},
+    {"code": "02-00", "role": "freqSource", "name": "Frekans komut kaynağı", "group": "command", "address": "0x0200", "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "analog", "text": "AVI 0–10 V"}, {"value": 2, "key": "analogCurrent", "text": "ACI1 4–20 mA"}, {"value": 4, "key": "rs485", "text": "RS-485"}]},
+    {"code": "02-01", "role": "runSource", "name": "Çalıştırma komut kaynağı", "group": "command", "address": "0x0201", "default": 0, "options": [{"value": 0, "key": "keypad", "text": "Panel"}, {"value": 1, "key": "terminals", "text": "Klemens, paneldeki STOP etkin"}, {"value": 2, "key": "terminalsNoStop", "text": "Klemens, paneldeki STOP kapalı"}, {"value": 3, "key": "rs485", "text": "RS-485, paneldeki STOP etkin"}, {"value": 4, "key": "rs485NoStop", "text": "RS-485, paneldeki STOP kapalı"}]}
+  ],
+  "terminals": [
+    {"name": "FWD", "role": "di1", "kind": "digitalInput", "description": "İleri / dur"},
+    {"name": "REV", "role": "di2", "kind": "digitalInput", "description": "Geri / dur"},
+    {"name": "MI1", "role": "di3", "kind": "digitalInput", "description": "Çok fonksiyonlu giriş, 04-00"},
+    {"name": "MI2", "role": "di4", "kind": "digitalInput", "description": "Çok fonksiyonlu giriş, 04-01"},
+    {"name": "DCM", "role": "digitalCommon", "kind": "common", "description": "Dijital ortak (NPN / sink)"},
+    {"name": "+10V", "role": "plus10", "kind": "supply", "description": "Potansiyometre beslemesi"},
+    {"name": "AVI", "role": "analogIn", "kind": "analogInput", "description": "0–10 V"},
+    {"name": "ACM", "role": "analogCommon", "kind": "common", "description": "Analog ortak"},
+    {"name": "RB1 (NC)", "role": "faultContact", "kind": "relay", "description": "Çıkış 1 röle NC"},
+    {"name": "RC1", "role": "faultCommon", "kind": "relay", "description": "Çıkış 1 röle ortak"},
+    {"name": "RJ-11 pin 4 (SG+)", "role": "rs485Plus", "kind": "rs485", "description": "RS-485 A/D+"},
+    {"name": "RJ-11 pin 3 (SG−)", "role": "rs485Minus", "kind": "rs485", "description": "RS-485 B/D−"},
+    {"name": "RJ-11 pin 2 (GND)", "role": "rs485Ground", "kind": "rs485", "description": "Haberleşme şasesi"}
+  ],
+  "registers": [
+    {"address": "0x2000", "name": "Komut (yaz)", "runCommand": true, "description": "0001H dur · 0012H ileri çalış · 0022H geri çalış. 2002H bit 1 arıza reset."},
+    {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 25.00 Hz = 2500"},
+    {"address": "0x2100", "name": "Arıza kodu (oku)", "description": "0 = arıza yok; kod karşılığı kılavuzda"},
+    {"address": "0x2102", "name": "Frekans komutu (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x2103", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"}
+  ],
+  "manuals": [
+    {"title": "VFD-F User Manual (EN)", "url": "https://dn760101.eu.archive.org/0/items/manualsonline-id-05da77d5-92ef-4aa8-b8c0-d98a8c813de0/05da77d5-92ef-4aa8-b8c0-d98a8c813de0.pdf"}
+  ],
+  "notes": ["Kontaklar NPN bağlantıda DCM klemensine bağlanır.", "Çıkış 1 rölesinde NC kontak yoksa bu listeyi röle için kullanma; önce klemens etiketine bak."]
+}

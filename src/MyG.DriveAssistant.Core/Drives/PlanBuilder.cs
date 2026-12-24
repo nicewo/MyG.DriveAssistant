@@ -48,6 +48,13 @@ public static partial class PlanBuilder
         return [.. input.Options.Where(o => picks.All(p => p?.Assignment.Set != token || p.Value.Parameter.OptionByKey(o.Key) is not null))];
     }
 
+    /// <summary>Giriş bu seride soruluyor mu.</summary>
+    public static bool Applies(DriveProfile? drive, RecipeInput input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        return input.ForRole is null || drive?.ParameterByRole(input.ForRole) is not null;
+    }
+
     /// <summary>Girişlerin varsayılanları (sayı formülleri motor etiketiyle hesaplanır).</summary>
     public static Dictionary<string, string> DefaultInputs(Recipe recipe, MotorNameplate motor)
     {
@@ -87,7 +94,7 @@ public static partial class PlanBuilder
 
         var messages = new List<PlanMessage>(motor.Check(supply));
         messages.AddRange(MissingRoles(drive, recipe).Select(r => new PlanMessage(MessageLevel.Error, $"{drive} bu tarif için gerekli '{r}' özelliğini tanımlamıyor.")));
-        messages.AddRange(CheckInputs(recipe, inputs).Select(t => new PlanMessage(MessageLevel.Error, t)));
+        messages.AddRange(CheckInputs(drive, recipe, inputs).Select(t => new PlanMessage(MessageLevel.Error, t)));
         if (messages.Any(m => m.Level == MessageLevel.Error))
         {
             // Eksik/yanlış girişle yarım liste vermek, tam sanılıp sürücüye girilebilir
@@ -145,10 +152,11 @@ public static partial class PlanBuilder
         return new SetupPlan(drive, supply, recipe, motor, items, connections, steps, messages);
     }
 
-    private static IEnumerable<string> CheckInputs(Recipe recipe, IReadOnlyDictionary<string, string> inputs)
+    private static IEnumerable<string> CheckInputs(DriveProfile drive, Recipe recipe, IReadOnlyDictionary<string, string> inputs)
     {
         foreach (var i in recipe.Inputs)
         {
+            if (!Applies(drive, i)) continue;
             if (!inputs.TryGetValue(i.Key, out var text))
             {
                 yield return $"{i.Label}: değer girilmedi.";
@@ -218,6 +226,9 @@ public static partial class PlanBuilder
                     "pot" => drive.PotValue,
                     "freqCommand" => drive.Communication.FrequencyCommand,
                     "faultContact" => drive.FaultContactNote,
+                    "faultLogic" => drive.FaultContactClosesOnFault
+                        ? "PLC arıza girişi sağlamken 0, arızada 1 olur (yalnız NO kontak var). Giriş 1 olunca arıza say"
+                        : "PLC arıza girişi sağlamken 1 olmalı. Giriş 0 olunca arıza say",
                     "freqRegister" => drive.Communication.OutputFrequencyRegister,
                     _ => null,
                 },

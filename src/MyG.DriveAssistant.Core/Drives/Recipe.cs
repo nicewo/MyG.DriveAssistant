@@ -36,6 +36,8 @@ public sealed record RecipeInput
     public string? Unit { get; init; }
     public string? Help { get; init; }
     public string? When { get; init; }
+    /// <summary>Yalnız bu rolü taşıyan seride sorulur (ör. motor akımını yüzde isteyen Delta VFD-B).</summary>
+    public string? ForRole { get; init; }
     /// <summary>Sayı: "10" ya da formül "motor.frequency"; seçim: seçenek anahtarı; bool: "true"/"false".</summary>
     public required string Default { get; init; }
     public decimal? Min { get; init; }
@@ -77,7 +79,7 @@ public sealed record RecipeConnection
     public bool Optional { get; init; }
 }
 
-/// <summary>Metinde {t:rol} klemens adına, {p:rol} parametre koduna, {i:giriş} girilen değere, {d:reset|pot|freqRegister|freqCommand|faultContact} sürücü bilgisine çevrilir.</summary>
+/// <summary>Metinde {t:rol} klemens adına, {p:rol} parametre koduna, {i:giriş} girilen değere, {d:reset|pot|freqRegister|freqCommand|faultContact|faultLogic} sürücü bilgisine çevrilir.</summary>
 public sealed record RecipeText
 {
     public required string Text { get; init; }

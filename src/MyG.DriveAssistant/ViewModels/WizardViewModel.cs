@@ -242,7 +242,7 @@ public sealed partial class WizardViewModel : ObservableObject
                 : "";
 
             var values = Inputs.ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal);
-            foreach (var i in Inputs) i.IsVisible = PlanBuilder.IsActive(i.Input.When, values);
+            foreach (var i in Inputs) i.IsVisible = PlanBuilder.Applies(SelectedDrive, i.Input) && PlanBuilder.IsActive(i.Input.When, values);
 
             var missing = new List<PlanMessage>();
             if (SelectedDrive is null) missing.Add(new(MessageLevel.Error, "1. adım: sürücü serisini seç."));

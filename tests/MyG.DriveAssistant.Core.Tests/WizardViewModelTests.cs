@@ -15,6 +15,7 @@ public class WizardViewModelTests
         w.MotorVoltage = w.SelectedSupply.Id == "460" ? "400" : "230";
         w.MotorCurrent = "3,4";
         w.MotorSpeed = "1420";
+        w.Inputs.Single(i => i.Key == "driveCurrent").Value = "4,2";
         return w;
     }
 

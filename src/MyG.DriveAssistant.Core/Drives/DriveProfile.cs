@@ -32,6 +32,8 @@ public sealed record DriveProfile
     public required string PotValue { get; init; }
     /// <summary>Arıza kontağının sağlam / arıza / enerjisiz durumdaki davranışı.</summary>
     public required string FaultContactNote { get; init; }
+    /// <summary>Sürücüde yalnız NO kontak var: arızada kapanır (VFD-L). PLC girişinin anlamı tersine döner.</summary>
+    public bool FaultContactClosesOnFault { get; init; }
 
     /// <summary>Parametreleri RS-485 üzerinden okunup yazılabilir mi.</summary>
     public bool SupportsLink => Communication.StoppedCheckAddress is not null;

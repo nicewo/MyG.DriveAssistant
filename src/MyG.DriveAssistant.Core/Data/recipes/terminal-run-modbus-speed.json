@@ -34,7 +34,7 @@
   "steps": [
     {"text": "PLC’de frekansı şuraya yaz: {d:freqCommand}."},
     {"text": "Start vermeden önce frekansı yaz. Çıkış frekansını ({d:freqRegister}) okuyabiliyorsan hat doğrudur."},
-    {"text": "PLC arıza girişi sağlamken 1 olmalı. Giriş 0 olunca arıza say ve ileri / geri çıkışlarını düşür.", "when": "faultRelay"},
+    {"text": "{d:faultLogic} ve ileri / geri çıkışlarını düşür.", "when": "faultRelay"},
     {"text": "Motor düşük hızda dönerken RS-485 fişini çek: motor {i:timeout} s sonra durmaya başlamalı, sürücü arızaya geçmeli. Fişi tak, ileri / geri çıkışlarını düşür, {t:resetInput|di3} girişinden reset ver.", "when": "watch"}
   ],
   "warnings": [

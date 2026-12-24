@@ -14,7 +14,7 @@ public class DriveLinkTests
     private static SetupPlan Plan(DriveProfile d, string recipe = "terminal-run-modbus-speed")
     {
         var r = Catalog.Recipes.Single(x => x.Id == recipe);
-        return PlanBuilder.Build(d, d.VoltageClasses[^1], r, Motor, PlanBuilder.DefaultInputs(r, Motor));
+        return PlanBuilder.Build(d, d.VoltageClasses[^1], r, Motor, new Dictionary<string, string>(PlanBuilder.DefaultInputs(r, Motor)) { ["driveCurrent"] = "4.2" });
     }
 
     private static DriveProfile Drive(string id) => Catalog.Drives.Single(d => d.Id == id);

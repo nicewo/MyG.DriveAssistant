@@ -5,6 +5,7 @@
   "description": "Bütün tariflerin ortak motor, rampa ve koruma ayarları",
   "fragment": true,
   "inputs": [
+    {"key": "driveCurrent", "label": "Sürücünün anma akımı", "kind": "number", "unit": "A", "default": "0", "min": 0.1, "max": 1000, "forRole": "motorCurrentPercent", "help": "Sürücü etiketindeki OUTPUT akımı. Bu seride motor akımı bunun yüzdesi olarak girilir"},
     {"key": "maxHz", "label": "En yüksek frekans", "kind": "number", "unit": "Hz", "default": "motor.frequency", "min": 50, "max": 120, "help": "Normalde motor etiketindeki frekans"},
     {"key": "accel", "label": "Hızlanma süresi", "kind": "number", "unit": "s", "default": "10", "min": 0.1, "max": 600},
     {"key": "decel", "label": "Yavaşlama süresi", "kind": "number", "unit": "s", "default": "10", "min": 0.1, "max": 600, "help": "Volanı ağır yükte kısa süre aşırı gerilim (OV) hatası verir; süreyi uzat ya da fren direnci tak"},
@@ -23,7 +24,7 @@
     {"role": "referenceMax", "formula": "maxHz", "optional": true},
     {"role": "baseFrequency", "formula": "motor.frequency"},
     {"role": "baseVoltage", "formula": "motor.voltage", "optional": true},
-    {"role": "motorCurrent", "formula": "motor.current"},
+    {"role": "motorCurrent", "formula": "motor.current", "alternative": {"role": "motorCurrentPercent", "formula": "motor.current / driveCurrent * 100"}},
     {"role": "motorPower", "formula": "motor.power", "optional": true},
     {"role": "motorSpeed", "formula": "motor.speed", "optional": true},
     {"role": "motorPoles", "formula": "motor.poles", "optional": true},
