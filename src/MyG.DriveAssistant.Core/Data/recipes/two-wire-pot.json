@@ -12,7 +12,7 @@
     {"key": "resetInput", "label": "Uzaktan arıza reset butonu", "kind": "bool", "default": "false"}
   ],
   "assignments": [
-    {"role": "lowerLimitHz", "formula": "minHz", "alternative": {"role": "lowerLimitPercent", "formula": "minHz / maxHz * 100"}},
+    {"role": "lowerLimitHz", "formula": "minHz", "alternative": {"role": "lowerLimitPercent", "formula": "minHz / maxHz * 100", "alternative": {"role": "lowerSpeed", "formula": "minHz * 120 / motor.poles"}}},
     {"role": "direction", "set": "forwardOnly", "when": "!reverse", "optional": true},
     {"role": "direction", "set": "both", "when": "reverse", "optional": true},
     {"role": "wireMode", "set": "twoWireFwdRev", "optional": true},

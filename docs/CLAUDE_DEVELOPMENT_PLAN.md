@@ -66,9 +66,9 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 ## Durum
 - [x] Repo, iskelet uygulama, oto güncelleme, CI release (0.1.x)
 - [x] Profil/tarif veri modeli + yükleyici + testler
-- [x] 26 profil (Schneider ATV320, ATV12; ABB ACS310; LS S100; Yaskawa GA500; Danfoss FC 51; Fuji FRENIC-Mini C2; INVT GD200A; LS G100, M100; Delta MS300, MH300, ME300, C2000, CP2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700, FR-E700; INVT GD20; Veichi AC310; Yaskawa V1000; LS iG5A), 4 tarif — kılavuzdan, gerçek sürücüde denenmedi
+- [x] 28 profil (Siemens G120 CU240E-2, G120C; Schneider ATV320, ATV12; ABB ACS310; LS S100; Yaskawa GA500; Danfoss FC 51; Fuji FRENIC-Mini C2; INVT GD200A; LS G100, M100; Delta MS300, MH300, ME300, C2000, CP2000, C200, VFD-E, VFD-EL; Siemens V20; ABB ACS355; Mitsubishi FR-D700, FR-E700; INVT GD20; Veichi AC310; Yaskawa V1000; LS iG5A), 4 tarif — kılavuzdan, gerçek sürücüde denenmedi
 - [x] Sihirbaz ekranları (panelden girme modu, bağlantı listesi, HTML rapor)
-- [ ] Sıradaki profiller: Siemens G120, ABB ACS380 / ACS580 (grup 10, 20, 21, 30, 31 okundu; 28.11, 58, 96, 99 eksik: erişilen metin 500 bin karakterde kesiliyor), Mitsubishi FR-E800 (RS-485 bölümüne ulaşılamadı), Delta VFD-M, Danfoss FC 101 / FC 280, Fuji FRENIC-Ace. GD200A dışındaki yenilerde RS-485 yazma kapalı; LS serisinde Modbus adresinin bir eksik olup olmadığı gerçek sürücüde ölçülünce G100 bağlantısı açılır (stoppedCheckAddress 0x000A, saveAddress 0x03E0)
+- [ ] Sıradaki profiller: ABB ACS380 / ACS580 (grup 10, 20, 21, 30, 31 okundu; 28.11, 58, 96, 99 eksik: erişilen metin 500 bin karakterde kesiliyor), Mitsubishi FR-E800 (RS-485 bölümüne ulaşılamadı), Delta VFD-M, Danfoss FC 101 / FC 280, Fuji FRENIC-Ace. GD200A dışındaki yenilerde RS-485 yazma kapalı; LS serisinde Modbus adresinin bir eksik olup olmadığı gerçek sürücüde ölçülünce G100 bağlantısı açılır (stoppedCheckAddress 0x000A, saveAddress 0x03E0)
 - [x] Bağlantı çizimi: `WiringDrawing` plandan şekil üretir, ekran (`WiringView`) ve rapor (SVG) aynı şekilleri çizer. Yeni sürücü için ayrıca çizim yapılmaz; girişler köprü istiyorsa profile `inputJumper` yazılır
 - [x] Modbus ile bul / yedekle / karşılaştır / yaz / doğrula / geri al (`Core/Link`) — simülasyonla test edildi, gerçek sürücüde denenmedi
 - [ ] PDF rapor (şimdilik HTML → tarayıcıdan PDF)

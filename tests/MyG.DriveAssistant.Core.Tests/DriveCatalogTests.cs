@@ -31,7 +31,7 @@ public class DriveCatalogTests
     [Fact]
     public void Embedded_data_loads_with_expected_drives_and_recipes()
     {
-        Assert.Equal(["abb-acs310", "abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "ls-s100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "schneider-atv12", "schneider-atv320", "siemens-v20", "veichi-ac310", "yaskawa-ga500", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["abb-acs310", "abb-acs355", "danfoss-fc51", "delta-c200", "delta-c2000", "delta-cp2000", "delta-me300", "delta-mh300", "delta-ms300", "delta-vfd-e", "delta-vfd-el", "fuji-frenic-mini-c2", "invt-gd20", "invt-gd200a", "ls-g100", "ls-ig5a", "ls-m100", "ls-s100", "mitsubishi-fr-d700", "mitsubishi-fr-e700", "schneider-atv12", "schneider-atv320", "siemens-g120-cu240e2", "siemens-g120c", "siemens-v20", "veichi-ac310", "yaskawa-ga500", "yaskawa-v1000"], Catalog.Drives.Select(d => d.Id).Order(StringComparer.Ordinal));
         Assert.Equal(["terminal-run-modbus-speed", "two-wire-pot", "multi-speed", "modbus-control"], Catalog.Recipes.Select(r => r.Id));
     }
 
@@ -174,6 +174,24 @@ public class DriveCatalogTests
         Assert.True(multi.IndexOf("PS2") < multi.IndexOf("PS4"));
         Assert.Contains("SP4", multi);
         Assert.True(multi.IndexOf("CHCF") < multi.IndexOf("Cd1"));
+    }
+
+    /// <summary>G120 hızı d/dk ister; 4 kutup 50 Hz = 1500. Start klemenste kalırken hız Modbus'tan gelmeli.</summary>
+    [Theory]
+    [InlineData("siemens-g120-cu240e2")]
+    [InlineData("siemens-g120c")]
+    public void G120_uses_rpm_and_signal_names(string id)
+    {
+        var multi = Plan(id, "multi-speed", null, ("step1", "15"), ("step2", "30"));
+        Assert.Equal((1500m, 1500m, 450m, 900m, 2m), (Value(multi, "p1082"), Value(multi, "p2000"), Value(multi, "p1001"), Value(multi, "p1002"), Value(multi, "p1016")));
+        var plan = Plan(id, "terminal-run-modbus-speed");
+        string Text(string code) => plan.Items.Single(i => i.Code == code).ValueText;
+        Assert.Equal(("r3333.0", "r2050[1]", "r3333.1", "r722.1", "r722.2", "r52.3", "3000 ms"), (Text("p0840[0]"), Text("p1070[0]"), Text("p1113[0]"), Text("p3331[0]"), Text("p2103[0]"), Text("p0730"), Text("p2040")));
+        Assert.Equal("p0015", plan.Items[0].Code);
+        Assert.Equal("r2090.0", Plan(id, "modbus-control").Items[^1].ValueText);
+        Assert.Contains(plan.Connections, c => c is { From: "28 (GND)", Kind: ConnectionKind.Bridge });
+        // Hızın kabulü için 40100'e 047EH yazılmalı; register listesinden düşmemeli
+        Assert.Contains(plan.Registers, r => r.Address == "0x0063");
     }
 
     private static ushort Raw(SetupPlan plan, string code) => plan.Items.Single(i => i.Code == code).Raw;
