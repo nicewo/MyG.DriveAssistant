@@ -23,3 +23,5 @@ publish/
 Releases/
 release-notes.md
 smoke/
+
+logs/
