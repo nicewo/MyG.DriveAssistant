@@ -26,6 +26,11 @@
     <PackageReference Include="Velopack" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Lisans bildirimleri publish çıktısına kopyalanır -->
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\MyG.DriveAssistant.Core\MyG.DriveAssistant.Core.csproj" />
   </ItemGroup>
 </Project>

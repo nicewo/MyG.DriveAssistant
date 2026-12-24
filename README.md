@@ -104,3 +104,8 @@ dotnet test --solution MyG.DriveAssistant.slnx
 | `tests/MyG.DriveAssistant.Core.Tests` | xUnit v3 (Linux'ta da koşar) |
 
 `main`'e her push'ta `src/` değiştiyse GitHub Actions `0.1.<çalıştırma no>` sürümünü yayınlar; kurulu programlar otomatik alır. Elle yayın: *Actions → build → Run workflow*.
+
+## Lisans
+Bu program **GPL-3.0-or-later** lisansıyla dağıtılır; ayrıntı için [LICENSE](LICENSE). Üçüncü taraf bileşenler: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+© 2026 Muhammed Yusuf Gültekin (MYG TECH)
