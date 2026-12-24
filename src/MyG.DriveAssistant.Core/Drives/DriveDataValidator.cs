@@ -50,6 +50,7 @@ public static partial class DriveDataValidator
         {
             if (!DriveParameter.TryParseAddress(r.Address, out _)) e.Add($"register {r.Name}: geçersiz adres '{r.Address}'");
         }
+        if (p.FieldVerified is { } fv && string.IsNullOrWhiteSpace(fv.Drive)) e.Add("fieldVerified: sürücü modeli boş");
         foreach (var m in p.Manuals)
         {
             if (!m.Url.StartsWith("https://", StringComparison.Ordinal)) e.Add($"kılavuz adresi https olmalı: {m.Url}");

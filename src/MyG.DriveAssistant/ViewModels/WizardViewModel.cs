@@ -95,14 +95,30 @@ public sealed partial class WizardViewModel : ObservableObject
 {
     private bool _rebuilding;
 
-    public WizardViewModel(DriveCatalog catalog)
+    public WizardViewModel(DriveCatalog catalog, VerificationStore? verifications = null)
     {
         ArgumentNullException.ThrowIfNull(catalog);
+        Verifications = verifications ?? new VerificationStore();
         Drives = catalog.Drives;
         Recipes = catalog.Recipes;
         Brands = [.. Drives.Select(d => d.Brand).Distinct()];
         SelectedBrand = Brands.Contains("Delta") ? "Delta" : Brands.FirstOrDefault();
         Rebuild();
+    }
+
+    /// <summary>"Bu seri çalıştı" kayıtları (bu bilgisayar).</summary>
+    public VerificationStore Verifications { get; }
+
+    /// <summary>Seçili serinin rozeti; seçim yoksa null.</summary>
+    [ObservableProperty] public partial DriveBadge? SelectedDriveBadge { get; private set; }
+
+    public DriveBadge BadgeFor(DriveProfile drive) => DriveBadge.Of(drive, Verifications);
+
+    /// <summary>Bu seriyi bu bilgisayarda doğrulanmış olarak kaydeder. Dosya yazılamazsa IOException atar.</summary>
+    public void MarkVerified(DriveProfile drive, string version)
+    {
+        Verifications.Add(drive.Id, version, DateOnly.FromDateTime(DateTime.Now));
+        if (SelectedDrive == drive) SelectedDriveBadge = BadgeFor(drive);
     }
 
     public IReadOnlyList<DriveProfile> Drives { get; }
@@ -173,6 +189,7 @@ public sealed partial class WizardViewModel : ObservableObject
 
     partial void OnSelectedDriveChanged(DriveProfile? value)
     {
+        SelectedDriveBadge = value is null ? null : BadgeFor(value);
         var keep = SelectedSupply?.Id;
         Supplies = value?.VoltageClasses ?? [];
         SelectedSupply = Supplies.FirstOrDefault(s => s.Id == keep);

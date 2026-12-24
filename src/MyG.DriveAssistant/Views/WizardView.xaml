@@ -9,6 +9,7 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
     <UserControl.Resources>
         <views:StepVisibilityConverter x:Key="StepVis" />
+        <views:DriveBadgeConverter x:Key="DriveBadge" />
 
         <!-- Seçilebilir kart listesi: kendi kaydırması yok, fare tekerleği sayfayı kaydırır -->
         <Style x:Key="CardList" TargetType="ListBox">
@@ -168,6 +169,20 @@
                                 <StackPanel Width="205">
                                     <TextBlock Text="{Binding Series}" FontSize="17" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding Description}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource DriveBadge}" ConverterParameter="text">
+                                                <Binding />
+                                                <Binding Path="DataContext.Wizard.Verifications" RelativeSource="{RelativeSource AncestorType=ListBox}" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.Foreground>
+                                            <MultiBinding Converter="{StaticResource DriveBadge}" ConverterParameter="brush">
+                                                <Binding />
+                                                <Binding Path="DataContext.Wizard.Verifications" RelativeSource="{RelativeSource AncestorType=ListBox}" />
+                                            </MultiBinding>
+                                        </TextBlock.Foreground>
+                                    </TextBlock>
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -186,6 +201,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                     <TextBlock Style="{StaticResource Note}" Text="{Binding Wizard.SelectedDrive.Source, TargetNullValue='', FallbackValue=''}" />
+                    <TextBlock Style="{StaticResource Note}" Text="{Binding Wizard.SelectedDriveBadge.Detail, TargetNullValue='', FallbackValue=''}" />
                 </StackPanel>
 
                 <!-- ================= 2 Uygulama ================= -->
@@ -331,6 +347,7 @@
                                     <TextBlock Text="{Binding BackupText}" Style="{StaticResource Note}" />
                                     <ItemsControl ItemsSource="{Binding Messages}" Margin="0,8,0,0" />
                                     <StackPanel Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="{Binding UnverifiedWarning}" Foreground="{StaticResource Orange}" TextWrapping="Wrap" Margin="0,8,0,0" />
                                         <CheckBox IsChecked="{Binding IsSafe}" Content="Start girişleri açık, motor duruyor, makinenin çevresi boş" Margin="0,8,0,8" />
                                         <WrapPanel>
                                             <Button Command="{Binding WriteCommand}" Content="{Binding WriteText}" ContentStringFormat="3. {0}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" />
@@ -338,6 +355,9 @@
                                                     Visibility="{Binding HasLineChange, Converter={StaticResource BoolToVis}}" />
                                             <Button Command="{Binding UndoCommand}" Content="Yazılanları geri al" Margin="0,0,8,8" />
                                             <Button Command="{Binding RestoreCommand}" Content="Yedekten yükle / kopyala…" Margin="0,0,8,8" />
+                                            <Button Command="{Binding MarkWorkedCommand}" Content="Bu seri çalıştı" Margin="0,0,8,8"
+                                                    ToolTip="Yazılan değerler sürücüden geri okunup doğrulandı; bu bilgisayarda seri doğrulanmış sayılır."
+                                                    Visibility="{Binding CanMarkWorked, Converter={StaticResource BoolToVis}}" />
                                         </WrapPanel>
                                         <TextBlock Text="{Binding LineText}" Style="{StaticResource Note}" />
                                         <TextBlock Text="{Binding PanelText}" Style="{StaticResource Note}" />

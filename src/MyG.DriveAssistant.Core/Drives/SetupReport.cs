@@ -12,7 +12,7 @@ public static class SetupReport
 {
     private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
 
-    public static string ToHtml(SetupPlan plan, ReportInfo info, IReadOnlySet<string> doneCodes, IReadOnlySet<string> verifiedCodes, string version)
+    public static string ToHtml(SetupPlan plan, ReportInfo info, IReadOnlySet<string> doneCodes, IReadOnlySet<string> verifiedCodes, string version, DriveBadge? badge = null)
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(info);
@@ -41,6 +41,7 @@ public static class SetupReport
         Row("Müşteri", info.Customer);
         Row("Makine", info.Machine);
         Row("Sürücü", $"{plan.Drive} · {plan.Supply.Name}");
+        Row("Veri durumu", (badge ?? DriveBadge.Of(plan.Drive)).Detail);
         Row("Sürücü seri no", info.DriveSerial);
         Row("Uygulama", plan.Recipe.Name);
         Row("Motor", string.Create(Tr, $"{m.Power:0.##} kW · {m.Voltage:0.#} V · {m.Current:0.##} A · {m.Frequency:0.##} Hz · {m.Speed:0} d/dk ({m.Poles} kutup)"));

@@ -67,6 +67,7 @@ Ortak parçalar: motor ve rampa (`_motor`), haberleşme (`_modbus`). PID basın�
 - **Doğrula:** yazılan her değer geri okunur; uyuşmayan değer işaretlenir. Geri al: yedekten önceki değerlere döner.
 - **Program motoru asla çalıştırmaz:** start komutu hiçbir register'a yazılmaz.
 - **Panelden girilen parametreler** (ör. Delta Pr.79/338/339/340, ABB 9902) Modbus'tan yazılmaz; listede "en son panelden gir" diye çıkar.
+- **Doğrulama rozeti:** sürücü seçiminde her seri "Sahada doğrulandı" (yeşil) ya da "Kılavuzdan, denenmedi" (turuncu) görünür; rapora da yazılır. Hatasız yazımdan sonra **Bu seri çalıştı** denirse o bilgisayarda rozet "Bu PC'de doğrulandı" olur. Şu an hiçbir seri sahada doğrulanmış değil.
 - **Hat ayarı** (format, hız, adres) sırayla yazılır; her yazmadan sonra sürücü eski ve yeni ayarda aranır. Hedef adres doluysa hiçbir şey yazılmaz.
 
 > **Donanımda doğrulanmadı:** Yukarıdaki akış simülasyonla test edildi. Gerçek sürücüde denenmedi. İlk kullanımda yedek alıp kontrol etmeden yazma yapılmamalı.

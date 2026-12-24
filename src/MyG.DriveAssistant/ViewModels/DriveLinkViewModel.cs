@@ -31,6 +31,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
 {
     private readonly WizardViewModel _wizard;
     private readonly IDriveLinkHost _host;
+    private readonly string _version;
     private readonly Dictionary<string, ushort> _current = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ushort> _original = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _failures = new(StringComparer.Ordinal);
@@ -46,8 +47,9 @@ public sealed partial class DriveLinkViewModel : ObservableObject
     private bool _compared;
     private DriveComparison? _comparison;
 
-    public DriveLinkViewModel(WizardViewModel wizard, IDriveLinkHost host)
+    public DriveLinkViewModel(WizardViewModel wizard, IDriveLinkHost host, string version = "")
     {
+        _version = version;
         ArgumentNullException.ThrowIfNull(wizard);
         ArgumentNullException.ThrowIfNull(host);
         _wizard = wizard;
@@ -59,6 +61,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
             if (e.PropertyName == nameof(WizardViewModel.SelectedDrive))
             {
                 IsSupported = _wizard.SelectedDrive?.SupportsLink ?? true;
+                UpdateVerification();
                 if (_link is not null) await CloseAsync("Sürücü serisi değişti; bağlantı kesildi.");
             }
         };
@@ -77,6 +80,39 @@ public sealed partial class DriveLinkViewModel : ObservableObject
     [ObservableProperty] public partial string LineText { get; private set; } = "";
     [ObservableProperty] public partial bool HasLineChange { get; private set; }
     [ObservableProperty] public partial string PanelText { get; private set; } = "";
+
+    /// <summary>Seçili seri sahada ya da bu PC'de denenmemişse tek satırlık uyarı; denenmişse boş.</summary>
+    [ObservableProperty] public partial string UnverifiedWarning { get; private set; } = "";
+
+    /// <summary>Gerçek sürücüye hatasız yazılıp geri okunduktan sonra "Bu seri çalıştı" düğmesi görünür.</summary>
+    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(MarkWorkedCommand))] public partial bool CanMarkWorked { get; private set; }
+
+    private void UpdateVerification()
+    {
+        var drive = _wizard.SelectedDrive;
+        UnverifiedWarning = drive is not null && !_wizard.BadgeFor(drive).IsVerified
+            ? "Bu seri kılavuzdan hazırlandı, gerçek sürücüde denenmedi: yazmadan önce yedeği kontrol et, değerleri panelden de doğrula."
+            : "";
+        CanMarkWorked = false;
+    }
+
+    [RelayCommand(CanExecute = nameof(CanMarkWorked))]
+    private void MarkWorked()
+    {
+        if (_drive is not { } drive) return;
+        try
+        {
+            _wizard.MarkVerified(drive, _version);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Status = $"Doğrulama kaydedilemedi: {ex.Message}";
+            _host.Log(Status, error: true);
+            return;
+        }
+        _host.Log($"{drive}: bu bilgisayarda doğrulandı olarak işaretlendi.", error: false);
+        UpdateVerification();
+    }
 
     /// <summary>Teknisyenin beyanı: start girişleri açık, makine çevresi boş. Her yazmadan sonra yeniden istenir.</summary>
     [ObservableProperty][NotifyCanExecuteChangedFor(nameof(WriteCommand), nameof(UndoCommand), nameof(ChangeLineCommand), nameof(RestoreCommand))] public partial bool IsSafe { get; set; }
@@ -125,6 +161,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         _drive = drive;
         IsSimulated = port.IsSimulation;
         IsConnected = true;
+        UpdateVerification();
         Status = $"Bağlı: {_lineText}";
         _host.Log($"{drive}: {_lineText}", error: false);
     });
@@ -162,7 +199,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
     {
         var pending = Pending;
         var text = string.Join(Environment.NewLine, pending.Select(c => $"{c.Item.Code}  {c.CurrentText} → {c.Item.ValueText}   {c.Item.Name}"));
-        return WriteStepsAsync("Yazılacak farklar", text, [.. pending.Select(c => new WriteStep(c.Item.Parameter, c.Item.Raw))]);
+        return WriteStepsAsync("Yazılacak farklar", text, [.. pending.Select(c => new WriteStep(c.Item.Parameter, c.Item.Raw))], markable: true);
     }
 
     private bool CanUndo() => !IsBusy && IsConnected && IsSafe && _written.Count > 0;
@@ -206,13 +243,14 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         {
             text += $"{Environment.NewLine}{Environment.NewLine}Bu seride sürücü gücü okunamıyor: yedeğin alındığı sürücüyle aynı güçte olduğunu etiketten kontrol et.";
         }
-        await WriteStepsAsync($"Yedekten yükle ({backup.Time:dd.MM.yyyy HH:mm})", text, steps);
+        await WriteStepsAsync($"Yedekten yükle ({backup.Time:dd.MM.yyyy HH:mm})", text, steps, markable: true);
 
         static string Shown(DriveParameter p, ushort raw) => p.Format(p.FromRaw(raw));
     }
 
-    private Task WriteStepsAsync(string title, string text, IReadOnlyList<WriteStep> steps) => RunAsync(async ct =>
+    private Task WriteStepsAsync(string title, string text, IReadOnlyList<WriteStep> steps, bool markable = false) => RunAsync(async ct =>
     {
+        CanMarkWorked = false;
         if (!_host.Confirm(title, $"{_drive}{(IsSimulated ? " (simülasyon)" : "")}{Environment.NewLine}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}Bu {steps.Count} değer sürücüye yazılsın mı?")) return;
         var n = 0;
         var bad = 0;
@@ -243,6 +281,8 @@ public sealed partial class DriveLinkViewModel : ObservableObject
                 Status += " Bağlantıyı kesince sürücü haberleşme arızası verebilir; PLC bağlanınca reset ver.";
             }
             _host.Log($"{_drive}: {Status}", error: bad > 0);
+            // Simülasyon sürücüyü doğrulamaz; zaten doğrulanmış seri için düğme gerekmez
+            CanMarkWorked = markable && bad == 0 && !IsSimulated && steps.Count > 0 && !_wizard.BadgeFor(_drive!).IsVerified;
         }
         finally
         {
@@ -368,6 +408,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         _written.Clear();
         _failures.Clear();
         IsConnected = false;
+        CanMarkWorked = false;
         IsSafe = false;
         BackupText = "";
         Status = status;

@@ -21,9 +21,9 @@ public sealed partial class MainViewModel : ObservableObject
         _log = log;
         _updates = updates;
         VersionText = $"v{_updates.CurrentVersion}";
-        Wizard = new WizardViewModel(DriveCatalog.LoadEmbedded());
+        Wizard = new WizardViewModel(DriveCatalog.LoadEmbedded(), new VerificationStore(Path.Combine(AppPaths.DataFolder, VerificationStore.FileName)));
         Wizard.Changed += UpdateState;
-        Link = new DriveLinkViewModel(Wizard, linkHost);
+        Link = new DriveLinkViewModel(Wizard, linkHost, VersionText);
         SelectedStep = Steps[0];
         UpdateState();
     }
@@ -97,7 +97,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (dialog.ShowDialog() != true) return;
         try
         {
-            File.WriteAllText(dialog.FileName, SetupReport.ToHtml(plan, info, Wizard.DoneCodes, Wizard.VerifiedCodes, VersionText));
+            File.WriteAllText(dialog.FileName, SetupReport.ToHtml(plan, info, Wizard.DoneCodes, Wizard.VerifiedCodes, VersionText, Wizard.BadgeFor(plan.Drive)));
             _log.Success($"Rapor kaydedildi: {dialog.FileName}");
             Process.Start(new ProcessStartInfo(dialog.FileName) { UseShellExecute = true })?.Dispose();
         }

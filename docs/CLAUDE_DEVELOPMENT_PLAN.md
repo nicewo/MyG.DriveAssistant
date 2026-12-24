@@ -19,7 +19,7 @@ Sahadaki teknisyenin inverter devreye almasını hızlandırmak ve hatayı azalt
 ## Veri modeli
 Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives`.
 - **Rol yaklaşımı:** tarif parametre kodu bilmez, rol adı kullanır (`freqSource`, `accelTime`, `di3`…). Profil rolü kendi koduna, seçenek adını (`rs485`, `reset`…) kendi sayısına çevirir. Yeni sürücü = yalnız yeni profil JSON'u; bütün tarifler kendiliğinden çalışır.
-- **Profil** (`profiles/<marka>/<seri>.json`): gerilim sınıfları, haberleşme, parametreler (kod, rol, adres, ondalık, aralık, fabrika değeri, seçenekler), klemensler, PLC register bilgisi, kılavuz URL'leri, `source` (verinin kaynağı ve sahada denenip denenmediği).
+- **Profil** (`profiles/<marka>/<seri>.json`): gerilim sınıfları, haberleşme, parametreler (kod, rol, adres, ondalık, aralık, fabrika değeri, seçenekler), klemensler, PLC register bilgisi, kılavuz URL'leri, `source` (verinin kaynağı ve sahada denenip denenmediği). İsteğe bağlı `fieldVerified` (`date`, `drive`, `note`): seri gerçek sürücüde denendiyse doldurulur; yoksa null ve arayüzde "Kılavuzdan, denenmedi" rozeti çıkar. Hiçbir profilde henüz dolu değil. Teknisyen "Bu seri çalıştı" derse kayıt profile değil `%AppData%\MYG TECH\DriveAssistant\dogrulananlar.json`'a yazılır (rozet "Bu PC'de doğrulandı"); bozuk dosya yok sayılır.
 - **Tarif** (`recipes/*.json`): girişler, atamalar (`set` seçenek adı ya da `formula`), bağlantılar, adımlar, uyarılar; hepsinde `when` koşulu. `_motor.json` bütün tariflerin ortak parçası (`includes`).
 - Metin yer tutucuları: `{t:rol}` klemens, `{p:rol}` parametre kodu, `{i:giriş}` girilen değer.
 - Atama sırası = girme sırası. `runSource` hep en sonda (test bunu denetler).
