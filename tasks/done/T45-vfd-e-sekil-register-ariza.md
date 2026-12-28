@@ -20,3 +20,20 @@ Kılavuz metni `logs/kilavuz/vfd-e.txt`. Yerler: şekiller ve klemensler: bölü
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 22:37, sonnet)
+Local build: dotnet ok
+
+VFD-E için klemens, bağlantı şekli, register, adresleme ve arıza verisi yazıldı; `birlestir` çıktısı "tam" (309/309 parametre). 35 klemens, 11 şekil, 13 register ve 66 arıza/uyarı kaydı var. Hiçbiri donanımda doğrulanmadı.
+Kullanmadan önce bilinmesi gerekenler:
+- **Panel yazısı okunamayanlar:** Bunlar kılavuzda resim olarak kalmış (CANopen arızaları, bazı uyarılar, auto tuning hatası). Kodları `? (…)` biçiminde yazıldı ve sayfa numarası eklendi.
+- **Sıraya ve açıklamaya göre eşlenenler:** EEPROM, `cF3.3` ve `cF3.4` satırlarını 6. bölümle sıra üzerinden eşledim. `CE01`–`CE04` uyarı eşlemesi istisna kodu açıklamalarından çıkarıldı.
+- **Arıza numaraları:** Kılavuz `2100H` için sayı listesi vermiyor. Numaralar `Pr. 06.08` listesinden alındı.
+- **Frekans ölçeği:** `2001H`, `2102H` ve `2103H` için kılavuzda ölçek belirtilmemiş, boş bırakıldı.
+- **Şekiller:** Metinde görünmedikleri için her şekle "kılavuz sayfa N'deki şekille karşılaştır" notu düşüldü. Harici 24 V'lu NPN/PNP bağlantısı yazılmadı.
+- **Emniyet girişi:** Kılavuz metninde VFD-E için STO klemensine rastlamadım, bu yüzden emniyet şekli eklenmedi.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant.Core/Data/manuals/delta/vfd-e.json (git dışı: logs/kilavuz/parca/vfd-e-ek.json, logs/kilavuz/parca/_vfde_ek.py)
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo` başarılı (0 uyarı, 0 hata); `dotnet test --solution MyG.DriveAssistant.slnx --no-build` 619/619 başarılı
+Remaining: okunamayan panel yazıları ve şekiller kılavuz PDF'iyle karşılaştırılmalı; register ölçekleri ve arıza numaraları donanımda doğrulanmadı

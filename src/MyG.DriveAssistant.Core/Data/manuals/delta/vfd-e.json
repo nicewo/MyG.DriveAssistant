@@ -6,13 +6,8 @@
   "revision": "2016-03-02",
   "url": "https://files.deltaacdrives.com/Delta-VFD-E-Series-Users-Manual.pdf"
  },
- "complete": false,
- "missing": [
-  "Klemens tablosu",
-  "Bağlantı şekilleri",
-  "Register adresleri",
-  "Arıza kodları"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",
@@ -9101,6 +9096,1654 @@
      "address": "0x0D0A"
     }
    ]
+  }
+ ],
+ "terminals": [
+  {
+   "name": "R/L1",
+   "section": "power",
+   "description": "Şebeke girişi (1 ve 3 fazlı modeller). Faz sırası önemli değil.",
+   "rating": "Gerilim ve akım sürücü etiketine göre (kılavuz Appendix A)",
+   "page": 44
+  },
+  {
+   "name": "S/L2",
+   "section": "power",
+   "description": "Şebeke girişi (1 ve 3 fazlı modeller). Faz sırası önemli değil.",
+   "rating": "Gerilim ve akım sürücü etiketine göre (kılavuz Appendix A)",
+   "page": 44
+  },
+  {
+   "name": "T/L3",
+   "section": "power",
+   "description": "Şebeke girişi (3 fazlı modeller). 3 fazlı model tek fazla beslenmez.",
+   "rating": "Gerilim ve akım sürücü etiketine göre (kılavuz Appendix A)",
+   "page": 44
+  },
+  {
+   "name": "U/T1",
+   "section": "power",
+   "description": "3 fazlı asenkron motor çıkışı. Çıkışa kompanzasyon kondansatörü, L-C veya R-C ve darbe bastırıcı bağlanmaz.",
+   "page": 45
+  },
+  {
+   "name": "V/T2",
+   "section": "power",
+   "description": "3 fazlı motor çıkışı.",
+   "page": 45
+  },
+  {
+   "name": "W/T3",
+   "section": "power",
+   "description": "3 fazlı motor çıkışı. Dönüş yönünü kalıcı çevirmek için iki motor fazı yer değiştirilir.",
+   "page": 45
+  },
+  {
+   "name": "+/B1",
+   "section": "power",
+   "description": "DC bara (+): harici fren direncinin bir ucu veya fren ünitesinin (BUE) +(P) ucu (Frame B, C). Kullanılmayan fren ünitesi bağlantısı açık bırakılır.",
+   "page": 45
+  },
+  {
+   "name": "B1",
+   "section": "power",
+   "description": "Fren direnci ucu (Frame A'da VFDxxxExxT modelleri, Frame D).",
+   "page": 45
+  },
+  {
+   "name": "B2",
+   "section": "power",
+   "description": "Harici fren direncinin diğer ucu. B2 ile +/B1 kısa devre edilmez.",
+   "page": 45
+  },
+  {
+   "name": "+",
+   "section": "power",
+   "description": "DC bara (+) klemensi (Frame A ve D). Fren ünitesi +(P) bağlantısı.",
+   "page": 46
+  },
+  {
+   "name": "-",
+   "section": "power",
+   "description": "DC bara (-). Harici fren ünitesinin -(N) ucu; fren direnci buraya bağlanmaz, nötre bağlanmaz. +/B1 ile kısa devre edilmez.",
+   "page": 45
+  },
+  {
+   "name": "E",
+   "section": "power",
+   "description": "Toprak bağlantısı (kılavuzda toprak simgesi). Yerel yönetmeliğe uygun, ortak toprak noktasına doğrudan bağlanır.",
+   "page": 44
+  },
+  {
+   "name": "MI1",
+   "section": "control",
+   "description": "Dijital giriş; fabrika ayarı (NPN): ileri çalış / dur.",
+   "rating": "ON aktivasyon akımı 6 mA; OFF kaçak akım toleransı 10 µA (devre şeması başlığında NPN akımı 16 mA)",
+   "page": 48
+  },
+  {
+   "name": "MI2",
+   "section": "control",
+   "description": "Dijital giriş; fabrika ayarı (NPN): geri çalış / dur.",
+   "rating": "ON aktivasyon akımı 6 mA; OFF kaçak akım toleransı 10 µA (devre şeması başlığında NPN akımı 16 mA)",
+   "page": 48
+  },
+  {
+   "name": "MI3",
+   "section": "control",
+   "description": "Çok fonksiyonlu dijital giriş 3 (işlev Pr. 04.05~04.08 ile).",
+   "rating": "ON aktivasyon akımı 6 mA; OFF kaçak akım toleransı 10 µA (devre şeması başlığında NPN akımı 16 mA)",
+   "page": 48
+  },
+  {
+   "name": "MI4",
+   "section": "control",
+   "description": "Çok fonksiyonlu dijital giriş 4 (işlev Pr. 04.05~04.08 ile).",
+   "rating": "ON aktivasyon akımı 6 mA; OFF kaçak akım toleransı 10 µA (devre şeması başlığında NPN akımı 16 mA)",
+   "page": 48
+  },
+  {
+   "name": "MI5",
+   "section": "control",
+   "description": "Çok fonksiyonlu dijital giriş 5 (işlev Pr. 04.05~04.08 ile).",
+   "rating": "ON aktivasyon akımı 6 mA; OFF kaçak akım toleransı 10 µA (devre şeması başlığında NPN akımı 16 mA)",
+   "page": 48
+  },
+  {
+   "name": "MI6",
+   "section": "control",
+   "description": "Çok fonksiyonlu dijital giriş 6 (işlev Pr. 04.05~04.08 ile).",
+   "rating": "ON aktivasyon akımı 6 mA; OFF kaçak akım toleransı 10 µA (devre şeması başlığında NPN akımı 16 mA)",
+   "page": 48
+  },
+  {
+   "name": "+24V",
+   "section": "control",
+   "description": "Dahili DC besleme; PNP modunda giriş ortak ucu.",
+   "rating": "+24 Vdc, 120 mA",
+   "page": 48
+  },
+  {
+   "name": "DCM",
+   "section": "control",
+   "description": "Dijital sinyal ortak ucu; NPN modunda girişlerin ortağı.",
+   "page": 49
+  },
+  {
+   "name": "RA",
+   "section": "control",
+   "description": "Çok fonksiyonlu röle, normalde açık kontak (işlev Pr. 03.00).",
+   "rating": "Omik: 240 VAC 5 A (NO) / 3 A (NC), 24 VDC 5 A (NO) / 3 A (NC). Endüktif: 240 VAC ve 24 VDC 1.5 A (NO) / 0.5 A (NC)",
+   "page": 49
+  },
+  {
+   "name": "RB",
+   "section": "control",
+   "description": "Çok fonksiyonlu röle, normalde kapalı kontak.",
+   "rating": "Omik: 240 VAC 5 A (NO) / 3 A (NC), 24 VDC 5 A (NO) / 3 A (NC). Endüktif: 240 VAC ve 24 VDC 1.5 A (NO) / 0.5 A (NC)",
+   "page": 49
+  },
+  {
+   "name": "RC",
+   "section": "control",
+   "description": "Röle ortak ucu.",
+   "rating": "Omik: 240 VAC 5 A (NO) / 3 A (NC), 24 VDC 5 A (NO) / 3 A (NC). Endüktif: 240 VAC ve 24 VDC 1.5 A (NO) / 0.5 A (NC)",
+   "page": 49
+  },
+  {
+   "name": "MO1",
+   "section": "control",
+   "description": "Fotokuplör (transistör) çıkışı 1 (işlev Pr. 03.01).",
+   "rating": "En çok 48 Vdc, 50 mA",
+   "page": 49
+  },
+  {
+   "name": "MCM",
+   "section": "control",
+   "description": "Çok fonksiyonlu çıkışın ortak ucu.",
+   "rating": "En çok 48 Vdc, 50 mA",
+   "page": 49
+  },
+  {
+   "name": "+10V",
+   "section": "control",
+   "description": "Potansiyometre beslemesi.",
+   "rating": "+10 Vdc, 3 mA",
+   "page": 49
+  },
+  {
+   "name": "AVI",
+   "section": "control",
+   "description": "Analog gerilim girişi; 0~10 V = 0~Pr. 01.00. Ayar: Pr. 04.11~04.14, 04.19~04.23.",
+   "rating": "0~10 Vdc; 47 kΩ; 10 bit",
+   "page": 49
+  },
+  {
+   "name": "ACI",
+   "section": "control",
+   "description": "Analog akım girişi; 4~20 mA = 0~Pr. 01.00. ACI/AVI2 anahtarı ile 0~10 V gerilim girişi yapılabilir. Ayar: Pr. 04.15~04.18.",
+   "rating": "4~20 mA; 250 Ω / 100 kΩ; 10 bit",
+   "page": 49
+  },
+  {
+   "name": "AFM",
+   "section": "control",
+   "description": "Analog gerilim çıkışı (işlev Pr. 03.03~03.04).",
+   "rating": "0~10 Vdc, en çok 2 mA; 100 kΩ; 8 bit",
+   "page": 50
+  },
+  {
+   "name": "ACM",
+   "section": "control",
+   "description": "Analog sinyal ortak ucu (AVI, ACI, AFM).",
+   "page": 49
+  },
+  {
+   "name": "SG+",
+   "section": "communication",
+   "description": "RS-485 (+), RJ-45 pin 5.",
+   "page": 190
+  },
+  {
+   "name": "SG-",
+   "section": "communication",
+   "description": "RS-485 (-), RJ-45 pin 4.",
+   "page": 190
+  },
+  {
+   "name": "GND",
+   "section": "communication",
+   "description": "RS-485 toprağı, RJ-45 pin 3.",
+   "page": 190
+  },
+  {
+   "name": "EV",
+   "section": "communication",
+   "description": "RJ-45 pin 2: besleme (opsiyonel kopyalama tuş takımı için); RS-485 haberleşmesinde kullanılmaz.",
+   "page": 190
+  },
+  {
+   "name": "RJ-45",
+   "section": "communication",
+   "description": "RS-485 soketi (VFD*E*C dışı): pin 2 EV, 3 GND, 4 SG-, 5 SG+; pin 1, 6, 7, 8 ayrılmış. Sayfa 32 uyarısı: pin 1 ve 2 kopyalama tuş takımı beslemesidir, haberleşmede kullanılmaz. Modem veya telefon hattı takılmaz.",
+   "page": 190
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "main",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "R/L1",
+     "to": "Şebeke R (L1)",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "S/L2",
+     "to": "Şebeke S (L2)",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "T/L3",
+     "to": "Şebeke T (L3), yalnız 3 faz",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "U/T1",
+     "to": "Motor U",
+     "via": "wire"
+    },
+    {
+     "from": "V/T2",
+     "to": "Motor V",
+     "via": "wire"
+    },
+    {
+     "from": "W/T3",
+     "to": "Motor W",
+     "via": "wire"
+    },
+    {
+     "from": "E",
+     "to": "Koruma toprağı",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Sigorta/NFB değerleri Appendix B tablosundan seçilir; güç girişine MC (iki ucunda R-C bastırıcı) önerilir.",
+    "Çalıştırma/durdurma enerji kesip vererek değil RUN/STOP komutuyla yapılır.",
+    "Frame A/B/C/D bağlantıları farklıdır; fren uçları için fren şekillerine bakın.",
+    "Kılavuz sayfa 43'deki şekille karşılaştır."
+   ],
+   "page": 43
+  },
+  {
+   "id": "control-npn",
+   "title": "Dijital girişler: NPN modu, dahili besleme",
+   "rows": [
+    {
+     "from": "MI1",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI2",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI3",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI4",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI5",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI6",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    }
+   ],
+   "notes": [
+    "Sw1 anahtarı NPN konumunda (fabrika ayarı); kontak MI ile DCM arasına bağlanır.",
+    "Harici 24 V beslemeli NPN bağlantısı (şekil 7B) kılavuz metninden okunamadı, sayfa 38.",
+    "Kılavuz sayfa 38'deki şekille karşılaştır."
+   ],
+   "page": 38
+  },
+  {
+   "id": "control-pnp",
+   "title": "Dijital girişler: PNP modu, dahili besleme",
+   "rows": [
+    {
+     "from": "MI1",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI2",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI3",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI4",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI5",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    },
+    {
+     "from": "MI6",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Anahtar / kontak"
+    }
+   ],
+   "notes": [
+    "Sw1 anahtarı PNP konumunda; kontak MI ile +24V arasına bağlanır.",
+    "Harici 24 V beslemeli PNP bağlantısı (şekil 7D) kılavuz metninden okunamadı, sayfa 39.",
+    "Kılavuz sayfa 38'deki şekille karşılaştır."
+   ],
+   "page": 38
+  },
+  {
+   "id": "analog-in",
+   "title": "Analog girişler",
+   "rows": [
+    {
+     "from": "+10V",
+     "to": "Potansiyometre uç 3",
+     "via": "pot",
+     "label": "5 kΩ"
+    },
+    {
+     "from": "AVI",
+     "to": "Potansiyometre orta uç 2",
+     "via": "pot",
+     "label": "0~10 V"
+    },
+    {
+     "from": "ACM",
+     "to": "Potansiyometre uç 1",
+     "via": "pot"
+    },
+    {
+     "from": "ACI",
+     "to": "Akım sinyali (+)",
+     "via": "wire",
+     "label": "4~20 mA"
+    },
+    {
+     "from": "ACM",
+     "to": "Akım sinyali (-)",
+     "via": "wire"
+    },
+    {
+     "from": "ACM",
+     "to": "Kablo ekranı",
+     "via": "shield",
+     "label": "Endüktif gürültüde"
+    }
+   ],
+   "notes": [
+    "Ekranlı, kısa (<20 m), 18 AWG (0.75 mm²) kablo; gürültüde AVI/ACI-ACM arasına 0.1 µF ve üzeri kondansatör ile ferrit (en az 3 sarım).",
+    "Kılavuz sayfa 54'deki şekille karşılaştır."
+   ],
+   "page": 54
+  },
+  {
+   "id": "analog-out",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "AFM",
+     "to": "Analog gösterge (+)",
+     "via": "wire",
+     "label": "0~10 V, en çok 2 mA"
+    },
+    {
+     "from": "ACM",
+     "to": "Analog gösterge (-)",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Kılavuz sayfa 50'deki şekille karşılaştır."
+   ],
+   "page": 50
+  },
+  {
+   "id": "transistor-out",
+   "title": "Fotokuplör çıkışı (MO1)",
+   "rows": [
+    {
+     "from": "MO1",
+     "to": "Röle bobini / PLC girişi",
+     "via": "relay",
+     "label": "Harici DC, en çok 48 V / 50 mA"
+    },
+    {
+     "from": "MCM",
+     "to": "Harici besleme ortak ucu",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Röle bağlanırsa bobine paralel darbe bastırıcı veya serbest geçiş diyodu takılır, kutup kontrol edilir.",
+    "Besleme kutupları kılavuz metninden kesin çıkmıyor.",
+    "Kılavuz sayfa 49'deki şekille karşılaştır."
+   ],
+   "page": 49
+  },
+  {
+   "id": "relay",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "RA",
+     "to": "Yük (normalde açık)",
+     "via": "relay",
+     "label": "NO"
+    },
+    {
+     "from": "RB",
+     "to": "Yük (normalde kapalı)",
+     "via": "relay",
+     "label": "NC"
+    },
+    {
+     "from": "RC",
+     "to": "Yük beslemesi ortak ucu",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Akım sınırları klemens tablosundadır; endüktif yükte sınır düşer.",
+    "Kılavuz sayfa 49'deki şekille karşılaştır."
+   ],
+   "page": 49
+  },
+  {
+   "id": "rs485",
+   "title": "RS-485 (Modbus) ve RJ-45 pinleri",
+   "rows": [
+    {
+     "from": "SG+",
+     "to": "Master RS-485 (+)",
+     "via": "wire",
+     "label": "RJ-45 pin 5"
+    },
+    {
+     "from": "SG-",
+     "to": "Master RS-485 (-)",
+     "via": "wire",
+     "label": "RJ-45 pin 4"
+    },
+    {
+     "from": "GND",
+     "to": "Master sinyal toprağı",
+     "via": "wire",
+     "label": "RJ-45 pin 3"
+    }
+   ],
+   "notes": [
+    "VFD*E*C (CANopen) modellerinde pinler farklıdır: 1 CAN_H, 2 CAN_L, 3 CAN_GND, 4 SG-, 5 SG+, 6 GND, 7 CAN_GND, 8 EV (sayfa 403); bu modellerde PU06 kullanılamaz.",
+    "PC bağlantısı için VFD-USB01 veya IFD8500 dönüştürücü kullanılır.",
+    "RS-485 sonlandırma direnci bilgisi kılavuzdan okunamadı, sayfa 190.",
+    "Kılavuz sayfa 39'deki şekille karşılaştır."
+   ],
+   "page": 190
+  },
+  {
+   "id": "brake-internal",
+   "title": "Fren direnci: dahili fren kıyıcılı modeller (Frame B, C)",
+   "rows": [
+    {
+     "from": "+/B1",
+     "to": "Fren direnci uç 1",
+     "via": "resistor"
+    },
+    {
+     "from": "B2",
+     "to": "Fren direnci uç 2",
+     "via": "resistor"
+    }
+   ],
+   "notes": [
+    "Direnç değeri ve gücü kılavuz sayfa 266-267 tablosundan; termik röle ile koruma önerilir, röle sürücünün güç girişini (MC) kesmelidir.",
+    "B2 veya - ucu +/B1 ile kısa devre edilirse sürücü hasar görür.",
+    "Kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "brake-t",
+   "title": "Fren direnci: VFDxxxExxT ve Frame D (B1-B2)",
+   "rows": [
+    {
+     "from": "B1",
+     "to": "Fren direnci uç 1",
+     "via": "resistor"
+    },
+    {
+     "from": "B2",
+     "to": "Fren direnci uç 2",
+     "via": "resistor"
+    }
+   ],
+   "notes": [
+    "Frame D'de kıyıcı durumu ve B1/+ ayrımı kılavuz şeklinden doğrulanmalı.",
+    "Kılavuz sayfa 43'deki şekille karşılaştır.",
+    "Kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 43
+  },
+  {
+   "id": "brake-unit",
+   "title": "Harici fren ünitesi (Frame A, dahili kıyıcı yok)",
+   "rows": [
+    {
+     "from": "+",
+     "to": "BUE +(P)",
+     "via": "wire"
+    },
+    {
+     "from": "-",
+     "to": "BUE -(N)",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Fren direnci fren ünitesine bağlanır. Kablo 5 m'den kısa olmalı; ünite sürücüden en az 10 cm uzağa konur.",
+    "Kılavuz metni bu klemensleri bazı yerlerde +/B1, - olarak adlandırır; modelin klemens etiketine bakın.",
+    "Kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  }
+ ],
+ "registers": [
+  {
+   "section": "command",
+   "address": "0x2000",
+   "name": "Çalışma komutu",
+   "access": "w",
+   "description": "Yalnız yazılır. Ayrılmış bitler 0 bırakılır.",
+   "bits": [
+    {
+     "bit": "1-0",
+     "text": "00: işlem yok, 01: dur, 10: çalış, 11: JOG + çalış"
+    },
+    {
+     "bit": "3-2",
+     "text": "Ayrılmış"
+    },
+    {
+     "bit": "5-4",
+     "text": "00: işlem yok, 01: FWD, 10: REV, 11: yön değiştir"
+    },
+    {
+     "bit": "7-6",
+     "text": "00: haberleşmeden 1. hızlanma/yavaşlama, 01: 2. hızlanma/yavaşlama"
+    },
+    {
+     "bit": "15-8",
+     "text": "Ayrılmış"
+    }
+   ],
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x2001",
+   "name": "Frekans komutu",
+   "access": "w",
+   "unit": "Hz",
+   "description": "Ölçek kılavuzun register tablosunda belirtilmemiş; sahada 2102H ile doğrulayın.",
+   "page": 201
+  },
+  {
+   "section": "command",
+   "address": "0x2002",
+   "name": "Dış arıza / reset / base block",
+   "access": "w",
+   "description": "Yalnız yazılır.",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "1: EF (dış arıza) devrede"
+    },
+    {
+     "bit": "1",
+     "text": "1: Reset"
+    },
+    {
+     "bit": "2",
+     "text": "1: Dış base block"
+    },
+    {
+     "bit": "15-3",
+     "text": "Ayrılmış"
+    }
+   ],
+   "page": 201
+  },
+  {
+   "section": "fault",
+   "address": "0x2100",
+   "name": "Arıza ve uyarı kodu",
+   "access": "r",
+   "description": "Alt bayt arıza kodu, üst bayt uyarı kodu. Register'ın sayı listesi bu bölümde verilmemiş; arıza numaraları Pr. 06.08 listesindeki numaralardır, uyarı numaraları kılavuzdan okunamadı. Donanımda doğrulanmadı.",
+   "bits": [
+    {
+     "bit": "7-0",
+     "text": "Arıza kodu"
+    },
+    {
+     "bit": "15-8",
+     "text": "Uyarı kodu"
+    }
+   ],
+   "page": 201
+  },
+  {
+   "section": "monitor",
+   "address": "0x2101",
+   "name": "Sürücü durumu",
+   "access": "r",
+   "description": "Yalnız okunur.",
+   "bits": [
+    {
+     "bit": "1-0",
+     "text": "00: durmuş (STOP LED açık), 01: yavaşlayarak duruyor, 10: beklemede (standby), 11: çalışıyor"
+    },
+    {
+     "bit": "2",
+     "text": "1: JOG komutu"
+    },
+    {
+     "bit": "4-3",
+     "text": "00: ileri, 01: geriden ileriye geçiyor, 10: ileriden geriye geçiyor, 11: geri"
+    },
+    {
+     "bit": "7-5",
+     "text": "Ayrılmış"
+    },
+    {
+     "bit": "8",
+     "text": "1: ana frekans haberleşmeden"
+    },
+    {
+     "bit": "9",
+     "text": "1: ana frekans analog sinyalden"
+    },
+    {
+     "bit": "10",
+     "text": "1: çalışma komutu haberleşmeden"
+    },
+    {
+     "bit": "15-11",
+     "text": "Ayrılmış"
+    }
+   ],
+   "page": 201
+  },
+  {
+   "section": "monitor",
+   "address": "0x2102",
+   "name": "Frekans komutu (F)",
+   "access": "r",
+   "unit": "Hz",
+   "description": "Ölçek tabloda belirtilmemiş (sayfa 195 örneğinde 1770H okunuyor).",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x2103",
+   "name": "Çıkış frekansı (H)",
+   "access": "r",
+   "unit": "Hz",
+   "description": "Ölçek tabloda belirtilmemiş.",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x2104",
+   "name": "Çıkış akımı (A)",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "A",
+   "description": "Gösterim AXXX.X.",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x2108",
+   "name": "DC bara gerilimi (U)",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "description": "Gösterim UXXX.X.",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x2109",
+   "name": "Çıkış gerilimi (E)",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "description": "Gösterim EXXX.X.",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x210A",
+   "name": "IGBT sıcaklığı",
+   "access": "r",
+   "unit": "°C",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x2116",
+   "name": "Kullanıcı tanımlı gösterge (alt word)",
+   "access": "r",
+   "description": "Pr. 00.04 ile seçilen göstergenin sayısal değeri.",
+   "page": 202
+  },
+  {
+   "section": "monitor",
+   "address": "0x2117",
+   "name": "Kullanıcı tanımlı gösterge (üst word)",
+   "access": "r",
+   "description": "2116H değerinin biçimi.",
+   "bits": [
+    {
+     "bit": "15-8",
+     "text": "2116H'nin ondalık basamak sayısı"
+    },
+    {
+     "bit": "7-0",
+     "text": "Pr. 00.04 harfinin ASCII kodu"
+    }
+   ],
+   "page": 202
+  }
+ ],
+ "addressing": "Parametre adresi GGnnH: GG parametre grubu, nn parametre numarası. Örnek: Pr. 04.01 → 0401H. Fonksiyon kodları: 03H (okuma; parametre okurken tek seferde yalnız bir parametre), 06H (tek yazma), 08H (hat testi), 10H (çoklu yazma). Hata yanıtında fonksiyon kodunun en üst biti 1 olur; istisna kodu 01: geçersiz fonksiyon, 02: geçersiz adres, 03: geçersiz veri, 04: cihaz işlemi yapamadı, 10: haberleşme zaman aşımı (tuş takımında CExx). Adres/protokol: Pr. 09.00, 09.01, 09.04. Ayrılmış register'lar (2105H-2107H) listede yok. Sayfa 195-203.",
+ "faults": [
+  {
+   "code": "oc",
+   "name": "Aşırı akım",
+   "causes": [
+    "Akımda anormal artış",
+    "Motor gücü sürücüyle uyumsuz",
+    "U/T1, V/T2, W/T3 kısa devre veya gevşek temas",
+    "Aşırı yük"
+   ],
+   "remedies": [
+    "Motor gücünü sürücüyle karşılaştırın",
+    "Motor kablolarında kısa devre, toprak kaçağı ve gevşek temas kontrolü",
+    "Hızlanma süresini artırın",
+    "Motordaki yükü kontrol edin",
+    "Kısa devre giderildikten sonra sürüyorsa servise gönderin"
+   ],
+   "page": 251,
+   "number": 1
+  },
+  {
+   "code": "ov",
+   "name": "Aşırı gerilim (DC bara)",
+   "causes": [
+    "DC bara gerilimi izin verilen en yüksek değeri aştı",
+    "Giriş gerilimi yüksek veya darbeli",
+    "Motorun geri beslediği enerji"
+   ],
+   "remedies": [
+    "Giriş geriliminin etiket aralığında olduğunu kontrol edin",
+    "Gerilim darbelerini araştırın",
+    "Yavaşlama süresini artırın veya fren direnci (ve fren ünitesi) ekleyin",
+    "Gerekli fren gücünün sınır içinde olduğunu kontrol edin"
+   ],
+   "page": 251,
+   "number": 2
+  },
+  {
+   "code": "oH1",
+   "name": "IGBT aşırı ısınma (soğutucu)",
+   "causes": [
+    "Ortam sıcaklığı yüksek",
+    "Havalandırma delikleri veya soğutucu kanatları kirli/kapalı",
+    "Fan arızalı veya kirli",
+    "Montaj boşluğu yetersiz"
+   ],
+   "remedies": [
+    "Ortam sıcaklığını ve havalandırmayı kontrol edin",
+    "Soğutucudaki yabancı cisim ve kiri temizleyin",
+    "Fanı kontrol edip temizleyin",
+    "Montaj boşluklarını artırın"
+   ],
+   "page": 252,
+   "number": 3
+  },
+  {
+   "code": "oL",
+   "name": "Aşırı yük (sürücü)",
+   "causes": [
+    "Çıkış akımı aşırı; sürücü en çok anma akımının %150'sine 60 s dayanır"
+   ],
+   "remedies": [
+    "Motorun aşırı yüklenip yüklenmediğini kontrol edin",
+    "Tork kompanzasyonunu (Pr. 07.02) azaltın",
+    "Sürücüyü bir üst güçle değiştirin"
+   ],
+   "page": 252,
+   "number": 5
+  },
+  {
+   "code": "oL1",
+   "name": "Aşırı yük 1: elektronik termik koruma",
+   "causes": [
+    "Motor aşırı yüklü",
+    "Elektronik termik ayarı uygun değil"
+   ],
+   "remedies": [
+    "Motor yükünü kontrol edin",
+    "Elektronik termik ayarını (Pr. 06.06, 06.07) kontrol edin",
+    "Daha güçlü motor kullanın",
+    "Çıkış akımını Pr. 07.00 motor anma akımının altında tutun"
+   ],
+   "page": 252,
+   "number": 6
+  },
+  {
+   "code": "oL2",
+   "name": "Aşırı yük 2: motor aşırı tork",
+   "causes": [
+    "Motor aşırı yükte"
+   ],
+   "remedies": [
+    "Motor yükünü azaltın",
+    "Aşırı tork algılama ayarını (Pr. 06.03~06.05) düzeltin"
+   ],
+   "page": 252,
+   "number": 7
+  },
+  {
+   "code": "EF",
+   "name": "Dış arıza",
+   "causes": [
+    "Çok fonksiyonlu girişe atanmış dış arıza sinyali aktif (sürücü U, V, W çıkışını keser)"
+   ],
+   "remedies": [
+    "Arıza kaynağını giderip RESET komutu verin"
+   ],
+   "page": 253,
+   "number": 8
+  },
+  {
+   "code": "ocA",
+   "name": "Hızlanırken aşırı akım (anma akımının 2 katı)",
+   "causes": [
+    "Motor çıkışında kısa devre veya yalıtım zayıflığı",
+    "Tork takviyesi yüksek",
+    "Hızlanma süresi kısa",
+    "Sürücü gücü küçük"
+   ],
+   "remedies": [
+    "Çıkış hattı yalıtımını kontrol edin",
+    "Pr. 07.02 tork kompanzasyonunu azaltın",
+    "Hızlanma süresini artırın",
+    "Sürücüyü bir üst güçle değiştirin"
+   ],
+   "page": 253,
+   "number": 9
+  },
+  {
+   "code": "ocd",
+   "name": "Yavaşlarken aşırı akım (anma akımının 2 katı)",
+   "causes": [
+    "Motor çıkışında kısa devre veya yalıtım zayıflığı",
+    "Yavaşlama süresi kısa",
+    "Sürücü gücü küçük"
+   ],
+   "remedies": [
+    "Çıkış hattı yalıtımını kontrol edin",
+    "Yavaşlama süresini artırın",
+    "Sürücüyü bir üst güçle değiştirin"
+   ],
+   "page": 253,
+   "number": 10
+  },
+  {
+   "code": "ocn",
+   "name": "Sabit hızda aşırı akım (anma akımının 2 katı)",
+   "causes": [
+    "Motor çıkışında kısa devre veya yalıtım zayıflığı",
+    "Motor yükünde ani artış / motor sıkışması",
+    "Sürücü gücü küçük"
+   ],
+   "remedies": [
+    "Çıkış hattı yalıtımını kontrol edin",
+    "Motor sıkışmasını kontrol edin",
+    "Sürücüyü bir üst güçle değiştirin"
+   ],
+   "page": 253,
+   "number": 11
+  },
+  {
+   "code": "GFF",
+   "name": "Toprak kaçağı",
+   "causes": [
+    "Çıkış klemensi topraklanmış; kaçak akımı sürücü anma akımının %50'sinden fazla. Güç modülü hasar görmüş olabilir. Koruma sürücü içindir, insan koruması değildir."
+   ],
+   "remedies": [
+    "IGBT güç modülünü kontrol edin",
+    "Çıkış hattı yalıtımını kontrol edin"
+   ],
+   "page": 254,
+   "number": 12
+  },
+  {
+   "code": "PHL",
+   "name": "Faz kaybı",
+   "causes": [
+    "Giriş fazında kopukluk veya gevşek temas"
+   ],
+   "remedies": [
+    "Giriş kablolarını ve klemens vidalarını kontrol edin",
+    "Giriş fazlarının dengeli olduğunu kontrol edin"
+   ],
+   "page": 254,
+   "number": 14
+  },
+  {
+   "code": "CFA",
+   "name": "Otomatik hızlanma/yavaşlama hatası",
+   "causes": [
+    "Motor sürücüyle çalışmaya uygun değil",
+    "Rejeneratif enerji fazla",
+    "Yük aniden değişmiş"
+   ],
+   "remedies": [
+    "Motorun sürücüye uygunluğunu kontrol edin",
+    "Rejeneratif enerjiyi azaltın",
+    "Yükteki ani değişimi araştırın"
+   ],
+   "page": 254,
+   "number": 16
+  },
+  {
+   "code": "codE",
+   "name": "Yazılım / parola koruması",
+   "causes": [
+    "Yazılım koruması hatası (parola 3 kez yanlış girilince de görünür)"
+   ],
+   "remedies": [
+    "Sürücüyü yeniden enerjilendirin; koruma hatası sürerse üreticiye gönderin"
+   ],
+   "page": 254,
+   "number": 17
+  },
+  {
+   "code": "cF1.0",
+   "name": "Güç kartı CPU yazma hatası (dahili EEPROM programlanamıyor)",
+   "causes": [
+    "Dahili EEPROM yazılamıyor",
+    "Kılavuzun 6. bölümündeki EEPROM satırıyla sıraya göre eşlendi; sayfa 253."
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 18
+  },
+  {
+   "code": "cF2.0",
+   "name": "Güç kartı CPU okuma hatası (dahili EEPROM okunamıyor)",
+   "causes": [
+    "Dahili EEPROM okunamıyor",
+    "Kılavuzun 6. bölümündeki EEPROM satırıyla sıraya göre eşlendi; sayfa 253."
+   ],
+   "remedies": [
+    "RESET ile fabrika ayarlarına döndürün",
+    "Sürerse servise gönderin"
+   ],
+   "page": 253,
+   "number": 19
+  },
+  {
+   "code": "HPF1",
+   "name": "CC (akım sınırlama) / OC donanım koruma hatası",
+   "causes": [
+    "Donanım koruma devresi hatası"
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 252,
+   "number": 20
+  },
+  {
+   "code": "HPF2",
+   "name": "OV donanım koruma hatası",
+   "causes": [
+    "Donanım koruma devresi hatası"
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 252,
+   "number": 21
+  },
+  {
+   "code": "HPF3",
+   "name": "GFF donanım koruma hatası",
+   "causes": [
+    "Donanım koruma devresi hatası"
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 252,
+   "number": 22
+  },
+  {
+   "code": "HPF4",
+   "name": "OC donanım koruma hatası",
+   "causes": [
+    "Donanım koruma devresi hatası"
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 252,
+   "number": 23
+  },
+  {
+   "code": "cF3.0",
+   "name": "U fazı arızası",
+   "causes": [],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 24
+  },
+  {
+   "code": "cF3.1",
+   "name": "V fazı arızası",
+   "causes": [],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 25
+  },
+  {
+   "code": "cF3.2",
+   "name": "W fazı arızası",
+   "causes": [],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 26
+  },
+  {
+   "code": "cF3.3",
+   "name": "DC bara arızası (OV veya LV)",
+   "causes": [
+    "Kılavuzun 'OV or LV' satırıyla sıraya göre eşlendi; sayfa 253."
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 27
+  },
+  {
+   "code": "cF3.4",
+   "name": "IGBT aşırı ısınma / sıcaklık sensörü arızası",
+   "causes": [
+    "Kılavuzun 'Temperature sensor fault' satırıyla sıraya göre eşlendi; sayfa 253."
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 28
+  },
+  {
+   "code": "cF1.1",
+   "name": "Kontrol kartı CPU yazma hatası (dahili EEPROM programlanamıyor)",
+   "causes": [
+    "Dahili EEPROM yazılamıyor",
+    "Kılavuzun 6. bölümündeki EEPROM satırıyla sıraya göre eşlendi; sayfa 253."
+   ],
+   "remedies": [
+    "Üreticiye / yetkili servise gönderin"
+   ],
+   "page": 253,
+   "number": 30
+  },
+  {
+   "code": "cF2.1",
+   "name": "Kontrol kartı CPU okuma hatası (dahili EEPROM okunamıyor)",
+   "causes": [
+    "Dahili EEPROM okunamıyor",
+    "Kılavuzun 6. bölümündeki EEPROM satırıyla sıraya göre eşlendi; sayfa 253."
+   ],
+   "remedies": [
+    "RESET ile fabrika ayarlarına döndürün",
+    "Sürerse servise gönderin"
+   ],
+   "page": 253,
+   "number": 31
+  },
+  {
+   "code": "AErr",
+   "name": "ACI analog sinyal arızası",
+   "causes": [
+    "ACI sinyali yok veya hatalı"
+   ],
+   "remedies": [
+    "ACI kablolamasını kontrol edin",
+    "Kayıp davranışı: Pr. 02.06"
+   ],
+   "page": 254,
+   "number": 32
+  },
+  {
+   "code": "PtC1",
+   "name": "Motor aşırı ısınma koruması (PTC)",
+   "causes": [
+    "Motor aşırı ısınmış"
+   ],
+   "remedies": [
+    "Motor sıcaklığını kontrol edin",
+    "Pr. 07.12~07.17 ayarlarını kontrol edin"
+   ],
+   "page": 254,
+   "number": 34
+  },
+  {
+   "code": "PGEr",
+   "name": "PG geri besleme sinyali arızası",
+   "causes": [
+    "PG kartı kablolaması veya kartı arızalı"
+   ],
+   "remedies": [
+    "PG kartı kablolamasını kontrol edin",
+    "Başka PG kartı deneyin"
+   ],
+   "page": 254,
+   "number": 35
+  },
+  {
+   "code": "CP10",
+   "name": "Kontrol kartı / güç kartı haberleşme zaman aşımı",
+   "causes": [
+    "Kartlar arası haberleşme kesilmiş"
+   ],
+   "remedies": [
+    "RESET ile fabrika ayarlarına döndürün",
+    "Sürerse servise gönderin"
+   ],
+   "page": 254,
+   "number": 40
+  },
+  {
+   "code": "dEb",
+   "name": "Ani enerji kesintisinde kontrollü duruş (dEb)",
+   "causes": [
+    "Pr. 08.24 sıfırdan farklıyken beklenmeyen enerji kesintisi; yavaşlama sırasında görünür"
+   ],
+   "remedies": [
+    "Pr. 08.24 = 0 yapın",
+    "Giriş beslemesinin kararlılığını kontrol edin"
+   ],
+   "page": 255,
+   "number": 41
+  },
+  {
+   "code": "ACL",
+   "name": "Anormal haberleşme döngüsü",
+   "causes": [
+    "Haberleşme kablolaması hatalı"
+   ],
+   "remedies": [
+    "Haberleşme kablolamasını kontrol edin",
+    "Sürerse servise gönderin"
+   ],
+   "page": 255,
+   "number": 42
+  },
+  {
+   "code": "oPHL1",
+   "name": "U fazı çıkış faz kaybı",
+   "causes": [
+    "U fazında çıkış yok"
+   ],
+   "remedies": [
+    "UVW çıkış sinyalini ve motor kablosunu kontrol edin",
+    "Ayar: Pr. 06.13"
+   ],
+   "page": 169,
+   "number": 66
+  },
+  {
+   "code": "oPHL2",
+   "name": "V fazı çıkış faz kaybı",
+   "causes": [
+    "V fazında çıkış yok"
+   ],
+   "remedies": [
+    "UVW çıkış sinyalini ve motor kablosunu kontrol edin",
+    "Ayar: Pr. 06.13"
+   ],
+   "page": 169,
+   "number": 67
+  },
+  {
+   "code": "oPHL3",
+   "name": "W fazı çıkış faz kaybı",
+   "causes": [
+    "W fazında çıkış yok"
+   ],
+   "remedies": [
+    "UVW çıkış sinyalini ve motor kablosunu kontrol edin",
+    "Ayar: Pr. 06.13"
+   ],
+   "page": 169,
+   "number": 68
+  },
+  {
+   "code": "Lv",
+   "name": "Düşük gerilim",
+   "causes": [
+    "DC bara gerilimi alt sınırın altında",
+    "Giriş gerilimi düşük, faz kaybı veya motorda anormal yük"
+   ],
+   "remedies": [
+    "Giriş gerilimini etiket aralığıyla karşılaştırın",
+    "Motor yükünü kontrol edin",
+    "3 fazlı modellerde R-S-T bağlantısını ve faz kaybını kontrol edin"
+   ],
+   "page": 252
+  },
+  {
+   "code": "bb",
+   "name": "Dış base block",
+   "causes": [
+    "Base block girişi aktif, çıkış kapalı (Pr. 08.07)"
+   ],
+   "remedies": [
+    "Base block sinyalini kaldırın"
+   ],
+   "page": 252
+  },
+  {
+   "code": "FbE",
+   "name": "PID geri besleme sinyali arızası (arıza/uyarı)",
+   "causes": [
+    "Geri besleme sinyali anormal, algılama süresi Pr. 10.08 aşıldı"
+   ],
+   "remedies": [
+    "Pr. 10.01 ayarını ve AVI/ACI kablolamasını kontrol edin",
+    "Sistem tepki süresi ile Pr. 10.08'i karşılaştırın",
+    "Davranış: Pr. 10.09"
+   ],
+   "page": 254
+  },
+  {
+   "code": "? (auto tune)",
+   "name": "Auto tuning hatası",
+   "causes": [
+    "Panel yazısı kılavuzdan okunamadı, sayfa 254"
+   ],
+   "remedies": [
+    "Sürücü-motor kablolamasını kontrol edin",
+    "Yeniden deneyin"
+   ],
+   "page": 254
+  },
+  {
+   "code": "? (CAN guarding)",
+   "name": "CANopen guarding zaman aşımı",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 254"
+   ],
+   "remedies": [
+    "CAN hattını yeniden bağlayın ve CAN hattını resetleyin"
+   ],
+   "page": 254
+  },
+  {
+   "code": "? (CAN heartbeat)",
+   "name": "CANopen heartbeat zaman aşımı",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "CAN hattını yeniden bağlayın ve CAN hattını resetleyin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (CAN SYNC)",
+   "name": "CANopen SYNC zaman aşımı",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "CANopen SYNC mesajını kontrol edin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (CAN SDO)",
+   "name": "CANopen SDO zaman aşımı",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "Komut kanallarının dolu olup olmadığını kontrol edin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (CAN SDO buffer)",
+   "name": "CANopen SDO tampon taşması",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Komutlar arası süre çok kısa",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "Master'ın gönderdiği SDO mesajlarını kontrol edin",
+    "CAN hattını resetleyin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (CAN bus off)",
+   "name": "CAN bus off",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "Sonlandırma direncini kontrol edin",
+    "Sinyali kontrol edin",
+    "Master bağlantısını kontrol edin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (CAN boot)",
+   "name": "CAN boot up hatası",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "Master bağlantısını kontrol edin",
+    "CAN hattını resetleyin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (CAN protokol)",
+   "name": "CANopen haberleşme protokolü hatası",
+   "causes": [
+    "Yalnız VFDxxxExxC (CANopen)",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "Haberleşme protokolünü doğrulayın"
+   ],
+   "page": 255
+  },
+  {
+   "code": "CE01",
+   "name": "Uyarı: haberleşme komut (fonksiyon kodu) hatası",
+   "causes": [
+    "Geçersiz fonksiyon kodu"
+   ],
+   "remedies": [
+    "RS-485 kablolamasını ve pinleri kontrol edin",
+    "Protokol, adres, hız ayarlarını (Pr. 09) ve sağlama hesabını doğrulayın"
+   ],
+   "page": 203
+  },
+  {
+   "code": "CE02",
+   "name": "Uyarı: haberleşme adres hatası",
+   "causes": [
+    "Geçersiz veri adresi"
+   ],
+   "remedies": [
+    "RS-485 kablolamasını ve pinleri kontrol edin",
+    "Protokol, adres, hız ayarlarını (Pr. 09) ve sağlama hesabını doğrulayın"
+   ],
+   "page": 203
+  },
+  {
+   "code": "CE03",
+   "name": "Uyarı: haberleşme veri hatası",
+   "causes": [
+    "Geçersiz veri değeri"
+   ],
+   "remedies": [
+    "RS-485 kablolamasını ve pinleri kontrol edin",
+    "Protokol, adres, hız ayarlarını (Pr. 09) ve sağlama hesabını doğrulayın"
+   ],
+   "page": 203
+  },
+  {
+   "code": "CE04",
+   "name": "Uyarı: cihaz istenen işlemi yapamadı",
+   "causes": [
+    "Sürücü komutu uygulayamadı"
+   ],
+   "remedies": [
+    "RS-485 kablolamasını ve pinleri kontrol edin",
+    "Protokol, adres, hız ayarlarını (Pr. 09) ve sağlama hesabını doğrulayın"
+   ],
+   "page": 203
+  },
+  {
+   "code": "CE10",
+   "name": "Uyarı: haberleşme zaman aşımı",
+   "causes": [
+    "Pr. 09.03 süresi içinde hatta haberleşme yok (Pr. 09.02 = 0~2)"
+   ],
+   "remedies": [
+    "Komutun doğruluğunu ve master bağlantısını kontrol edin",
+    "Pr. 09.03 ayarını gözden geçirin"
+   ],
+   "page": 203
+  },
+  {
+   "code": "cEXX",
+   "name": "Uyarı: USB kart haberleşme zaman aşımı",
+   "causes": [
+    "USB kart haberleşmesi Pr. 09.11 süresini aştı"
+   ],
+   "remedies": [
+    "Davranış: Pr. 09.10; bağlantıyı kontrol edin"
+   ],
+   "page": 205
+  },
+  {
+   "code": "? (format)",
+   "name": "Uyarı: haberleşme format hatası",
+   "causes": [
+    "Haberleşme çerçeve biçimi hatalı",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "Haberleşme biçimini kontrol edin"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (meşgul)",
+   "name": "Uyarı: sürücü veri işliyor, yanıt vermiyor",
+   "causes": [
+    "Panel yazısı kılavuzdan okunamadı, sayfa 255"
+   ],
+   "remedies": [
+    "İşlem bitince sürücü yanıt verir"
+   ],
+   "page": 255
+  },
+  {
+   "code": "? (veri büyük)",
+   "name": "Uyarı: gönderilen veri çok büyük (zaman aşımı satırının devamı)",
+   "causes": [
+    "Gönderilen veri sürücünün alabileceğinden büyük olabilir",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 256"
+   ],
+   "remedies": [
+    "Komutu kısaltın"
+   ],
+   "page": 256
+  },
+  {
+   "code": "oL2",
+   "name": "Uyarı: aşırı tork",
+   "causes": [
+    "Çıkış akımı Pr. 06.04 seviyesini Pr. 06.05 süresince aştı"
+   ],
+   "remedies": [
+    "Tuş takımında RESET ile silinir; yükü kontrol edin"
+   ],
+   "page": 256
+  },
+  {
+   "code": "END / Err",
+   "name": "Motor auto tuning bilgisi",
+   "causes": [
+    "Auto tuning sürüyor; bitince END, hata olursa Err görünür"
+   ],
+   "remedies": [
+    "Err durumunda motor bağlantısını kontrol edip yeniden deneyin"
+   ],
+   "page": 256
+  },
+  {
+   "code": "? (kopya)",
+   "name": "Uyarı: parametre kopyalama başarısız",
+   "causes": [
+    "İşlem veya haberleşme hatası",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 256"
+   ],
+   "remedies": [
+    "İşlemi ve haberleşmeyi kontrol edin; hata yoksa yetkili bayiye başvurun"
+   ],
+   "page": 256
+  },
+  {
+   "code": "? (kopya yazma)",
+   "name": "Uyarı: kopyalanan parametre sürücüye yazılamıyor",
+   "causes": [
+    "Parametreler kopyalandı ancak sürücüye yazılamıyor",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 256"
+   ],
+   "remedies": [],
+   "page": 256
+  },
+  {
+   "code": "PtC2",
+   "name": "Uyarı: motor PTC aşırı ısınma",
+   "causes": [
+    "PTC (Pr. 07.12) etkinken sıcaklık uyarı seviyesine (Pr. 07.15) ulaştı"
+   ],
+   "remedies": [
+    "Motor sıcaklığını kontrol edin; davranış: Pr. 07.17"
+   ],
+   "page": 256
+  },
+  {
+   "code": "PGEr",
+   "name": "Uyarı: PG geri besleme anormal",
+   "causes": [
+    "Geri besleme Pr. 13.07 süresini aştı"
+   ],
+   "remedies": [
+    "PG bağlantısını kontrol edin; davranış: Pr. 13.08"
+   ],
+   "page": 256
+  },
+  {
+   "code": "? (yazılıyor)",
+   "name": "Uyarı: parametreler sürücüye yazılıyor",
+   "causes": [
+    "Yazma bitince END görünür",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 256"
+   ],
+   "remedies": [],
+   "page": 256
+  },
+  {
+   "code": "? (analog kart)",
+   "name": "Uyarı: analog giriş kartından veri yok",
+   "causes": [
+    "Sürücü analog sinyal giriş kartından veri alamıyor",
+    "Panel yazısı kılavuzdan okunamadı, sayfa 256"
+   ],
+   "remedies": [
+    "Kartı ve bağlantısını kontrol edin"
+   ],
+   "page": 256
+  },
+  {
+   "code": "oPHL",
+   "name": "Uyarı: çıkış faz kaybı",
+   "causes": [
+    "Bir çıkış fazında çıkış yok (Pr. 06.13 = 0 iken uyarı)"
+   ],
+   "remedies": [
+    "UVW çıkışını kontrol edin"
+   ],
+   "page": 256
   }
  ]
 }
