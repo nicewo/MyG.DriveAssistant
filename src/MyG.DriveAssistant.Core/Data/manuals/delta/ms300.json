@@ -10546,9 +10546,11 @@
        "text": "Pozitif PID geri besleme: haberleşme protokolünden"
       }
      ],
-     "description": "PID geri besleme kaynağı ve yönü.",
+     "description": "PID geri beslemesinin kaynağını ve yönünü seçer; basınç, debi, sıcaklık gibi kapalı çevrim uygulamalarında açılır. Analog geri beslemede 03-00~03-02 ayarıyla birlikte çalışır.",
      "notes": [
-      "Negatif: hedef - geri besleme (frekans artınca ölçüm artan sistemler); pozitif: tersi."
+      "Negatif: hedef - geri besleme (frekans artınca ölçüm artan sistemler); pozitif: tersi.",
+      "Sabit basınçlı pompa örneği (sayfa 305-306): 00-20 = 0, 00-21 = 0, 08-00 = 1, ACI için 03-01 = 5 (PID geri besleme), 00-04 = 10 (geri beslemeyi gösterir); 4-20 mA = 0-10 bar.",
+      "PID hedefi tuş takımı/RS-485 (00-20) ya da analog girişle (03-00~03-02 = 4) verilir."
      ],
      "page": 174,
      "address": "0x0800"
@@ -10559,9 +10561,11 @@
      "range": "0.0~500.0",
      "default": "1.0",
      "runChange": true,
-     "description": "1.0 = %100 Kp; çok büyük değer salınıma yol açar.",
+     "description": "PID'nin oransal kazancı; hatayı azaltıp tepkiyi hızlandırır. 08-02 ve 08-03 ile birlikte ayarlanır.",
      "notes": [
-      "08-23 bit 1 = 1 ise Kp iki ondalık basamaklıdır."
+      "08-23 bit 1 = 1 ise Kp iki ondalık basamaklıdır.",
+      "1.0 = %100, 0.5 = %50 kazanç. I ve D sıfırsa yalnız oransal kontrol kalır ve kalıcı hata oluşur.",
+      "Ayar önerisi: sistemde titreşim yoksa artırılır."
      ],
      "page": 174,
      "address": "0x0801"
@@ -10573,8 +10577,11 @@
      "default": "1.00",
      "unit": "sn",
      "runChange": true,
-     "description": "Kalıcı hatayı giderir; küçük süre daha güçlü integral etkisi verir. 0.00 = kapalı.",
+     "description": "PID'nin integral süresi; kalıcı hatayı yok eder. Tepki yavaşsa küçültülür, salınım varsa büyütülür.",
      "page": 174,
+     "notes": [
+      "Çok küçük süre salınıma yol açabilir. Ayar önerisi: titreşim yoksa azaltılır."
+     ],
      "address": "0x0802"
     },
     {
@@ -10584,8 +10591,11 @@
      "default": "0.00",
      "unit": "sn",
      "runChange": true,
-     "description": "Hata değişimini önceden sönümler; gürültüye duyarlıdır.",
+     "description": "PID'nin türev süresi; hatanın değişimine göre aşım ve ayar süresini azaltır. Tek başına kullanılmaz, P veya PI ile birlikte çalışır.",
      "page": 174,
+     "notes": [
+      "Parazitli ortamda kullanılması önerilmez; fazla büyük değer salınım yapar. Ayar önerisi: titreşim yoksa artırılır."
+     ],
      "address": "0x0803"
     },
     {
@@ -10595,8 +10605,11 @@
      "default": "100.0",
      "unit": "%",
      "runChange": true,
-     "description": "Üst sınır = 01-00 × 08-04 %.",
+     "description": "İntegral teriminin ana frekansa katkısını sınırlar. Ani yük değişiminde yavaş tepki ve motor stall riskine karşı düşürülür.",
      "page": 174,
+     "notes": [
+      "Formül: integral üst sınırı = 01-00 × 08-04 %."
+     ],
      "address": "0x0804"
     },
     {
@@ -10606,8 +10619,11 @@
      "default": "100.0",
      "unit": "%",
      "runChange": true,
-     "description": "Çıkış frekansı sınırı = 01-00 × 08-05 %.",
+     "description": "PID çalışırken ileri yöndeki en yüksek çıkış frekansını yüzde olarak sınırlar. Geri yön sınırı 08-26'dadır.",
      "page": 174,
+     "notes": [
+      "Ayrıntılı anlatım (sayfa 307) aralığı 0.0~100.0 % olarak veriyor."
+     ],
      "address": "0x0805"
     },
     {
@@ -10617,7 +10633,7 @@
      "default": "0.00",
      "unit": "%",
      "runChange": true,
-     "description": "08-00 = 7 veya 8 iken geri besleme buraya yazılır.",
+     "description": "PID geri beslemesi haberleşmeden geliyorsa (08-00 = 7 veya 8) ölçülen değerin yazıldığı parametre.",
      "page": 174,
      "address": "0x0806"
     },
@@ -10628,8 +10644,11 @@
      "default": "0.0",
      "unit": "sn",
      "runChange": true,
-     "description": "PID çıkışına uygulanan alçak geçiren filtre süresi.",
+     "description": "PID çıkışına birinci dereceden alçak geçiren filtre uygular; gürültülü çıkışı yumuşatmak için artırılır.",
      "page": 174,
+     "notes": [
+      "Büyük süre sürücü tepkisini yavaşlatır; uygun olmayan ayar sistem hatasına yol açabilir."
+     ],
      "address": "0x0807"
     },
     {
@@ -10639,7 +10658,7 @@
      "default": "0.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Anormal PID geri besleme algılama süresi. 0.0 = kapalı.",
+     "description": "PID geri beslemesinin anormal sayılması için gereken süre; aşılınca 08-09 işlemi uygulanır.",
      "notes": [
       "Yalnız ACI 4-20 mA için geçerlidir."
      ],
@@ -10670,7 +10689,7 @@
        "text": "Uyarı ver, son frekansta çalış"
       }
      ],
-     "description": "PID geri besleme anormal olduğunda işlem.",
+     "description": "4-20 mA geri besleme arızalandığında sürücünün uyarıp devam mı edeceğini, duracağını mı yoksa son frekansta mı kalacağını seçer. 08-08 ile birlikte çalışır.",
      "notes": [
       "Yalnız ACI 4-20 mA için geçerlidir."
      ],
@@ -10684,9 +10703,11 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Uyku moduna giriş referansı. 0 = kapalı.",
+     "description": "Sürücünün uykuya geçme eşiği; talep yokken pompa/fanı durdurmak için kullanılır. 08-11, 08-12 ve 08-18 ile birlikte çalışır.",
      "notes": [
-      "08-18 = 1 iken birim yüzdedir (0~200.00 %)."
+      "08-18 = 1 iken birim yüzdedir (0~200.00 %).",
+      "PID kapalı (08-00 = 0, yalnız V/F): çıkış frekansı ≤ uyku frekansı ve uyku süresi dolunca uyur.",
+      "Dahili PID: süre dolana kadar alt sınırda ya da 01-07 en düşük çıkış frekansında bekler, sonra 0 Hz uyku moduna geçer."
      ],
      "page": 174,
      "address": "0x080A"
@@ -10698,9 +10719,10 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Uyku modundan çıkış referansı.",
+     "description": "Uykudaki sürücünün yeniden çalışacağı eşik. Eşik aşılınca 08-22 gecikmesi sayılır, ardından hızlanma başlar.",
      "notes": [
-      "08-18 = 1 iken birim yüzdedir (0~200.00 %)."
+      "08-18 = 1 iken birim yüzdedir (0~200.00 %).",
+      "08-18 = 1 iken yüzde, maksimuma değil giriş komut değerine göre hesaplanır (örnek: maksimum 100 kg, komut 30 kg, 08-11 = %40 ise 12 kg). 08-10 da aynı mantıktadır."
      ],
      "page": 174,
      "address": "0x080B"
@@ -10712,7 +10734,7 @@
      "default": "0.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Uyku koşulunun sürmesi gereken süre.",
+     "description": "Uyku koşulu bu süre boyunca sürerse sürücü uyku moduna geçer; kısa dalgalanmalarda durmayı önlemek için artırılır.",
      "page": 174,
      "address": "0x080C"
     },
@@ -10723,9 +10745,10 @@
      "default": "10.0",
      "unit": "%",
      "runChange": true,
-     "description": "Hedef ile ölçüm farkı bu seviyeyi 08-14 süresince aşarsa PID hatası.",
+     "description": "PID hedefi ile geri besleme arasında izin verilen en büyük sapma; proses hedefe ulaşamıyorsa arıza algılamak için kullanılır.",
      "notes": [
-      "Hata olunca çok fonksiyonlu çıkış 15 aktif olur."
+      "Hata olunca çok fonksiyonlu çıkış 15 aktif olur.",
+      "Koşul: |PID hedefi − ölçüm| > 08-13 ve süre 08-14'ü aşarsa PID kontrol arızası; MO = 15 çıkışı aktif olur."
      ],
      "page": 174,
      "address": "0x080D"
@@ -10737,7 +10760,7 @@
      "default": "5.0",
      "unit": "sn",
      "runChange": true,
-     "description": "PID sapma hatası için süre.",
+     "description": "Sapmanın 08-13 üzerinde kaç saniye kalırsa PID arızası sayılacağını belirler.",
      "page": 174,
      "address": "0x080E"
     },
@@ -10748,7 +10771,7 @@
      "default": "5.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Geri besleme sinyali filtresi.",
+     "description": "PID geri besleme sinyaline uygulanan filtre süresi; gürültülü sensör sinyalinde artırılır.",
      "page": 174,
      "address": "0x080F"
     },
@@ -10768,7 +10791,7 @@
        "text": "Analog giriş"
       }
      ],
-     "description": "PID kompanzasyon değerinin kaynağı.",
+     "description": "PID çıkışına eklenen kompanzasyonun sabit parametreden mi (08-17) analog girişten mi alınacağını seçer.",
      "page": 174,
      "address": "0x0810"
     },
@@ -10779,8 +10802,11 @@
      "default": "0",
      "unit": "%",
      "runChange": true,
-     "description": "Kompanzasyon = maksimum PID hedefi × 08-17 %.",
+     "description": "08-16 = 0 iken PID'ye eklenen sabit kompanzasyon yüzdesi.",
      "page": 174,
+     "notes": [
+      "Örnek: 01-00 = 60 Hz, 08-17 = %10.0 ise 60.00 Hz × %100 × %10 = 6.00 Hz eklenir."
+     ],
      "address": "0x0811"
     },
     {
@@ -10799,8 +10825,12 @@
        "text": "PID geri besleme sinyaline göre"
       }
      ],
-     "description": "Uyku / uyanma eşiklerinin neye göre değerlendirileceği; birimini de belirler.",
+     "description": "Uyku/uyanma kararının PID çıkış komutuna mı geri besleme sinyaline mi göre verileceğini seçer; 08-10 ve 08-11 birimini de değiştirir.",
      "page": 174,
+     "notes": [
+      "0: 08-10 ve 08-11 birimi Hz (0.00~599.00). 1: birim yüzde (0.00~200.00 %).",
+      "1 ve 08-00 ≠ 0: geri besleme uyku yüzdesine ulaşınca uyku süresi, uyanma yüzdesine ulaşınca uyanma gecikmesi sayılır."
+     ],
      "address": "0x0812"
     },
     {
@@ -10810,8 +10840,11 @@
      "default": "50.0",
      "unit": "%",
      "runChange": true,
-     "description": "Uyanmada ani hızlanmayı önler; sınır = 01-00 × 08-19 %.",
+     "description": "Uykudan uyanırken integralin yol açacağı ani yüksek hızı sınırlar ve uyanma tepki süresini kısaltır. Uyku ayarlarıyla (08-10~08-12) birlikte kullanılır.",
      "page": 174,
+     "notes": [
+      "Formül: uyanma integral frekans sınırı = 01-00 × 08-19 %."
+     ],
      "address": "0x0813"
     },
     {
@@ -10830,7 +10863,7 @@
        "text": "Paralel bağlantı"
       }
      ],
-     "description": "Seri: klasik PID; paralel: P, I, D birbirinden bağımsız.",
+     "description": "PID hesap yapısını seçer: klasik seri yapı ya da P, I, D kazançlarının ayrı ayrı ayarlandığı paralel yapı.",
      "page": 175,
      "address": "0x0814"
     },
@@ -10850,8 +10883,11 @@
        "text": "Yön değiştirilemez"
       }
      ],
-     "description": "PID'nin motor yönünü değiştirmesine izin.",
+     "description": "PID hesabı negatif çıktığında motorun ters yöne dönüp dönemeyeceğini belirler. Geri yön için 08-23 bit 0 ve 08-26 ile birlikte çalışır.",
      "page": 175,
+     "notes": [
+      "Ayrıntılı bölümde 08-23 açıklaması, PID geri çalışmanın 08-21 = 1 iken etkin olduğunu yazıyor (sayfa 311); seçenek listesiyle (1: yön değiştirilemez) çelişiyor."
+     ],
      "address": "0x0815"
     },
     {
@@ -10861,7 +10897,7 @@
      "default": "0.00",
      "unit": "sn",
      "runChange": true,
-     "description": "Uyanma koşulundan hızlanmaya kadar bekleme.",
+     "description": "Uyanma eşiği aşıldıktan sonra hızlanmaya başlamadan önce beklenen süre; 08-11 ve 08-18 ile birlikte çalışır.",
      "page": 175,
      "address": "0x0816"
     },
@@ -10881,9 +10917,10 @@
        "text": "1: PID Kp kazancı 2 ondalık; 0: 1 ondalık"
       }
      ],
-     "description": "Bit bazlı PID davranış ayarı.",
+     "description": "Bit bazlı PID davranış ayarı: geri yön çalışmada hangi kuralın geçerli olacağı ve Kp çözünürlüğü.",
      "notes": [
-      "Bit 1 değiştiğinde Kp sayısal değeri aynı kalır."
+      "Bit 1 değiştiğinde Kp sayısal değeri aynı kalır.",
+      "bit 0 = 0 iken PID sonucu pozitifse ileri, negatifse geri döner. Kp 6 iken bit 1 = 0 ise 6.0, bit 1 = 1 ise 6.00 görünür."
      ],
      "page": 175,
      "address": "0x0817"
@@ -10895,7 +10932,7 @@
      "default": "100.0",
      "unit": "%",
      "runChange": true,
-     "description": "Geri yön PID çıkışının sınırı; 08-21 ile birlikte kullanılır.",
+     "description": "PID geri yöne izin verdiğinde negatif çıkışın büyüklüğünü sınırlar; 08-21 ile birlikte kullanılır.",
      "notes": [
       "Özet tabloda (sayfa 175) aralık 0.0~110.0 %, ayrıntılı anlatımda (sayfa 313) 0.0~100.0 % yazıyor."
      ],
@@ -10909,8 +10946,11 @@
      "default": "0.00",
      "unit": "sn",
      "runChange": true,
-     "description": "PID hedefi değiştiğinde komutun rampalanma süresi (0~100 % için). 0.00 = kapalı.",
+     "description": "PID hedefindeki ani değişimleri rampaya çevirir; basamak değişiminde basınç darbesi gibi etkileri azaltmak için kullanılır.",
      "page": 175,
+     "notes": [
+      "Örnek: 10.00 sn ayarında hedef %0'dan %100'e (ya da tersi) 10 sn'de ulaşır."
+     ],
      "address": "0x081B"
     },
     {
@@ -10929,9 +10969,10 @@
        "text": "PID çıkışı %100 = yardımcı frekans giriş değeri"
       }
      ],
-     "description": "PID çıkışının ölçeklendiği frekans.",
+     "description": "PID çıkışındaki %100'ün maksimum frekansa mı yardımcı frekans giriş değerine mi karşılık geleceğini seçer. Ana/yardımcı frekans kullanımında önemlidir.",
      "notes": [
-      "Ana ve yardımcı frekans fonksiyonu açıkken geçerlidir."
+      "Ana ve yardımcı frekans fonksiyonu açıkken geçerlidir.",
+      "1 seçiliyken yardımcı frekans değiştikçe PID çıkış frekansı da değişir."
      ],
      "page": 175,
      "address": "0x081D"
@@ -10949,8 +10990,12 @@
      "range": "1~254",
      "default": "1",
      "runChange": true,
-     "description": "RS-485 üzerinde sürücünün Modbus adresi; her sürücüde farklı olmalıdır.",
+     "description": "RS-485 hattındaki Modbus istasyon adresi. Sürücü PC/PLC'den haberleşmeyle yönetilecekse, 09-01 ve 09-04 ile birlikte ayarlanır.",
      "page": 176,
+     "notes": [
+      "RS-485 konnektörü: pin 3 ve 6 GND, pin 4 SG-, pin 5 SG+; pin 1, 2, 7, 8 boş. PC bağlantısı için Delta IFD6500 / IFD6530.",
+      "Adres 00H yayın (broadcast) adresidir; tüm sürücüler alır."
+     ],
      "address": "0x0900"
     },
     {
@@ -10960,7 +11005,7 @@
      "default": "9.6",
      "unit": "Kbps",
      "runChange": true,
-     "description": "RS-485 baud hızı.",
+     "description": "RS-485 haberleşme hızı; master cihazla aynı seçilmelidir (09-04 ile birlikte).",
      "notes": [
       "4.8, 9.6, 19.2, 38.4, 57.6, 115.2 Kbps dışındaki değer 9.6 Kbps sayılır."
      ],
@@ -10991,7 +11036,7 @@
        "text": "Uyarı yok, çalışmaya devam et"
       }
      ],
-     "description": "Modbus iletişim hatasında işlem.",
+     "description": "Modbus iletişim hatasında sürücünün çalışmaya devam edip etmeyeceğini seçer. Algılama süresi 09-03'tür.",
      "page": 176,
      "address": "0x0902"
     },
@@ -11002,7 +11047,7 @@
      "default": "0.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Haberleşme zaman aşımı süresi.",
+     "description": "Haberleşmede veri gelmeyen süre bu değeri aşınca zaman aşımı sayılır; 09-02 işlemiyle birlikte kullanılır.",
      "page": 176,
      "address": "0x0903"
     },
@@ -11082,8 +11127,14 @@
        "text": "8O2 (RTU)"
       }
      ],
-     "description": "Veri biçimi ve Modbus modu.",
+     "description": "Modbus ASCII/RTU modu ve veri biçimini (bit, parite, stop) seçer; master ile aynı olmalıdır.",
      "page": 176,
+     "notes": [
+      "ASCII karakter çerçevesi 10 bit, RTU 11 bit. RTU'da çerçeve başında ve sonunda 10 ms'den uzun sessizlik gerekir.",
+      "Desteklenen fonksiyon kodları: 03H (okuma), 06H (tek register yazma), 10H (çoklu yazma). Sayfa 319 en çok 20 veri yazılabileceğini, çerçeve tanımı (sayfa 317-318) N ≤ 16 olduğunu yazıyor.",
+      "Parametre adresi GGnnH (ör. 04-01 = 0401H); komut 2000H, frekans komutu 2001H, durum 2100H-2101H.",
+      "Hata yanıtında fonksiyon kodunun bit 7'si set edilir (ör. 06H → 86H). İstisna kodları: 1 desteklenmeyen fonksiyon, 2 geçersiz adres, 3 hatalı veri, 4 işlem yapılamadı. Tuş takımında CE-XX görünür."
+     ],
      "address": "0x0904"
     },
     {
@@ -11093,7 +11144,7 @@
      "default": "2.0",
      "unit": "ms",
      "runChange": true,
-     "description": "Komut alındıktan sonra yanıt öncesi bekleme.",
+     "description": "Sürücünün komutu işledikten sonra yanıt göndermeden önce beklediği süre. Master yön değiştirmeye yetişemiyorsa (RS-485) artırılır.",
      "page": 176,
      "address": "0x0909"
     },
@@ -11104,9 +11155,10 @@
      "default": "60.00",
      "unit": "Hz",
      "runChange": false,
-     "description": "Ani kapanmada son frekans komutu burada saklanır; yeni komut gelmezse bu kullanılır.",
+     "description": "Frekans kaynağı RS-485 iken (00-20 = 1) son frekans komutunun saklandığı parametre; enerji kesintisi sonrası yeni komut gelene kadar kullanılır.",
      "notes": [
-      "00-20 = 1 (RS-485) iken geçerlidir."
+      "00-20 = 1 (RS-485) iken geçerlidir.",
+      "Ani kapanma ya da anlık enerji kesintisinde kaydedilir; haberleşmeden frekans komutu değişince bu parametre de değişir."
      ],
      "page": 176,
      "address": "0x090A"
@@ -11117,7 +11169,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 1. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x090B"
     },
@@ -11127,7 +11179,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 2. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x090C"
     },
@@ -11137,7 +11189,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 3. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x090D"
     },
@@ -11147,7 +11199,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 4. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x090E"
     },
@@ -11157,7 +11209,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 5. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x090F"
     },
@@ -11167,7 +11219,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 6. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x0910"
     },
@@ -11177,7 +11229,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 7. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x0911"
     },
@@ -11187,7 +11239,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 8. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x0912"
     },
@@ -11197,7 +11249,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 9. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x0913"
     },
@@ -11207,7 +11259,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 10. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 176,
      "address": "0x0914"
     },
@@ -11217,7 +11269,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 11. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 177,
      "address": "0x0915"
     },
@@ -11227,7 +11279,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 12. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 177,
      "address": "0x0916"
     },
@@ -11237,7 +11289,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 13. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 177,
      "address": "0x0917"
     },
@@ -11247,7 +11299,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 14. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 177,
      "address": "0x0918"
     },
@@ -11257,7 +11309,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 15. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 177,
      "address": "0x0919"
     },
@@ -11267,7 +11319,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Okunacak parametreleri 03H ile toplu okumak için blok alanı (09-11~09-26).",
+     "description": "Blok transfer alanının 16. elemanı. Okunmak istenen parametreler 09-11~09-26 üzerinden 03H ile topluca okunur.",
      "page": 177,
      "address": "0x091A"
     },
@@ -11287,9 +11339,10 @@
        "text": "Çözümleme yöntemi 2 (komut adresleri 6000h~60FFh; CANopen 2060-01h~2060-FFh)"
       }
      ],
-     "description": "Haberleşmeden çalışma komutu için kullanılan adres aralığı.",
+     "description": "Haberleşmeden gelen çalışma komutlarının 2000h mi 6000h adres aralığından mı yorumlanacağını seçer. RS-485, CANopen ve haberleşme kartı komutlarını etkiler.",
      "notes": [
-      "Keypad, harici klemens ve PLC kontrolü yönteme bağlı değildir."
+      "Keypad, harici klemens ve PLC kontrolü yönteme bağlı değildir.",
+      "Haberleşme kartı: yöntem 1 = 2000h~20FFh, yöntem 2 = 6000h~60FFh."
      ],
      "page": 177,
      "address": "0x091E"
@@ -11314,7 +11367,7 @@
        "text": "PLC taramasından önce tork modu hız sınırı = 0"
       }
      ],
-     "description": "PLC taramasından önce komutların sıfırlanması (bit bazlı).",
+     "description": "Dahili PLC her taramaya başlamadan önce hangi hedef değerlerin (frekans, tork, tork modu hız sınırı) sıfırlanacağını belirler.",
      "page": 177,
      "address": "0x0921"
     },
@@ -11324,7 +11377,7 @@
      "range": "1~254",
      "default": "2",
      "runChange": false,
-     "description": "Dahili PLC istasyon adresi.",
+     "description": "Dahili PLC'nin istasyon adresi; PLC'ye haberleşmeyle erişilirken kullanılır.",
      "page": 177,
      "address": "0x0923"
     },
@@ -11334,7 +11387,7 @@
      "range": "0: Devre dışı; 1~127",
      "default": "0",
      "runChange": false,
-     "description": "CANopen düğüm adresi.",
+     "description": "Sürücü CANopen ağında slave olarak kullanılacaksa düğüm adresi. 09-37 ile birlikte ayarlanır.",
      "page": 177,
      "address": "0x0924"
     },
@@ -11370,7 +11423,7 @@
        "text": "50 Kbps"
       }
      ],
-     "description": "CANopen baud hızı.",
+     "description": "CANopen ağ hızı; hattaki tüm düğümlerle aynı olmalıdır.",
      "page": 177,
      "address": "0x0925"
     },
@@ -11406,7 +11459,7 @@
        "text": "CANopen protokol hatası"
       }
      ],
-     "description": "CANopen uyarılarının bit kaydı.",
+     "description": "CANopen bağlantı/SDO hatalarının bit kaydı; haberleşme sorunu teşhisinde okunur.",
      "page": 177,
      "address": "0x0927"
     },
@@ -11426,7 +11479,7 @@
        "text": "CANopen standart DS402 protokolü"
       }
      ],
-     "description": "CANopen kontrol profili.",
+     "description": "CANopen kontrolünün Delta'ya özgü yöntemle mi standart DS402 profiliyle mi yapılacağını seçer.",
      "page": 177,
      "address": "0x0928"
     },
@@ -11463,7 +11516,7 @@
        "text": "Stop durumu"
       }
      ],
-     "description": "CANopen NMT durumu.",
+     "description": "CANopen ağ yönetimi (NMT) durumunu gösteren salt okunur değer.",
      "page": 177,
      "address": "0x0929"
     },
@@ -11508,7 +11561,7 @@
        "text": "Hata"
       }
      ],
-     "description": "DS402 kontrol durumu.",
+     "description": "DS402 sürücü durum makinesinin anlık durumunu gösteren salt okunur değer.",
      "page": 178,
      "address": "0x092A"
     },
@@ -11536,7 +11589,7 @@
        "text": "CANopen reset'te 60XX dahili adresi 0"
       }
      ],
-     "description": "Reset sırasında sıfırlanacak adres grupları (bit bazlı).",
+     "description": "CANopen reset geldiğinde hangi dahili adres bloklarının sıfırlanacağını bit bazında seçer.",
      "page": 178,
      "address": "0x092B"
     },
@@ -11577,7 +11630,7 @@
        "text": "Yedek güç kaynağı"
       }
      ],
-     "description": "Takılı kartın tanımı.",
+     "description": "Takılı haberleşme kartının tipini gösterir; kartın sürücü tarafından tanınıp tanınmadığı buradan denetlenir.",
      "page": 178,
      "address": "0x093C"
     },
@@ -11588,7 +11641,7 @@
      "default": "##",
      "runChange": false,
      "readOnly": true,
-     "description": "Haberleşme kartı yazılım sürümü bilgisi.",
+     "description": "Takılı haberleşme kartının yazılım sürümü.",
      "page": 178,
      "address": "0x093D"
     },
@@ -11599,7 +11652,7 @@
      "default": "##",
      "runChange": false,
      "readOnly": true,
-     "description": "Haberleşme kartı ürün kodu bilgisi.",
+     "description": "Takılı haberleşme kartının ürün kodu.",
      "page": 178,
      "address": "0x093E"
     },
@@ -11610,7 +11663,7 @@
      "default": "##",
      "runChange": false,
      "readOnly": true,
-     "description": "Haberleşme kartı hata kodu bilgisi.",
+     "description": "Haberleşme kartının bildirdiği hata kodu; kart sorunlarında okunur.",
      "page": 178,
      "address": "0x093F"
     },
@@ -11620,7 +11673,7 @@
      "range": "DeviceNet: 0~63; Profibus-DP: 1~125",
      "default": "1",
      "runChange": true,
-     "description": "Haberleşme kartının ağ adresi.",
+     "description": "DeviceNet veya Profibus-DP kartı kullanılırken sürücünün ağ adresi.",
      "page": 178,
      "address": "0x0946"
     },
@@ -11668,7 +11721,7 @@
        "text": "Standart dışı: 1 Mbps"
       }
      ],
-     "description": "DeviceNet baud hızı.",
+     "description": "DeviceNet ağ hızı. Kullanılacak değer tablosu 09-72 ile belirlenir.",
      "notes": [
       "Standart / standart dışı tablo 09-72 ile seçilir; standart dışı yalnız Delta."
      ],
@@ -11691,7 +11744,7 @@
        "text": "Etkin: hız CANopen ile aynı olabilir (09-71 = 0~8)"
       }
      ],
-     "description": "09-71'in kullanacağı hız tablosu.",
+     "description": "DeviceNet için yalnız standart hızların mı CANopen'deki tüm hızların mı seçilebileceğini belirler.",
      "page": 179,
      "address": "0x0948"
     },
@@ -11711,7 +11764,7 @@
        "text": "Dinamik IP (DHCP)"
       }
      ],
-     "description": "IP adresinin elle veya otomatik verilmesi.",
+     "description": "Ethernet tabanlı kartta IP'nin elle mi (09-76~09-79) otomatik mi verileceğini seçer.",
      "page": 179,
      "address": "0x094B"
     },
@@ -11721,7 +11774,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "IP adresinin 1. sekizlisi.",
+     "description": "Haberleşme kartı IP adresinin 1. sekizlisi; statik IP'de (09-75 = 0) haberleşme kartıyla kullanılır.",
      "page": 179,
      "address": "0x094C"
     },
@@ -11731,7 +11784,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "IP adresinin 2. sekizlisi.",
+     "description": "Haberleşme kartı IP adresinin 2. sekizlisi; statik IP'de (09-75 = 0) haberleşme kartıyla kullanılır.",
      "page": 179,
      "address": "0x094D"
     },
@@ -11741,7 +11794,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "IP adresinin 3. sekizlisi.",
+     "description": "Haberleşme kartı IP adresinin 3. sekizlisi; statik IP'de (09-75 = 0) haberleşme kartıyla kullanılır.",
      "page": 179,
      "address": "0x094E"
     },
@@ -11751,7 +11804,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "IP adresinin 4. sekizlisi.",
+     "description": "Haberleşme kartı IP adresinin 4. sekizlisi; statik IP'de (09-75 = 0) haberleşme kartıyla kullanılır.",
      "page": 179,
      "address": "0x094F"
     },
@@ -11761,7 +11814,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Alt ağ maskesinin 1. sekizlisi.",
+     "description": "Haberleşme kartı alt ağ maskesinin 1. sekizlisi; IP ayarlarıyla birlikte girilir.",
      "page": 179,
      "address": "0x0950"
     },
@@ -11771,7 +11824,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Alt ağ maskesinin 2. sekizlisi.",
+     "description": "Haberleşme kartı alt ağ maskesinin 2. sekizlisi; IP ayarlarıyla birlikte girilir.",
      "page": 179,
      "address": "0x0951"
     },
@@ -11781,7 +11834,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Alt ağ maskesinin 3. sekizlisi.",
+     "description": "Haberleşme kartı alt ağ maskesinin 3. sekizlisi; IP ayarlarıyla birlikte girilir.",
      "page": 179,
      "address": "0x0952"
     },
@@ -11791,7 +11844,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Alt ağ maskesinin 4. sekizlisi.",
+     "description": "Haberleşme kartı alt ağ maskesinin 4. sekizlisi; IP ayarlarıyla birlikte girilir.",
      "page": 179,
      "address": "0x0953"
     },
@@ -11801,7 +11854,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Ağ geçidi adresinin 1. sekizlisi.",
+     "description": "Haberleşme kartı ağ geçidi adresinin 1. sekizlisi; farklı alt ağdan erişim gerekiyorsa ayarlanır.",
      "page": 179,
      "address": "0x0954"
     },
@@ -11811,7 +11864,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Ağ geçidi adresinin 2. sekizlisi.",
+     "description": "Haberleşme kartı ağ geçidi adresinin 2. sekizlisi; farklı alt ağdan erişim gerekiyorsa ayarlanır.",
      "page": 179,
      "address": "0x0955"
     },
@@ -11821,7 +11874,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Ağ geçidi adresinin 3. sekizlisi.",
+     "description": "Haberleşme kartı ağ geçidi adresinin 3. sekizlisi; farklı alt ağdan erişim gerekiyorsa ayarlanır.",
      "page": 179,
      "address": "0x0956"
     },
@@ -11831,7 +11884,7 @@
      "range": "0~255",
      "default": "0",
      "runChange": true,
-     "description": "Ağ geçidi adresinin 4. sekizlisi.",
+     "description": "Haberleşme kartı ağ geçidi adresinin 4. sekizlisi; farklı alt ağdan erişim gerekiyorsa ayarlanır.",
      "page": 179,
      "address": "0x0957"
     },
@@ -11841,7 +11894,7 @@
      "range": "0~99",
      "default": "0",
      "runChange": true,
-     "description": "Kart parolasının düşük word'ü.",
+     "description": "Haberleşme kartı parolasının düşük word kısmı; 09-89 ile birlikte kullanılır.",
      "page": 179,
      "address": "0x0958"
     },
@@ -11851,7 +11904,7 @@
      "range": "0~99",
      "default": "0",
      "runChange": true,
-     "description": "Kart parolasının yüksek word'ü.",
+     "description": "Haberleşme kartı parolasının yüksek word kısmı; 09-88 ile birlikte kullanılır.",
      "page": 179,
      "address": "0x0959"
     },
@@ -11871,7 +11924,7 @@
        "text": "Reset, fabrika ayarına dön"
       }
      ],
-     "description": "Haberleşme kartını fabrika ayarına döndürür.",
+     "description": "Haberleşme kartını fabrika ayarına döndürmek için kullanılır.",
      "page": 179,
      "address": "0x095A"
     },
@@ -11895,7 +11948,7 @@
        "text": "Oturum parolası etkin (parola girilince set olur, kart parametreleri güncellenince temizlenir)"
       }
      ],
-     "description": "Kart için bit bazlı ek ayarlar.",
+     "description": "IP filtresi, ağ parametresi güncelleme ve oturum parolası gibi kart seçeneklerini bit bazında yönetir.",
      "page": 180,
      "address": "0x095B"
     },
@@ -11911,7 +11964,7 @@
        "text": "Parola etkin (kartta parola varsa set, parola silinince temizlenir)"
       }
      ],
-     "description": "Kart durum bitleri.",
+     "description": "Haberleşme kartında parola tanımlı olup olmadığını gösteren durum bitleri.",
      "page": 180,
      "address": "0x095C"
     }
@@ -11938,10 +11991,11 @@
        "text": "Darbe girişi (MI7)"
       }
      ],
-     "description": "Hız geri besleme kaynağı.",
+     "description": "Hız geri beslemesinin kaynağını seçer. Kapalı çevrim hız kontrolünde 10-01 ve 10-02 ile birlikte ayarlanır.",
      "notes": [
       "MI7 darbe girişinde enkoder girişi (10-02) veya darbe girişi (10-16) işlevlerinden yalnız biri kullanılabilir.",
-      "MI7 ile kapalı çevrim yalnız VFPG modunda."
+      "MI7 ile kapalı çevrim yalnız VFPG modunda.",
+      "Hız geri beslemesi etkinken darbe frekans komutu verilemez; önce geri besleme kapatılır. Geri beslemede 10-02 = 5 kullanılır (V/F, VFPG, SVC)."
      ],
      "page": 181,
      "address": "0x0A00"
@@ -11952,9 +12006,10 @@
      "range": "1~20000",
      "default": "600",
      "runChange": false,
-     "description": "Motor bir tur dönerken üretilen darbe sayısı; yanlış değer stall / aşırı akıma yol açar.",
+     "description": "Enkoderin motor turu başına darbe sayısı (çözünürlük); enkoder veya darbe ile hız geri beslemesinde mutlaka gerçek değere ayarlanır.",
      "notes": [
-      "PM motorda değiştirilirse kutup sıfır noktası ölçümü (05-00 = 13) tekrarlanır."
+      "PM motorda değiştirilirse kutup sıfır noktası ölçümü (05-00 = 13) tekrarlanır.",
+      "Yanlış değer PM motorda kapalı çevrimde kutup başlangıç noktası algılama hatasına da yol açar."
      ],
      "page": 181,
      "address": "0x0A01"
@@ -11975,7 +12030,7 @@
        "text": "Tek fazlı giriş (MI7)"
       }
      ],
-     "description": "Enkoder sinyal tipi.",
+     "description": "MI7'den gelen enkoder sinyalinin kullanılıp kullanılmayacağını seçer; 10-00 ve 10-01 ile birlikte çalışır.",
      "page": 181,
      "address": "0x0A02"
     },
@@ -11985,7 +12040,7 @@
      "range": "1~65535",
      "default": "100",
      "runChange": true,
-     "description": "Enkoder yük tarafında olduğunda dişli oranı.",
+     "description": "Yük tarafı dişli değeri, 1. oran takımı. Enkoder yük tarafındaysa motor hızını doğru hesaplamak için 10-04~10-07 birlikte ayarlanır.",
      "notes": [
       "Çok fonksiyonlu giriş 48: OFF = A1:B1, ON = A2:B2."
      ],
@@ -11998,7 +12053,7 @@
      "range": "1~65535",
      "default": "100",
      "runChange": true,
-     "description": "Enkoder yük tarafında olduğunda dişli oranı.",
+     "description": "Motor tarafı dişli değeri, 1. oran takımı. Enkoder yük tarafındaysa motor hızını doğru hesaplamak için 10-04~10-07 birlikte ayarlanır.",
      "notes": [
       "Çok fonksiyonlu giriş 48: OFF = A1:B1, ON = A2:B2."
      ],
@@ -12011,7 +12066,7 @@
      "range": "1~65535",
      "default": "100",
      "runChange": true,
-     "description": "Enkoder yük tarafında olduğunda dişli oranı.",
+     "description": "Yük tarafı dişli değeri, 2. oran takımı. Enkoder yük tarafındaysa motor hızını doğru hesaplamak için 10-04~10-07 birlikte ayarlanır.",
      "notes": [
       "Çok fonksiyonlu giriş 48: OFF = A1:B1, ON = A2:B2."
      ],
@@ -12024,7 +12079,7 @@
      "range": "1~65535",
      "default": "100",
      "runChange": true,
-     "description": "Enkoder yük tarafında olduğunda dişli oranı.",
+     "description": "Motor tarafı dişli değeri, 2. oran takımı. Enkoder yük tarafındaysa motor hızını doğru hesaplamak için 10-04~10-07 birlikte ayarlanır.",
      "notes": [
       "Çok fonksiyonlu giriş 48: OFF = A1:B1, ON = A2:B2."
      ],
@@ -12051,7 +12106,7 @@
        "text": "Uyarı ver, serbest dur"
       }
      ],
-     "description": "Enkoder sinyali kaybı / hatasında işlem.",
+     "description": "Enkoder sinyali kaybolduğunda veya hatalı olduğunda sürücünün ne yapacağını seçer; algılama süresi 10-09'dur.",
      "page": 181,
      "address": "0x0A08"
     },
@@ -12062,7 +12117,7 @@
      "default": "1.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Geri besleme hatasının arıza sayılması için süre.",
+     "description": "Enkoder sinyal hatasının ya da hız regülatörü geri besleme hatasının arıza sayılması için süre; işlem 10-08 ile seçilir.",
      "page": 181,
      "address": "0x0A09"
     },
@@ -12073,8 +12128,11 @@
      "default": "115",
      "unit": "%",
      "runChange": true,
-     "description": "İzin verilen en yüksek geri besleme; 100 % = 01-00.",
+     "description": "Enkoder geri beslemesinde izin verilen en yüksek frekans; aşırı hızı algılamak için 10-11 ve 10-12 ile birlikte çalışır.",
      "page": 181,
+     "notes": [
+      "0 = algılama kapalı. Çıkış frekansı bu seviyeyi 10-11 süresince aşarsa 10-12 işlemi uygulanır (100 % = 01-00)."
+     ],
      "address": "0x0A0A"
     },
     {
@@ -12084,7 +12142,7 @@
      "default": "0.1",
      "unit": "sn",
      "runChange": true,
-     "description": "Stall durumunun arıza sayılması için süre.",
+     "description": "10-10 seviyesinin kaç saniye aşılırsa stall arızası sayılacağını belirler.",
      "page": 181,
      "address": "0x0A0B"
     },
@@ -12108,7 +12166,7 @@
        "text": "Uyarı ver, serbest dur"
       }
      ],
-     "description": "Stall algılandığında işlem.",
+     "description": "Enkoder stall algılandığında uyarıp devam etme ya da durma davranışını seçer.",
      "page": 181,
      "address": "0x0A0C"
     },
@@ -12119,8 +12177,11 @@
      "default": "50",
      "unit": "%",
      "runChange": true,
-     "description": "Dönüş hızı ile motor frekansı farkının sınırı.",
+     "description": "Ölçülen dönüş hızı ile motor frekansı arasında izin verilen fark; kayma/enkoder hatasını yakalamak için 10-14 ve 10-15 ile birlikte çalışır.",
      "page": 181,
+     "notes": [
+      "Koşul: (dönüş hızı − motor frekansı) > 10-13 ve süre 10-14'ü aşarsa geri besleme hatası."
+     ],
      "address": "0x0A0D"
     },
     {
@@ -12130,7 +12191,7 @@
      "default": "0.5",
      "unit": "sn",
      "runChange": true,
-     "description": "Kayma hatası süresi.",
+     "description": "Kayma farkının 10-13 üzerinde ne kadar kalırsa hata sayılacağını belirler.",
      "page": 181,
      "address": "0x0A0E"
     },
@@ -12154,7 +12215,7 @@
        "text": "Uyarı ver, serbest dur"
       }
      ],
-     "description": "Stall / kayma hatasında işlem.",
+     "description": "Stall veya kayma hatasında sürücünün uyarıp devam mı edeceğini, duracağını mı seçer.",
      "page": 181,
      "address": "0x0A0F"
     },
@@ -12174,9 +12235,10 @@
        "text": "Tek fazlı giriş (MI7)"
       }
      ],
-     "description": "Darbe girişi sinyal tipi.",
+     "description": "MI7 darbe girişinin frekans komutu için kullanılıp kullanılmayacağını seçer; 00-20 = 5 ve 10-02 ile birlikte düşünülür.",
      "notes": [
-      "10-02'den farklıyken frekans kaynağı darbe girişiyse (00-20 = 5) 4 kat frekans sorunu oluşur."
+      "10-02'den farklıyken frekans kaynağı darbe girişiyse (00-20 = 5) 4 kat frekans sorunu oluşur.",
+      "Sayfa 333'teki 4 kat frekans örneği 10-02 = 1 ve 10-16 = 1 / 3 gibi seçenek listesinde olmayan değerler kullanıyor (10-01 = 1024: tur başına 4096 / 1024 darbe)."
      ],
      "page": 181,
      "address": "0x0A10"
@@ -12187,7 +12249,7 @@
      "range": "1~65535",
      "default": "100",
      "runChange": true,
-     "description": "Dönüş hızı = darbe frekansı / 10-01 × A / B.",
+     "description": "Darbe frekansından dönüş hızı hesaplanırken kullanılan oranın payı; 10-18 ve 10-01 ile birlikte çalışır.",
      "page": 181,
      "address": "0x0A11"
     },
@@ -12197,7 +12259,7 @@
      "range": "1~65535",
      "default": "100",
      "runChange": true,
-     "description": "Elektronik dişli oranının paydası.",
+     "description": "Elektronik dişli oranının paydası; 10-17 ile birlikte hız ölçeğini belirler.",
      "page": 181,
      "address": "0x0A12"
     },
@@ -12208,7 +12270,7 @@
      "default": "0.100",
      "unit": "sn",
      "runChange": true,
-     "description": "Darbe ile verilen hız komutundaki sıçramaları süzer.",
+     "description": "Darbe girişinden gelen hız komutundaki sıçramaları süzer; komut kararsızsa artırılır.",
      "notes": [
       "00-20 = 5 ve giriş 37 OFF iken darbe frekans komutu sayılır."
      ],
@@ -12231,7 +12293,7 @@
        "text": "Mekanik frekans (kutup çiftine göre)"
       }
      ],
-     "description": "Darbe frekansının yorumlanışı.",
+     "description": "Darbe frekansının elektriksel frekans mı, motor kutup sayısı hesaba katılarak mekanik frekans mı sayılacağını seçer.",
      "page": 181,
      "address": "0x0A16"
     },
@@ -12242,9 +12304,10 @@
      "default": "20.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "İzin verilen maksimum frekans sapması.",
+     "description": "İzin verilen en büyük frekans sapması; anormal geri beslemeyi sınırlamak için kullanılır.",
      "notes": [
-      "Yüksek değer motor kaymasını ve PG hatalarını artırır; 10-10 ve 10-13 = 0 ile PGF3 / PGF4 algılaması kapanır."
+      "Yüksek değer motor kaymasını ve PG hatalarını artırır; 10-10 ve 10-13 = 0 ile PGF3 / PGF4 algılaması kapanır.",
+      "Yüksek ayar zorunluysa MI7 kablolaması ve uygulaması doğrulanmalıdır; PG koruması anlık olarak kaybedilebilir. Yüksek değer olağan bir ayar değildir."
      ],
      "page": 181,
      "address": "0x0A1D"
@@ -12256,7 +12319,7 @@
      "default": "40",
      "unit": "%",
      "runChange": true,
-     "description": "Düşük hız bölgesinde (10-39 altı) sürücünün akım komutu.",
+     "description": "PM sensörsüz kontrolde düşük hız (I/F) bölgesinde verilen akım. Ağır kalkışta ya da yükle yön değiştirmede stall olursa artırılır, oc oluşursa azaltılır.",
      "page": 181,
      "address": "0x0A1F"
     },
@@ -12267,8 +12330,11 @@
      "default": "5.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Kararlılık ve hız doğruluğunu etkiler; düşük frekanslı titreşimde artırın.",
+     "description": "PM sensörsüz hız tahmincisinin bant genişliği; motorda titreşim varsa ayarlanır.",
      "page": 181,
+     "notes": [
+      "Düşük frekanslı (sinüs benzeri) titreşimde artırın; yüksek frekanslı, sivri titreşimde azaltın."
+     ],
      "address": "0x0A20"
     },
     {
@@ -12277,8 +12343,11 @@
      "range": "0.00~655.35",
      "default": "1.00",
      "runChange": true,
-     "description": "Tahmincinin tepki hızını etkiler.",
+     "description": "PM sensörsüz hız tahmincisinin filtre kazancı; 10-32 ile birlikte kararlılık ayarında kullanılır.",
      "page": 181,
+     "notes": [
+      "Düşük frekanslı titreşimde artırın; yüksek frekanslı, sivri titreşimde azaltın."
+     ],
      "address": "0x0A22"
     },
     {
@@ -12288,8 +12357,11 @@
      "default": "20.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Düşükten yükseğe geçiş noktası.",
+     "description": "PM motorda I/F akım kontrolünden sensörsüz moda geçilen frekans; 10-31 ve 10-40 ile birlikte ayarlanır.",
      "page": 182,
+     "notes": [
+      "Çok düşükse zıt EMK yetmez, stall ve oc oluşur; çok yüksekse I/F bölgesi genişler, akım ve enerji tüketimi artar."
+     ],
      "address": "0x0A27"
     },
     {
@@ -12299,9 +12371,10 @@
      "default": "20.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Yüksekten düşüğe geçiş noktası.",
+     "description": "Yavaşlarken sensörsüz moddan düşük hız moduna dönülen frekans; 10-39 ile birlikte ayarlanır.",
      "notes": [
-      "Ayrıntılı anlatımda başlık \"PM sensörsüzden I/F moduna\" olarak geçiyor (sayfa 335)."
+      "Ayrıntılı anlatımda başlık \"PM sensörsüzden I/F moduna\" olarak geçiyor (sayfa 335).",
+      "Çok düşükse zıt EMK yetmediği için konum ve hız doğru ölçülemez; çok yüksekse I/F bölgesi genişler, akım artar."
      ],
      "page": 182,
      "address": "0x0A28"
@@ -12312,8 +12385,11 @@
      "range": "0.0~3.0",
      "default": "1.0",
      "runChange": true,
-     "description": "Darbe enjeksiyonu ile açı algılamada darbe büyüklüğü; fazlası oc yapabilir.",
+     "description": "Kalkışta PM rotorunun açısını bulmak için verilen darbenin büyüklüğü; ilk hareket yönü komutun tersiyse artırılır.",
      "page": 182,
+     "notes": [
+      "Büyük darbe konum doğruluğunu artırır, ancak oc yapabilir; kalkışta oc olursa azaltın. Ayar yöntemi: bölüm 12-2."
+     ],
      "address": "0x0A2A"
     },
     {
@@ -12323,9 +12399,10 @@
      "default": "00.000",
      "unit": "sn",
      "runChange": true,
-     "description": "Kalkışta 0 V uygulanarak motorun durağan hale getirildiği süre.",
+     "description": "Kalkıştan önce üç faza 0 V uygulayarak motoru durdurur, böylece başlangıç açısı daha doğru bulunur.",
      "notes": [
-      "07-12 = 0 iken geçerlidir."
+      "07-12 = 0 iken geçerlidir.",
+      "Motor atalet veya dış kuvvet nedeniyle 0.2 sn'de durmuyorsa artırın; çok büyükse kalkış uzar, çok küçükse frenleme zayıf kalır."
      ],
      "page": 182,
      "address": "0x0A31"
@@ -12337,10 +12414,11 @@
      "default": "500",
      "unit": "Hz",
      "runChange": true,
-     "description": "PM SVC yüksek frekans enjeksiyonu; motor anma frekansı yakınsa dikkat edin.",
+     "description": "PM SVC modunda rotor açısını bulmak için enjekte edilen yüksek frekans. Genellikle değiştirilmez; motor anma frekansı bu değere yakınsa ayarlanır.",
      "notes": [
       "Yalnız 10-53 = 2 iken geçerlidir.",
-      "00-17 < 10-51×10 ise taşıyıcı frekansı artırın."
+      "00-17 < 10-51×10 ise taşıyıcı frekansı artırın.",
+      "Ayarlamadan önce motor anma frekansına (01-01) bakın."
      ],
      "page": 182,
      "address": "0x0A33"
@@ -12352,10 +12430,11 @@
      "default": "15.0 / 30.0",
      "unit": "V",
      "runChange": true,
-     "description": "Enjeksiyon sinyalinin genliği; yüksek değer doğruluğu artırır, gürültüyü de artırır.",
+     "description": "Enjekte edilen yüksek frekans sinyalinin genliği; 10-51 ve 10-53 = 2 ile birlikte çalışır.",
      "notes": [
       "Yalnız 10-53 = 2 iken geçerlidir.",
-      "15.0 / 30.0 ayrımının neye göre olduğu yazılmamış (Kılavuzdan okunamadı, sayfa 182)."
+      "15.0 / 30.0 ayrımının neye göre olduğu yazılmamış (Kılavuzdan okunamadı, sayfa 182).",
+      "Motor parametre ayarı 'Auto' ile elde edilir; kutup çıkıklığı (Lq/Ld) düşükse artırın."
      ],
      "page": 182,
      "address": "0x0A34"
@@ -12384,7 +12463,7 @@
        "text": "Darbe enjeksiyonu"
       }
      ],
-     "description": "PM motorda rotor konumu algılama.",
+     "description": "PM motorda kalkışta rotor konumunun nasıl bulunacağını seçer; motor tipine (IPM/SPM) göre ayarlanır.",
      "notes": [
       "IPM için 2, SPM için 3 önerilir; sonuç kötüyse 1."
      ],
@@ -12414,7 +12493,7 @@
        "text": "1: Enerji kesilince frekans kaydedilmez (açılışta 0.00 Hz); 0: kaydedilir"
       }
      ],
-     "description": "Bit bazlı sistem ayarı.",
+     "description": "Bit bazlı sistem ayarı: ölü zaman kompanzasyonunu kapatma ve enerji kesilince frekans komutunun saklanıp saklanmayacağı.",
      "page": 183,
      "address": "0x0B00"
     },
@@ -12425,7 +12504,7 @@
      "default": "10",
      "unit": "Hz",
      "runChange": true,
-     "description": "Hız regülatörü (ASR) kazancı.",
+     "description": "Hız regülatörünün (ASR) kazancı; hız tepkisi yavaşsa veya salınım varsa 11-07 ile birlikte ayarlanır.",
      "page": 183,
      "address": "0x0B06"
     },
@@ -12436,7 +12515,7 @@
      "default": "0.100",
      "unit": "sn",
      "runChange": true,
-     "description": "Hız regülatörü integral süresi.",
+     "description": "Hız regülatörünün integral süresi; 11-06 kazancı ile birlikte hız çevriminin davranışını belirler.",
      "page": 183,
      "address": "0x0B07"
     },
@@ -12456,7 +12535,7 @@
        "text": "Uzay vektör (space vector)"
       }
      ],
-     "description": "2 fazlı: anahtarlama kayıpları azalır (uzun kabloda avantajlı); uzay vektör: motor kaybı ve elektromanyetik gürültü azalır.",
+     "description": "PWM üretim yöntemini seçer. Sürücü kaybı ve uzun motor kablosu için 2 fazlı, motor kaybı ve gürültü için uzay vektör tercih edilir.",
      "page": 183,
      "address": "0x0B29"
     },
@@ -12480,7 +12559,7 @@
        "text": "Ayrılmış"
       }
      ],
-     "description": "Bit bazlı sistem bayrakları.",
+     "description": "Bit bazlı sistem bayrakları; bit 1, ileri/geri komutunun 02-12 bit 0 ve 1 ile kontrol edilip edilemeyeceğini belirler.",
      "page": 183,
      "address": "0x0B2A"
     }
@@ -12535,8 +12614,18 @@
        "text": "Tekstil"
       }
      ],
-     "description": "Hazır uygulama makrosu; seçilince bazı varsayılanlar otomatik değişir.",
+     "description": "Uygulama tipine göre hazır ayar takımı (makro) seçer; devreye alma sırasında kullanılır. Seçim yapılınca ilgili 00, 01, 02, 03, 06, 07 grubu varsayılanları otomatik değişir.",
      "page": 184,
+     "notes": [
+      "02 Kompresör: 00-20 = 2, 00-21 = 1, 00-23 = 1, 01-11 = 20 Hz, 01-12 / 01-13 = 20 s, 03-00 = 0, 03-01 = 1.",
+      "03 Fan: 00-22 = 1, 00-23 = 1, 01-10 = 50 Hz, 01-11 = 35 Hz, 01-12 / 01-13 = 15 s, 01-43 = 2, 02-05 = 16, 02-16 = 11, 02-17 = 1, 03-00 / 03-01 = 1, 03-50 = 1, 07-06 = 2, 07-11 = 5, 07-33 = 60 s.",
+      "04 Pompa: 00-20 = 2, 00-21 = 1, 00-23 = 1, 01-10 = 50 Hz, 01-11 = 35 Hz, 01-12 / 01-13 = 15 s, 01-43 = 2, 07-06 = 2, 07-11 = 5, 07-33 = 60 s.",
+      "05 Konveyör: 00-11 = 0, 00-20 = 2, 00-21 = 1, 01-12 / 01-13 = 10 s.",
+      "06 Takım tezgâhı: 00-20 = 2, 00-21 = 1, 01-03~01-06 = 0, 01-12 / 01-13 = 5 s, 01-24~01-27 = 0, 02-03 = 1, 02-04 = 2, 02-13 = 11, 06-01 / 06-03 / 06-04 = 0, 07-01 = 20 %, 07-03 = 0.3 s, 07-23 = 1.",
+      "07 Paketleme: 00-20 = 0, 00-21 = 2 (RS-485), 02-00 = 1, 01-12 / 01-13 = 10 s, 03-00 = 1.",
+      "08 Tekstil: 00-20 = 1 (RS-485), 00-21 = 1, 01-12 / 01-13 = 10 s, 01-24~01-27 = 0.2 s, 06-03 / 06-04 = 180 %, 06-07 = 200 %, 07-19 = 2.",
+      "Makro notlarında başlıca değerler verilmiştir; tam tablolar kılavuzda sayfa 338-343."
+     ],
      "address": "0x0D00"
     },
     {
@@ -12545,7 +12634,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 1. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12558,7 +12647,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 2. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12571,7 +12660,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 3. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12584,7 +12673,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 4. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12597,7 +12686,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 5. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12610,7 +12699,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 6. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12623,7 +12712,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 7. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12636,7 +12725,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 8. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12649,7 +12738,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 9. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12662,7 +12751,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 10. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12675,7 +12764,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 11. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12688,7 +12777,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 12. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12701,7 +12790,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 13. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12714,7 +12803,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 14. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12727,7 +12816,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 15. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12740,7 +12829,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 16. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12753,7 +12842,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 17. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12766,7 +12855,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 18. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12779,7 +12868,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 19. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12792,7 +12881,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 20. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12805,7 +12894,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 21. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12818,7 +12907,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 22. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12831,7 +12920,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 23. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12844,7 +12933,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 24. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12857,7 +12946,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 25. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12870,7 +12959,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 26. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12883,7 +12972,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 27. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12896,7 +12985,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 28. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12909,7 +12998,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 29. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12922,7 +13011,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 30. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12935,7 +13024,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 31. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12948,7 +13037,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 32. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12961,7 +13050,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 33. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12974,7 +13063,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 34. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -12987,7 +13076,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 35. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13000,7 +13089,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 36. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13013,7 +13102,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 37. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13026,7 +13115,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 38. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13039,7 +13128,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 39. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13052,7 +13141,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 40. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13065,7 +13154,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 41. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13078,7 +13167,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 42. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13091,7 +13180,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 43. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13104,7 +13193,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 44. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13117,7 +13206,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 45. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13130,7 +13219,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 46. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13143,7 +13232,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 47. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13156,7 +13245,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 48. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13169,7 +13258,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 49. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13182,7 +13271,7 @@
      "range": "Kullanıcı tanımlı",
      "default": "Kılavuzda belirtilmemiş",
      "runChange": false,
-     "description": "13-00 makrosuna bağlı uygulama parametresi listesi.",
+     "description": "13-00 ile seçilen uygulamaya (makro) bağlı parametre listesinin 50. kullanıcı tanımlı girişi.",
      "notes": [
       "Aralık ve varsayılan değer: Kılavuzdan okunamadı, sayfa 184."
      ],
@@ -13204,7 +13293,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "2. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "2. arıza kaydındaki arıza anı çıkış frekansı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E32"
     },
@@ -13216,7 +13305,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "2. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "2. arıza kaydındaki arıza anı DC bara gerilimi; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E33"
     },
@@ -13228,7 +13317,7 @@
      "unit": "A",
      "runChange": false,
      "readOnly": true,
-     "description": "2. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "2. arıza kaydındaki arıza anı çıkış akımı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E34"
     },
@@ -13240,7 +13329,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "2. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "2. arıza kaydındaki arıza anı IGBT sıcaklığı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E35"
     },
@@ -13252,7 +13341,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "3. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "3. arıza kaydındaki arıza anı çıkış frekansı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E36"
     },
@@ -13264,7 +13353,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "3. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "3. arıza kaydındaki arıza anı DC bara gerilimi; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E37"
     },
@@ -13276,7 +13365,7 @@
      "unit": "A",
      "runChange": false,
      "readOnly": true,
-     "description": "3. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "3. arıza kaydındaki arıza anı çıkış akımı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E38"
     },
@@ -13288,7 +13377,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "3. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "3. arıza kaydındaki arıza anı IGBT sıcaklığı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E39"
     },
@@ -13300,7 +13389,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "4. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "4. arıza kaydındaki arıza anı çıkış frekansı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E3A"
     },
@@ -13312,7 +13401,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "4. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "4. arıza kaydındaki arıza anı DC bara gerilimi; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E3B"
     },
@@ -13324,7 +13413,7 @@
      "unit": "A",
      "runChange": false,
      "readOnly": true,
-     "description": "4. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "4. arıza kaydındaki arıza anı çıkış akımı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E3C"
     },
@@ -13336,7 +13425,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "4. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "4. arıza kaydındaki arıza anı IGBT sıcaklığı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E3D"
     },
@@ -13348,7 +13437,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "5. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "5. arıza kaydındaki arıza anı çıkış frekansı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E3E"
     },
@@ -13360,7 +13449,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "5. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "5. arıza kaydındaki arıza anı DC bara gerilimi; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E3F"
     },
@@ -13372,7 +13461,7 @@
      "unit": "A",
      "runChange": false,
      "readOnly": true,
-     "description": "5. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "5. arıza kaydındaki arıza anı çıkış akımı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E40"
     },
@@ -13384,7 +13473,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "5. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "5. arıza kaydındaki arıza anı IGBT sıcaklığı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E41"
     },
@@ -13396,7 +13485,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "6. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "6. arıza kaydındaki arıza anı çıkış frekansı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E42"
     },
@@ -13408,7 +13497,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "6. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "6. arıza kaydındaki arıza anı DC bara gerilimi; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E43"
     },
@@ -13420,7 +13509,7 @@
      "unit": "A",
      "runChange": false,
      "readOnly": true,
-     "description": "6. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "6. arıza kaydındaki arıza anı çıkış akımı; arızanın nedenini araştırırken okunur.",
      "page": 185,
      "address": "0x0E44"
     },
@@ -13432,7 +13521,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "6. arıza kaydındaki değer; yeni arızada üzerine yazılır.",
+     "description": "6. arıza kaydındaki arıza anı IGBT sıcaklığı; arızanın nedenini araştırırken okunur.",
      "page": 186,
      "address": "0x0E45"
     },
@@ -13768,9 +13857,11 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "7. arıza kaydı.",
+     "description": "7. arıza kaydının kodu; 06-17~06-22 kayıtlarının devamıdır ve arıza geçmişini incelemek için okunur.",
      "notes": [
-      "Kodlar 06-17~06-22 arıza kayıtlarıyla aynıdır."
+      "Kodlar 06-17~06-22 arıza kayıtlarıyla aynıdır.",
+      "Arıza ile zorla duruş her zaman kaydedilir. Duruşta düşük gerilim (LvS) yalnız uyarıdır, kaydedilmez; çalışırken LvA, Lvd, Lvn kaydedilir.",
+      "dEb etkinse kod 62, 06-17~06-22 ve 14-70~14-73 kayıtlarına birlikte yazılır."
      ],
      "page": 186,
      "address": "0x0E46"
@@ -14107,7 +14198,7 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "8. arıza kaydı.",
+     "description": "8. arıza kaydının kodu; 06-17~06-22 kayıtlarının devamıdır ve arıza geçmişini incelemek için okunur.",
      "notes": [
       "Kodlar 06-17~06-22 arıza kayıtlarıyla aynıdır."
      ],
@@ -14446,7 +14537,7 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "9. arıza kaydı.",
+     "description": "9. arıza kaydının kodu; 06-17~06-22 kayıtlarının devamıdır ve arıza geçmişini incelemek için okunur.",
      "notes": [
       "Kodlar 06-17~06-22 arıza kayıtlarıyla aynıdır."
      ],
@@ -14785,7 +14876,7 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "10. arıza kaydı.",
+     "description": "10. arıza kaydının kodu; 06-17~06-22 kayıtlarının devamıdır ve arıza geçmişini incelemek için okunur.",
      "notes": [
       "Kodlar 06-17~06-22 arıza kayıtlarıyla aynıdır."
      ],
@@ -14820,8 +14911,12 @@
        "text": "Çalışma (RUN) sırasında aşırı tork algılanınca dur"
       }
      ],
-     "description": "Motor 3 için aşırı tork davranışı.",
+     "description": "Motor 3 için aşırı tork algılamanın ne zaman yapılacağını ve algılanınca durulup durulmayacağını seçer. 14-75 ve 14-76 ile birlikte çalışır.",
      "page": 186,
+     "notes": [
+      "1 veya 3: ot3 uyarısı verilir, çalışma sürer, arıza kaydı yok. 2 veya 4: ot3 arızasıyla durur, kaydedilir, elle reset gerekir.",
+      "Çok fonksiyonlu çıkış 73 veya 74 aşırı torku bildirir. Uyarı, akım algılama seviyesinin %5 altına (seviye × %95) inince kalkar (sayfa 347-348)."
+     ],
      "address": "0x0E4A"
     },
     {
@@ -14831,7 +14926,7 @@
      "default": "120",
      "unit": "%",
      "runChange": true,
-     "description": "Motor 3 aşırı tork eşiği.",
+     "description": "Motor 3 aşırı tork eşiği; mekanik sıkışma veya aşırı yükü algılamak için 14-74 ve 14-76 ile ayarlanır.",
      "page": 186,
      "address": "0x0E4B"
     },
@@ -14842,7 +14937,7 @@
      "default": "0.1",
      "unit": "sn",
      "runChange": true,
-     "description": "Motor 3 aşırı tork süresi.",
+     "description": "Motor 3 akımının 14-75 eşiğini ne kadar süre aşarsa aşırı tork sayılacağını belirler.",
      "page": 186,
      "address": "0x0E4C"
     },
@@ -14874,8 +14969,12 @@
        "text": "Çalışma (RUN) sırasında aşırı tork algılanınca dur"
       }
      ],
-     "description": "Motor 4 için aşırı tork davranışı.",
+     "description": "Motor 4 için aşırı tork algılamanın ne zaman yapılacağını ve algılanınca durulup durulmayacağını seçer. 14-78 ve 14-79 ile birlikte çalışır.",
      "page": 186,
+     "notes": [
+      "1 veya 3: ot4 uyarısı verilir, çalışma sürer, arıza kaydı yok. 2 veya 4: ot4 arızasıyla durur, kaydedilir, elle reset gerekir.",
+      "Çok fonksiyonlu çıkış 73 veya 74 aşırı torku bildirir. Uyarı, akım algılama seviyesinin %5 altına (seviye × %95) inince kalkar (sayfa 347-348)."
+     ],
      "address": "0x0E4D"
     },
     {
@@ -14885,7 +14984,7 @@
      "default": "120",
      "unit": "%",
      "runChange": true,
-     "description": "Motor 4 aşırı tork eşiği.",
+     "description": "Motor 4 aşırı tork eşiği; mekanik sıkışma veya aşırı yükü algılamak için 14-77 ve 14-79 ile ayarlanır.",
      "page": 186,
      "address": "0x0E4E"
     },
@@ -14896,7 +14995,7 @@
      "default": "0.1",
      "unit": "sn",
      "runChange": true,
-     "description": "Motor 4 aşırı tork süresi.",
+     "description": "Motor 4 akımının 14-78 eşiğini ne kadar süre aşarsa aşırı tork sayılacağını belirler.",
      "page": 186,
      "address": "0x0E4F"
     },
@@ -14920,7 +15019,7 @@
        "text": "Devre dışı"
       }
      ],
-     "description": "Motor 3 için elektronik aşırı yük koruması tipi.",
+     "description": "Motor 3 soğutma tipine göre elektronik termik korumayı seçer; kendi fanlı motorun düşük hızda ısınmasını önlemek için 14-81 ile ayarlanır.",
      "notes": [
       "Sürücü enerjisizken koruma çalışmayabilir; bir sürücüye birden çok motor bağlıysa her motora ayrı termik koyun."
      ],
@@ -14934,8 +15033,11 @@
      "default": "60.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Motor anma akımının %150'sinde açma süresi.",
+     "description": "Motor 3 elektronik termik rölesinin %150 anma akımında açma süresi; 14-80 ile birlikte çalışır.",
      "page": 186,
+     "notes": [
+      "Koruma I²t eğrisine göre çıkış frekansı, akım ve süreyle çalışır. Süre dolunca EoL3 görünür, motor serbest durur. Standart motorda (14-80 = 1) süre yük oranına göre değişir."
+     ],
      "address": "0x0E51"
     },
     {
@@ -14958,7 +15060,7 @@
        "text": "Devre dışı"
       }
      ],
-     "description": "Motor 4 için elektronik aşırı yük koruması tipi.",
+     "description": "Motor 4 soğutma tipine göre elektronik termik korumayı seçer; kendi fanlı motorun düşük hızda ısınmasını önlemek için 14-83 ile ayarlanır.",
      "notes": [
       "Sürücü enerjisizken koruma çalışmayabilir; bir sürücüye birden çok motor bağlıysa her motora ayrı termik koyun."
      ],
@@ -14972,8 +15074,11 @@
      "default": "60.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Motor anma akımının %150'sinde açma süresi.",
+     "description": "Motor 4 elektronik termik rölesinin %150 anma akımında açma süresi; 14-82 ile birlikte çalışır.",
      "page": 186,
+     "notes": [
+      "Koruma I²t eğrisine göre çıkış frekansı, akım ve süreyle çalışır. Süre dolunca EoL4 görünür, motor serbest durur. Standart motorda (14-82 = 1) süre yük oranına göre değişir."
+     ],
      "address": "0x0E53"
     }
    ]

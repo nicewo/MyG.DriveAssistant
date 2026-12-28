@@ -18,3 +18,20 @@ max_turns: 60
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 18:17, sonnet)
+Local build: dotnet ok
+
+Grup 08–14'teki 206 parametrenin hepsine açıklama yazdım; formül, sınır, uyarı ve makro değerlerini `notes`'a ekledim. MS300'de grup 12 parça dosyası yok ve denetim eksik göstermiyor.
+- **Açıklamalar:** kısa eski cümlelerin yerine yenileri kondu; değer, seçenek ve notlar silinmedi.
+- **Çelişkiler:**
+  - 08-05 aralığı iki bölümde farklı yazıyor.
+  - 08-21'in yön anlamı 08-23 açıklamasıyla çelişiyor.
+  - 09-04'te bir seferde yazılabilecek veri sayısı 20 ve N ≤ 16 olarak geçiyor.
+  - 10-16 örneği seçenek listesinde olmayan değerler kullanıyor.
+- **13-02~13-49:** `denetle` bunları "tabloda bulunamadı" diye listeliyor. Bu kayıtlar görevden önce de vardı, dokunmadım.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant.Core/Data/manuals/delta/ms300.json; git dışında (`logs/kilavuz/`): parca/ms300-{08,09,10,11,13,14}.json, uygula.py, acikla{08,09,10,11,13,14}.py
+Build/Test: `python logs/kilavuz/kapsam.py denetle ms300 08 14` → eksik 0; `python logs/kilavuz/kapsam.py birlestir ms300` → tam; `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 uyarı, 0 hata; `dotnet test --solution MyG.DriveAssistant.slnx --no-build` → 619/619 başarılı
+Remaining: none
