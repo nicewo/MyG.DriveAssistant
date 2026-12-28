@@ -127,8 +127,7 @@ public static class SmokeTest
             Capture("5-kilavuz-dolu_ara-kucuk-pencere");
             sample.Query = "bulunmayan";
             Capture("5-kilavuz-dolu_sonuc-yok");
-            window.ManualHost.ClearValue(FrameworkElement.DataContextProperty);
-            window.ManualHost.SetBinding(FrameworkElement.DataContextProperty, nameof(MainViewModel.Manual));
+            window.ManualHost.DataContext = vm.Manual;
             vm.Manual.CloseCommand.Execute(null);
             Capture("6-kucuk-pencere");
             (window.Width, window.Height) = (width, height);

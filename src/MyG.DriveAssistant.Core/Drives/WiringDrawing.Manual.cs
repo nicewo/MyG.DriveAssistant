@@ -14,9 +14,14 @@ public sealed partial record WiringDrawing
         var shapes = new List<DrawShape>();
         var edge = Math.Max(Edge, 44 + (diagram.Rows.Select(r => r.From.Length).DefaultIfEmpty(0).Max() * CharWidth));
         double a = edge + 60, b = edge + 100, end = edge + 160;
-        double y = 26, right = 0;
-        Text(32, diagram.Title, LabelStyle.Text, 80);
-        y += 18;
+        // Başlık yoksa (ekran ayrıca yazıyor) ilk satır en üstte: y += Row sonrası 16 olur
+        double y = 16 - Row, right = 0;
+        if (!string.IsNullOrWhiteSpace(diagram.Title))
+        {
+            y = 26;
+            Text(32, diagram.Title, LabelStyle.Text, 80);
+            y += 18;
+        }
 
         foreach (var row in diagram.Rows)
         {

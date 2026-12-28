@@ -182,4 +182,13 @@ public class ManualTests
         Assert.All(diagram.Rows, r => Assert.Contains(boxes, x => x.Text == r.From));
         Assert.Contains("<svg", drawing.ToSvg(), StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void Diagram_without_title_and_notes_starts_at_first_row()
+    {
+        var diagram = Parse(Manual).Diagrams[0];
+        var drawing = WiringDrawing.From(diagram with { Title = "", Notes = [] });
+        Assert.Equal(16, drawing.Shapes.OfType<DrawLabel>().Min(l => l.Y));
+        Assert.True(drawing.Height < WiringDrawing.From(diagram).Height);
+    }
 }

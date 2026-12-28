@@ -13,3 +13,16 @@ max_turns: 25
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 18:07, sonnet)
+Local build: dotnet ok
+
+`tasks/T49` düzeltmeleri yapıldı. Derleme komutu onay istediği için build ve test çalıştırılmadı.
+- `SmokeTest.cs`: iki satır yerine `window.ManualHost.DataContext = vm.Manual;` kondu.
+- `WiringDrawing.Manual.cs`: ekran başlığı ve notları zaten boşaltıp gönderiyor. Başlık boşken çizim artık yer ayırmıyor, ilk satır y=16'da (önce 76). Notlar boşken zaten yer kaplamıyordu. `From(SetupPlan)` değişmedi.
+- `ManualTests.cs`: başlıksız ve notsuz çizim için bir test eklendi.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant/Services/SmokeTest.cs, src/MyG.DriveAssistant.Core/Drives/WiringDrawing.Manual.cs, tests/MyG.DriveAssistant.Core.Tests/ManualTests.cs
+Build/Test: not run (`dotnet build MyG.DriveAssistant.slnx -v q -nologo` onay gerektirdi)
+Remaining: build, test ve arayüz denetimi çalıştırılmalı; şekil sayfasındaki boşluk ekranda gözle kontrol edilmedi
