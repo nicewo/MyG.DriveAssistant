@@ -22,3 +22,17 @@ VFD-E kılavuzunun metni `logs/kilavuz/vfd-e.txt` içinde. Parametre özet tablo
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## BLOCKED (2026-12-28 18:33)
+STATUS: BLOCKED
+Files changed: `src/MyG.DriveAssistant.Core/Data/manuals/delta/vfd-e.json` (yeni, `birlestir` üretti); git'e girmeyenler: `logs/kilavuz/parca/vfd-e-00.json` … `vfd-e-04.json`, `_vfde.py`, `_vfde_00.py` … `_vfde_04.py`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 uyarı, 0 hata; `dotnet test --solution MyG.DriveAssistant.slnx --no-build` → 619/619 başarılı. `kapsam.py denetle vfd-e 00 04` → 122/122, eksik 0
+Remaining:
+- **`runChange` eksik (kabul ölçütü karşılanmadı):** Tablodaki "çalışırken değiştirilebilir" işareti bir grafik ve metin dökümüne geçmemiş. PDF'i `curl` ile indirme ve sayfa okuma aracıyla açma için izin verilmedi.
+  - Salt okunur ve ayrılmış parametrelerde `false` yazdım. Diğerlerinde alan boş, her birinde "Kılavuzdan okunamadı, sayfa N" anlamında not var.
+  - Tamamlamak için PDF'i `logs/kilavuz/` altına koyun ya da indirme izni verin. Adres: `https://files.deltaacdrives.com/Delta-VFD-E-Series-Users-Manual.pdf`. Ardından `_vfde.py` içindeki tek yer güncellenip betikler yeniden çalıştırılır.
+- **Kılavuzdaki çelişkiler:** 00.03 seçenek 2 ve 3 ile 02.05 seçenek 2, özet tablo ile ayrıntılı anlatımda farklı. Ayrıntılı anlatımı esas alıp notlara yazdım. 03.05 gösterim örneği ve 04.26 sayı örneği de tutarsız ya da okunamıyor, notlarda belirtildi.
+- **VFD*E*C farkları:** Sayfa 4-174 ve sonrasındaki fabrika değeri ve seçenek farklarını ilgili parametrelere "VFD*E*C" ibaresiyle ekledim.
+- **Kalan kapsam:** `vfd-e.json` şu an `complete: false`. Grup 05–13, klemens tablosu, bağlantı şekilleri, register adresleri ve arıza kodları sonraki görevlerde.
+- Parametre değerleri donanimda dogrulanmadi.
