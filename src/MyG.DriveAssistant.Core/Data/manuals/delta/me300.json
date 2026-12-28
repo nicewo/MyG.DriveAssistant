@@ -1,0 +1,4307 @@
+{
+ "schema": 1,
+ "driveId": "delta-me300",
+ "source": {
+  "title": "ME300 User Manual",
+  "revision": "V1.00, 2018-11-09",
+  "url": "https://delta-automation.at/wp-content/uploads/2020/01/Delta-Basic-Compact-Drive-ME300-Series-User-Manual_EN_V1.00_20181109.pdf"
+ },
+ "complete": false,
+ "missing": [
+  "Grup 04",
+  "Grup 05",
+  "Grup 06",
+  "Grup 07",
+  "Grup 08",
+  "Grup 09",
+  "Grup 10",
+  "Grup 11",
+  "Grup 12",
+  "Grup 13",
+  "Grup 14",
+  "Klemens tablosu",
+  "Bağlantı şekilleri",
+  "Register adresleri",
+  "Arıza kodları"
+ ],
+ "groups": [
+  {
+   "code": "00",
+   "name": "Sürücü Parametreleri",
+   "description": "Sürücü kimliği, ekran, koruma, kontrol modu ve komut kaynakları.",
+   "parameters": [
+    {
+     "code": "00-00",
+     "name": "Sürücü kimlik kodu",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "runChange": false,
+     "readOnly": true,
+     "options": [
+      {
+       "value": "101",
+       "text": "115 V, 1 faz, 0.125 HP"
+      },
+      {
+       "value": "102",
+       "text": "115 V, 1 faz, 0.25 HP"
+      },
+      {
+       "value": "103",
+       "text": "115 V, 1 faz, 0.5 HP"
+      },
+      {
+       "value": "104",
+       "text": "115 V, 1 faz, 1 HP"
+      },
+      {
+       "value": "301",
+       "text": "230 V, 1 faz, 0.125 HP"
+      },
+      {
+       "value": "302",
+       "text": "230 V, 1 faz, 0.25 HP"
+      },
+      {
+       "value": "303",
+       "text": "230 V, 1 faz, 0.5 HP"
+      },
+      {
+       "value": "304",
+       "text": "230 V, 1 faz, 1 HP"
+      },
+      {
+       "value": "305",
+       "text": "230 V, 1 faz, 2 HP"
+      },
+      {
+       "value": "306",
+       "text": "230 V, 1 faz, 3 HP"
+      },
+      {
+       "value": "201",
+       "text": "230 V, 3 faz, 0.125 HP"
+      },
+      {
+       "value": "202",
+       "text": "230 V, 3 faz, 0.25 HP"
+      },
+      {
+       "value": "203",
+       "text": "230 V, 3 faz, 0.5 HP"
+      },
+      {
+       "value": "204",
+       "text": "230 V, 3 faz, 1 HP"
+      },
+      {
+       "value": "205",
+       "text": "230 V, 3 faz, 2 HP"
+      },
+      {
+       "value": "206",
+       "text": "230 V, 3 faz, 3 HP"
+      },
+      {
+       "value": "207",
+       "text": "230 V, 3 faz, 5 HP"
+      },
+      {
+       "value": "208",
+       "text": "230 V, 3 faz, 7.5 HP"
+      },
+      {
+       "value": "209",
+       "text": "230 V, 3 faz, 10 HP"
+      },
+      {
+       "value": "210",
+       "text": "230 V, 3 faz, 15 HP"
+      },
+      {
+       "value": "211",
+       "text": "230 V, 3 faz, 20 HP"
+      },
+      {
+       "value": "403",
+       "text": "460 V, 3 faz, 0.5 HP"
+      },
+      {
+       "value": "404",
+       "text": "460 V, 3 faz, 1 HP"
+      },
+      {
+       "value": "405",
+       "text": "460 V, 3 faz, 2 HP"
+      },
+      {
+       "value": "406",
+       "text": "460 V, 3 faz, 3 HP"
+      },
+      {
+       "value": "407",
+       "text": "460 V, 3 faz, 5 HP"
+      },
+      {
+       "value": "408",
+       "text": "460 V, 3 faz, 7.5 HP"
+      },
+      {
+       "value": "409",
+       "text": "460 V, 3 faz, 10 HP"
+      },
+      {
+       "value": "410",
+       "text": "460 V, 3 faz, 15 HP"
+      },
+      {
+       "value": "411",
+       "text": "460 V, 3 faz, 20 HP"
+      },
+      {
+       "value": "412",
+       "text": "460 V, 3 faz, 25 HP"
+      },
+      {
+       "value": "413",
+       "text": "460 V, 3 faz, 30 HP"
+      }
+     ],
+     "description": "Sürücünün gerilim sınıfını, faz sayısını ve gücünü gösteren kimlik kodu. Parametre yedeği aktarırken ya da devreye alırken modeli doğrulamak için bakılır; anma akımı 00-01'de görülür.",
+     "notes": [
+      "Koda karşılık gelen ağır / normal yük anma akımları sayfa 188 tablosundadır."
+     ],
+     "page": 148,
+     "address": "0x0000"
+    },
+    {
+     "code": "00-01",
+     "name": "Sürücü anma akımı gösterimi",
+     "range": "Modele göre (salt okunur)",
+     "default": "#.#",
+     "unit": "A",
+     "runChange": false,
+     "readOnly": true,
+     "description": "00-00 koduna karşılık gelen sürücü anma akımı. Motor ve koruma ayarlarını yaparken referans alınır; 00-16 yük seçimine göre normal ya da ağır yük akımını gösterir.",
+     "notes": [
+      "Gösterilen varsayılan akım ağır yük değeridir; 00-16 = 0 yapılınca normal yük akımı gösterilir (sayfa 188)."
+     ],
+     "page": 149,
+     "address": "0x0001"
+    },
+    {
+     "code": "00-02",
+     "name": "Parametre sıfırlama",
+     "range": "0, 1, 5, 8, 9, 10, 11, 12",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Parametre yazma koruması"
+      },
+      {
+       "value": "5",
+       "text": "KWH göstergesini 0'a sıfırla"
+      },
+      {
+       "value": "8",
+       "text": "Keypad yanıt vermez"
+      },
+      {
+       "value": "9",
+       "text": "Tüm parametreler fabrika ayarına (taban frekans 50 Hz)"
+      },
+      {
+       "value": "10",
+       "text": "Tüm parametreler fabrika ayarına (taban frekans 60 Hz)"
+      },
+      {
+       "value": "11",
+       "text": "Fabrika ayarına, 50 Hz (kullanıcı tanımlı 13-01~13-50 değerleri korunur)"
+      },
+      {
+       "value": "12",
+       "text": "Fabrika ayarına, 60 Hz (kullanıcı tanımlı 13-01~13-50 değerleri korunur)"
+      }
+     ],
+     "description": "Parametre yazmayı kilitler, enerji sayacını sıfırlar ya da sürücüyü fabrika ayarına döndürür. Devreye almaya temiz başlamak veya ayarları korumaya almak için kullanılır; şifre varsa 00-07 ile birlikte çalışır.",
+     "notes": [
+      "9 ve 10 ayarından sonra sürücünün enerjisi kesilip tekrar verilmelidir (sayfa 189).",
+      "Şifre tanımlıysa (00-08) fabrika ayarına dönmeden önce 00-07'ye girilmelidir (sayfa 189).",
+      "1 ayarında 00-02, 00-07, 00-08 dışındaki parametreler salt okunur; başka ayar değiştirmek için önce 0 yapılır (sayfa 189).",
+      "5 sürücü çalışırken de uygulanabilir; 05-26~05-30 sıfırlanır (sayfa 189)."
+     ],
+     "page": 149,
+     "address": "0x0002"
+    },
+    {
+     "code": "00-03",
+     "name": "Açılış ekranı seçimi",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "F (frekans komutu)"
+      },
+      {
+       "value": "1",
+       "text": "H (çıkış frekansı)"
+      },
+      {
+       "value": "2",
+       "text": "U (kullanıcı tanımlı, 00-04)"
+      },
+      {
+       "value": "3",
+       "text": "A (çıkış akımı)"
+      }
+     ],
+     "description": "Enerji verildiğinde keypad'de ilk açılan sayfayı seçer. U sayfası seçilirse gösterilecek büyüklük 00-04'ten gelir.",
+     "page": 149,
+     "address": "0x0003"
+    },
+    {
+     "code": "00-04",
+     "name": "Çok fonksiyonlu gösterim içeriği (kullanıcı tanımlı)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 14, 16, 17, 18, 19, 20, 25, 26, 27, 30, 31, 35, 36, 38, 41, 42, 43, 44, 47, 61",
+     "default": "3",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış akımı (A)"
+      },
+      {
+       "value": "1",
+       "text": "Sayıcı değeri (c) (CNT)"
+      },
+      {
+       "value": "2",
+       "text": "Gerçek çıkış frekansı (H.) (Hz)"
+      },
+      {
+       "value": "3",
+       "text": "DC BUS gerilimi (v) (VDC)"
+      },
+      {
+       "value": "4",
+       "text": "U, V, W çıkış gerilimi (E) (VAC)"
+      },
+      {
+       "value": "5",
+       "text": "Çıkış güç açısı (n) (deg)"
+      },
+      {
+       "value": "6",
+       "text": "Çıkış gücü (P) (kW)"
+      },
+      {
+       "value": "7",
+       "text": "Motor hızı (r) (rpm)"
+      },
+      {
+       "value": "10",
+       "text": "PID geri besleme (b) (%)"
+      },
+      {
+       "value": "11",
+       "text": "AVI analog giriş sinyali (1.) (%)"
+      },
+      {
+       "value": "12",
+       "text": "ACI analog giriş sinyali (2.) (%)"
+      },
+      {
+       "value": "14",
+       "text": "IGBT sıcaklığı (i.) (°C)"
+      },
+      {
+       "value": "16",
+       "text": "Dijital giriş ON/OFF durumu (i)"
+      },
+      {
+       "value": "17",
+       "text": "Dijital çıkış ON/OFF durumu (o)"
+      },
+      {
+       "value": "18",
+       "text": "Yürütülen çok hız adımı (S)"
+      },
+      {
+       "value": "19",
+       "text": "Dijital giriş CPU pin durumu (d)"
+      },
+      {
+       "value": "20",
+       "text": "Dijital çıkış CPU pin durumu (0.)"
+      },
+      {
+       "value": "25",
+       "text": "Aşırı yük sayacı 0.00~100.00% (o.) (%)"
+      },
+      {
+       "value": "26",
+       "text": "GFF toprak arızası (G.) (%)"
+      },
+      {
+       "value": "27",
+       "text": "DC BUS gerilim dalgalanması (r.) (VDC)"
+      },
+      {
+       "value": "30",
+       "text": "Kullanıcı tanımlı çıkış (U)"
+      },
+      {
+       "value": "31",
+       "text": "00-05 kullanıcı kazancı (K)"
+      },
+      {
+       "value": "35",
+       "text": "Kontrol modu: 0 = hız kontrol modu (SPD)"
+      },
+      {
+       "value": "36",
+       "text": "Güncel taşıyıcı frekans (J.) (Hz)"
+      },
+      {
+       "value": "38",
+       "text": "Sürücü durumu (6.)"
+      },
+      {
+       "value": "41",
+       "text": "KWH (J) (kWh)"
+      },
+      {
+       "value": "42",
+       "text": "PID hedef değeri (h.) (%)"
+      },
+      {
+       "value": "43",
+       "text": "PID ofseti (o.) (%)"
+      },
+      {
+       "value": "44",
+       "text": "PID çıkış frekansı (b.) (Hz)"
+      },
+      {
+       "value": "47",
+       "text": "Ana frekans değeri (A) (Hz)"
+      },
+      {
+       "value": "61",
+       "text": "Yürütülen program bilgisi (1=tt)"
+      }
+     ],
+     "description": "Keypad U sayfasında izlenecek büyüklüğü seçer; devreye alma ve arıza aramada akım, DC bus, giriş/çıkış durumu gibi değerlere bakmak için değiştirilir. Bazı seçenekler 00-05, 00-25, 00-26 ve 02-12 / 02-18 ile ilişkilidir.",
+     "notes": [
+      "25: değer %100.00'e ulaşınca sürücü oL uyarısı verir (sayfa 191).",
+      "16 giriş durumunu (02-12'ye göre), 19 CPU pin durumunu gösterir; 17 / 20 aynı ayrım çıkışlar içindir (02-18). Örnek: MI1 ve MI5 ON = 0011h (sayfa 190-191).",
+      "38 bitleri: 0 ileri çalışıyor, 1 geri çalışıyor, 2 hazır, 3 hata var, 4 çalışıyor, 5 uyarı var (sayfa 191).",
+      "Analog giriş bias ayarında negatif değer gösterilebilir (03-03~03-10) (sayfa 190)."
+     ],
+     "page": 149,
+     "address": "0x0004"
+    },
+    {
+     "code": "00-05",
+     "name": "Gerçek çıkış frekansı kazanç katsayısı",
+     "range": "0.00~160.00",
+     "default": "1.00",
+     "runChange": true,
+     "description": "Çıkış frekansını kullanıcıya anlamlı bir birime çevirmek için kullanılan çarpan. 00-04 = 31 seçildiğinde ekranda çıkış frekansı x 00-05 gösterilir.",
+     "notes": [
+      "Ekran = çıkış frekansı x 00-05 (sayfa 191)."
+     ],
+     "page": 150,
+     "address": "0x0005"
+    },
+    {
+     "code": "00-06",
+     "name": "Yazılım sürümü",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Sürücünün yazılım sürümü. Destek talebinde ya da sürüme bağlı davranış araştırılırken bakılır; tarih biçimindeki sürüm 00-50'dedir.",
+     "page": 150,
+     "address": "0x0006"
+    },
+    {
+     "code": "00-07",
+     "name": "Parametre koruma şifresi girişi",
+     "range": "0~65535 (gösterim 0~3: hatalı deneme sayısı)",
+     "default": "0",
+     "runChange": true,
+     "description": "Parametre koruması açıkken 00-08'de tanımlı şifrenin girildiği yer; doğru girilince koruma geçici olarak kalkar. Yanlışlıkla ayar değiştirilmesine karşı kullanılır.",
+     "notes": [
+      "Şifre tanımlıyken 00-08 dışındaki parametreler 0 okunur; şifre not edilmelidir (sayfa 191-192).",
+      "Şifre unutulursa 9999 yazıp ENTER, 10 s içinde tekrar 9999 ve ENTER ile silinir; tüm ayarlar fabrika değerine döner (sayfa 192)."
+     ],
+     "page": 150,
+     "address": "0x0007"
+    },
+    {
+     "code": "00-08",
+     "name": "Parametre koruma şifresi belirleme",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Şifre koruması yok / şifre doğru girildi (00-07)"
+      },
+      {
+       "value": "1",
+       "text": "Şifre tanımlı"
+      }
+     ],
+     "description": "Parametre koruma şifresini tanımlar; operatörlerin ayar bozmasını önlemek için devreye alma sonunda kullanılır. Açmak için 00-07 kullanılır, okunan değer korumanın durumunu gösterir.",
+     "notes": [
+      "00-07 ile açılan koruma, enerji kesilip verilince yeniden devreye girer; kalıcı iptal için şifre girildikten sonra 00-08 = 0 yapılır (sayfa 192).",
+      "Keypad kopyalama yalnız koruma kapalıyken çalışır; şifre keypad'e kopyalanmaz, hedef sürücüde elle tanımlanır (sayfa 192)."
+     ],
+     "page": 150,
+     "address": "0x0008"
+    },
+    {
+     "code": "00-10",
+     "name": "Kontrol modu",
+     "range": "0",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Hız modu"
+      }
+     ],
+     "description": "Sürücünün kontrol modu; ME300'de yalnız hız modu vardır. Hız modunun yöntemi 00-11 ile seçilir.",
+     "page": 150,
+     "address": "0x000A"
+    },
+    {
+     "code": "00-11",
+     "name": "Hız modu kontrol yöntemi",
+     "range": "0, 2",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "V/F (IM V/F kontrol)"
+      },
+      {
+       "value": "2",
+       "text": "SVC (05-33 IM ya da PM)"
+      }
+     ],
+     "description": "Hız kontrol yöntemi: V/F ya da sensörsüz vektör (SVC). Birden fazla motor tek sürücüden sürülecekse V/F, daha iyi performans için motor auto-tuning sonrası SVC seçilir (05-33 IM/PM).",
+     "page": 150,
+     "address": "0x000B"
+    },
+    {
+     "code": "00-16",
+     "name": "Yük seçimi",
+     "range": "0, 1",
+     "default": "1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal yük"
+      },
+      {
+       "value": "1",
+       "text": "Ağır yük"
+      }
+     ],
+     "description": "Normal ya da ağır yük sınıfını seçer; aşırı yük kapasitesi ve anma akımı değişir. Fan/pompa için normal, yüksek kalkış momenti isteyen yüklerde ağır yük seçilir; 00-01, 06-03 ve 06-04'ü etkiler.",
+     "notes": [
+      "Normal yük: %150 3 s, %120 1 dk. Ağır yük: %200 3 s, %150 1 dk (sayfa 194).",
+      "Normal yükte 06-03 / 06-04 varsayılan %120, üst %150 (DC gerilim 460 V serisinde >700 VDC, 230 V serisinde >350 VDC ise üst %145). Ağır yükte varsayılan %180, üst %200 (aynı koşulda %165) (sayfa 194)."
+     ],
+     "page": 150,
+     "address": "0x0010"
+    },
+    {
+     "code": "00-17",
+     "name": "Taşıyıcı frekans",
+     "range": "Normal yük: 2~15 kHz; Ağır yük: 2~15 kHz",
+     "default": "Normal yük: 4; Ağır yük: 4",
+     "unit": "kHz",
+     "runChange": false,
+     "description": "PWM taşıyıcı frekansı. Motor sesi rahatsız ediyorsa yükseltilir, sürücü ısınması, kaçak akım ya da parazit sorunu varsa düşürülür; yüksek değerlerde 06-55 ile ilgili azaltma davranışına bakılır.",
+     "notes": [
+      "Ayrıntılı tabloda 230 V 20~30 HP ve 460 V 25~40 HP için 2~10 kHz yazıyor; bu güçler 00-00 kimlik tablosuyla uyuşmuyor (sayfa 194).",
+      "Varsayılandan yüksek taşıyıcıda sürücü korunmak için taşıyıcıyı düşürür; ayrıntı 06-55 (sayfa 194)."
+     ],
+     "page": 150,
+     "address": "0x0011"
+    },
+    {
+     "code": "00-20",
+     "name": "Ana frekans komut kaynağı (AUTO)",
+     "range": "0, 1, 2, 3, 4, 7",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Dijital keypad"
+      },
+      {
+       "value": "1",
+       "text": "RS-485 haberleşme"
+      },
+      {
+       "value": "2",
+       "text": "Harici analog giriş (03-00)"
+      },
+      {
+       "value": "3",
+       "text": "Harici UP/DOWN klemensi"
+      },
+      {
+       "value": "4",
+       "text": "Yön komutsuz darbe girişi (10-16)"
+      },
+      {
+       "value": "7",
+       "text": "Dijital keypad potu (dial)"
+      }
+     ],
+     "description": "AUTO modunda ana frekans (hız) referansının nereden alınacağını seçer: keypad, RS-485, analog giriş, UP/DOWN, darbe ya da dial. Analog için 03-00, darbe için 10-16 ile birlikte çalışır.",
+     "notes": [
+      "AUTO / HAND modu enerji kesilip verilince AUTO'ya döner; MI ile seçim yapılıyorsa MI önceliklidir ve harici klemens OFF iken sürücü komut kabul etmez, JOG yapılamaz (sayfa 195)."
+     ],
+     "page": 150,
+     "address": "0x0014"
+    },
+    {
+     "code": "00-21",
+     "name": "Çalıştırma komut kaynağı (AUTO)",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Dijital keypad"
+      },
+      {
+       "value": "1",
+       "text": "Harici klemensler"
+      },
+      {
+       "value": "2",
+       "text": "RS-485 haberleşme"
+      }
+     ],
+     "description": "AUTO modunda RUN/STOP komutunun kaynağını seçer. Klemensten çalıştırmada 02-00 bağlantı şekliyle birlikte ayarlanır; HAND modu karşılığı 00-31'dir.",
+     "notes": [
+      "Komut kaynağı KPC-CC01 keypad iken RUN, STOP ve JOG (F1) tuşları geçerlidir (sayfa 195)."
+     ],
+     "page": 150,
+     "address": "0x0015"
+    },
+    {
+     "code": "00-22",
+     "name": "Durdurma yöntemi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Rampayla dur"
+      },
+      {
+       "value": "1",
+       "text": "Serbest duruş"
+      },
+      {
+       "value": "2",
+       "text": "Basit konumlama ile dur"
+      }
+     ],
+     "description": "Stop komutunda motorun rampayla, serbest ya da basit konumlamayla durmasını belirler. Hemen durması gereken uygulamada rampa, yüksek ataletli fan/pompada serbest duruş kullanılır; konumlama 12-20~12-35 ile çalışır.",
+     "notes": [
+      "Rampa duruşta sürücü yavaşlama süresine göre 0 ya da 01-09 frekansına iner, ardından 01-07'ye göre durur; serbest duruşta çıkış hemen kesilir (sayfa 196).",
+      "2 seçeneği 12-20~12-35 işlevleriyle birlikte kullanılır (sayfa 196)."
+     ],
+     "page": 151,
+     "address": "0x0016"
+    },
+    {
+     "code": "00-23",
+     "name": "Motor yön kontrolü",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İleri ve geri serbest"
+      },
+      {
+       "value": "1",
+       "text": "Geri yön yasak"
+      },
+      {
+       "value": "2",
+       "text": "İleri yön yasak"
+      }
+     ],
+     "description": "İleri ve geri yönden birini yasaklar. Ters dönmesi mekanik hasar ya da tehlike yaratacak pompa, fan gibi makinelerde kullanılır.",
+     "page": 151,
+     "address": "0x0017"
+    },
+    {
+     "code": "00-24",
+     "name": "Keypad frekans komutu hafızası",
+     "range": "Salt okunur",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Keypad frekans kaynağıyken Lv ya da hata oluştuğunda o anki frekans komutunun saklandığı salt okunur değer.",
+     "page": 151,
+     "address": "0x0018"
+    },
+    {
+     "code": "00-25",
+     "name": "Kullanıcı tanımlı değer özellikleri",
+     "range": "bit 0~3: ondalık basamak; bit 4~15: birim",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0000b",
+       "text": "bit 0~3: ondalık basamak yok"
+      },
+      {
+       "value": "0001b",
+       "text": "bit 0~3: 1 ondalık basamak"
+      },
+      {
+       "value": "0010b",
+       "text": "bit 0~3: 2 ondalık basamak"
+      },
+      {
+       "value": "0011b",
+       "text": "bit 0~3: 3 ondalık basamak"
+      },
+      {
+       "value": "000xh",
+       "text": "bit 4~15: birim Hz"
+      },
+      {
+       "value": "001xh",
+       "text": "bit 4~15: birim rpm"
+      },
+      {
+       "value": "002xh",
+       "text": "bit 4~15: birim %"
+      },
+      {
+       "value": "003xh",
+       "text": "bit 4~15: birim kg"
+      },
+      {
+       "value": "004xh",
+       "text": "bit 4~15: birim m/s"
+      },
+      {
+       "value": "005xh",
+       "text": "bit 4~15: birim kW"
+      },
+      {
+       "value": "006xh",
+       "text": "bit 4~15: birim HP"
+      },
+      {
+       "value": "007xh",
+       "text": "bit 4~15: birim ppm"
+      },
+      {
+       "value": "008xh",
+       "text": "bit 4~15: birim l/m"
+      },
+      {
+       "value": "009xh",
+       "text": "bit 4~15: birim kg/s"
+      },
+      {
+       "value": "00Axh",
+       "text": "bit 4~15: birim kg/m"
+      },
+      {
+       "value": "00Bxh",
+       "text": "bit 4~15: birim kg/h"
+      },
+      {
+       "value": "00Cxh",
+       "text": "bit 4~15: birim lb/s"
+      },
+      {
+       "value": "00Dxh",
+       "text": "bit 4~15: birim lb/m"
+      },
+      {
+       "value": "00Exh",
+       "text": "bit 4~15: birim lb/h"
+      },
+      {
+       "value": "00Fxh",
+       "text": "bit 4~15: birim ft/s"
+      },
+      {
+       "value": "010xh",
+       "text": "bit 4~15: birim ft/m"
+      },
+      {
+       "value": "011xh",
+       "text": "bit 4~15: birim M"
+      },
+      {
+       "value": "012xh",
+       "text": "bit 4~15: birim ft"
+      },
+      {
+       "value": "013xh",
+       "text": "bit 4~15: birim degC"
+      },
+      {
+       "value": "014xh",
+       "text": "bit 4~15: birim degF"
+      },
+      {
+       "value": "015xh",
+       "text": "bit 4~15: birim mbar"
+      },
+      {
+       "value": "016xh",
+       "text": "bit 4~15: birim bar"
+      },
+      {
+       "value": "017xh",
+       "text": "bit 4~15: birim Pa"
+      },
+      {
+       "value": "018xh",
+       "text": "bit 4~15: birim kPa"
+      },
+      {
+       "value": "019xh",
+       "text": "bit 4~15: birim mWG"
+      },
+      {
+       "value": "01Axh",
+       "text": "bit 4~15: birim inWG"
+      },
+      {
+       "value": "01Bxh",
+       "text": "bit 4~15: birim ftWG"
+      },
+      {
+       "value": "01Cxh",
+       "text": "bit 4~15: birim Psi"
+      },
+      {
+       "value": "01Dxh",
+       "text": "bit 4~15: birim Atm"
+      },
+      {
+       "value": "01Exh",
+       "text": "bit 4~15: birim L/s"
+      },
+      {
+       "value": "01Fxh",
+       "text": "bit 4~15: birim L/m"
+      },
+      {
+       "value": "020xh",
+       "text": "bit 4~15: birim L/h"
+      },
+      {
+       "value": "021xh",
+       "text": "bit 4~15: birim m3/s"
+      },
+      {
+       "value": "022xh",
+       "text": "bit 4~15: birim m3/h"
+      },
+      {
+       "value": "023xh",
+       "text": "bit 4~15: birim GPM"
+      },
+      {
+       "value": "024xh",
+       "text": "bit 4~15: birim CFM"
+      }
+     ],
+     "description": "Kullanıcı tanımlı gösterimin birimini ve ondalık basamağını belirler (ör. %, rpm, m3/h). 00-26 sıfırdan farklı yapıldığında anlam kazanır.",
+     "notes": [
+      "Değer = birim kodu (bit 4~15) + ondalık (bit 0~3); keypad'den ondalık tabanda girilir. Örnek: inWG ve 3 ondalık = 01A3h = 419 (sayfa 198)."
+     ],
+     "page": 151,
+     "address": "0x0019"
+    },
+    {
+     "code": "00-26",
+     "name": "Kullanıcı tanımlı maksimum değer",
+     "range": "0: devre dışı; 00-25 ondalıksız: 0~65535; 1 basamak: 0.0~6553.5; 2 basamak: 0.0~655.35; 3 basamak: 0.0~65.535",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      }
+     ],
+     "description": "Maksimum çıkış frekansına (01-00) karşılık gelen kullanıcı birimindeki değeri belirler; ekran bu orana göre doğrusal ölçeklenir. Operatöre Hz yerine proses birimi göstermek için kullanılır (birim 00-25).",
+     "notes": [
+      "Örnek: 01-00 = 60.00 Hz, 00-26 = 100.0 % için 00-25 = 0021h (sayfa 198)."
+     ],
+     "page": 152,
+     "address": "0x001A"
+    },
+    {
+     "code": "00-27",
+     "name": "Kullanıcı tanımlı değer",
+     "range": "Salt okunur",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Kullanıcı birimindeki komut değerini gösterir. 00-26 sıfırdan farklı ve frekans kaynağı keypad ya da RS-485 olduğunda geçerlidir.",
+     "page": 152,
+     "address": "0x001B"
+    },
+    {
+     "code": "00-29",
+     "name": "LOCAL / REMOTE seçimi",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Standart HOA işlevi"
+      },
+      {
+       "value": "1",
+       "text": "Local / Remote geçişinde sürücü durur"
+      },
+      {
+       "value": "2",
+       "text": "Geçişte REMOTE ayarındaki frekans ve çalışma durumuyla çalışır"
+      },
+      {
+       "value": "3",
+       "text": "Geçişte LOCAL ayarındaki frekans ve çalışma durumuyla çalışır"
+      },
+      {
+       "value": "4",
+       "text": "Local'e geçince LOCAL, Remote'a geçince REMOTE ayarındaki frekans ve çalışma durumuyla çalışır"
+      }
+     ],
+     "description": "LOCAL / REMOTE (ya da standart HOA) davranışını ve geçişte sürücünün ne yapacağını seçer. Makine başı ile uzaktan kontrol arasında geçiş gerekiyorsa kullanılır; 00-20/21, 00-30/31 ve MI işlevleri 41, 42, 56 ile çalışır.",
+     "notes": [
+      "MI 41 / 42 kullanılırsa 00-29 = 1~4 geçersizdir ve standart HOA uygulanır (sayfa 199).",
+      "00-29 ≠ 0 iken KPC-CC01'de LOC / REM görünür; AUTO tuşu REMOTE, HAND tuşu LOCAL'dir. MI 56 tanımlıysa 00-29 = 0 iken işlevsizdir, 0 değilken klemens önceliklidir ve AUTO/HAND tuşları devre dışı kalır (sayfa 199).",
+      "MI 56 ile LOC / REM seçimi yalnız 00-20 ve 00-21 harici klemense ayarlıyken geçerlidir (sayfa 199).",
+      "Ayrıntılı bölümde LOCAL için 00-20/21 (AUTO ayarları), REMOTE için 00-30/31 (HAND ayarları) eşlemesi veriliyor; anlatımın tuş eşlemesiyle uyumu donanımda doğrulanmalıdır (sayfa 199)."
+     ],
+     "page": 152,
+     "address": "0x001D"
+    },
+    {
+     "code": "00-30",
+     "name": "Ana frekans komut kaynağı (HAND)",
+     "range": "0, 1, 2, 3, 7",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Dijital keypad"
+      },
+      {
+       "value": "1",
+       "text": "RS-485 haberleşme"
+      },
+      {
+       "value": "2",
+       "text": "Harici analog giriş (03-00)"
+      },
+      {
+       "value": "3",
+       "text": "Harici UP/DOWN klemensi"
+      },
+      {
+       "value": "7",
+       "text": "Dijital keypad potu (dial)"
+      }
+     ],
+     "description": "HAND (yerel) modunda ana frekans referansının kaynağı. AUTO modundaki 00-20'nin karşılığıdır ve HAND/AUTO ya da LOCAL/REMOTE geçişiyle (00-29) devreye girer.",
+     "page": 152,
+     "address": "0x001E"
+    },
+    {
+     "code": "00-31",
+     "name": "Çalıştırma komut kaynağı (HAND)",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Dijital keypad"
+      },
+      {
+       "value": "1",
+       "text": "Harici klemensler"
+      },
+      {
+       "value": "2",
+       "text": "RS-485 haberleşme"
+      }
+     ],
+     "description": "HAND (yerel) modunda RUN/STOP komutunun kaynağı. AUTO modundaki 00-21'in karşılığıdır.",
+     "page": 152,
+     "address": "0x001F"
+    },
+    {
+     "code": "00-32",
+     "name": "Dijital keypad STOP tuşu işlevi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "STOP tuşu devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "STOP tuşu etkin"
+      }
+     ],
+     "description": "Çalıştırma komutu keypad dışından geliyorsa keypad STOP tuşunun durdurup durduramayacağını belirler. Makine başında STOP ile durdurma isteniyorsa etkinleştirilir (00-21 ile ilişkili).",
+     "notes": [
+      "00-21 = 0 (keypad) iken STOP tuşu bu parametreden etkilenmez (sayfa 200)."
+     ],
+     "page": 152,
+     "address": "0x0020"
+    },
+    {
+     "code": "00-48",
+     "name": "Gösterim filtre süresi (akım)",
+     "range": "0.001~65.535 s",
+     "default": "0.100",
+     "unit": "s",
+     "runChange": true,
+     "description": "Keypad'de gösterilen akım değerinin filtre süresi. Akım okuması sürekli oynuyorsa artırılır; yalnız gösterimi yumuşatır.",
+     "page": 153,
+     "address": "0x0030"
+    },
+    {
+     "code": "00-49",
+     "name": "Gösterim filtre süresi (keypad)",
+     "range": "0.001~65.535 s",
+     "default": "0.100",
+     "unit": "s",
+     "runChange": true,
+     "description": "Keypad'de gösterilen diğer değerlerin filtre süresi. Gösterim kararsızsa artırılır; akım için ayrı ayar 00-48'dir.",
+     "page": 153,
+     "address": "0x0031"
+    },
+    {
+     "code": "00-50",
+     "name": "Yazılım sürümü (tarih)",
+     "range": "Salt okunur",
+     "default": "#####",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Sürücü yazılımının tarih biçimindeki sürümü. Destek ve sürüm karşılaştırmasında 00-06 ile birlikte okunur.",
+     "page": 153,
+     "address": "0x0032"
+    }
+   ]
+  },
+  {
+   "code": "01",
+   "name": "Temel Parametreler",
+   "description": "V/F eğrileri, frekans sınırları, hızlanma / yavaşlama ve atlama frekansları.",
+   "parameters": [
+    {
+     "code": "01-00",
+     "name": "Motor 1 maksimum çalışma frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00 / 50.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 1 için sürücünün ulaşabileceği en yüksek çalışma frekansı; analog frekans referansının tam ölçeği buna karşılık gelir. Motor/makine devir sınırına göre ayarlanır; 01-10 ile ayrıca sınırlanabilir.",
+     "notes": [
+      "Analog frekans referansının (0~10 V, 4~20 mA, 0~20 mA, ±10 V) en yüksek değeri bu frekansa karşılık gelir (sayfa 202)."
+     ],
+     "page": 154,
+     "address": "0x0100"
+    },
+    {
+     "code": "01-01",
+     "name": "Motor 1 çıkış (anma) frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00 / 50.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 1 etiketindeki anma frekansı (50 ya da 60 Hz); V/F eğrisinin anma noktasıdır. Motor değiştiğinde 01-02 ile birlikte ayarlanır.",
+     "page": 154,
+     "address": "0x0101"
+    },
+    {
+     "code": "01-02",
+     "name": "Motor 1 çıkış (anma) gerilimi",
+     "range": "115 V / 230 V serisi: 0.0~255.0 V; 460 V serisi: 0.0~510.0 V",
+     "default": "115 V / 230 V serisi: 220.0; 460 V serisi: 440.0",
+     "unit": "V",
+     "runChange": false,
+     "description": "Motor 1 etiketindeki anma gerilimi; 01-01 frekansında uygulanacak gerilimi belirler. Şebeke ile motor gerilimi farklıysa motor etiketine göre girilir.",
+     "page": 154,
+     "address": "0x0102"
+    },
+    {
+     "code": "01-03",
+     "name": "Motor 1 ara frekans 1",
+     "range": "0.00~599.00 Hz",
+     "default": "3.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 1 V/F eğrisinin birinci ara noktasının frekansı; 01-04 ile birlikte eğriyi şekillendirir. Kalkış momenti ya da fan/pompa eğrisi için değiştirilir.",
+     "page": 154,
+     "address": "0x0103"
+    },
+    {
+     "code": "01-04",
+     "name": "Motor 1 ara gerilim 1",
+     "range": "115 V / 230 V serisi: 0.0~240.0 V; 460 V serisi: 0.0~480.0 V",
+     "default": "115 V / 230 V serisi: 11.0; 460 V serisi: 22.0",
+     "unit": "V",
+     "runChange": true,
+     "description": "Motor 1 V/F eğrisinin 01-03 frekansındaki gerilimi. Düşük devirde moment yetersizse artırılır; fazla yüksek değer motoru ısıtır ya da aşırı akıma neden olur.",
+     "notes": [
+      "Düşük frekansta gerilimin yüksek olması motor hasarı, aşırı ısınma, stall ya da aşırı akım korumasına yol açabilir (sayfa 203)."
+     ],
+     "page": 154,
+     "address": "0x0104"
+    },
+    {
+     "code": "01-05",
+     "name": "Motor 1 ara frekans 2",
+     "range": "0.00~599.00 Hz",
+     "default": "1.50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 1 V/F eğrisinin ikinci ara noktasının frekansı; 01-06 ile birlikte kullanılır. Düşük devir davranışını ayarlamak için değiştirilir.",
+     "page": 154,
+     "address": "0x0105"
+    },
+    {
+     "code": "01-06",
+     "name": "Motor 1 ara gerilim 2",
+     "range": "115 V / 230 V serisi: 0.0~240.0 V; 460 V serisi: 0.0~480.0 V",
+     "default": "115 V / 230 V serisi: 5.0; 460 V serisi: 10.0",
+     "unit": "V",
+     "runChange": true,
+     "description": "Motor 1 V/F eğrisinin 01-05 frekansındaki gerilimi. Düşük devir momentini etkiler; yüksek ayar ısınma ve aşırı akım riski taşır.",
+     "notes": [
+      "Düşük frekansta gerilimin yüksek olması motor hasarı, aşırı ısınma, stall ya da aşırı akım korumasına yol açabilir (sayfa 203)."
+     ],
+     "page": 154,
+     "address": "0x0106"
+    },
+    {
+     "code": "01-07",
+     "name": "Motor 1 minimum çıkış frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 1 için sürücünün çıkış vermeye başladığı en düşük frekans (Fmin). Komut bunun altındaysa davranış 01-34'e bağlıdır; gerilimi 01-08 belirler.",
+     "page": 154,
+     "address": "0x0107"
+    },
+    {
+     "code": "01-08",
+     "name": "Motor 1 minimum çıkış gerilimi",
+     "range": "115 V / 230 V serisi: 0.0~240.0 V; 460 V serisi: 0.0~480.0 V",
+     "default": "115 V / 230 V serisi: 1.0; 460 V serisi: 2.0",
+     "unit": "V",
+     "runChange": true,
+     "description": "Motor 1 için minimum çıkış frekansındaki (01-07) gerilim. Düşük devirde kalkış momenti için ayarlanır; 01-34 = 1 iken DC frende de kullanılır.",
+     "notes": [
+      "Düşük frekansta gerilimin yüksek olması motor hasarı, aşırı ısınma, stall ya da aşırı akım korumasına yol açabilir (sayfa 203)."
+     ],
+     "page": 154,
+     "address": "0x0108"
+    },
+    {
+     "code": "01-09",
+     "name": "Başlangıç frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Çalışma komutunda çıkışın başladığı frekans. Ağır yükte kalkışta takılmayı azaltmak için yükseltilir; minimum frekans (01-07/01-41) ve alt sınır (01-11) ile birlikte davranır.",
+     "notes": [
+      "Komut Fmin'den büyük, başlangıç frekansından küçükse: alt sınır (01-11) komuttan küçükse komutla doğrudan çalışır, değilse alt sınıra rampayla çıkar. Yavaşlamada Fmin'e inince çıkış 0 olur (sayfa 206)."
+     ],
+     "page": 154,
+     "address": "0x0109"
+    },
+    {
+     "code": "01-10",
+     "name": "Çıkış frekansı üst sınırı",
+     "range": "0.00~599.00 Hz",
+     "default": "599.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Gerçek çıkış frekansının üst sınırı. Operatör hatasıyla aşırı devri önlemek için kullanılır; 01-11'den büyük olmalıdır ve 01-00 ile birlikte çalışır.",
+     "notes": [
+      "01-10 > 01-11 olmalıdır. Kayma kompanzasyonu (07-27) ya da PID çıkışı frekans komutunu aşabilir ama yine bu sınırla kısıtlanır (sayfa 206)."
+     ],
+     "page": 154,
+     "address": "0x010A"
+    },
+    {
+     "code": "01-11",
+     "name": "Çıkış frekansı alt sınırı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çıkış frekansının alt sınırı. Düşük devirde motorun aşırı ısınmasını ya da yanlış kullanımı önlemek için kullanılır; 01-07 ve 01-10 ile birlikte çalışır.",
+     "notes": [
+      "Komut 01-07 ile alt sınır arasındaysa alt sınırda çalışır; 01-07'den küçükse hazır durumda bekler, çıkış vermez. Kalkışta alt sınır uygulanmaz (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x010B"
+    },
+    {
+     "code": "01-12",
+     "name": "Hızlanma süresi 1",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Hızlanma süresi 1: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x010C"
+    },
+    {
+     "code": "01-13",
+     "name": "Yavaşlama süresi 1",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yavaşlama süresi 1: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x010D"
+    },
+    {
+     "code": "01-14",
+     "name": "Hızlanma süresi 2",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Hızlanma süresi 2: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x010E"
+    },
+    {
+     "code": "01-15",
+     "name": "Yavaşlama süresi 2",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yavaşlama süresi 2: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x010F"
+    },
+    {
+     "code": "01-16",
+     "name": "Hızlanma süresi 3",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Hızlanma süresi 3: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x0110"
+    },
+    {
+     "code": "01-17",
+     "name": "Yavaşlama süresi 3",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yavaşlama süresi 3: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x0111"
+    },
+    {
+     "code": "01-18",
+     "name": "Hızlanma süresi 4",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Hızlanma süresi 4: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x0112"
+    },
+    {
+     "code": "01-19",
+     "name": "Yavaşlama süresi 4",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yavaşlama süresi 4: 0 Hz ile maksimum frekans (01-00) arasındaki rampa süresi. Set, MI klemens seçimiyle (işlev 8 / 9) belirlenir; süre birimi 01-45'tir. Aşırı akım ya da gerilim görülürse uzatılır.",
+     "notes": [
+      "Süre 0 Hz ile 01-00 arası içindir; 01-44 otomatik hızlanma/yavaşlama seçilirse geçersizdir. Çok kısa süre aşırı akım ya da aşırı gerilim korumasını tetikleyebilir (sayfa 207)."
+     ],
+     "page": 154,
+     "address": "0x0113"
+    },
+    {
+     "code": "01-20",
+     "name": "JOG hızlanma süresi",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "JOG komutunda 0'dan JOG frekansına (01-22) hızlanma süresi. Ayar/konumlama hareketinin ne kadar yumuşak başlayacağını belirler; birim 01-45.",
+     "page": 154,
+     "address": "0x0114"
+    },
+    {
+     "code": "01-21",
+     "name": "JOG yavaşlama süresi",
+     "range": "01-45 = 0: 0.00~600.00 s; 01-45 = 1: 0.0~6000.0 s",
+     "default": "01-45 = 0: 10.00; 01-45 = 1: 10.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "JOG komutu kesildiğinde JOG frekansından duruşa yavaşlama süresi. 01-20 ve 01-22 ile birlikte ayarlanır; birim 01-45.",
+     "page": 155,
+     "address": "0x0115"
+    },
+    {
+     "code": "01-22",
+     "name": "JOG frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "6.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "JOG hızı; keypad KPC-CC01 F1 tuşu ya da JOG klemensi ile ayar ve konumlama için kullanılır. Rampaları 01-20 ve 01-21 belirler.",
+     "notes": [
+      "Sürücü çalışırken JOG verilemez; JOG sürerken diğer çalışma komutları geçersizdir (sayfa 208)."
+     ],
+     "page": 155,
+     "address": "0x0116"
+    },
+    {
+     "code": "01-23",
+     "name": "1. / 4. hızlanma-yavaşlama geçiş frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Bu frekansta 1. ve 4. hızlanma/yavaşlama süreleri arasında otomatik geçiş yapılır; terminal seçimi gerektirmez. Düşük hızda yumuşak, yüksek hızda hızlı rampa istendiğinde kullanılır.",
+     "notes": [
+      "Harici klemensle seçim önceliklidir; bu işlev kullanılırken S-eğrisi hızlanma süresi 0 yapılır (sayfa 208)."
+     ],
+     "page": 155,
+     "address": "0x0117"
+    },
+    {
+     "code": "01-24",
+     "name": "S-eğrisi hızlanma başlangıç süresi 1",
+     "range": "01-45 = 0: 0.00~25.00 s; 01-45 = 1: 0.0~250.0 s",
+     "default": "01-45 = 0: 0.20; 01-45 = 1: 0.2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Hızlanmanın başlangıcındaki S-eğrisi yumuşatma süresi. Kalkışta sarsıntıyı azaltır; 01-25 ve seçili hızlanma süresiyle birlikte gerçek süreyi uzatır.",
+     "notes": [
+      "Gerçek hızlanma süresi = seçili hızlanma süresi + (01-24 + 01-25) / 2; hızlanma süresi ≥ 01-24 ve 01-25 iken geçerlidir (sayfa 209).",
+      "Hızlanma/yavaşlama süresi 0 ise S-eğrisi devre dışıdır (sayfa 209)."
+     ],
+     "page": 155,
+     "address": "0x0118"
+    },
+    {
+     "code": "01-25",
+     "name": "S-eğrisi hızlanma varış süresi 2",
+     "range": "01-45 = 0: 0.00~25.00 s; 01-45 = 1: 0.0~250.0 s",
+     "default": "01-45 = 0: 0.20; 01-45 = 1: 0.2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Hızlanmanın hedef hıza varışındaki S-eğrisi yumuşatma süresi. 01-24 ile birlikte hızlanma süresine eklenir.",
+     "notes": [
+      "Gerçek hızlanma süresi = seçili hızlanma süresi + (01-24 + 01-25) / 2; hızlanma süresi ≥ 01-24 ve 01-25 iken geçerlidir (sayfa 209).",
+      "Hızlanma/yavaşlama süresi 0 ise S-eğrisi devre dışıdır (sayfa 209)."
+     ],
+     "page": 155,
+     "address": "0x0119"
+    },
+    {
+     "code": "01-26",
+     "name": "S-eğrisi yavaşlama başlangıç süresi 1",
+     "range": "01-45 = 0: 0.00~25.00 s; 01-45 = 1: 0.0~250.0 s",
+     "default": "01-45 = 0: 0.20; 01-45 = 1: 0.2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yavaşlamanın başlangıcındaki S-eğrisi yumuşatma süresi. Yük sallanması ya da sarsıntı varsa artırılır; 01-27 ile birlikte yavaşlama süresini uzatır.",
+     "notes": [
+      "Gerçek yavaşlama süresi = seçili yavaşlama süresi + (01-26 + 01-27) / 2; yavaşlama süresi ≥ 01-26 ve 01-27 iken geçerlidir (sayfa 209).",
+      "Hızlanma/yavaşlama süresi 0 ise S-eğrisi devre dışıdır (sayfa 209)."
+     ],
+     "page": 155,
+     "address": "0x011A"
+    },
+    {
+     "code": "01-27",
+     "name": "S-eğrisi yavaşlama varış süresi 2",
+     "range": "01-45 = 0: 0.00~25.00 s; 01-45 = 1: 0.0~250.0 s",
+     "default": "01-45 = 0: 0.20; 01-45 = 1: 0.2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yavaşlamanın sonundaki (durmaya yakın) S-eğrisi yumuşatma süresi. Duruşta darbeyi azaltır; 01-26 ile birlikte kullanılır.",
+     "notes": [
+      "Gerçek yavaşlama süresi = seçili yavaşlama süresi + (01-26 + 01-27) / 2; yavaşlama süresi ≥ 01-26 ve 01-27 iken geçerlidir (sayfa 209).",
+      "Hızlanma/yavaşlama süresi 0 ise S-eğrisi devre dışıdır (sayfa 209)."
+     ],
+     "page": 155,
+     "address": "0x011B"
+    },
+    {
+     "code": "01-28",
+     "name": "Atlama frekansı 1 (üst sınır)",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Atlama bandı 1'in bir sınırı (üst sınır). Mekanik rezonans ya da titreşim yapan frekans aralığında sürücünün sürekli kalmaması için 01-29 ile birlikte ayarlanır.",
+     "notes": [
+      "Altı değer arasında büyüklük sırası şartı yoktur. Hızlanma/yavaşlamada çıkış atlama bandından geçer (sayfa 209-210)."
+     ],
+     "page": 155,
+     "address": "0x011C"
+    },
+    {
+     "code": "01-29",
+     "name": "Atlama frekansı 1 (alt sınır)",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Atlama bandı 1'in diğer sınırı (alt sınır). 01-28 ile tanımlanan aralıkta frekans komutu verilse bile çıkış bandın altında tutulur.",
+     "notes": [
+      "Altı değer arasında büyüklük sırası şartı yoktur. Hızlanma/yavaşlamada çıkış atlama bandından geçer (sayfa 209-210)."
+     ],
+     "page": 155,
+     "address": "0x011D"
+    },
+    {
+     "code": "01-30",
+     "name": "Atlama frekansı 2 (üst sınır)",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Atlama bandı 2'in bir sınırı (üst sınır). Mekanik rezonans ya da titreşim yapan frekans aralığında sürücünün sürekli kalmaması için 01-31 ile birlikte ayarlanır.",
+     "notes": [
+      "Altı değer arasında büyüklük sırası şartı yoktur. Hızlanma/yavaşlamada çıkış atlama bandından geçer (sayfa 209-210)."
+     ],
+     "page": 155,
+     "address": "0x011E"
+    },
+    {
+     "code": "01-31",
+     "name": "Atlama frekansı 2 (alt sınır)",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Atlama bandı 2'in diğer sınırı (alt sınır). 01-30 ile tanımlanan aralıkta frekans komutu verilse bile çıkış bandın altında tutulur.",
+     "notes": [
+      "Altı değer arasında büyüklük sırası şartı yoktur. Hızlanma/yavaşlamada çıkış atlama bandından geçer (sayfa 209-210)."
+     ],
+     "page": 155,
+     "address": "0x011F"
+    },
+    {
+     "code": "01-32",
+     "name": "Atlama frekansı 3 (üst sınır)",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Atlama bandı 3'in bir sınırı (üst sınır). Mekanik rezonans ya da titreşim yapan frekans aralığında sürücünün sürekli kalmaması için 01-33 ile birlikte ayarlanır.",
+     "notes": [
+      "Altı değer arasında büyüklük sırası şartı yoktur. Hızlanma/yavaşlamada çıkış atlama bandından geçer (sayfa 209-210)."
+     ],
+     "page": 155,
+     "address": "0x0120"
+    },
+    {
+     "code": "01-33",
+     "name": "Atlama frekansı 3 (alt sınır)",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Atlama bandı 3'in diğer sınırı (alt sınır). 01-32 ile tanımlanan aralıkta frekans komutu verilse bile çıkış bandın altında tutulur.",
+     "notes": [
+      "Altı değer arasında büyüklük sırası şartı yoktur. Hızlanma/yavaşlamada çıkış atlama bandından geçer (sayfa 209-210)."
+     ],
+     "page": 155,
+     "address": "0x0121"
+    },
+    {
+     "code": "01-34",
+     "name": "Sıfır hız modu",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış beklemede"
+      },
+      {
+       "value": "1",
+       "text": "Sıfır hız çalışması"
+      },
+      {
+       "value": "2",
+       "text": "Fmin ile çalışma (01-07, 01-41)"
+      }
+     ],
+     "description": "Frekans komutu minimum frekansın altındayken ne yapılacağını seçer: bekleme, DC fren ile sıfır hız tutma ya da Fmin'de çalışma. 01-07/01-41 ve 01-08/01-42 ile birlikte çalışır.",
+     "notes": [
+      "0: U, V, W'de gerilim yok. 1: V/F ve SVC'de Vmin (01-08 / 01-42) ile DC fren. 2: Fmin ve Vmin ile çalışır (sayfa 210)."
+     ],
+     "page": 155,
+     "address": "0x0122"
+    },
+    {
+     "code": "01-35",
+     "name": "Motor 2 çıkış (anma) frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00 / 50.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 2 etiketindeki anma frekansı (50 ya da 60 Hz); V/F eğrisinin anma noktasıdır. Motor değiştiğinde 01-36 ile birlikte ayarlanır. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "page": 155,
+     "address": "0x0123"
+    },
+    {
+     "code": "01-36",
+     "name": "Motor 2 çıkış (anma) gerilimi",
+     "range": "115 V / 230 V serisi: 0.0~255.0 V; 460 V serisi: 0.0~510.0 V",
+     "default": "115 V / 230 V serisi: 220.0; 460 V serisi: 440.0",
+     "unit": "V",
+     "runChange": false,
+     "description": "Motor 2 etiketindeki anma gerilimi; 01-35 frekansında uygulanacak gerilimi belirler. Şebeke ile motor gerilimi farklıysa motor etiketine göre girilir. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "page": 155,
+     "address": "0x0124"
+    },
+    {
+     "code": "01-37",
+     "name": "Motor 2 ara frekans 1",
+     "range": "0.00~599.00 Hz",
+     "default": "3.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 2 V/F eğrisinin birinci ara noktasının frekansı; 01-38 ile birlikte eğriyi şekillendirir. Kalkış momenti ya da fan/pompa eğrisi için değiştirilir. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "page": 155,
+     "address": "0x0125"
+    },
+    {
+     "code": "01-38",
+     "name": "Motor 2 ara gerilim 1",
+     "range": "115 V / 230 V serisi: 0.0~240.0 V; 460 V serisi: 0.0~480.0 V",
+     "default": "115 V / 230 V serisi: 11.0; 460 V serisi: 22.0",
+     "unit": "V",
+     "runChange": true,
+     "description": "Motor 2 V/F eğrisinin 01-37 frekansındaki gerilimi. Düşük devirde moment yetersizse artırılır; fazla yüksek değer motoru ısıtır ya da aşırı akıma neden olur. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "notes": [
+      "Düşük frekansta gerilimin yüksek olması motor hasarı, aşırı ısınma, stall ya da aşırı akım korumasına yol açabilir (sayfa 203)."
+     ],
+     "page": 155,
+     "address": "0x0126"
+    },
+    {
+     "code": "01-39",
+     "name": "Motor 2 ara frekans 2",
+     "range": "0.00~599.00 Hz",
+     "default": "0.50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 2 V/F eğrisinin ikinci ara noktasının frekansı; 01-40 ile birlikte kullanılır. Düşük devir davranışını ayarlamak için değiştirilir. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "page": 155,
+     "address": "0x0127"
+    },
+    {
+     "code": "01-40",
+     "name": "Motor 2 ara gerilim 2",
+     "range": "115 V / 230 V serisi: 0.0~240.0 V; 460 V serisi: 0.0~480.0 V",
+     "default": "115 V / 230 V serisi: 2.0; 460 V serisi: 4.0",
+     "unit": "V",
+     "runChange": true,
+     "description": "Motor 2 V/F eğrisinin 01-39 frekansındaki gerilimi. Düşük devir momentini etkiler; yüksek ayar ısınma ve aşırı akım riski taşır. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "notes": [
+      "Düşük frekansta gerilimin yüksek olması motor hasarı, aşırı ısınma, stall ya da aşırı akım korumasına yol açabilir (sayfa 203)."
+     ],
+     "page": 155,
+     "address": "0x0128"
+    },
+    {
+     "code": "01-41",
+     "name": "Motor 2 minimum çıkış frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 2 için sürücünün çıkış vermeye başladığı en düşük frekans (Fmin). Komut bunun altındaysa davranış 01-34'e bağlıdır; gerilimi 01-42 belirler. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "page": 155,
+     "address": "0x0129"
+    },
+    {
+     "code": "01-42",
+     "name": "Motor 2 minimum çıkış gerilimi",
+     "range": "115 V / 230 V serisi: 0.0~240.0 V; 460 V serisi: 0.0~480.0 V",
+     "default": "115 V / 230 V serisi: 0.0; 460 V serisi: 0.0",
+     "unit": "V",
+     "runChange": true,
+     "description": "Motor 2 için minimum çıkış frekansındaki (01-41) gerilim. Düşük devirde kalkış momenti için ayarlanır; 01-34 = 1 iken DC frende de kullanılır. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "notes": [
+      "Düşük frekansta gerilimin yüksek olması motor hasarı, aşırı ısınma, stall ya da aşırı akım korumasına yol açabilir (sayfa 203)."
+     ],
+     "page": 155,
+     "address": "0x012A"
+    },
+    {
+     "code": "01-43",
+     "name": "V/F eğrisi seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "01-00~01-08 ile belirlenen V/F eğrisi"
+      },
+      {
+       "value": "1",
+       "text": "1.5. dereceden V/F eğrisi"
+      },
+      {
+       "value": "2",
+       "text": "2. dereceden V/F eğrisi"
+      }
+     ],
+     "description": "Hazır V/F eğrisi seçimi: parametrelerle tanımlanan eğri ya da 1.5. / 2. dereceden eğri. Fan ve pompa gibi değişken momentli yüklerde enerji tasarrufu için kullanılır.",
+     "notes": [
+      "0'da motor 2 eğrisi 01-35~01-42'den alınır. 1 ya da 2 seçilince ara frekans/gerilim ayarları geçersizdir (sayfa 210).",
+      "Bu eğriler düşük frekansta momenti azaltır; hızlı hızlanma/yavaşlamada kullanılmamalıdır (sayfa 211)."
+     ],
+     "page": 155,
+     "address": "0x012B"
+    },
+    {
+     "code": "01-44",
+     "name": "Otomatik hızlanma / yavaşlama ayarı",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Doğrusal hızlanma ve doğrusal yavaşlama"
+      },
+      {
+       "value": "1",
+       "text": "Otomatik hızlanma, doğrusal yavaşlama"
+      },
+      {
+       "value": "2",
+       "text": "Doğrusal hızlanma, otomatik yavaşlama"
+      },
+      {
+       "value": "3",
+       "text": "Otomatik hızlanma ve yavaşlama"
+      },
+      {
+       "value": "4",
+       "text": "Otomatik hızlanma/yavaşlama ile stall önleme (01-12~01-21 ile sınırlı)"
+      }
+     ],
+     "description": "Hızlanma/yavaşlamayı sürücünün yüke göre otomatik ayarlamasını seçer. Rampa süresini elle bulmak zorsa ya da stall ve aşırı gerilim yaşanıyorsa kullanılır; 01-12~01-21 ve MI işlevi 13 ile ilişkilidir.",
+     "page": 156,
+     "address": "0x012C"
+    },
+    {
+     "code": "01-45",
+     "name": "Hızlanma / yavaşlama ve S-eğrisi süre birimi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "0.01 s birim"
+      },
+      {
+       "value": "1",
+       "text": "0.1 s birim"
+      }
+     ],
+     "description": "Hızlanma/yavaşlama ve S-eğrisi sürelerinin birimini (0.01 s ya da 0.1 s) seçer. Çok uzun rampa gerekiyorsa 0.1 s seçilir; 01-12~01-27 değer aralığını etkiler.",
+     "page": 156,
+     "address": "0x012D"
+    },
+    {
+     "code": "01-49",
+     "name": "Yavaşlama yöntemi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal yavaşlama"
+      },
+      {
+       "value": "1",
+       "text": "Aşırı akılama (overfluxing) ile yavaşlama"
+      },
+      {
+       "value": "2",
+       "text": "Çekiş enerjisi kontrolü"
+      }
+     ],
+     "description": "Yavaşlama yöntemi: normal, aşırı akılama (overfluxing) ya da çekiş enerjisi kontrolü. Yavaşlamada aşırı gerilim oluşuyor ve fren direnci yoksa 1 veya 2 seçilir; 06-01 ve 06-02 ile birlikte çalışır.",
+     "notes": [
+      "1: DC BUS 06-01'in %95'ine ulaşınca devreye girer; gerçek süre ayarlanandan kısa olmaz, uzayabilir. 06-02 = 1 ile aşırı gerilim daha iyi bastırılır (sayfa 212).",
+      "2: çıkış frekansı ve gerilimi ayarlanarak DC BUS enerjisi tüketilir, ayarlanan yavaşlama süresi tutturulmaya çalışılır (sayfa 212)."
+     ],
+     "page": 156,
+     "address": "0x0131"
+    },
+    {
+     "code": "01-52",
+     "name": "Motor 2 maksimum çalışma frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00 / 50.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor 2 için sürücünün ulaşabileceği en yüksek çalışma frekansı; analog frekans referansının tam ölçeği buna karşılık gelir. Motor/makine devir sınırına göre ayarlanır; 01-10 ile ayrıca sınırlanabilir. Motor 1 dışındaki setler çok fonksiyonlu giriş (MI, 02-01~02-05) seçimiyle devreye alınır.",
+     "notes": [
+      "Analog frekans referansının (0~10 V, 4~20 mA, 0~20 mA, ±10 V) en yüksek değeri bu frekansa karşılık gelir (sayfa 202)."
+     ],
+     "page": 156,
+     "address": "0x0134"
+    }
+   ]
+  },
+  {
+   "code": "02",
+   "name": "Dijital Giriş / Çıkış Parametreleri",
+   "description": "Çok fonksiyonlu girişler ve çıkışlar, sayıcı, ön ısıtma ve durum izleme.",
+   "parameters": [
+    {
+     "code": "02-00",
+     "name": "2 telli / 3 telli çalıştırma kontrolü",
+     "range": "0, 1, 2, 3, 4, 5, 6",
+     "default": "1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "2 telli mod 1, enerjilenme kontrollü (M1: FWD/STOP, M2: REV/STOP)"
+      },
+      {
+       "value": "2",
+       "text": "2 telli mod 2, enerjilenme kontrollü (M1: RUN/STOP, M2: FWD/REV)"
+      },
+      {
+       "value": "3",
+       "text": "3 telli, enerjilenme kontrollü (M1: RUN, M2: REV/FWD, M3: STOP)"
+      },
+      {
+       "value": "4",
+       "text": "2 telli mod 1, hızlı başlatma (M1: FWD/STOP, M2: REV/STOP)"
+      },
+      {
+       "value": "5",
+       "text": "2 telli mod 2, hızlı başlatma (M1: RUN/STOP, M2: FWD/REV)"
+      },
+      {
+       "value": "6",
+       "text": "3 telli, hızlı başlatma (M1: RUN, M2: REV/FWD, M3: STOP)"
+      }
+     ],
+     "description": "Harici klemensten çalıştırma/yön bağlantısını (2 telli, 3 telli, hızlı başlatma) seçer. Buton mu kalıcı anahtar mı kullanıldığına göre ayarlanır; 00-21 = 1 ile MI1, MI2 (3 telde MI3) kullanılır.",
+     "notes": [
+      "Hızlı başlatmada çıkış hazır bekler ve U, V, W klemenslerinde gerilim bulunur; klemenslere dokunulmamalı, motor kablosu değiştirilmemelidir (sayfa 214)."
+     ],
+     "page": 157,
+     "address": "0x0200"
+    },
+    {
+     "code": "02-01",
+     "name": "Çok fonksiyonlu giriş komutu 1 (MI1)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 38, 40, 41, 42, 49, 50, 56, 69, 71, 72, 73, 74, 83, 94, 95, 98, 99",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çok hız komutu 1 / çok konum komutu 1"
+      },
+      {
+       "value": "2",
+       "text": "Çok hız komutu 2 / çok konum komutu 2"
+      },
+      {
+       "value": "3",
+       "text": "Çok hız komutu 3 / çok konum komutu 3"
+      },
+      {
+       "value": "4",
+       "text": "Çok hız komutu 4 / çok konum komutu 4"
+      },
+      {
+       "value": "5",
+       "text": "Reset"
+      },
+      {
+       "value": "6",
+       "text": "JOG çalışması (KPC-CC01 ya da harici kontrol)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanma / yavaşlama hızını dondur"
+      },
+      {
+       "value": "8",
+       "text": "1. ve 2. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "9",
+       "text": "3. ve 4. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "10",
+       "text": "EF girişi (07-20)"
+      },
+      {
+       "value": "11",
+       "text": "Harici B.B. (Base Block) girişi"
+      },
+      {
+       "value": "12",
+       "text": "Çıkışı durdur"
+      },
+      {
+       "value": "13",
+       "text": "Otomatik hızlanma / yavaşlama ayarını iptal et"
+      },
+      {
+       "value": "15",
+       "text": "AVI'den hız komutu"
+      },
+      {
+       "value": "18",
+       "text": "Zorla durdur (07-20)"
+      },
+      {
+       "value": "19",
+       "text": "Dijital UP komutu"
+      },
+      {
+       "value": "20",
+       "text": "Dijital DOWN komutu"
+      },
+      {
+       "value": "21",
+       "text": "PID işlevi devre dışı"
+      },
+      {
+       "value": "22",
+       "text": "Sayacı sıfırla"
+      },
+      {
+       "value": "23",
+       "text": "Sayaç değeri girişi (MI6)"
+      },
+      {
+       "value": "24",
+       "text": "FWD JOG komutu"
+      },
+      {
+       "value": "25",
+       "text": "REV JOG komutu"
+      },
+      {
+       "value": "28",
+       "text": "Acil stop (EF1)"
+      },
+      {
+       "value": "29",
+       "text": "Y bağlantı onay sinyali"
+      },
+      {
+       "value": "30",
+       "text": "Δ bağlantı onay sinyali"
+      },
+      {
+       "value": "38",
+       "text": "EEPROM'a yazmayı kapat"
+      },
+      {
+       "value": "40",
+       "text": "Zorla serbest duruş"
+      },
+      {
+       "value": "41",
+       "text": "HAND anahtarı"
+      },
+      {
+       "value": "42",
+       "text": "AUTO anahtarı"
+      },
+      {
+       "value": "49",
+       "text": "Sürücü etkinleştirme (Enable)"
+      },
+      {
+       "value": "50",
+       "text": "Master dEb girişi"
+      },
+      {
+       "value": "56",
+       "text": "LOCAL / REMOTE seçimi"
+      },
+      {
+       "value": "69",
+       "text": "Otomatik ön ısıtma işlevi"
+      },
+      {
+       "value": "71",
+       "text": "PID devre dışı, PID çıkışı 0'a dönsün"
+      },
+      {
+       "value": "72",
+       "text": "PID devre dışı, önceki çıkış değerini koru"
+      },
+      {
+       "value": "73",
+       "text": "PID integral kazancını 0'a zorla (integral kapalı)"
+      },
+      {
+       "value": "74",
+       "text": "PID geri beslemesini ters çevir"
+      },
+      {
+       "value": "83",
+       "text": "Çoklu motor (IM) seçim bit 0"
+      },
+      {
+       "value": "94",
+       "text": "Programlanabilir AUTO RUN"
+      },
+      {
+       "value": "95",
+       "text": "AUTO RUN duraklatma"
+      },
+      {
+       "value": "98",
+       "text": "İleri limit ile basit konumlama duruşu"
+      },
+      {
+       "value": "99",
+       "text": "Geri limit ile basit konumlama duruşu"
+      }
+     ],
+     "description": "MI1 (02-00 ≠ 0 iken çalıştırma/yön için ayrılır) klemensinin işlevini seçer (çok hız, reset, JOG, EF, B.B., HAND/AUTO, PID vb.). Panoya bağlanan buton ve kontaklara göre ayarlanır; kontak tipi 02-12, yanıt süresi 02-11, hız değerleri grup 04 ile çalışır.",
+     "notes": [
+      "02-00 ≠ 0 iken MI1 ve MI2 02-00'a göre çalışır; 3 telli kontrolde MI3 STOP kontağıdır ve bu parametredeki ayarı geçersizdir (sayfa 216).",
+      "İşlev 23 için özet tablo ve sayfa 219 MI6, sayfa 216 MI4 yazıyor; ME300'de MI1~MI5 vardır, kılavuz bu konuda tutarsız (sayfa 216-219)."
+     ],
+     "page": 157,
+     "address": "0x0201"
+    },
+    {
+     "code": "02-02",
+     "name": "Çok fonksiyonlu giriş komutu 2 (MI2)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 38, 40, 41, 42, 49, 50, 56, 69, 71, 72, 73, 74, 83, 94, 95, 98, 99",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çok hız komutu 1 / çok konum komutu 1"
+      },
+      {
+       "value": "2",
+       "text": "Çok hız komutu 2 / çok konum komutu 2"
+      },
+      {
+       "value": "3",
+       "text": "Çok hız komutu 3 / çok konum komutu 3"
+      },
+      {
+       "value": "4",
+       "text": "Çok hız komutu 4 / çok konum komutu 4"
+      },
+      {
+       "value": "5",
+       "text": "Reset"
+      },
+      {
+       "value": "6",
+       "text": "JOG çalışması (KPC-CC01 ya da harici kontrol)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanma / yavaşlama hızını dondur"
+      },
+      {
+       "value": "8",
+       "text": "1. ve 2. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "9",
+       "text": "3. ve 4. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "10",
+       "text": "EF girişi (07-20)"
+      },
+      {
+       "value": "11",
+       "text": "Harici B.B. (Base Block) girişi"
+      },
+      {
+       "value": "12",
+       "text": "Çıkışı durdur"
+      },
+      {
+       "value": "13",
+       "text": "Otomatik hızlanma / yavaşlama ayarını iptal et"
+      },
+      {
+       "value": "15",
+       "text": "AVI'den hız komutu"
+      },
+      {
+       "value": "18",
+       "text": "Zorla durdur (07-20)"
+      },
+      {
+       "value": "19",
+       "text": "Dijital UP komutu"
+      },
+      {
+       "value": "20",
+       "text": "Dijital DOWN komutu"
+      },
+      {
+       "value": "21",
+       "text": "PID işlevi devre dışı"
+      },
+      {
+       "value": "22",
+       "text": "Sayacı sıfırla"
+      },
+      {
+       "value": "23",
+       "text": "Sayaç değeri girişi (MI6)"
+      },
+      {
+       "value": "24",
+       "text": "FWD JOG komutu"
+      },
+      {
+       "value": "25",
+       "text": "REV JOG komutu"
+      },
+      {
+       "value": "28",
+       "text": "Acil stop (EF1)"
+      },
+      {
+       "value": "29",
+       "text": "Y bağlantı onay sinyali"
+      },
+      {
+       "value": "30",
+       "text": "Δ bağlantı onay sinyali"
+      },
+      {
+       "value": "38",
+       "text": "EEPROM'a yazmayı kapat"
+      },
+      {
+       "value": "40",
+       "text": "Zorla serbest duruş"
+      },
+      {
+       "value": "41",
+       "text": "HAND anahtarı"
+      },
+      {
+       "value": "42",
+       "text": "AUTO anahtarı"
+      },
+      {
+       "value": "49",
+       "text": "Sürücü etkinleştirme (Enable)"
+      },
+      {
+       "value": "50",
+       "text": "Master dEb girişi"
+      },
+      {
+       "value": "56",
+       "text": "LOCAL / REMOTE seçimi"
+      },
+      {
+       "value": "69",
+       "text": "Otomatik ön ısıtma işlevi"
+      },
+      {
+       "value": "71",
+       "text": "PID devre dışı, PID çıkışı 0'a dönsün"
+      },
+      {
+       "value": "72",
+       "text": "PID devre dışı, önceki çıkış değerini koru"
+      },
+      {
+       "value": "73",
+       "text": "PID integral kazancını 0'a zorla (integral kapalı)"
+      },
+      {
+       "value": "74",
+       "text": "PID geri beslemesini ters çevir"
+      },
+      {
+       "value": "83",
+       "text": "Çoklu motor (IM) seçim bit 0"
+      },
+      {
+       "value": "94",
+       "text": "Programlanabilir AUTO RUN"
+      },
+      {
+       "value": "95",
+       "text": "AUTO RUN duraklatma"
+      },
+      {
+       "value": "98",
+       "text": "İleri limit ile basit konumlama duruşu"
+      },
+      {
+       "value": "99",
+       "text": "Geri limit ile basit konumlama duruşu"
+      }
+     ],
+     "description": "MI2 (02-00 ≠ 0 iken çalıştırma/yön için ayrılır) klemensinin işlevini seçer (çok hız, reset, JOG, EF, B.B., HAND/AUTO, PID vb.). Panoya bağlanan buton ve kontaklara göre ayarlanır; kontak tipi 02-12, yanıt süresi 02-11, hız değerleri grup 04 ile çalışır.",
+     "notes": [
+      "02-00 ≠ 0 iken MI1 ve MI2 02-00'a göre çalışır; 3 telli kontrolde MI3 STOP kontağıdır ve bu parametredeki ayarı geçersizdir (sayfa 216).",
+      "İşlev 23 için özet tablo ve sayfa 219 MI6, sayfa 216 MI4 yazıyor; ME300'de MI1~MI5 vardır, kılavuz bu konuda tutarsız (sayfa 216-219)."
+     ],
+     "page": 157,
+     "address": "0x0202"
+    },
+    {
+     "code": "02-03",
+     "name": "Çok fonksiyonlu giriş komutu 3 (MI3)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 38, 40, 41, 42, 49, 50, 56, 69, 71, 72, 73, 74, 83, 94, 95, 98, 99",
+     "default": "1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çok hız komutu 1 / çok konum komutu 1"
+      },
+      {
+       "value": "2",
+       "text": "Çok hız komutu 2 / çok konum komutu 2"
+      },
+      {
+       "value": "3",
+       "text": "Çok hız komutu 3 / çok konum komutu 3"
+      },
+      {
+       "value": "4",
+       "text": "Çok hız komutu 4 / çok konum komutu 4"
+      },
+      {
+       "value": "5",
+       "text": "Reset"
+      },
+      {
+       "value": "6",
+       "text": "JOG çalışması (KPC-CC01 ya da harici kontrol)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanma / yavaşlama hızını dondur"
+      },
+      {
+       "value": "8",
+       "text": "1. ve 2. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "9",
+       "text": "3. ve 4. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "10",
+       "text": "EF girişi (07-20)"
+      },
+      {
+       "value": "11",
+       "text": "Harici B.B. (Base Block) girişi"
+      },
+      {
+       "value": "12",
+       "text": "Çıkışı durdur"
+      },
+      {
+       "value": "13",
+       "text": "Otomatik hızlanma / yavaşlama ayarını iptal et"
+      },
+      {
+       "value": "15",
+       "text": "AVI'den hız komutu"
+      },
+      {
+       "value": "18",
+       "text": "Zorla durdur (07-20)"
+      },
+      {
+       "value": "19",
+       "text": "Dijital UP komutu"
+      },
+      {
+       "value": "20",
+       "text": "Dijital DOWN komutu"
+      },
+      {
+       "value": "21",
+       "text": "PID işlevi devre dışı"
+      },
+      {
+       "value": "22",
+       "text": "Sayacı sıfırla"
+      },
+      {
+       "value": "23",
+       "text": "Sayaç değeri girişi (MI6)"
+      },
+      {
+       "value": "24",
+       "text": "FWD JOG komutu"
+      },
+      {
+       "value": "25",
+       "text": "REV JOG komutu"
+      },
+      {
+       "value": "28",
+       "text": "Acil stop (EF1)"
+      },
+      {
+       "value": "29",
+       "text": "Y bağlantı onay sinyali"
+      },
+      {
+       "value": "30",
+       "text": "Δ bağlantı onay sinyali"
+      },
+      {
+       "value": "38",
+       "text": "EEPROM'a yazmayı kapat"
+      },
+      {
+       "value": "40",
+       "text": "Zorla serbest duruş"
+      },
+      {
+       "value": "41",
+       "text": "HAND anahtarı"
+      },
+      {
+       "value": "42",
+       "text": "AUTO anahtarı"
+      },
+      {
+       "value": "49",
+       "text": "Sürücü etkinleştirme (Enable)"
+      },
+      {
+       "value": "50",
+       "text": "Master dEb girişi"
+      },
+      {
+       "value": "56",
+       "text": "LOCAL / REMOTE seçimi"
+      },
+      {
+       "value": "69",
+       "text": "Otomatik ön ısıtma işlevi"
+      },
+      {
+       "value": "71",
+       "text": "PID devre dışı, PID çıkışı 0'a dönsün"
+      },
+      {
+       "value": "72",
+       "text": "PID devre dışı, önceki çıkış değerini koru"
+      },
+      {
+       "value": "73",
+       "text": "PID integral kazancını 0'a zorla (integral kapalı)"
+      },
+      {
+       "value": "74",
+       "text": "PID geri beslemesini ters çevir"
+      },
+      {
+       "value": "83",
+       "text": "Çoklu motor (IM) seçim bit 0"
+      },
+      {
+       "value": "94",
+       "text": "Programlanabilir AUTO RUN"
+      },
+      {
+       "value": "95",
+       "text": "AUTO RUN duraklatma"
+      },
+      {
+       "value": "98",
+       "text": "İleri limit ile basit konumlama duruşu"
+      },
+      {
+       "value": "99",
+       "text": "Geri limit ile basit konumlama duruşu"
+      }
+     ],
+     "description": "MI3 (3 telli kontrolde STOP kontağıdır) klemensinin işlevini seçer (çok hız, reset, JOG, EF, B.B., HAND/AUTO, PID vb.). Panoya bağlanan buton ve kontaklara göre ayarlanır; kontak tipi 02-12, yanıt süresi 02-11, hız değerleri grup 04 ile çalışır.",
+     "notes": [
+      "02-00 ≠ 0 iken MI1 ve MI2 02-00'a göre çalışır; 3 telli kontrolde MI3 STOP kontağıdır ve bu parametredeki ayarı geçersizdir (sayfa 216).",
+      "İşlev 23 için özet tablo ve sayfa 219 MI6, sayfa 216 MI4 yazıyor; ME300'de MI1~MI5 vardır, kılavuz bu konuda tutarsız (sayfa 216-219)."
+     ],
+     "page": 157,
+     "address": "0x0203"
+    },
+    {
+     "code": "02-04",
+     "name": "Çok fonksiyonlu giriş komutu 4 (MI4)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 38, 40, 41, 42, 49, 50, 56, 69, 71, 72, 73, 74, 83, 94, 95, 98, 99",
+     "default": "2",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çok hız komutu 1 / çok konum komutu 1"
+      },
+      {
+       "value": "2",
+       "text": "Çok hız komutu 2 / çok konum komutu 2"
+      },
+      {
+       "value": "3",
+       "text": "Çok hız komutu 3 / çok konum komutu 3"
+      },
+      {
+       "value": "4",
+       "text": "Çok hız komutu 4 / çok konum komutu 4"
+      },
+      {
+       "value": "5",
+       "text": "Reset"
+      },
+      {
+       "value": "6",
+       "text": "JOG çalışması (KPC-CC01 ya da harici kontrol)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanma / yavaşlama hızını dondur"
+      },
+      {
+       "value": "8",
+       "text": "1. ve 2. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "9",
+       "text": "3. ve 4. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "10",
+       "text": "EF girişi (07-20)"
+      },
+      {
+       "value": "11",
+       "text": "Harici B.B. (Base Block) girişi"
+      },
+      {
+       "value": "12",
+       "text": "Çıkışı durdur"
+      },
+      {
+       "value": "13",
+       "text": "Otomatik hızlanma / yavaşlama ayarını iptal et"
+      },
+      {
+       "value": "15",
+       "text": "AVI'den hız komutu"
+      },
+      {
+       "value": "18",
+       "text": "Zorla durdur (07-20)"
+      },
+      {
+       "value": "19",
+       "text": "Dijital UP komutu"
+      },
+      {
+       "value": "20",
+       "text": "Dijital DOWN komutu"
+      },
+      {
+       "value": "21",
+       "text": "PID işlevi devre dışı"
+      },
+      {
+       "value": "22",
+       "text": "Sayacı sıfırla"
+      },
+      {
+       "value": "23",
+       "text": "Sayaç değeri girişi (MI6)"
+      },
+      {
+       "value": "24",
+       "text": "FWD JOG komutu"
+      },
+      {
+       "value": "25",
+       "text": "REV JOG komutu"
+      },
+      {
+       "value": "28",
+       "text": "Acil stop (EF1)"
+      },
+      {
+       "value": "29",
+       "text": "Y bağlantı onay sinyali"
+      },
+      {
+       "value": "30",
+       "text": "Δ bağlantı onay sinyali"
+      },
+      {
+       "value": "38",
+       "text": "EEPROM'a yazmayı kapat"
+      },
+      {
+       "value": "40",
+       "text": "Zorla serbest duruş"
+      },
+      {
+       "value": "41",
+       "text": "HAND anahtarı"
+      },
+      {
+       "value": "42",
+       "text": "AUTO anahtarı"
+      },
+      {
+       "value": "49",
+       "text": "Sürücü etkinleştirme (Enable)"
+      },
+      {
+       "value": "50",
+       "text": "Master dEb girişi"
+      },
+      {
+       "value": "56",
+       "text": "LOCAL / REMOTE seçimi"
+      },
+      {
+       "value": "69",
+       "text": "Otomatik ön ısıtma işlevi"
+      },
+      {
+       "value": "71",
+       "text": "PID devre dışı, PID çıkışı 0'a dönsün"
+      },
+      {
+       "value": "72",
+       "text": "PID devre dışı, önceki çıkış değerini koru"
+      },
+      {
+       "value": "73",
+       "text": "PID integral kazancını 0'a zorla (integral kapalı)"
+      },
+      {
+       "value": "74",
+       "text": "PID geri beslemesini ters çevir"
+      },
+      {
+       "value": "83",
+       "text": "Çoklu motor (IM) seçim bit 0"
+      },
+      {
+       "value": "94",
+       "text": "Programlanabilir AUTO RUN"
+      },
+      {
+       "value": "95",
+       "text": "AUTO RUN duraklatma"
+      },
+      {
+       "value": "98",
+       "text": "İleri limit ile basit konumlama duruşu"
+      },
+      {
+       "value": "99",
+       "text": "Geri limit ile basit konumlama duruşu"
+      }
+     ],
+     "description": "MI4 klemensinin işlevini seçer (çok hız, reset, JOG, EF, B.B., HAND/AUTO, PID vb.). Panoya bağlanan buton ve kontaklara göre ayarlanır; kontak tipi 02-12, yanıt süresi 02-11, hız değerleri grup 04 ile çalışır.",
+     "notes": [
+      "02-00 ≠ 0 iken MI1 ve MI2 02-00'a göre çalışır; 3 telli kontrolde MI3 STOP kontağıdır ve bu parametredeki ayarı geçersizdir (sayfa 216).",
+      "İşlev 23 için özet tablo ve sayfa 219 MI6, sayfa 216 MI4 yazıyor; ME300'de MI1~MI5 vardır, kılavuz bu konuda tutarsız (sayfa 216-219)."
+     ],
+     "page": 157,
+     "address": "0x0204"
+    },
+    {
+     "code": "02-05",
+     "name": "Çok fonksiyonlu giriş komutu 5 (MI5)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 38, 40, 41, 42, 49, 50, 56, 69, 71, 72, 73, 74, 83, 94, 95, 98, 99",
+     "default": "3",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çok hız komutu 1 / çok konum komutu 1"
+      },
+      {
+       "value": "2",
+       "text": "Çok hız komutu 2 / çok konum komutu 2"
+      },
+      {
+       "value": "3",
+       "text": "Çok hız komutu 3 / çok konum komutu 3"
+      },
+      {
+       "value": "4",
+       "text": "Çok hız komutu 4 / çok konum komutu 4"
+      },
+      {
+       "value": "5",
+       "text": "Reset"
+      },
+      {
+       "value": "6",
+       "text": "JOG çalışması (KPC-CC01 ya da harici kontrol)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanma / yavaşlama hızını dondur"
+      },
+      {
+       "value": "8",
+       "text": "1. ve 2. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "9",
+       "text": "3. ve 4. hızlanma / yavaşlama süresi seçimi"
+      },
+      {
+       "value": "10",
+       "text": "EF girişi (07-20)"
+      },
+      {
+       "value": "11",
+       "text": "Harici B.B. (Base Block) girişi"
+      },
+      {
+       "value": "12",
+       "text": "Çıkışı durdur"
+      },
+      {
+       "value": "13",
+       "text": "Otomatik hızlanma / yavaşlama ayarını iptal et"
+      },
+      {
+       "value": "15",
+       "text": "AVI'den hız komutu"
+      },
+      {
+       "value": "18",
+       "text": "Zorla durdur (07-20)"
+      },
+      {
+       "value": "19",
+       "text": "Dijital UP komutu"
+      },
+      {
+       "value": "20",
+       "text": "Dijital DOWN komutu"
+      },
+      {
+       "value": "21",
+       "text": "PID işlevi devre dışı"
+      },
+      {
+       "value": "22",
+       "text": "Sayacı sıfırla"
+      },
+      {
+       "value": "23",
+       "text": "Sayaç değeri girişi (MI6)"
+      },
+      {
+       "value": "24",
+       "text": "FWD JOG komutu"
+      },
+      {
+       "value": "25",
+       "text": "REV JOG komutu"
+      },
+      {
+       "value": "28",
+       "text": "Acil stop (EF1)"
+      },
+      {
+       "value": "29",
+       "text": "Y bağlantı onay sinyali"
+      },
+      {
+       "value": "30",
+       "text": "Δ bağlantı onay sinyali"
+      },
+      {
+       "value": "38",
+       "text": "EEPROM'a yazmayı kapat"
+      },
+      {
+       "value": "40",
+       "text": "Zorla serbest duruş"
+      },
+      {
+       "value": "41",
+       "text": "HAND anahtarı"
+      },
+      {
+       "value": "42",
+       "text": "AUTO anahtarı"
+      },
+      {
+       "value": "49",
+       "text": "Sürücü etkinleştirme (Enable)"
+      },
+      {
+       "value": "50",
+       "text": "Master dEb girişi"
+      },
+      {
+       "value": "56",
+       "text": "LOCAL / REMOTE seçimi"
+      },
+      {
+       "value": "69",
+       "text": "Otomatik ön ısıtma işlevi"
+      },
+      {
+       "value": "71",
+       "text": "PID devre dışı, PID çıkışı 0'a dönsün"
+      },
+      {
+       "value": "72",
+       "text": "PID devre dışı, önceki çıkış değerini koru"
+      },
+      {
+       "value": "73",
+       "text": "PID integral kazancını 0'a zorla (integral kapalı)"
+      },
+      {
+       "value": "74",
+       "text": "PID geri beslemesini ters çevir"
+      },
+      {
+       "value": "83",
+       "text": "Çoklu motor (IM) seçim bit 0"
+      },
+      {
+       "value": "94",
+       "text": "Programlanabilir AUTO RUN"
+      },
+      {
+       "value": "95",
+       "text": "AUTO RUN duraklatma"
+      },
+      {
+       "value": "98",
+       "text": "İleri limit ile basit konumlama duruşu"
+      },
+      {
+       "value": "99",
+       "text": "Geri limit ile basit konumlama duruşu"
+      }
+     ],
+     "description": "MI5 klemensinin işlevini seçer (çok hız, reset, JOG, EF, B.B., HAND/AUTO, PID vb.). Panoya bağlanan buton ve kontaklara göre ayarlanır; kontak tipi 02-12, yanıt süresi 02-11, hız değerleri grup 04 ile çalışır.",
+     "notes": [
+      "02-00 ≠ 0 iken MI1 ve MI2 02-00'a göre çalışır; 3 telli kontrolde MI3 STOP kontağıdır ve bu parametredeki ayarı geçersizdir (sayfa 216).",
+      "İşlev 23 için özet tablo ve sayfa 219 MI6, sayfa 216 MI4 yazıyor; ME300'de MI1~MI5 vardır, kılavuz bu konuda tutarsız (sayfa 216-219)."
+     ],
+     "page": 157,
+     "address": "0x0205"
+    },
+    {
+     "code": "02-09",
+     "name": "UP / DOWN tuşu modu",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Hızlanma / yavaşlama süresine göre UP/DOWN"
+      },
+      {
+       "value": "1",
+       "text": "Sabit hızla UP/DOWN (02-10)"
+      },
+      {
+       "value": "2",
+       "text": "Darbe komutu (02-10)"
+      },
+      {
+       "value": "3",
+       "text": "Harici klemens UP/DOWN modu"
+      }
+     ],
+     "description": "UP/DOWN girişleriyle (MI işlevi 19 / 20) frekansın nasıl değişeceğini seçer: rampa süreleriyle, sabit oranla ya da darbe ile. Butonla hız ayarı yapılan makinelerde 02-10 ile birlikte kullanılır.",
+     "page": 158,
+     "address": "0x0209"
+    },
+    {
+     "code": "02-10",
+     "name": "UP / DOWN tuşu sabit hız artış / azalış oranı",
+     "range": "0.001~1.000 Hz/ms",
+     "default": "0.001",
+     "unit": "Hz/ms",
+     "runChange": true,
+     "description": "02-09 sabit hız ya da darbe modundayken UP/DOWN komutunun frekansı ne kadar hızlı değiştireceğini belirler. Ayar çok kaba ya da yavaş kalıyorsa değiştirilir.",
+     "notes": [
+      "11-00 bit 7 = 1 ise frekans saklanmaz; duruşta komut 0.00 Hz olur ve UP/DOWN yalnız çalışırken geçerlidir (sayfa 221)."
+     ],
+     "page": 159,
+     "address": "0x020A"
+    },
+    {
+     "code": "02-11",
+     "name": "Dijital giriş yanıt süresi",
+     "range": "0.000~30.000 s",
+     "default": "0.005",
+     "unit": "s",
+     "runChange": true,
+     "description": "MI1~MI5 girişlerinin onay gecikmesi. Parazitten yanlış tetikleme oluyorsa artırılır; artırmak yanıtı geciktirir.",
+     "page": 159,
+     "address": "0x020B"
+    },
+    {
+     "code": "02-12",
+     "name": "Dijital giriş mod seçimi",
+     "range": "0000h~FFFFh (0: N.O.; 1: N.C.)",
+     "default": "0000",
+     "runChange": true,
+     "description": "Girişlerin NO/NC mantığını bit bit belirler (bit 0~4 = MI1~MI5). NC sensör/buton kullanıldığında değiştirilir; haberleşmeyle yazılarak klemens durumu taklit edilebilir.",
+     "notes": [
+      "SINK / SOURCE ayarından etkilenmez. 02-00 ≠ 0 iken bu parametreyle FWD/REV giriş modu değiştirilemez (sayfa 222).",
+      "FWD / REV klemensinin 02-12 bit 0 ve 1 ile kontrol edilip edilmeyeceği 11-42 bit 1 ile seçilir (sayfa 223)."
+     ],
+     "page": 159,
+     "address": "0x020C"
+    },
+    {
+     "code": "02-13",
+     "name": "Çok fonksiyonlu çıkış 1 (RY1)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 43, 44, 45, 46, 51, 66, 67, 68, 69, 73, 74, 75, 76, 77, 78, 79, 80",
+     "default": "11",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çalışıyor"
+      },
+      {
+       "value": "2",
+       "text": "Ayar hızına ulaşıldı"
+      },
+      {
+       "value": "3",
+       "text": "İstenen frekansa ulaşıldı 1 (02-22)"
+      },
+      {
+       "value": "4",
+       "text": "İstenen frekansa ulaşıldı 2 (02-24)"
+      },
+      {
+       "value": "5",
+       "text": "Sıfır hız (frekans komutu)"
+      },
+      {
+       "value": "6",
+       "text": "Sıfır hız, STOP dahil (frekans komutu)"
+      },
+      {
+       "value": "7",
+       "text": "Aşırı moment 1 (06-06~06-08)"
+      },
+      {
+       "value": "8",
+       "text": "Aşırı moment 2 (06-09~06-11)"
+      },
+      {
+       "value": "9",
+       "text": "Sürücü hazır"
+      },
+      {
+       "value": "10",
+       "text": "Düşük gerilim uyarısı (LV) (06-00)"
+      },
+      {
+       "value": "11",
+       "text": "Arıza"
+      },
+      {
+       "value": "13",
+       "text": "Aşırı ısınma uyarısı (06-15)"
+      },
+      {
+       "value": "14",
+       "text": "Yazılım fren sinyali (07-00)"
+      },
+      {
+       "value": "15",
+       "text": "PID geri besleme hatası"
+      },
+      {
+       "value": "16",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "17",
+       "text": "Sayaç değerine ulaşıldı, 0'a dönmez (02-20)"
+      },
+      {
+       "value": "18",
+       "text": "Sayaç değerine ulaşıldı, 0'a döner (02-19)"
+      },
+      {
+       "value": "19",
+       "text": "Harici kesme B.B. girişi (Base Block)"
+      },
+      {
+       "value": "20",
+       "text": "Uyarı çıkışı"
+      },
+      {
+       "value": "21",
+       "text": "Aşırı gerilim"
+      },
+      {
+       "value": "22",
+       "text": "Aşırı akım stall önleme"
+      },
+      {
+       "value": "23",
+       "text": "Aşırı gerilim stall önleme"
+      },
+      {
+       "value": "24",
+       "text": "Çalışma kaynağı"
+      },
+      {
+       "value": "25",
+       "text": "İleri yön komutu"
+      },
+      {
+       "value": "26",
+       "text": "Geri yön komutu"
+      },
+      {
+       "value": "29",
+       "text": "Frekans ≥ 02-34 iken çıkış"
+      },
+      {
+       "value": "30",
+       "text": "Frekans < 02-34 iken çıkış"
+      },
+      {
+       "value": "31",
+       "text": "Motor sargısı Y bağlantı"
+      },
+      {
+       "value": "32",
+       "text": "Motor sargısı Δ bağlantı"
+      },
+      {
+       "value": "33",
+       "text": "Sıfır hız (gerçek çıkış frekansı)"
+      },
+      {
+       "value": "34",
+       "text": "Sıfır hız, STOP dahil (gerçek çıkış frekansı)"
+      },
+      {
+       "value": "35",
+       "text": "Hata çıkışı seçimi 1 (06-23)"
+      },
+      {
+       "value": "36",
+       "text": "Hata çıkışı seçimi 2 (06-24)"
+      },
+      {
+       "value": "37",
+       "text": "Hata çıkışı seçimi 3 (06-25)"
+      },
+      {
+       "value": "38",
+       "text": "Hata çıkışı seçimi 4 (06-26)"
+      },
+      {
+       "value": "40",
+       "text": "Hıza ulaşıldı (STOP dahil)"
+      },
+      {
+       "value": "42",
+       "text": "Vinç işlevi"
+      },
+      {
+       "value": "43",
+       "text": "Motor hızı 02-47'den düşük"
+      },
+      {
+       "value": "44",
+       "text": "Düşük akım çıkışı (06-71~06-73)"
+      },
+      {
+       "value": "45",
+       "text": "UVW çıkışı elektromanyetik valf anahtarlama"
+      },
+      {
+       "value": "46",
+       "text": "Master dEb çıkışı"
+      },
+      {
+       "value": "51",
+       "text": "RS-485 ile çıkış kontrolü"
+      },
+      {
+       "value": "66",
+       "text": "SO çıkışı mantık A (STO kartı)"
+      },
+      {
+       "value": "67",
+       "text": "Analog giriş seviyesine ulaşıldı"
+      },
+      {
+       "value": "68",
+       "text": "SO çıkışı mantık B (STO kartı)"
+      },
+      {
+       "value": "69",
+       "text": "Ön ısıtma göstergesi"
+      },
+      {
+       "value": "73",
+       "text": "Aşırı moment 3"
+      },
+      {
+       "value": "74",
+       "text": "Aşırı moment 4"
+      },
+      {
+       "value": "75",
+       "text": "İleri çalışma durumu"
+      },
+      {
+       "value": "76",
+       "text": "Geri çalışma durumu"
+      },
+      {
+       "value": "77",
+       "text": "Program çalışıyor göstergesi"
+      },
+      {
+       "value": "78",
+       "text": "Program adımı tamamlandı göstergesi"
+      },
+      {
+       "value": "79",
+       "text": "Program çalışması tamamlandı göstergesi"
+      },
+      {
+       "value": "80",
+       "text": "Program çalışması duraklatıldı göstergesi"
+      }
+     ],
+     "description": "RY1 rölesinin işlevini seçer (çalışıyor, hazır, arıza, frekansa ulaştı, fren, sayıcı vb.). PLC ya da lamba/röle sinyallerine göre ayarlanır; bazı işlevler 02-19~02-34 ve grup 06 eşikleriyle, yönü 02-18 ile çalışır.",
+     "notes": [
+      "73 ve 74 seçenekleri özet tabloda var, ayrıntılı listede (sayfa 223-227) anlatılmıyor.",
+      "17: 02-20 > 02-19 ise bu çıkış aktif olmaz (sayfa 225).",
+      "31 / 32: 05-24 = 1 iken frekans 05-23'ün 2 Hz altında / üstünde ve süre 05-25'ten uzunsa aktif olur (sayfa 225-226).",
+      "66 / 68 STO kartı ile kullanılır; normal durumda A açık, B kapalıdır (sayfa 227)."
+     ],
+     "page": 159,
+     "address": "0x020D"
+    },
+    {
+     "code": "02-16",
+     "name": "Çok fonksiyonlu çıkış 2 (MO1)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 43, 44, 45, 46, 51, 66, 67, 68, 69, 73, 74, 75, 76, 77, 78, 79, 80",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Çalışıyor"
+      },
+      {
+       "value": "2",
+       "text": "Ayar hızına ulaşıldı"
+      },
+      {
+       "value": "3",
+       "text": "İstenen frekansa ulaşıldı 1 (02-22)"
+      },
+      {
+       "value": "4",
+       "text": "İstenen frekansa ulaşıldı 2 (02-24)"
+      },
+      {
+       "value": "5",
+       "text": "Sıfır hız (frekans komutu)"
+      },
+      {
+       "value": "6",
+       "text": "Sıfır hız, STOP dahil (frekans komutu)"
+      },
+      {
+       "value": "7",
+       "text": "Aşırı moment 1 (06-06~06-08)"
+      },
+      {
+       "value": "8",
+       "text": "Aşırı moment 2 (06-09~06-11)"
+      },
+      {
+       "value": "9",
+       "text": "Sürücü hazır"
+      },
+      {
+       "value": "10",
+       "text": "Düşük gerilim uyarısı (LV) (06-00)"
+      },
+      {
+       "value": "11",
+       "text": "Arıza"
+      },
+      {
+       "value": "13",
+       "text": "Aşırı ısınma uyarısı (06-15)"
+      },
+      {
+       "value": "14",
+       "text": "Yazılım fren sinyali (07-00)"
+      },
+      {
+       "value": "15",
+       "text": "PID geri besleme hatası"
+      },
+      {
+       "value": "16",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "17",
+       "text": "Sayaç değerine ulaşıldı, 0'a dönmez (02-20)"
+      },
+      {
+       "value": "18",
+       "text": "Sayaç değerine ulaşıldı, 0'a döner (02-19)"
+      },
+      {
+       "value": "19",
+       "text": "Harici kesme B.B. girişi (Base Block)"
+      },
+      {
+       "value": "20",
+       "text": "Uyarı çıkışı"
+      },
+      {
+       "value": "21",
+       "text": "Aşırı gerilim"
+      },
+      {
+       "value": "22",
+       "text": "Aşırı akım stall önleme"
+      },
+      {
+       "value": "23",
+       "text": "Aşırı gerilim stall önleme"
+      },
+      {
+       "value": "24",
+       "text": "Çalışma kaynağı"
+      },
+      {
+       "value": "25",
+       "text": "İleri yön komutu"
+      },
+      {
+       "value": "26",
+       "text": "Geri yön komutu"
+      },
+      {
+       "value": "29",
+       "text": "Frekans ≥ 02-34 iken çıkış"
+      },
+      {
+       "value": "30",
+       "text": "Frekans < 02-34 iken çıkış"
+      },
+      {
+       "value": "31",
+       "text": "Motor sargısı Y bağlantı"
+      },
+      {
+       "value": "32",
+       "text": "Motor sargısı Δ bağlantı"
+      },
+      {
+       "value": "33",
+       "text": "Sıfır hız (gerçek çıkış frekansı)"
+      },
+      {
+       "value": "34",
+       "text": "Sıfır hız, STOP dahil (gerçek çıkış frekansı)"
+      },
+      {
+       "value": "35",
+       "text": "Hata çıkışı seçimi 1 (06-23)"
+      },
+      {
+       "value": "36",
+       "text": "Hata çıkışı seçimi 2 (06-24)"
+      },
+      {
+       "value": "37",
+       "text": "Hata çıkışı seçimi 3 (06-25)"
+      },
+      {
+       "value": "38",
+       "text": "Hata çıkışı seçimi 4 (06-26)"
+      },
+      {
+       "value": "40",
+       "text": "Hıza ulaşıldı (STOP dahil)"
+      },
+      {
+       "value": "42",
+       "text": "Vinç işlevi"
+      },
+      {
+       "value": "43",
+       "text": "Motor hızı 02-47'den düşük"
+      },
+      {
+       "value": "44",
+       "text": "Düşük akım çıkışı (06-71~06-73)"
+      },
+      {
+       "value": "45",
+       "text": "UVW çıkışı elektromanyetik valf anahtarlama"
+      },
+      {
+       "value": "46",
+       "text": "Master dEb çıkışı"
+      },
+      {
+       "value": "51",
+       "text": "RS-485 ile çıkış kontrolü"
+      },
+      {
+       "value": "66",
+       "text": "SO çıkışı mantık A (STO kartı)"
+      },
+      {
+       "value": "67",
+       "text": "Analog giriş seviyesine ulaşıldı"
+      },
+      {
+       "value": "68",
+       "text": "SO çıkışı mantık B (STO kartı)"
+      },
+      {
+       "value": "69",
+       "text": "Ön ısıtma göstergesi"
+      },
+      {
+       "value": "73",
+       "text": "Aşırı moment 3"
+      },
+      {
+       "value": "74",
+       "text": "Aşırı moment 4"
+      },
+      {
+       "value": "75",
+       "text": "İleri çalışma durumu"
+      },
+      {
+       "value": "76",
+       "text": "Geri çalışma durumu"
+      },
+      {
+       "value": "77",
+       "text": "Program çalışıyor göstergesi"
+      },
+      {
+       "value": "78",
+       "text": "Program adımı tamamlandı göstergesi"
+      },
+      {
+       "value": "79",
+       "text": "Program çalışması tamamlandı göstergesi"
+      },
+      {
+       "value": "80",
+       "text": "Program çalışması duraklatıldı göstergesi"
+      }
+     ],
+     "description": "MO1 çıkışının işlevini seçer (çalışıyor, hazır, arıza, frekansa ulaştı, fren, sayıcı vb.). PLC ya da lamba/röle sinyallerine göre ayarlanır; bazı işlevler 02-19~02-34 ve grup 06 eşikleriyle, yönü 02-18 ile çalışır.",
+     "notes": [
+      "73 ve 74 seçenekleri özet tabloda var, ayrıntılı listede (sayfa 223-227) anlatılmıyor.",
+      "17: 02-20 > 02-19 ise bu çıkış aktif olmaz (sayfa 225).",
+      "31 / 32: 05-24 = 1 iken frekans 05-23'ün 2 Hz altında / üstünde ve süre 05-25'ten uzunsa aktif olur (sayfa 225-226).",
+      "66 / 68 STO kartı ile kullanılır; normal durumda A açık, B kapalıdır (sayfa 227)."
+     ],
+     "page": 159,
+     "address": "0x0210"
+    },
+    {
+     "code": "02-18",
+     "name": "Çok fonksiyonlu çıkış yönü",
+     "range": "0000h~FFFFh (0: N.O.; 1: N.C.)",
+     "default": "0000",
+     "runChange": true,
+     "description": "Çok fonksiyonlu çıkışların mantığını bit bit ters çevirir. Arıza sinyalini kablo kopmasına duyarlı (ters) yapmak gibi durumlarda 02-13 / 02-16 ile birlikte kullanılır.",
+     "notes": [
+      "Bit 0 = RY, bit 3 = MO1; bit 1 ve 2 ayrılmıştır (sayfa 228)."
+     ],
+     "page": 160,
+     "address": "0x0212"
+    },
+    {
+     "code": "02-19",
+     "name": "Sayıcı bitiş değeri (0'a döner)",
+     "range": "0~65500",
+     "default": "0",
+     "runChange": true,
+     "description": "Harici sayıcının bitiş değeri; sayaç girişi (MI işlevi 23) bu sayıya ulaşınca işlev 18 çıkışı aktif olur ve sayaç sıfırlanır. Parça sayma uygulamalarında 02-20 ve 02-81 ile kullanılır.",
+     "notes": [
+      "KPC-CC01 keypad ile kullanılır; sayım çıkışı kullanılırken 0 olamaz. Nokta ile gösterilen değer 10 katıdır: c5555• = 55550~55559 (sayfa 228).",
+      "Sayfa 228 tetik klemensi olarak MI4 ve 02-06 = 23 yazıyor; ME300'de 02-06 parametresi yoktur, kılavuz tutarsız (sayfa 228)."
+     ],
+     "page": 160,
+     "address": "0x0213"
+    },
+    {
+     "code": "02-20",
+     "name": "Sayıcı ön değeri (0'a dönmez)",
+     "range": "0~65500",
+     "default": "0",
+     "runChange": true,
+     "description": "Sayıcının ön uyarı değeri; bu sayıya ulaşınca işlev 17 çıkışı aktif olur, sayım sürer. Bitişten önce yavaşlatmak için 02-19 ile birlikte kullanılır.",
+     "notes": [
+      "KPC-CC01 keypad ile kullanılır; sayım sonunda düşük hızdan durmaya geçmek için kullanılabilir (sayfa 228)."
+     ],
+     "page": 160,
+     "address": "0x0214"
+    },
+    {
+     "code": "02-22",
+     "name": "İstenen frekansa ulaşma 1",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00 / 50.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Ulaşıldığında işlev 3 çıkışını aktif eden birinci hedef frekans. Bant genişliği 02-23 ile verilir.",
+     "page": 160,
+     "address": "0x0216"
+    },
+    {
+     "code": "02-23",
+     "name": "İstenen frekans 1 bant genişliği",
+     "range": "0.00~599.00 Hz",
+     "default": "2.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "02-22 hedefine 'ulaşıldı' sayılacak frekans bandı. Çıkış sık açılıp kapanıyorsa artırılır.",
+     "page": 160,
+     "address": "0x0217"
+    },
+    {
+     "code": "02-24",
+     "name": "İstenen frekansa ulaşma 2",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00 / 50.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Ulaşıldığında işlev 4 çıkışını aktif eden ikinci hedef frekans. Bant genişliği 02-25 ile verilir.",
+     "page": 160,
+     "address": "0x0218"
+    },
+    {
+     "code": "02-25",
+     "name": "İstenen frekans 2 bant genişliği",
+     "range": "0.00~599.00 Hz",
+     "default": "2.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "02-24 hedefine 'ulaşıldı' sayılacak frekans bandı; 02-24 ile birlikte çalışır.",
+     "page": 160,
+     "address": "0x0219"
+    },
+    {
+     "code": "02-34",
+     "name": "Çok fonksiyonlu çıkış için çıkış frekansı eşiği",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çıkış işlevleri 29 / 30 için frekans eşiği; çıkış bu değerin üstünde ya da altında olduğunda röle tetiklenir. Vinç işlevinde (42) fren bırakma noktası olarak 02-58 ile birlikte kullanılır.",
+     "notes": [
+      "Vinç işlevi (42): çıkış frekansı ≥ 02-34 olunca çıkış aktif, < 02-58 olunca pasif olur; Dwell işleviyle kullanılması önerilir (sayfa 229-230)."
+     ],
+     "page": 160,
+     "address": "0x0222"
+    },
+    {
+     "code": "02-35",
+     "name": "Reset / enerjilenme sonrası harici çalıştırma",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Reset ya da yeniden açılıştan sonra RUN komutu duruyorsa sürücü çalışır"
+      }
+     ],
+     "description": "Harici RUN açıkken enerji verildiğinde ya da hata resetlendiğinde sürücünün kendiliğinden çalışıp çalışmayacağını belirler. Beklenmedik hareket riski nedeniyle yalnız gerçekten gerekiyorsa etkinleştirilir.",
+     "notes": [
+      "1 iken: enerji verildiğinde RUN klemensi açıksa sürücü çalışır; hata sonrası RUN açık kalmışsa RESET tuşuyla çalıştırılabilir (sayfa 230)."
+     ],
+     "page": 161,
+     "address": "0x0223"
+    },
+    {
+     "code": "02-47",
+     "name": "Motor sıfır hız seviyesi",
+     "range": "0~65535 rpm",
+     "default": "0",
+     "unit": "rpm",
+     "runChange": true,
+     "description": "Motor hızı bu devrin altına inince işlev 43 çıkışı aktif olur. Sıfır hız bilgisiyle fren ya da kapak kilidi kontrolünde kullanılır; 02-13 / 02-16 ile birlikte çalışır.",
+     "page": 161,
+     "address": "0x022F"
+    },
+    {
+     "code": "02-50",
+     "name": "Çok fonksiyonlu giriş klemens durumu",
+     "range": "Salt okunur",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "MI girişlerinin anlık durumunu bit ağırlıklı hex olarak gösterir. Kablolama ve sensör kontrolünde devreye alma sırasında bakılır.",
+     "notes": [
+      "Örnek: 0014h (10100b) = MI3 ve MI5 ON (sayfa 231)."
+     ],
+     "page": 161,
+     "address": "0x0232"
+    },
+    {
+     "code": "02-51",
+     "name": "Çok fonksiyonlu çıkış klemens durumu",
+     "range": "Salt okunur",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Çok fonksiyonlu çıkışların anlık durumunu gösterir. Rölenin/MO'nun sürücü tarafından sürülüp sürülmediğini kontrol etmek için bakılır.",
+     "notes": [
+      "Kılavuz örneği: 0009h = Relay ve MO1 ON (sayfa 232)."
+     ],
+     "page": 161,
+     "address": "0x0233"
+    },
+    {
+     "code": "02-54",
+     "name": "Harici klemensle verilen frekans komutu hafızası",
+     "range": "Salt okunur",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Frekans komutu harici klemensten gelirken Lv ya da hata anındaki komut değerinin saklandığı salt okunur değer.",
+     "page": 161,
+     "address": "0x0236"
+    },
+    {
+     "code": "02-58",
+     "name": "Çıkış işlevi 42: fren kontrol frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Vinç işlevinde (42) çıkışın bırakılacağı alt frekans noktası; çıkış bunun altına inince fren rölesi kapanır. 02-34 ile birlikte histerezis oluşturur.",
+     "page": 161,
+     "address": "0x023A"
+    },
+    {
+     "code": "02-72",
+     "name": "Ön ısıtma DC akım seviyesi",
+     "range": "0~100 %",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "Motora verilen ön ısıtma DC akımını motor anma akımının (05-01) yüzdesi olarak belirler. Nemli ya da soğuk ortamda duran motoru korumak için 02-73 ile birlikte kullanılır; MI / MO işlevi 69 ile ilişkilidir.",
+     "notes": [
+      "İstenen sıcaklığa ulaşmak için değer yavaş yavaş artırılmalıdır (sayfa 232).",
+      "02-72 ve 02-73 ikisi de 0'dan farklı değilse ön ısıtma çalışmaz (sayfa 232)."
+     ],
+     "page": 161,
+     "address": "0x0248"
+    },
+    {
+     "code": "02-73",
+     "name": "Ön ısıtma DC akım görev çevrimi",
+     "range": "0~100 %",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "Ön ısıtma akımının görev çevrimini belirler; 0~100 % değeri 10 s'lik çevrimde 0~10 s akım verme süresine karşılık gelir (100 % sürekli). 02-72 ile birlikte çalışır.",
+     "notes": [
+      "MI = 69 tanımlıysa ön ısıtmanın başlatma ve durdurmasını klemens yönetir; tanımlı değilse sürücü ilk duruşundan sonra ya da enerji kesilip verilince başlar (sayfa 232)."
+     ],
+     "page": 161,
+     "address": "0x0249"
+    },
+    {
+     "code": "02-81",
+     "name": "Sayıcı bitiş değerinde EF",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Sayım değerine ulaşılınca EF gösterilmez (çalışma sürer)"
+      },
+      {
+       "value": "1",
+       "text": "Sayım değerine ulaşılınca EF aktif olur"
+      }
+     ],
+     "description": "Sayıcı bitiş değerine (02-19) ulaşıldığında EF hatası verilip verilmeyeceğini seçer. Sayım bitince sürücünün hata ile durması isteniyorsa etkinleştirilir.",
+     "page": 161,
+     "address": "0x0251"
+    },
+    {
+     "code": "02-82",
+     "name": "Duruş sonrası başlangıç frekans komutu (F) modu",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Mevcut frekans komutunu kullan"
+      },
+      {
+       "value": "1",
+       "text": "Sıfır frekans komutunu kullan"
+      },
+      {
+       "value": "2",
+       "text": "02-83 değerini kullan"
+      }
+     ],
+     "description": "Duruştan sonra frekans komutunun hangi değerden başlayacağını seçer: mevcut, sıfır ya da 02-83 değeri. Her çalışmada bilinen bir hızla başlamak için kullanılır.",
+     "page": 161,
+     "address": "0x0252"
+    },
+    {
+     "code": "02-83",
+     "name": "Duruş sonrası başlangıç frekans komutu (F) değeri",
+     "range": "0.00~599.0 Hz",
+     "default": "60.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "02-82 = 2 iken duruştan sonra yüklenecek frekans komutu.",
+     "page": 161,
+     "address": "0x0253"
+    }
+   ]
+  },
+  {
+   "code": "03",
+   "name": "Analog Giriş / Çıkış Parametreleri",
+   "description": "Analog girişler (AVI, ACI, VR), AFM analog çıkışı ve analog giriş eğrileri.",
+   "parameters": [
+    {
+     "code": "03-00",
+     "name": "Analog giriş seçimi (AVI)",
+     "range": "0, 1, 4, 5, 6, 11, 13",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu"
+      },
+      {
+       "value": "4",
+       "text": "PID hedef değeri"
+      },
+      {
+       "value": "5",
+       "text": "PID geri besleme sinyali"
+      },
+      {
+       "value": "6",
+       "text": "PTC termistör giriş değeri"
+      },
+      {
+       "value": "11",
+       "text": "PT100 termistör giriş değeri"
+      },
+      {
+       "value": "13",
+       "text": "PID kompanzasyon değeri"
+      }
+     ],
+     "description": "AVI analog girişinin ne için kullanılacağını seçer (frekans komutu, PID hedef/geri besleme/kompanzasyon, PTC, PT100). Frekans için 00-20 = 2 ile, PID için grup 08 ile birlikte çalışır.",
+     "notes": [
+      "Analog giriş PID referansı olarak kullanılırken 00-20 = 2 olmalıdır. PID kompanzasyonu için 08-16 = 1 yapılır, değer 08-17'de görülür (sayfa 236).",
+      "Frekans komutunda 0~±10 V / 4~20 mA, 0~01-00 frekansına karşılık gelir (sayfa 236)."
+     ],
+     "page": 162,
+     "address": "0x0300"
+    },
+    {
+     "code": "03-03",
+     "name": "Analog giriş bias değeri (AVI)",
+     "range": "-100.0~100.0 %",
+     "default": "0.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI sinyalinin sıfır noktasını kaydırır. Potansiyometre/sinyal sıfırda motor dönmesin ya da belli hızdan başlasın istendiğinde 03-07 ve 03-11 ile birlikte ayarlanır.",
+     "page": 162,
+     "address": "0x0303"
+    },
+    {
+     "code": "03-04",
+     "name": "Analog giriş bias değeri (ACI)",
+     "range": "-100.0~100.0 %",
+     "default": "0.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI sinyalinin sıfır noktasını kaydırır. Potansiyometre/sinyal sıfırda motor dönmesin ya da belli hızdan başlasın istendiğinde 03-08 ve 03-12 ile birlikte ayarlanır.",
+     "page": 162,
+     "address": "0x0304"
+    },
+    {
+     "code": "03-07",
+     "name": "Pozitif / negatif bias modu (AVI)",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bias yok"
+      },
+      {
+       "value": "1",
+       "text": "Bias değerine eşit ya da altı"
+      },
+      {
+       "value": "2",
+       "text": "Bias değerine eşit ya da üstü"
+      },
+      {
+       "value": "3",
+       "text": "Bias gerilimi merkez olacak şekilde mutlak değer"
+      },
+      {
+       "value": "4",
+       "text": "Bias merkez"
+      }
+     ],
+     "description": "AVI bias noktasının üstünü, altını ya da merkezini nasıl kullanacağını seçer. 03-03 ile çalışır; merkez modu negatif frekans (ters yön) için 03-10 ile kullanılır.",
+     "notes": [
+      "Gürültülü ortamda negatif bias ile pay bırakılır; çalışma frekansı için 1 V altı kullanılmamalıdır (sayfa 236)."
+     ],
+     "page": 162,
+     "address": "0x0307"
+    },
+    {
+     "code": "03-08",
+     "name": "Pozitif / negatif bias modu (ACI)",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bias yok"
+      },
+      {
+       "value": "1",
+       "text": "Bias değerine eşit ya da altı"
+      },
+      {
+       "value": "2",
+       "text": "Bias değerine eşit ya da üstü"
+      },
+      {
+       "value": "3",
+       "text": "Bias gerilimi merkez olacak şekilde mutlak değer"
+      },
+      {
+       "value": "4",
+       "text": "Bias merkez"
+      }
+     ],
+     "description": "ACI bias noktasının üstünü, altını ya da merkezini nasıl kullanacağını seçer. 03-04 ile çalışır; merkez modu negatif frekans (ters yön) için 03-10 ile kullanılır.",
+     "notes": [
+      "Gürültülü ortamda negatif bias ile pay bırakılır; çalışma frekansı için 1 V altı kullanılmamalıdır (sayfa 236)."
+     ],
+     "page": 162,
+     "address": "0x0308"
+    },
+    {
+     "code": "03-10",
+     "name": "Negatif frekans girişinde yön değiştirme",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Negatif frekans kabul edilmez; yön keypad ya da klemensten verilir"
+      },
+      {
+       "value": "1",
+       "text": "Negatif frekans kabul edilir (pozitif = ileri, negatif = geri); keypad ve klemens yönü değiştiremez"
+      }
+     ],
+     "description": "Analog sinyal (bias ve kazanç sonucu) negatif frekans ürettiğinde motorun geri yönde dönüp dönmeyeceğini belirler. Tek potansiyometreyle iki yönlü hız ayarında 03-07/08 ve 03-11/12 ile birlikte kullanılır.",
+     "notes": [
+      "Geri yön için: 03-10 = 1, bias modu 'bias merkez' ve ilgili giriş kazancı negatif olmalıdır (sayfa 237)."
+     ],
+     "page": 162,
+     "address": "0x030A"
+    },
+    {
+     "code": "03-11",
+     "name": "Analog giriş kazancı (AVI)",
+     "range": "-500.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI sinyalinin frekansa ya da değere çevrilme kazancı (eğimi). Sinyal tam ölçekte hedefe ulaşmıyorsa ya da ters eğri isteniyorsa (negatif) değiştirilir.",
+     "page": 162,
+     "address": "0x030B"
+    },
+    {
+     "code": "03-12",
+     "name": "Analog giriş kazancı (ACI)",
+     "range": "-500.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI sinyalinin frekansa ya da değere çevrilme kazancı (eğimi). Sinyal tam ölçekte hedefe ulaşmıyorsa ya da ters eğri isteniyorsa (negatif) değiştirilir.",
+     "page": 162,
+     "address": "0x030C"
+    },
+    {
+     "code": "03-15",
+     "name": "Analog giriş filtre süresi (AVI)",
+     "range": "0.00~20.00 s",
+     "default": "0.01",
+     "unit": "s",
+     "runChange": true,
+     "description": "AVI girişindeki gürültüyü süzen zaman sabiti. Değer oynuyorsa artırılır; fazla büyük değer kontrol yanıtını yavaşlatır.",
+     "page": 162,
+     "address": "0x030F"
+    },
+    {
+     "code": "03-16",
+     "name": "Analog giriş filtre süresi (ACI)",
+     "range": "0.00~20.00 s",
+     "default": "0.01",
+     "unit": "s",
+     "runChange": true,
+     "description": "ACI girişindeki gürültüyü süzen zaman sabiti. Değer oynuyorsa artırılır; fazla büyük değer kontrol yanıtını yavaşlatır.",
+     "page": 162,
+     "address": "0x0310"
+    },
+    {
+     "code": "03-19",
+     "name": "4-20 mA analog giriş sinyal kaybı seçimi",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Son frekansta çalışmayı sürdür"
+      },
+      {
+       "value": "2",
+       "text": "0 Hz'e yavaşla"
+      },
+      {
+       "value": "3",
+       "text": "Hemen dur ve ACE göster"
+      }
+     ],
+     "description": "4~20 mA analog giriş sinyali koptuğunda sürücünün davranışını seçer: sürdür, yavaşla ya da ACE ile dur. Saha sinyali kaybı önemliyse ayarlanır; giriş tipi 03-28 ile ilişkilidir.",
+     "notes": [
+      "03-28 ≠ 2 iken 03-19 geçersizdir; aynı sayfada ACIc için 03-28 = 0 de yazıyor, kılavuz tutarsız (sayfa 249).",
+      "1 ya da 2 seçiliyken keypad yanıp sönen ANL uyarısı verir; sinyal dönünce ya da sürücü durunca kalkar (sayfa 249)."
+     ],
+     "page": 162,
+     "address": "0x0313"
+    },
+    {
+     "code": "03-20",
+     "name": "Çok fonksiyonlu çıkış (AFM)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 21, 23",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış frekansı (Hz)"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu (Hz)"
+      },
+      {
+       "value": "2",
+       "text": "Motor hızı (Hz)"
+      },
+      {
+       "value": "3",
+       "text": "Çıkış akımı (rms)"
+      },
+      {
+       "value": "4",
+       "text": "Çıkış gerilimi"
+      },
+      {
+       "value": "5",
+       "text": "DC BUS gerilimi"
+      },
+      {
+       "value": "6",
+       "text": "Güç faktörü"
+      },
+      {
+       "value": "7",
+       "text": "Güç"
+      },
+      {
+       "value": "9",
+       "text": "AVI"
+      },
+      {
+       "value": "12",
+       "text": "Iq akım komutu"
+      },
+      {
+       "value": "13",
+       "text": "Iq geri besleme değeri"
+      },
+      {
+       "value": "14",
+       "text": "Id akım komutu"
+      },
+      {
+       "value": "15",
+       "text": "Id geri besleme değeri"
+      },
+      {
+       "value": "16",
+       "text": "Vq ekseni gerilim komutu"
+      },
+      {
+       "value": "17",
+       "text": "Vd ekseni gerilim komutu"
+      },
+      {
+       "value": "21",
+       "text": "RS-485 analog çıkışı"
+      },
+      {
+       "value": "23",
+       "text": "Sabit gerilim çıkışı"
+      }
+     ],
+     "description": "AFM analog çıkışından verilecek büyüklüğü seçer (frekans, akım, gerilim vb.). Göstergeye ya da PLC analog girişine bilgi vermek için 03-21 ve 03-27 ile birlikte ayarlanır.",
+     "notes": [
+      "%100 karşılıkları: frekans/hız 01-00; akım 2.5 x anma akımı; gerilim 2 x anma gerilimi; DC BUS 450 V (900 V); güç faktörü -1.000~1.000; güç 2 x anma gücü; AVI 0~10 V; Vq/Vd 250 V (500 V) (sayfa 249-250).",
+      "21 InnerCOM analog çıkışı içindir. 23'te 03-32'nin 0~100.00 %'si AFM'de 0~10 V'a karşılık gelir (sayfa 250)."
+     ],
+     "page": 162,
+     "address": "0x0314"
+    },
+    {
+     "code": "03-21",
+     "name": "Analog çıkış kazancı (AFM)",
+     "range": "0.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "AFM çıkış seviyesini ölçekler. Bağlanan gösterge ya da PLC tam ölçeği tutmuyorsa kalibrasyon için değiştirilir.",
+     "page": 163,
+     "address": "0x0315"
+    },
+    {
+     "code": "03-22",
+     "name": "REV yönünde analog çıkış (AFM)",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış geriliminin mutlak değeri"
+      },
+      {
+       "value": "1",
+       "text": "Geri yönde 0 V; ileri yönde 0~10 V"
+      },
+      {
+       "value": "2",
+       "text": "Geri yönde 5~0 V; ileri yönde 5~10 V"
+      }
+     ],
+     "description": "Motor ters yönde dönerken AFM'nin mutlak değer, yalnız ileri ya da orta noktalı çıkış vereceğini seçer.",
+     "page": 163,
+     "address": "0x0316"
+    },
+    {
+     "code": "03-27",
+     "name": "AFM çıkış bias değeri",
+     "range": "-100.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "AFM çıkışına sabit bir ofset ekler; 4-20 mA ölçekleme ya da göstergenin sıfır ayarı için 03-21 ile birlikte kullanılır.",
+     "notes": [
+      "0~10 V: 10 V x (çıkış frekansı / 01-00) x 03-21 + 10 V x 03-27. 0~20 mA: aynı formül 20 mA ile. 4~20 mA: 4 mA + 16 mA x (çıkış frekansı / 01-00) x 03-21 + 16 mA x 03-27 (sayfa 250)."
+     ],
+     "page": 163,
+     "address": "0x031B"
+    },
+    {
+     "code": "03-28",
+     "name": "AVI klemensi giriş tipi seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "0~10 V"
+      },
+      {
+       "value": "1",
+       "text": "0~20 mA (03-57~03-62 geçerli)"
+      },
+      {
+       "value": "2",
+       "text": "4~20 mA (03-57~03-62 geçerli)"
+      }
+     ],
+     "description": "AVI girişinin sinyal tipi: 0~10 V, 0~20 mA ya da 4~20 mA. Sensör çıkışına göre ayarlanır; akım modunda 03-57~03-62 ve 03-19 ile ilişkilidir.",
+     "notes": [
+      "Gerilim / akım modu geçişinde klemensteki elle anahtar da değiştirilmelidir; ayrıntı kılavuz bölüm 06 (sayfa 251)."
+     ],
+     "page": 163,
+     "address": "0x031C"
+    },
+    {
+     "code": "03-32",
+     "name": "AFM DC çıkış ayar seviyesi",
+     "range": "0.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "03-20 = 23 iken AFM'den verilecek sabit çıkış seviyesi. Gösterge/kablo testi ya da sabit referans için kullanılır.",
+     "page": 163,
+     "address": "0x0320"
+    },
+    {
+     "code": "03-35",
+     "name": "AFM çıkış filtre süresi",
+     "range": "0.00~20.00 s",
+     "default": "0.01",
+     "unit": "s",
+     "runChange": true,
+     "description": "AFM çıkış sinyalini süzen zaman sabiti. Gösterge ya da alıcı cihazda dalgalanma varsa artırılır.",
+     "page": 163,
+     "address": "0x0323"
+    },
+    {
+     "code": "03-39",
+     "name": "VR girişi seçimi",
+     "range": "0, 1",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu"
+      }
+     ],
+     "description": "Dahili potansiyometrenin (VR) frekans komutu verip vermeyeceğini seçer. Panel potansiyometresiyle hız ayarı kullanılacaksa etkinleştirilir.",
+     "page": 163,
+     "address": "0x0327"
+    },
+    {
+     "code": "03-40",
+     "name": "VR giriş bias değeri",
+     "range": "-100.0~100.0 %",
+     "default": "0.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "VR potansiyometresine uygulanan sıfır kaydırması; 03-41 ve 03-42 ile birlikte kullanılır.",
+     "page": 163,
+     "address": "0x0328"
+    },
+    {
+     "code": "03-41",
+     "name": "VR pozitif / negatif bias modu",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bias yok"
+      },
+      {
+       "value": "1",
+       "text": "Bias değerine eşit ya da altı"
+      },
+      {
+       "value": "2",
+       "text": "Bias değerine eşit ya da üstü"
+      },
+      {
+       "value": "3",
+       "text": "Bias gerilimi merkez olacak şekilde mutlak değer"
+      },
+      {
+       "value": "4",
+       "text": "Bias merkez"
+      }
+     ],
+     "description": "VR bias noktasının üstünü, altını ya da merkezini nasıl kullanacağını seçer; 03-40 ile çalışır.",
+     "page": 163,
+     "address": "0x0329"
+    },
+    {
+     "code": "03-42",
+     "name": "VR kazancı",
+     "range": "-500.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "VR potansiyometresinin frekansa çevrilme kazancı. Potansiyometre tam turda istenen hıza ulaşmıyorsa ya da fazla geliyorsa değiştirilir.",
+     "page": 163,
+     "address": "0x032A"
+    },
+    {
+     "code": "03-43",
+     "name": "VR filtre süresi",
+     "range": "0~2.00 s",
+     "default": "0.01",
+     "unit": "s",
+     "runChange": true,
+     "description": "VR sinyalini süzen zaman sabiti. Hız değeri oynuyorsa artırılır.",
+     "page": 163,
+     "address": "0x032B"
+    },
+    {
+     "code": "03-44",
+     "name": "Analog seviyeye göre MO çıkışı: kaynak seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "AVI"
+      },
+      {
+       "value": "1",
+       "text": "ACI"
+      }
+     ],
+     "description": "İşlev 67 çıkışının hangi analog kanalı (AVI/ACI) karşılaştıracağını seçer. 03-45 ve 03-46 eşikleriyle birlikte çalışır.",
+     "page": 163,
+     "address": "0x032C"
+    },
+    {
+     "code": "03-45",
+     "name": "Analog giriş üst seviyesi 1",
+     "range": "-100.00~100.00 %",
+     "default": "50.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "Analog giriş bu seviyeyi aşınca işlev 67 çıkışı aktif olur. Seviye kontrolü (ör. basınç/sıcaklık alarmı) için 03-46 ile ayarlanır.",
+     "notes": [
+      "Analog giriş 03-45'i aşınca çıkış aktif, 03-46'nın altına inince pasif olur; üst seviye alt seviyeden büyük olmalıdır (sayfa 252)."
+     ],
+     "page": 163,
+     "address": "0x032D"
+    },
+    {
+     "code": "03-46",
+     "name": "Analog giriş alt seviyesi 2",
+     "range": "-100.00~100.00 %",
+     "default": "10.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "Analog giriş bu seviyenin altına inince işlev 67 çıkışı kapanır; 03-45 ile histerezis oluşturur.",
+     "notes": [
+      "Analog giriş 03-45'i aşınca çıkış aktif, 03-46'nın altına inince pasif olur; üst seviye alt seviyeden büyük olmalıdır (sayfa 252)."
+     ],
+     "page": 163,
+     "address": "0x032E"
+    },
+    {
+     "code": "03-50",
+     "name": "Analog giriş eğrisi seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal eğri"
+      },
+      {
+       "value": "1",
+       "text": "AVI (ve AI10) 3 noktalı eğri"
+      },
+      {
+       "value": "2",
+       "text": "ACI (ve AI11) 3 noktalı eğri"
+      }
+     ],
+     "description": "Analog girişlerde doğrusal ölçekleme yerine 3 noktalı eğri kullanımını açar. Sinyal doğrusal değilse ya da özel eşleme gerekiyorsa 03-57~03-68 ile kullanılır.",
+     "page": 163,
+     "address": "0x0332"
+    },
+    {
+     "code": "03-57",
+     "name": "ACI en düşük nokta",
+     "range": "03-28 ≠ 1: 0.00~20.00 mA",
+     "default": "4.00",
+     "unit": "mA",
+     "runChange": true,
+     "description": "ACI 3 noktalı eğrisinin en düşük giriş noktası (sinyal değeri). Sensör/potansiyometre aralığına göre ayarlanır; karşılık gelen oran 03-58'dedir ve eğri 03-50 ile etkinleşir.",
+     "notes": [
+      "Aralık koşulu kılavuzda 03-28 ≠ 1 olarak veriliyor; 03-28 AVI giriş tipi parametresidir, ACI ile ilişkisi donanımda doğrulanmalıdır (sayfa 252-253).",
+      "ACI değeri en düşük noktanın altındaysa çıkış %0 olur; 100 % = maksimum frekans (01-00) (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x0339"
+    },
+    {
+     "code": "03-58",
+     "name": "ACI en düşük nokta oranı",
+     "range": "0.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI eğrisinin en düşük noktasında uygulanacak oran (%). 03-57 giriş noktasıyla eşleşir ve komutun maksimum frekansa (01-00) göre ne kadar olacağını belirler.",
+     "notes": [
+      "Aralık koşulu kılavuzda 03-28 ≠ 1 olarak veriliyor; 03-28 AVI giriş tipi parametresidir, ACI ile ilişkisi donanımda doğrulanmalıdır (sayfa 252-253).",
+      "ACI değeri en düşük noktanın altındaysa çıkış %0 olur; 100 % = maksimum frekans (01-00) (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x033A"
+    },
+    {
+     "code": "03-59",
+     "name": "ACI orta nokta",
+     "range": "03-28 ≠ 1: 0.00~20.00 mA",
+     "default": "12.00",
+     "unit": "mA",
+     "runChange": true,
+     "description": "ACI 3 noktalı eğrisinin orta giriş noktası (sinyal değeri). Sensör/potansiyometre aralığına göre ayarlanır; karşılık gelen oran 03-60'dedir ve eğri 03-50 ile etkinleşir.",
+     "notes": [
+      "Aralık koşulu kılavuzda 03-28 ≠ 1 olarak veriliyor; 03-28 AVI giriş tipi parametresidir, ACI ile ilişkisi donanımda doğrulanmalıdır (sayfa 252-253).",
+      "ACI değeri en düşük noktanın altındaysa çıkış %0 olur; 100 % = maksimum frekans (01-00) (sayfa 253).",
+      "Özet tabloda koşul '03-2 ≠ 1' diye basılmış; ayrıntılı bölümde 03-28 (sayfa 164, 252)."
+     ],
+     "page": 164,
+     "address": "0x033B"
+    },
+    {
+     "code": "03-60",
+     "name": "ACI orta nokta oranı",
+     "range": "0.00~100.00 %",
+     "default": "50.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI eğrisinin orta noktasında uygulanacak oran (%). 03-59 giriş noktasıyla eşleşir ve komutun maksimum frekansa (01-00) göre ne kadar olacağını belirler.",
+     "notes": [
+      "Aralık koşulu kılavuzda 03-28 ≠ 1 olarak veriliyor; 03-28 AVI giriş tipi parametresidir, ACI ile ilişkisi donanımda doğrulanmalıdır (sayfa 252-253).",
+      "ACI değeri en düşük noktanın altındaysa çıkış %0 olur; 100 % = maksimum frekans (01-00) (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x033C"
+    },
+    {
+     "code": "03-61",
+     "name": "ACI en yüksek nokta",
+     "range": "03-28 ≠ 1: 0.00~20.00 mA",
+     "default": "20.00",
+     "unit": "mA",
+     "runChange": true,
+     "description": "ACI 3 noktalı eğrisinin en yüksek giriş noktası (sinyal değeri). Sensör/potansiyometre aralığına göre ayarlanır; karşılık gelen oran 03-62'dedir ve eğri 03-50 ile etkinleşir.",
+     "notes": [
+      "Aralık koşulu kılavuzda 03-28 ≠ 1 olarak veriliyor; 03-28 AVI giriş tipi parametresidir, ACI ile ilişkisi donanımda doğrulanmalıdır (sayfa 252-253).",
+      "ACI değeri en düşük noktanın altındaysa çıkış %0 olur; 100 % = maksimum frekans (01-00) (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x033D"
+    },
+    {
+     "code": "03-62",
+     "name": "ACI en yüksek nokta oranı",
+     "range": "0.00~100.00 %",
+     "default": "100.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI eğrisinin en yüksek noktasında uygulanacak oran (%). 03-61 giriş noktasıyla eşleşir ve komutun maksimum frekansa (01-00) göre ne kadar olacağını belirler.",
+     "notes": [
+      "Aralık koşulu kılavuzda 03-28 ≠ 1 olarak veriliyor; 03-28 AVI giriş tipi parametresidir, ACI ile ilişkisi donanımda doğrulanmalıdır (sayfa 252-253).",
+      "ACI değeri en düşük noktanın altındaysa çıkış %0 olur; 100 % = maksimum frekans (01-00) (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x033E"
+    },
+    {
+     "code": "03-63",
+     "name": "AVI gerilim en düşük nokta",
+     "range": "0.00~10.00 V",
+     "default": "0.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "AVI 3 noktalı eğrisinin en düşük giriş noktası (sinyal değeri). Sensör/potansiyometre aralığına göre ayarlanır; karşılık gelen oran 03-64'dedir ve eğri 03-50 ile etkinleşir.",
+     "notes": [
+      "Sıra şartı: 03-63 < 03-65 < 03-67; oran noktalarında sınır yoktur, iki nokta arası doğrusaldır. En düşük noktanın altında çıkış %0 olur; 100 % = 01-00 ve motor ileri yönde döner (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x033F"
+    },
+    {
+     "code": "03-64",
+     "name": "AVI gerilim en düşük nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI eğrisinin en düşük noktasında uygulanacak oran (%). 03-63 giriş noktasıyla eşleşir ve komutun maksimum frekansa (01-00) göre ne kadar olacağını belirler.",
+     "notes": [
+      "Sıra şartı: 03-63 < 03-65 < 03-67; oran noktalarında sınır yoktur, iki nokta arası doğrusaldır. En düşük noktanın altında çıkış %0 olur; 100 % = 01-00 ve motor ileri yönde döner (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x0340"
+    },
+    {
+     "code": "03-65",
+     "name": "AVI gerilim orta nokta",
+     "range": "0.00~10.00 V",
+     "default": "5.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "AVI 3 noktalı eğrisinin orta giriş noktası (sinyal değeri). Sensör/potansiyometre aralığına göre ayarlanır; karşılık gelen oran 03-66'dedir ve eğri 03-50 ile etkinleşir.",
+     "notes": [
+      "Sıra şartı: 03-63 < 03-65 < 03-67; oran noktalarında sınır yoktur, iki nokta arası doğrusaldır. En düşük noktanın altında çıkış %0 olur; 100 % = 01-00 ve motor ileri yönde döner (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x0341"
+    },
+    {
+     "code": "03-66",
+     "name": "AVI gerilim orta nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "50.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI eğrisinin orta noktasında uygulanacak oran (%). 03-65 giriş noktasıyla eşleşir ve komutun maksimum frekansa (01-00) göre ne kadar olacağını belirler.",
+     "notes": [
+      "Sıra şartı: 03-63 < 03-65 < 03-67; oran noktalarında sınır yoktur, iki nokta arası doğrusaldır. En düşük noktanın altında çıkış %0 olur; 100 % = 01-00 ve motor ileri yönde döner (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x0342"
+    },
+    {
+     "code": "03-67",
+     "name": "AVI gerilim en yüksek nokta",
+     "range": "0.00~10.00 V",
+     "default": "10.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "AVI 3 noktalı eğrisinin en yüksek giriş noktası (sinyal değeri). Sensör/potansiyometre aralığına göre ayarlanır; karşılık gelen oran 03-68'dedir ve eğri 03-50 ile etkinleşir.",
+     "notes": [
+      "Sıra şartı: 03-63 < 03-65 < 03-67; oran noktalarında sınır yoktur, iki nokta arası doğrusaldır. En düşük noktanın altında çıkış %0 olur; 100 % = 01-00 ve motor ileri yönde döner (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x0343"
+    },
+    {
+     "code": "03-68",
+     "name": "AVI gerilim en yüksek nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "100.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI eğrisinin en yüksek noktasında uygulanacak oran (%). 03-67 giriş noktasıyla eşleşir ve komutun maksimum frekansa (01-00) göre ne kadar olacağını belirler.",
+     "notes": [
+      "Sıra şartı: 03-63 < 03-65 < 03-67; oran noktalarında sınır yoktur, iki nokta arası doğrusaldır. En düşük noktanın altında çıkış %0 olur; 100 % = 01-00 ve motor ileri yönde döner (sayfa 253)."
+     ],
+     "page": 164,
+     "address": "0x0344"
+    }
+   ]
+  }
+ ]
+}
