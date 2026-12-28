@@ -246,7 +246,11 @@ public class ManualViewModelTests
         MakeReady(w);
         Assert.True(m.ShowSetupFilter);
         m.OnlySetup = true;
-        Assert.Equal(w.Plan!.Items.Select(i => i.Code).Distinct().Order(), Codes(m).Order());
+        // Kılavuz verisi kısmiyse yalnız "Grup NN" diye eksik bildirilen grupların kodları listede olmayabilir; tam listede fark kabul edilmez
+        var entry = ManualCatalog.LoadEmbedded(Embedded).For(w.SelectedDrive!);
+        var missing = entry.Status == ManualStatus.Partial ? entry.Manual.Missing : [];
+        Assert.All(missing, x => Assert.Contains(x, m.StatusText, StringComparison.Ordinal));
+        Assert.Equal(w.Plan!.Items.Select(i => i.Code).Distinct().Where(c => !missing.Contains($"Grup {c[..2]}")).Order(), Codes(m).Order());
         var first = w.Plan.Items[0];
         Assert.Contains(m.Parameters.Rows.OfType<ManualParameterRow>(), r => r.Code == first.Code && r.SetupText == $"Bu kurulumda: {first.ValueText}");
         m.SelectCommand.Execute(m.Registers);
