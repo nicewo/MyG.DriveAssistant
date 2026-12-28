@@ -8,10 +8,6 @@
  },
  "complete": false,
  "missing": [
-  "Grup 03",
-  "Grup 04",
-  "Grup 05",
-  "Grup 06",
   "Grup 07",
   "Grup 08",
   "Grup 09",
@@ -4305,6 +4301,4898 @@
      "runChange": true,
      "page": 155,
      "address": "0x0253"
+    }
+   ]
+  },
+  {
+   "code": "03",
+   "name": "Analog Giriş / Çıkış Parametreleri",
+   "description": "Analog girişler (AVI, ACI, VR), AFM analog çıkışı ve analog giriş eğrileri.",
+   "parameters": [
+    {
+     "code": "03-00",
+     "name": "Analog giriş seçimi (AVI)",
+     "range": "0, 1, 4, 5, 6, 11, 12, 13",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu"
+      },
+      {
+       "value": "4",
+       "text": "PID hedef değeri"
+      },
+      {
+       "value": "5",
+       "text": "PID geri besleme sinyali"
+      },
+      {
+       "value": "6",
+       "text": "PTC termistör giriş değeri"
+      },
+      {
+       "value": "11",
+       "text": "PT100 termistör giriş değeri"
+      },
+      {
+       "value": "12",
+       "text": "Yardımcı frekans girişi"
+      },
+      {
+       "value": "13",
+       "text": "PID kompanzasyon değeri"
+      }
+     ],
+     "description": "AVI analog girişinin işlevi.",
+     "notes": [
+      "AVI ve ACI aynı işleve ayarlanırsa AVI önceliklidir."
+     ],
+     "page": 156,
+     "address": "0x0300"
+    },
+    {
+     "code": "03-01",
+     "name": "Analog giriş seçimi (ACI)",
+     "range": "0, 1, 4, 5, 6, 11, 12, 13",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu"
+      },
+      {
+       "value": "4",
+       "text": "PID hedef değeri"
+      },
+      {
+       "value": "5",
+       "text": "PID geri besleme sinyali"
+      },
+      {
+       "value": "6",
+       "text": "PTC termistör giriş değeri"
+      },
+      {
+       "value": "11",
+       "text": "PT100 termistör giriş değeri"
+      },
+      {
+       "value": "12",
+       "text": "Yardımcı frekans girişi"
+      },
+      {
+       "value": "13",
+       "text": "PID kompanzasyon değeri"
+      }
+     ],
+     "description": "ACI analog girişinin işlevi.",
+     "notes": [
+      "AVI ve ACI aynı işleve ayarlanırsa AVI önceliklidir."
+     ],
+     "page": 156,
+     "address": "0x0301"
+    },
+    {
+     "code": "03-03",
+     "name": "Analog giriş bias değeri (AVI)",
+     "range": "-100.0~100.0 %",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI girişine uygulanan kaydırma (bias).",
+     "page": 156,
+     "address": "0x0303"
+    },
+    {
+     "code": "03-04",
+     "name": "Analog giriş bias değeri (ACI)",
+     "range": "-100.0~100.0 %",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI girişine uygulanan kaydırma (bias).",
+     "page": 156,
+     "address": "0x0304"
+    },
+    {
+     "code": "03-07",
+     "name": "Pozitif / negatif bias modu (AVI)",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bias yok (sıfır bias)"
+      },
+      {
+       "value": "1",
+       "text": "Bias'a eşit ya da altı"
+      },
+      {
+       "value": "2",
+       "text": "Bias'a eşit ya da üstü"
+      },
+      {
+       "value": "3",
+       "text": "Merkez alınarak bias geriliminin mutlak değeri"
+      },
+      {
+       "value": "4",
+       "text": "Bias merkez kabul edilir"
+      }
+     ],
+     "description": "AVI girişinde bias noktasının nasıl kullanılacağı.",
+     "page": 156,
+     "address": "0x0307"
+    },
+    {
+     "code": "03-08",
+     "name": "Pozitif / negatif bias modu (ACI)",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bias yok (sıfır bias)"
+      },
+      {
+       "value": "1",
+       "text": "Bias'a eşit ya da altı"
+      },
+      {
+       "value": "2",
+       "text": "Bias'a eşit ya da üstü"
+      },
+      {
+       "value": "3",
+       "text": "Merkez alınarak bias geriliminin mutlak değeri"
+      },
+      {
+       "value": "4",
+       "text": "Bias merkez kabul edilir"
+      }
+     ],
+     "description": "ACI girişinde bias noktasının nasıl kullanılacağı.",
+     "page": 156,
+     "address": "0x0308"
+    },
+    {
+     "code": "03-10",
+     "name": "Negatif frekans girişinde yön değiştirme",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Negatif frekans girişine izin yok; ileri / geri yön keypad veya harici klemensle verilir"
+      },
+      {
+       "value": "1",
+       "text": "Negatif frekans girişine izin var: pozitif = ileri, negatif = geri; keypad / klemensten yön değiştirilemez"
+      }
+     ],
+     "description": "Analog sinyal negatif frekans ürettiğinde geri yönde çalışma.",
+     "notes": [
+      "Geri yön için: 03-10 = 1, bias modu \"bias merkez\" ve ilgili analog giriş kazancı negatif olmalıdır."
+     ],
+     "page": 156,
+     "address": "0x030A"
+    },
+    {
+     "code": "03-11",
+     "name": "Analog giriş kazancı (AVI)",
+     "range": "-500.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "AVI girişinin kazancı.",
+     "page": 156,
+     "address": "0x030B"
+    },
+    {
+     "code": "03-12",
+     "name": "Analog giriş kazancı (ACI)",
+     "range": "-500.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "ACI girişinin kazancı.",
+     "page": 156,
+     "address": "0x030C"
+    },
+    {
+     "code": "03-15",
+     "name": "Analog giriş filtre süresi (AVI)",
+     "range": "0.00~20.00 sn",
+     "default": "0.01",
+     "unit": "sn",
+     "runChange": true,
+     "description": "AVI girişindeki gürültüyü süzer; büyük değer yanıtı yavaşlatır.",
+     "page": 156,
+     "address": "0x030F"
+    },
+    {
+     "code": "03-16",
+     "name": "Analog giriş filtre süresi (ACI)",
+     "range": "0.00~20.00 sn",
+     "default": "0.01",
+     "unit": "sn",
+     "runChange": true,
+     "description": "ACI girişindeki gürültüyü süzer; büyük değer yanıtı yavaşlatır.",
+     "page": 156,
+     "address": "0x0310"
+    },
+    {
+     "code": "03-18",
+     "name": "Analog girişleri toplama",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı (AVI, ACI)"
+      },
+      {
+       "value": "1",
+       "text": "Etkin (analog genişletme kartı hariç)"
+      }
+     ],
+     "description": "Aynı işleve ayarlı AVI ve ACI değerlerinin toplanması.",
+     "page": 156,
+     "address": "0x0312"
+    },
+    {
+     "code": "03-19",
+     "name": "4-20 mA analog giriş sinyal kaybı seçimi",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Son frekansta çalışmaya devam et"
+      },
+      {
+       "value": "2",
+       "text": "0 Hz'e yavaşla"
+      },
+      {
+       "value": "3",
+       "text": "Hemen dur ve ACE göster"
+      }
+     ],
+     "description": "ACI 4-20 mA sinyali kaybolduğunda davranış.",
+     "notes": [
+      "Yalnız 03-29 = 0 (4-20 mA) iken geçerlidir.",
+      "1 veya 2 ayarında keypad'de ANL uyarısı yanıp söner."
+     ],
+     "page": 156,
+     "address": "0x0313"
+    },
+    {
+     "code": "03-20",
+     "name": "Çok fonksiyonlu çıkış 1 (AFM)",
+     "range": "0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış frekansı (Hz); 01-00 = %100"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu (Hz); 01-00 = %100"
+      },
+      {
+       "value": "2",
+       "text": "Motor hızı (Hz); 01-00 = %100"
+      },
+      {
+       "value": "3",
+       "text": "Çıkış akımı (rms); 2,5 x anma akımı = %100"
+      },
+      {
+       "value": "4",
+       "text": "Çıkış gerilimi; 2 x anma gerilimi = %100"
+      },
+      {
+       "value": "5",
+       "text": "DC BUS gerilimi; 450 V (900 V) = %100"
+      },
+      {
+       "value": "6",
+       "text": "Güç faktörü; -1.000~1.000 = %100"
+      },
+      {
+       "value": "7",
+       "text": "Güç; 2 x anma gerilimi = %100 (kılavuzdaki ifade)"
+      },
+      {
+       "value": "9",
+       "text": "AVI; 0~10 V = %0~100"
+      },
+      {
+       "value": "10",
+       "text": "ACI; 4~20 mA = %0~100"
+      },
+      {
+       "value": "12",
+       "text": "Iq akım komutu; 2,5 x anma akımı = %100"
+      },
+      {
+       "value": "13",
+       "text": "Iq geri besleme; 2,5 x anma akımı = %100"
+      },
+      {
+       "value": "14",
+       "text": "Id akımı; 2,5 x anma akımı = %100"
+      },
+      {
+       "value": "15",
+       "text": "Id geri besleme; 2,5 x anma akımı = %100"
+      },
+      {
+       "value": "16",
+       "text": "Vq ekseni gerilim komutu; 250 V (500 V) = %100"
+      },
+      {
+       "value": "17",
+       "text": "Vd ekseni gerilim komutu; 250 V (500 V) = %100"
+      },
+      {
+       "value": "19",
+       "text": "PG2 frekans komutu; 01-00 = %100"
+      },
+      {
+       "value": "20",
+       "text": "CANopen analog çıkışı"
+      },
+      {
+       "value": "21",
+       "text": "RS-485 analog çıkışı"
+      },
+      {
+       "value": "22",
+       "text": "Haberleşme kartı analog çıkışı"
+      },
+      {
+       "value": "23",
+       "text": "Sabit gerilim çıkışı (seviye 03-32 ile)"
+      }
+     ],
+     "description": "AFM klemensinden verilecek büyüklük.",
+     "page": 157,
+     "address": "0x0314"
+    },
+    {
+     "code": "03-21",
+     "name": "Analog çıkış kazancı (AFM)",
+     "range": "0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "AFM çıkış seviyesinin ölçeklenmesi.",
+     "page": 157,
+     "address": "0x0315"
+    },
+    {
+     "code": "03-22",
+     "name": "REV yönünde analog çıkış (AFM)",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış geriliminin mutlak değeri"
+      },
+      {
+       "value": "1",
+       "text": "Geri yönde 0 V; ileri yönde 0~10 V"
+      },
+      {
+       "value": "2",
+       "text": "Geri yönde 5~0 V; ileri yönde 5~10 V"
+      }
+     ],
+     "description": "Ters yönde AFM çıkışının davranışı.",
+     "page": 157,
+     "address": "0x0316"
+    },
+    {
+     "code": "03-27",
+     "name": "AFM çıkış bias değeri",
+     "range": "-100.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "AFM çıkışına eklenen kaydırma.",
+     "page": 157,
+     "address": "0x031B"
+    },
+    {
+     "code": "03-28",
+     "name": "AVI klemensi giriş tipi seçimi",
+     "range": "0, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "0~10 V"
+      },
+      {
+       "value": "3",
+       "text": "-10 V ~ +10 V (03-69~03-74 geçerli)"
+      }
+     ],
+     "description": "AVI klemensinin sinyal tipi.",
+     "page": 157,
+     "address": "0x031C"
+    },
+    {
+     "code": "03-29",
+     "name": "ACI klemensi giriş tipi seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "4~20 mA"
+      },
+      {
+       "value": "1",
+       "text": "0~10 V"
+      },
+      {
+       "value": "2",
+       "text": "0~20 mA"
+      }
+     ],
+     "description": "ACI klemensinin sinyal tipi.",
+     "notes": [
+      "Giriş tipi değiştirilirken ACI anahtar konumu kontrol edilmelidir."
+     ],
+     "page": 157,
+     "address": "0x031D"
+    },
+    {
+     "code": "03-30",
+     "name": "PLC analog çıkış klemensi durumu",
+     "range": "Salt okunur (bit 1: AFM, bit 2: AO10, bit 3: AO11)",
+     "default": "Salt okunur",
+     "runChange": true,
+     "readOnly": true,
+     "description": "PLC tarafından kullanılan analog çıkışları bit olarak gösterir.",
+     "notes": [
+      "Örnek: 0002h, AFM'nin PLC tarafından kullanıldığını gösterir."
+     ],
+     "page": 157,
+     "address": "0x031E"
+    },
+    {
+     "code": "03-31",
+     "name": "AFM çıkış tipi seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "0-10 V çıkış"
+      },
+      {
+       "value": "1",
+       "text": "0-20 mA çıkış"
+      },
+      {
+       "value": "2",
+       "text": "4-20 mA çıkış"
+      }
+     ],
+     "description": "AFM çıkışının sinyal tipi.",
+     "page": 157,
+     "address": "0x031F"
+    },
+    {
+     "code": "03-32",
+     "name": "AFM DC çıkış ayar seviyesi",
+     "range": "0.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "03-20 = 23 iken sabit çıkış seviyesi; %0~100, AFM'de 0~10 V'a karşılık gelir.",
+     "page": 157,
+     "address": "0x0320"
+    },
+    {
+     "code": "03-35",
+     "name": "AFM çıkış filtre süresi",
+     "range": "0.00~20.00 sn",
+     "default": "0.01",
+     "unit": "sn",
+     "runChange": true,
+     "description": "AFM çıkışının süzme süresi.",
+     "page": 158,
+     "address": "0x0323"
+    },
+    {
+     "code": "03-39",
+     "name": "VR girişi seçimi",
+     "range": "0, 1",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Frekans komutu"
+      }
+     ],
+     "description": "Dahili potansiyometre (VR) işlevi.",
+     "page": 158,
+     "address": "0x0327"
+    },
+    {
+     "code": "03-40",
+     "name": "VR giriş bias değeri",
+     "range": "-100.0~100.0 %",
+     "default": "0.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "VR girişine uygulanan kaydırma.",
+     "page": 158,
+     "address": "0x0328"
+    },
+    {
+     "code": "03-41",
+     "name": "VR pozitif / negatif bias modu",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bias yok (sıfır bias)"
+      },
+      {
+       "value": "1",
+       "text": "Bias'a eşit ya da altı"
+      },
+      {
+       "value": "2",
+       "text": "Bias'a eşit ya da üstü"
+      },
+      {
+       "value": "3",
+       "text": "Merkez alınarak bias geriliminin mutlak değeri"
+      },
+      {
+       "value": "4",
+       "text": "Bias merkez kabul edilir"
+      }
+     ],
+     "description": "VR girişinde bias noktasının kullanımı.",
+     "page": 158,
+     "address": "0x0329"
+    },
+    {
+     "code": "03-42",
+     "name": "VR kazancı",
+     "range": "-500.0~500.0 %",
+     "default": "100.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "VR girişinin kazancı.",
+     "page": 158,
+     "address": "0x032A"
+    },
+    {
+     "code": "03-43",
+     "name": "VR filtre süresi",
+     "range": "0~2.00 sn",
+     "default": "0.01",
+     "unit": "sn",
+     "runChange": true,
+     "description": "VR girişini süzme süresi.",
+     "page": 158,
+     "address": "0x032B"
+    },
+    {
+     "code": "03-44",
+     "name": "Analog seviyeye göre MO çıkışı: kaynak seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "AVI"
+      },
+      {
+       "value": "1",
+       "text": "ACI"
+      }
+     ],
+     "description": "Çok fonksiyonlu çıkış 67 ayarında karşılaştırılacak analog kanal.",
+     "page": 158,
+     "address": "0x032C"
+    },
+    {
+     "code": "03-45",
+     "name": "Analog giriş üst seviyesi",
+     "range": "-100 %~100.00 %",
+     "default": "50",
+     "unit": "%",
+     "runChange": true,
+     "description": "Giriş bu seviyeyi aşınca çıkış (MO = 67) aktif olur.",
+     "page": 158,
+     "address": "0x032D"
+    },
+    {
+     "code": "03-46",
+     "name": "Analog giriş alt seviyesi",
+     "range": "-100 %~100.00 %",
+     "default": "10",
+     "unit": "%",
+     "runChange": true,
+     "description": "Giriş bu seviyenin altına inince çıkış (MO = 67) kapanır.",
+     "page": 158,
+     "address": "0x032E"
+    },
+    {
+     "code": "03-50",
+     "name": "Analog giriş eğrisi seçimi",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal eğri"
+      },
+      {
+       "value": "1",
+       "text": "AVI (ve AI10) 3 noktalı eğri"
+      },
+      {
+       "value": "2",
+       "text": "ACI (ve AI11) 3 noktalı eğri"
+      },
+      {
+       "value": "3",
+       "text": "AVI ve ACI (ve AI10, AI11) 3 noktalı eğri"
+      }
+     ],
+     "description": "Analog girişlerde 3 noktalı eğri kullanımı.",
+     "notes": [
+      "AI10 ve AI11 yalnız genişletme kartı takılıyken geçerlidir."
+     ],
+     "page": 158,
+     "address": "0x0332"
+    },
+    {
+     "code": "03-57",
+     "name": "ACI en düşük nokta",
+     "range": "03-29 = 1: 0.00~10.00 V; 03-29 ≠ 1: 0.00~20.00 mA",
+     "default": "4.00",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x0339"
+    },
+    {
+     "code": "03-58",
+     "name": "ACI en düşük nokta oranı",
+     "range": "0.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x033A"
+    },
+    {
+     "code": "03-59",
+     "name": "ACI orta nokta",
+     "range": "03-29 = 1: 0.00~10.00 V; 03-29 ≠ 1: 0.00~20.00 mA",
+     "default": "12.00",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x033B"
+    },
+    {
+     "code": "03-60",
+     "name": "ACI orta nokta oranı",
+     "range": "0.00~100.00 %",
+     "default": "50.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x033C"
+    },
+    {
+     "code": "03-61",
+     "name": "ACI en yüksek nokta",
+     "range": "03-29 = 1: 0.00~10.00 V; 03-29 ≠ 1: 0.00~20.00 mA",
+     "default": "20.00",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x033D"
+    },
+    {
+     "code": "03-62",
+     "name": "ACI en yüksek nokta oranı",
+     "range": "0.00~100.00 %",
+     "default": "100.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x033E"
+    },
+    {
+     "code": "03-63",
+     "name": "AVI gerilim en düşük nokta",
+     "range": "0.00~10.00 V",
+     "default": "0.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x033F"
+    },
+    {
+     "code": "03-64",
+     "name": "AVI gerilim en düşük nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x0340"
+    },
+    {
+     "code": "03-65",
+     "name": "AVI gerilim orta nokta",
+     "range": "0.00~10.00 V",
+     "default": "5.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x0341"
+    },
+    {
+     "code": "03-66",
+     "name": "AVI gerilim orta nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "50.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x0342"
+    },
+    {
+     "code": "03-67",
+     "name": "AVI gerilim en yüksek nokta",
+     "range": "0.00~10.00 V",
+     "default": "10.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x0343"
+    },
+    {
+     "code": "03-68",
+     "name": "AVI gerilim en yüksek nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "100.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "3 noktalı analog eğri noktası (03-50).",
+     "page": 158,
+     "address": "0x0344"
+    },
+    {
+     "code": "03-69",
+     "name": "Negatif AVI gerilim en düşük nokta",
+     "range": "0.00~ -10.00 V",
+     "default": "0.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "Negatif AVI bölgesi için 3 noktalı eğri noktası.",
+     "notes": [
+      "Yalnız 03-28 -10 V ~ +10 V seçiliyken geçerlidir."
+     ],
+     "page": 159,
+     "address": "0x0345"
+    },
+    {
+     "code": "03-70",
+     "name": "Negatif AVI gerilim en düşük nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "0.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "Negatif AVI bölgesi için 3 noktalı eğri noktası.",
+     "notes": [
+      "Yalnız 03-28 -10 V ~ +10 V seçiliyken geçerlidir."
+     ],
+     "page": 159,
+     "address": "0x0346"
+    },
+    {
+     "code": "03-71",
+     "name": "Negatif AVI gerilim orta nokta",
+     "range": "0.00~ -10.00 V",
+     "default": "-5.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "Negatif AVI bölgesi için 3 noktalı eğri noktası.",
+     "notes": [
+      "Yalnız 03-28 -10 V ~ +10 V seçiliyken geçerlidir."
+     ],
+     "page": 159,
+     "address": "0x0347"
+    },
+    {
+     "code": "03-72",
+     "name": "Negatif AVI gerilim orta nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "-50.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "Negatif AVI bölgesi için 3 noktalı eğri noktası.",
+     "notes": [
+      "Yalnız 03-28 -10 V ~ +10 V seçiliyken geçerlidir."
+     ],
+     "page": 159,
+     "address": "0x0348"
+    },
+    {
+     "code": "03-73",
+     "name": "Negatif AVI gerilim en yüksek nokta",
+     "range": "0.00~ -10.00 V",
+     "default": "-10.00",
+     "unit": "V",
+     "runChange": true,
+     "description": "Negatif AVI bölgesi için 3 noktalı eğri noktası.",
+     "notes": [
+      "Yalnız 03-28 -10 V ~ +10 V seçiliyken geçerlidir."
+     ],
+     "page": 159,
+     "address": "0x0349"
+    },
+    {
+     "code": "03-74",
+     "name": "Negatif AVI gerilim en yüksek nokta oranı",
+     "range": "-100.00~100.00 %",
+     "default": "-100.00",
+     "unit": "%",
+     "runChange": true,
+     "description": "Negatif AVI bölgesi için 3 noktalı eğri noktası.",
+     "notes": [
+      "Yalnız 03-28 -10 V ~ +10 V seçiliyken geçerlidir."
+     ],
+     "page": 159,
+     "address": "0x034A"
+    }
+   ]
+  },
+  {
+   "code": "04",
+   "name": "Çok Kademeli Hız Parametreleri",
+   "description": "15 kademeli hız frekansları ve PLC tamponları.",
+   "parameters": [
+    {
+     "code": "04-00",
+     "name": "1. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0400"
+    },
+    {
+     "code": "04-01",
+     "name": "2. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0401"
+    },
+    {
+     "code": "04-02",
+     "name": "3. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0402"
+    },
+    {
+     "code": "04-03",
+     "name": "4. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0403"
+    },
+    {
+     "code": "04-04",
+     "name": "5. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0404"
+    },
+    {
+     "code": "04-05",
+     "name": "6. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0405"
+    },
+    {
+     "code": "04-06",
+     "name": "7. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0406"
+    },
+    {
+     "code": "04-07",
+     "name": "8. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0407"
+    },
+    {
+     "code": "04-08",
+     "name": "9. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0408"
+    },
+    {
+     "code": "04-09",
+     "name": "10. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x0409"
+    },
+    {
+     "code": "04-10",
+     "name": "11. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x040A"
+    },
+    {
+     "code": "04-11",
+     "name": "12. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x040B"
+    },
+    {
+     "code": "04-12",
+     "name": "13. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x040C"
+    },
+    {
+     "code": "04-13",
+     "name": "14. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x040D"
+    },
+    {
+     "code": "04-14",
+     "name": "15. kademe hız frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "page": 160,
+     "address": "0x040E"
+    },
+    {
+     "code": "04-50",
+     "name": "PLC tamponu 0 (buffer 0)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0432"
+    },
+    {
+     "code": "04-51",
+     "name": "PLC tamponu 1 (buffer 1)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0433"
+    },
+    {
+     "code": "04-52",
+     "name": "PLC tamponu 2 (buffer 2)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0434"
+    },
+    {
+     "code": "04-53",
+     "name": "PLC tamponu 3 (buffer 3)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0435"
+    },
+    {
+     "code": "04-54",
+     "name": "PLC tamponu 4 (buffer 4)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0436"
+    },
+    {
+     "code": "04-55",
+     "name": "PLC tamponu 5 (buffer 5)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0437"
+    },
+    {
+     "code": "04-56",
+     "name": "PLC tamponu 6 (buffer 6)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0438"
+    },
+    {
+     "code": "04-57",
+     "name": "PLC tamponu 7 (buffer 7)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0439"
+    },
+    {
+     "code": "04-58",
+     "name": "PLC tamponu 8 (buffer 8)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x043A"
+    },
+    {
+     "code": "04-59",
+     "name": "PLC tamponu 9 (buffer 9)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x043B"
+    },
+    {
+     "code": "04-60",
+     "name": "PLC tamponu 10 (buffer 10)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x043C"
+    },
+    {
+     "code": "04-61",
+     "name": "PLC tamponu 11 (buffer 11)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x043D"
+    },
+    {
+     "code": "04-62",
+     "name": "PLC tamponu 12 (buffer 12)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x043E"
+    },
+    {
+     "code": "04-63",
+     "name": "PLC tamponu 13 (buffer 13)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x043F"
+    },
+    {
+     "code": "04-64",
+     "name": "PLC tamponu 14 (buffer 14)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0440"
+    },
+    {
+     "code": "04-65",
+     "name": "PLC tamponu 15 (buffer 15)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0441"
+    },
+    {
+     "code": "04-66",
+     "name": "PLC tamponu 16 (buffer 16)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0442"
+    },
+    {
+     "code": "04-67",
+     "name": "PLC tamponu 17 (buffer 17)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0443"
+    },
+    {
+     "code": "04-68",
+     "name": "PLC tamponu 18 (buffer 18)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0444"
+    },
+    {
+     "code": "04-69",
+     "name": "PLC tamponu 19 (buffer 19)",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "page": 160,
+     "address": "0x0445"
+    }
+   ]
+  },
+  {
+   "code": "05",
+   "name": "Motor Parametreleri",
+   "description": "Asenkron motor 1~4 ve PM senkron motor verileri, auto tuning, Y / Δ geçişi ve enerji sayaçları.",
+   "parameters": [
+    {
+     "code": "05-00",
+     "name": "Motor parametrelerini otomatik ayarlama (auto tuning)",
+     "range": "0, 1, 2, 13",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Asenkron motor (IM) için dinamik test"
+      },
+      {
+       "value": "2",
+       "text": "Asenkron motor (IM) için statik test"
+      },
+      {
+       "value": "13",
+       "text": "PM senkron motor için yüksek frekans stall testi"
+      }
+     ],
+     "description": "Motor parametrelerinin sürücü tarafından ölçülmesi.",
+     "page": 161,
+     "address": "0x0500"
+    },
+    {
+     "code": "05-01",
+     "name": "Asenkron motor 1 tam yük akımı",
+     "range": "Sürücü anma akımının 10~120 %'si",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "description": "Motor etiketindeki anma akımı girilir.",
+     "notes": [
+      "Fabrika değeri anma akımının %90'ıdır."
+     ],
+     "page": 161,
+     "address": "0x0501"
+    },
+    {
+     "code": "05-02",
+     "name": "Asenkron motor 1 anma gücü",
+     "range": "0~655.35 kW",
+     "default": "#.##",
+     "unit": "kW",
+     "runChange": true,
+     "description": "Fabrika değeri sürücünün gücüdür.",
+     "page": 161,
+     "address": "0x0502"
+    },
+    {
+     "code": "05-03",
+     "name": "Asenkron motor 1 anma hızı",
+     "range": "0~65535; 1710 (60 Hz 4 kutup); 1410 (50 Hz 4 kutup)",
+     "default": "1710",
+     "unit": "rpm",
+     "runChange": true,
+     "description": "Motor etiketindeki anma devri.",
+     "page": 161,
+     "address": "0x0503"
+    },
+    {
+     "code": "05-04",
+     "name": "Asenkron motor 1 kutup sayısı",
+     "range": "2~20",
+     "default": "4",
+     "runChange": false,
+     "description": "Çift sayı olmalıdır.",
+     "page": 161,
+     "address": "0x0504"
+    },
+    {
+     "code": "05-05",
+     "name": "Asenkron motor 1 boşta akımı",
+     "range": "0~05-01 fabrika değeri",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "notes": [
+      "Fabrika değeri motor anma akımının %40'ıdır."
+     ],
+     "page": 161,
+     "address": "0x0505"
+    },
+    {
+     "code": "05-06",
+     "name": "Asenkron motor 1 stator direnci (Rs)",
+     "range": "0~65.535",
+     "default": "#.###",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0506"
+    },
+    {
+     "code": "05-07",
+     "name": "Asenkron motor 1 rotor direnci (Rr)",
+     "range": "0~65.535",
+     "default": "#.###",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0507"
+    },
+    {
+     "code": "05-08",
+     "name": "Asenkron motor 1 mıknatıslama endüktansı (Lm)",
+     "range": "0~6553.5 mH",
+     "default": "#.#",
+     "unit": "mH",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0508"
+    },
+    {
+     "code": "05-09",
+     "name": "Asenkron motor 1 stator endüktansı (Lx)",
+     "range": "0~6553.5 mH",
+     "default": "#.#",
+     "unit": "mH",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0509"
+    },
+    {
+     "code": "05-13",
+     "name": "Asenkron motor 2 tam yük akımı",
+     "range": "Sürücü anma akımının 10~120 %'si",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "description": "Motor etiketindeki anma akımı girilir.",
+     "notes": [
+      "Fabrika değeri anma akımının %90'ıdır."
+     ],
+     "page": 161,
+     "address": "0x050D"
+    },
+    {
+     "code": "05-14",
+     "name": "Asenkron motor 2 anma gücü",
+     "range": "0~655.35 kW",
+     "default": "#.##",
+     "unit": "kW",
+     "runChange": true,
+     "description": "Fabrika değeri sürücünün gücüdür.",
+     "page": 161,
+     "address": "0x050E"
+    },
+    {
+     "code": "05-15",
+     "name": "Asenkron motor 2 anma hızı",
+     "range": "0~65535; 1710 (60 Hz 4 kutup); 1410 (50 Hz 4 kutup)",
+     "default": "1710",
+     "unit": "rpm",
+     "runChange": true,
+     "description": "Motor etiketindeki anma devri.",
+     "page": 161,
+     "address": "0x050F"
+    },
+    {
+     "code": "05-16",
+     "name": "Asenkron motor 2 kutup sayısı",
+     "range": "2~20",
+     "default": "4",
+     "runChange": false,
+     "description": "Çift sayı olmalıdır.",
+     "page": 161,
+     "address": "0x0510"
+    },
+    {
+     "code": "05-17",
+     "name": "Asenkron motor 2 boşta akımı",
+     "range": "0~05-13 fabrika değeri",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "notes": [
+      "Fabrika değeri motor anma akımının %40'ıdır."
+     ],
+     "page": 161,
+     "address": "0x0511"
+    },
+    {
+     "code": "05-18",
+     "name": "Asenkron motor 2 stator direnci (Rs)",
+     "range": "0~65.535",
+     "default": "#.###",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0512"
+    },
+    {
+     "code": "05-19",
+     "name": "Asenkron motor 2 rotor direnci (Rr)",
+     "range": "0~65.535",
+     "default": "#.###",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0513"
+    },
+    {
+     "code": "05-20",
+     "name": "Asenkron motor 2 mıknatıslama endüktansı (Lm)",
+     "range": "0~6553.5 mH",
+     "default": "#.#",
+     "unit": "mH",
+     "runChange": false,
+     "page": 161,
+     "address": "0x0514"
+    },
+    {
+     "code": "05-21",
+     "name": "Asenkron motor 2 stator endüktansı (Lx)",
+     "range": "0~6553.5 mH",
+     "default": "#.#",
+     "unit": "mH",
+     "runChange": false,
+     "page": 162,
+     "address": "0x0515"
+    },
+    {
+     "code": "05-22",
+     "name": "Çoklu motor (asenkron) seçimi",
+     "range": "1, 2, 3, 4",
+     "default": "1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "1",
+       "text": "Motor 1"
+      },
+      {
+       "value": "2",
+       "text": "Motor 2"
+      },
+      {
+       "value": "3",
+       "text": "Motor 3 (yalnız VF veya SVC kontrol modu)"
+      },
+      {
+       "value": "4",
+       "text": "Motor 4 (yalnız VF veya SVC kontrol modu)"
+      }
+     ],
+     "description": "Sürücünün çalıştırdığı motor parametre seti.",
+     "notes": [
+      "Tüm motorlar aynı kontrol modunu kullanır."
+     ],
+     "page": 162,
+     "address": "0x0516"
+    },
+    {
+     "code": "05-23",
+     "name": "Y / Δ bağlantı değiştirme frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "60.00",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Motor sargısının Y'den Δ'ya geçeceği frekans.",
+     "page": 162,
+     "address": "0x0517"
+    },
+    {
+     "code": "05-24",
+     "name": "Y / Δ bağlantı değiştirme",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "Geniş devir aralıklı motorlarda Y / Δ geçişi.",
+     "page": 162,
+     "address": "0x0518"
+    },
+    {
+     "code": "05-25",
+     "name": "Y / Δ geçiş gecikme süresi",
+     "range": "0.000~60.000 sn",
+     "default": "0.200",
+     "unit": "sn",
+     "runChange": true,
+     "description": "Y / Δ değişiminde çok fonksiyonlu çıkış aktif olmadan önceki gecikme.",
+     "page": 162,
+     "address": "0x0519"
+    },
+    {
+     "code": "05-26",
+     "name": "Motorun kümülatif Watt-saniye değeri (düşük word)",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "unit": "W-sn",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Motorun tükettiği enerji sayacı.",
+     "page": 162,
+     "address": "0x051A"
+    },
+    {
+     "code": "05-27",
+     "name": "Motorun kümülatif Watt-saniye değeri (yüksek word)",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "unit": "W-sn",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Motorun tükettiği enerji sayacı.",
+     "page": 162,
+     "address": "0x051B"
+    },
+    {
+     "code": "05-28",
+     "name": "Motorun kümülatif Watt-saat değeri",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "unit": "Wh",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Motorun tükettiği enerji sayacı.",
+     "page": 162,
+     "address": "0x051C"
+    },
+    {
+     "code": "05-29",
+     "name": "Motorun kümülatif kWh değeri (düşük word)",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "unit": "kWh",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Motorun tükettiği enerji sayacı.",
+     "page": 162,
+     "address": "0x051D"
+    },
+    {
+     "code": "05-30",
+     "name": "Motorun kümülatif kWh değeri (yüksek word)",
+     "range": "Salt okunur",
+     "default": "#.#",
+     "unit": "kWh",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Motorun tükettiği enerji sayacı.",
+     "page": 162,
+     "address": "0x051E"
+    },
+    {
+     "code": "05-31",
+     "name": "Motorun kümülatif çalışma süresi (dakika)",
+     "range": "00~1439",
+     "default": "0",
+     "unit": "dk",
+     "runChange": false,
+     "description": "Toplam çalışma süresinin dakika kısmı.",
+     "page": 162,
+     "address": "0x051F"
+    },
+    {
+     "code": "05-32",
+     "name": "Motorun kümülatif çalışma süresi (gün)",
+     "range": "00~65535",
+     "default": "0",
+     "unit": "gün",
+     "runChange": false,
+     "description": "Toplam çalışma süresinin gün kısmı.",
+     "page": 162,
+     "address": "0x0520"
+    },
+    {
+     "code": "05-33",
+     "name": "Asenkron veya PM senkron motor seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Asenkron motor (IM)"
+      },
+      {
+       "value": "1",
+       "text": "SPM"
+      },
+      {
+       "value": "2",
+       "text": "IPM"
+      }
+     ],
+     "description": "Kullanılan motor tipi.",
+     "page": 162,
+     "address": "0x0521"
+    },
+    {
+     "code": "05-34",
+     "name": "PM senkron motor tam yük akımı",
+     "range": "Sürücü anma akımının 0~120 %'si",
+     "default": "#.#",
+     "unit": "A",
+     "runChange": false,
+     "page": 162,
+     "address": "0x0522"
+    },
+    {
+     "code": "05-35",
+     "name": "PM senkron motor anma gücü",
+     "range": "0.00~655.35 kW",
+     "default": "#.#",
+     "unit": "kW",
+     "runChange": false,
+     "page": 162,
+     "address": "0x0523"
+    },
+    {
+     "code": "05-36",
+     "name": "PM senkron motor anma hızı",
+     "range": "0~65535 rpm",
+     "default": "2000",
+     "unit": "rpm",
+     "runChange": false,
+     "page": 162,
+     "address": "0x0524"
+    },
+    {
+     "code": "05-37",
+     "name": "PM senkron motor kutup sayısı",
+     "range": "0~65535",
+     "default": "10",
+     "runChange": false,
+     "page": 162,
+     "address": "0x0525"
+    },
+    {
+     "code": "05-39",
+     "name": "PM senkron motor stator direnci",
+     "range": "0.000~65.535",
+     "default": "0.000",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 163,
+     "address": "0x0527"
+    },
+    {
+     "code": "05-40",
+     "name": "PM senkron motor Ld",
+     "range": "0.00~655.35 mH",
+     "default": "0.00",
+     "unit": "mH",
+     "runChange": false,
+     "page": 163,
+     "address": "0x0528"
+    },
+    {
+     "code": "05-41",
+     "name": "PM senkron motor Lq",
+     "range": "0.00~655.35 mH",
+     "default": "0.00",
+     "unit": "mH",
+     "runChange": false,
+     "page": 163,
+     "address": "0x0529"
+    },
+    {
+     "code": "05-43",
+     "name": "PM senkron motor Ke parametresi",
+     "range": "0.0~6553.5",
+     "default": "0",
+     "unit": "V / 1000 rpm",
+     "runChange": false,
+     "description": "Geri EMK sabiti.",
+     "page": 163,
+     "address": "0x052B"
+    },
+    {
+     "code": "05-64",
+     "name": "Asenkron motor 3 tam yük akımı",
+     "range": "Sürücü anma akımının 10~120 %'si",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "description": "Motor etiketindeki anma akımı girilir.",
+     "notes": [
+      "Fabrika değeri anma akımının %90'ıdır."
+     ],
+     "page": 163,
+     "address": "0x0540"
+    },
+    {
+     "code": "05-65",
+     "name": "Asenkron motor 3 anma gücü",
+     "range": "0~655.35 kW",
+     "default": "#.##",
+     "unit": "kW",
+     "runChange": true,
+     "description": "Fabrika değeri sürücünün gücüdür.",
+     "page": 163,
+     "address": "0x0541"
+    },
+    {
+     "code": "05-66",
+     "name": "Asenkron motor 3 anma hızı",
+     "range": "0~65535; 1710 (60 Hz 4 kutup); 1410 (50 Hz 4 kutup)",
+     "default": "1710",
+     "unit": "rpm",
+     "runChange": true,
+     "description": "Motor etiketindeki anma devri.",
+     "page": 163,
+     "address": "0x0542"
+    },
+    {
+     "code": "05-67",
+     "name": "Asenkron motor 3 kutup sayısı",
+     "range": "2~20",
+     "default": "4",
+     "runChange": false,
+     "description": "Çift sayı olmalıdır.",
+     "page": 163,
+     "address": "0x0543"
+    },
+    {
+     "code": "05-68",
+     "name": "Asenkron motor 3 boşta akımı",
+     "range": "0~05-64 fabrika değeri",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "notes": [
+      "Fabrika değeri motor anma akımının %40'ıdır."
+     ],
+     "page": 163,
+     "address": "0x0544"
+    },
+    {
+     "code": "05-69",
+     "name": "Asenkron motor 3 stator direnci (Rs)",
+     "range": "0~65.535",
+     "default": "#.###",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 163,
+     "address": "0x0545"
+    },
+    {
+     "code": "05-70",
+     "name": "Asenkron motor 4 tam yük akımı",
+     "range": "Sürücü anma akımının 10~120 %'si",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "description": "Motor etiketindeki anma akımı girilir.",
+     "notes": [
+      "Fabrika değeri anma akımının %90'ıdır."
+     ],
+     "page": 163,
+     "address": "0x0546"
+    },
+    {
+     "code": "05-71",
+     "name": "Asenkron motor 4 anma gücü",
+     "range": "0~655.35 kW",
+     "default": "#.##",
+     "unit": "kW",
+     "runChange": true,
+     "description": "Fabrika değeri sürücünün gücüdür.",
+     "page": 163,
+     "address": "0x0547"
+    },
+    {
+     "code": "05-72",
+     "name": "Asenkron motor 4 anma hızı",
+     "range": "0~65535; 1710 (60 Hz 4 kutup); 1410 (50 Hz 4 kutup)",
+     "default": "1710",
+     "unit": "rpm",
+     "runChange": true,
+     "description": "Motor etiketindeki anma devri.",
+     "page": 163,
+     "address": "0x0548"
+    },
+    {
+     "code": "05-73",
+     "name": "Asenkron motor 4 kutup sayısı",
+     "range": "2~20",
+     "default": "4",
+     "runChange": false,
+     "description": "Çift sayı olmalıdır.",
+     "page": 163,
+     "address": "0x0549"
+    },
+    {
+     "code": "05-74",
+     "name": "Asenkron motor 4 boşta akımı",
+     "range": "0~05-70 fabrika değeri",
+     "default": "#.##",
+     "unit": "A",
+     "runChange": false,
+     "notes": [
+      "Fabrika değeri motor anma akımının %40'ıdır."
+     ],
+     "page": 163,
+     "address": "0x054A"
+    },
+    {
+     "code": "05-75",
+     "name": "Asenkron motor 4 stator direnci (Rs)",
+     "range": "0~65.535",
+     "default": "#.###",
+     "unit": "Ω",
+     "runChange": false,
+     "page": 163,
+     "address": "0x054B"
+    }
+   ]
+  },
+  {
+   "code": "06",
+   "name": "Koruma Parametreleri (1)",
+   "description": "Gerilim, akım, tork, sıcaklık ve faz kaybı korumaları ile arıza kayıtları.",
+   "parameters": [
+    {
+     "code": "06-00",
+     "name": "Düşük gerilim (LV) seviyesi",
+     "range": "110V / 230V: 150.0~220.0 Vdc; 460V: 300.0~440.0 Vdc",
+     "default": "110V / 230V: 180.0; 460V: 360.0",
+     "unit": "Vdc",
+     "runChange": true,
+     "description": "DC BUS gerilimi bu değerin altına inince çıkış kesilir.",
+     "page": 164,
+     "address": "0x0600"
+    },
+    {
+     "code": "06-01",
+     "name": "Aşırı gerilim stall önleme",
+     "range": "0: Devre dışı; 110V / 230V: 0.0~450.0 Vdc; 460V: 0.0~900.0 Vdc",
+     "default": "110V / 230V: 380.0; 460V: 760.0",
+     "unit": "Vdc",
+     "runChange": true,
+     "description": "Yavaşlamada DC BUS yükselince rampayı uzatır. 0 ise kapalıdır (fren ünitesi / direnci kullanılırken önerilir).",
+     "page": 164,
+     "address": "0x0601"
+    },
+    {
+     "code": "06-02",
+     "name": "Aşırı gerilim stall önleme tipi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Geleneksel aşırı gerilim stall önleme"
+      },
+      {
+       "value": "1",
+       "text": "Akıllı aşırı gerilim stall önleme"
+      }
+     ],
+     "description": "Yavaşlama sırasında aşırı gerilimden korunma yöntemi.",
+     "page": 164,
+     "address": "0x0602"
+    },
+    {
+     "code": "06-03",
+     "name": "Hızlanmada aşırı akım stall önleme",
+     "range": "Normal Load: 0~150 %; Heavy Load: 0~200 % (100 % = sürücü anma akımı)",
+     "default": "Normal Load: 120; Heavy Load: 180",
+     "unit": "%",
+     "runChange": true,
+     "description": "Akım seviyesi aşılınca hızlanma bekletilir.",
+     "notes": [
+      "Yalnız VF, VFPG ve SVC modunda çalışır."
+     ],
+     "page": 164,
+     "address": "0x0603"
+    },
+    {
+     "code": "06-04",
+     "name": "Çalışmada aşırı akım stall önleme",
+     "range": "Normal Load: 0~150 %; Heavy Load: 0~200 % (100 % = sürücü anma akımı)",
+     "default": "Normal Load: 120; Heavy Load: 180",
+     "unit": "%",
+     "runChange": true,
+     "description": "Akım seviyesi aşılınca çıkış frekansı düşürülür.",
+     "notes": [
+      "Yalnız VF, VFPG ve SVC modunda çalışır."
+     ],
+     "page": 164,
+     "address": "0x0604"
+    },
+    {
+     "code": "06-05",
+     "name": "Sabit hızda stall önleme rampa süresi seçimi",
+     "range": "0, 1, 2, 3, 4, 5",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Geçerli hızlanma / yavaşlama süresi"
+      },
+      {
+       "value": "1",
+       "text": "1. hızlanma / yavaşlama süresi"
+      },
+      {
+       "value": "2",
+       "text": "2. hızlanma / yavaşlama süresi"
+      },
+      {
+       "value": "3",
+       "text": "3. hızlanma / yavaşlama süresi"
+      },
+      {
+       "value": "4",
+       "text": "4. hızlanma / yavaşlama süresi"
+      },
+      {
+       "value": "5",
+       "text": "Otomatik hızlanma / yavaşlama"
+      }
+     ],
+     "description": "Sabit hızda stall önleme devreye girdiğinde kullanılan rampa.",
+     "page": 164,
+     "address": "0x0605"
+    },
+    {
+     "code": "06-06",
+     "name": "Aşırı tork algılama seçimi (motor 1)",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Sabit hızda aşırı tork algılanınca çalışmaya devam et"
+      },
+      {
+       "value": "2",
+       "text": "Sabit hızda aşırı tork algılanınca dur"
+      },
+      {
+       "value": "3",
+       "text": "RUN sırasında aşırı tork algılanınca çalışmaya devam et"
+      },
+      {
+       "value": "4",
+       "text": "RUN sırasında aşırı tork algılanınca dur"
+      }
+     ],
+     "notes": [
+      "1 ve 3: uyarı görünür, arıza kaydı tutulmaz. 2 ve 4: uyarı görünür ve arıza kaydedilir."
+     ],
+     "page": 164,
+     "address": "0x0606"
+    },
+    {
+     "code": "06-07",
+     "name": "Aşırı tork algılama seviyesi (motor 1)",
+     "range": "110~250 % (100 % = sürücü anma akımı)",
+     "default": "120",
+     "unit": "%",
+     "runChange": true,
+     "notes": [
+      "Özet tabloda 110~250 %, ayrıntılı anlatımda 10~250 % yazıyor (sayfa 164 ve 272)."
+     ],
+     "page": 164,
+     "address": "0x0607"
+    },
+    {
+     "code": "06-08",
+     "name": "Aşırı tork algılama süresi (motor 1)",
+     "range": "0.0~60.0 sn",
+     "default": "0.1",
+     "unit": "sn",
+     "runChange": true,
+     "page": 164,
+     "address": "0x0608"
+    },
+    {
+     "code": "06-09",
+     "name": "Aşırı tork algılama seçimi (motor 2)",
+     "range": "0, 1, 2, 3, 4",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Sabit hızda aşırı tork algılanınca çalışmaya devam et"
+      },
+      {
+       "value": "2",
+       "text": "Sabit hızda aşırı tork algılanınca dur"
+      },
+      {
+       "value": "3",
+       "text": "RUN sırasında aşırı tork algılanınca çalışmaya devam et"
+      },
+      {
+       "value": "4",
+       "text": "RUN sırasında aşırı tork algılanınca dur"
+      }
+     ],
+     "notes": [
+      "1 ve 3: uyarı görünür, arıza kaydı tutulmaz. 2 ve 4: uyarı görünür ve arıza kaydedilir."
+     ],
+     "page": 165,
+     "address": "0x0609"
+    },
+    {
+     "code": "06-10",
+     "name": "Aşırı tork algılama seviyesi (motor 2)",
+     "range": "10~250 % (100 % = sürücü anma akımı)",
+     "default": "120",
+     "unit": "%",
+     "runChange": true,
+     "page": 165,
+     "address": "0x060A"
+    },
+    {
+     "code": "06-11",
+     "name": "Aşırı tork algılama süresi (motor 2)",
+     "range": "0.0~60.0 sn",
+     "default": "0.1",
+     "unit": "sn",
+     "runChange": true,
+     "page": 165,
+     "address": "0x060B"
+    },
+    {
+     "code": "06-13",
+     "name": "Elektronik termik röle seçimi 1 (motor 1)",
+     "range": "0, 1, 2",
+     "default": "2",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Inverter motoru (harici zorlamalı soğutmalı)"
+      },
+      {
+       "value": "1",
+       "text": "Standart motor (mili üzerinde fanlı)"
+      },
+      {
+       "value": "2",
+       "text": "Devre dışı"
+      }
+     ],
+     "description": "Motor soğutma tipine göre termik koruma.",
+     "page": 165,
+     "address": "0x060D"
+    },
+    {
+     "code": "06-14",
+     "name": "Elektronik termik röle çalışma süresi 1 (motor 1)",
+     "range": "30.0~600.0 sn",
+     "default": "60.0",
+     "unit": "sn",
+     "runChange": true,
+     "page": 165,
+     "address": "0x060E"
+    },
+    {
+     "code": "06-15",
+     "name": "Aşırı sıcaklık (OH) uyarı seviyesi",
+     "range": "0.0~110.0 °C",
+     "default": "105.0",
+     "unit": "°C",
+     "runChange": true,
+     "page": 165,
+     "address": "0x060F"
+    },
+    {
+     "code": "06-16",
+     "name": "Stall önleme sınır seviyesi",
+     "range": "0~100 % (06-03, 06-04)",
+     "default": "100",
+     "unit": "%",
+     "runChange": true,
+     "description": "06-03 ve 06-04 seviyelerine bağlı stall sınırı.",
+     "page": 165,
+     "address": "0x0610"
+    },
+    {
+     "code": "06-17",
+     "name": "Arıza kaydı 1",
+     "range": "0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 61, 62, 63, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 87, 89, 101, 102, 104, 105, 106, 107, 121, 123, 124, 126, 127, 128, 129, 134, 135, 140, 141, 142, 143, 144",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Arıza kaydı yok"
+      },
+      {
+       "value": "1",
+       "text": "Hızlanmada aşırı akım (ocA)"
+      },
+      {
+       "value": "2",
+       "text": "Yavaşlamada aşırı akım (ocd)"
+      },
+      {
+       "value": "3",
+       "text": "Sabit hızda aşırı akım (ocn)"
+      },
+      {
+       "value": "4",
+       "text": "Toprak kaçağı (GFF)"
+      },
+      {
+       "value": "6",
+       "text": "Duruşta aşırı akım (ocS)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanmada aşırı gerilim (ovA)"
+      },
+      {
+       "value": "8",
+       "text": "Yavaşlamada aşırı gerilim (ovd)"
+      },
+      {
+       "value": "9",
+       "text": "Sabit hızda aşırı gerilim (ovn)"
+      },
+      {
+       "value": "10",
+       "text": "Duruşta aşırı gerilim (ovS)"
+      },
+      {
+       "value": "11",
+       "text": "Hızlanmada düşük gerilim (LvA)"
+      },
+      {
+       "value": "12",
+       "text": "Yavaşlamada düşük gerilim (Lvd)"
+      },
+      {
+       "value": "13",
+       "text": "Sabit hızda düşük gerilim (Lvn)"
+      },
+      {
+       "value": "14",
+       "text": "Duruşta düşük gerilim (LvS)"
+      },
+      {
+       "value": "15",
+       "text": "Faz kaybı koruması (OrP)"
+      },
+      {
+       "value": "16",
+       "text": "IGBT aşırı ısınma (oH1)"
+      },
+      {
+       "value": "18",
+       "text": "TH1 açık: IGBT aşırı ısınma koruma hatası (tH1o)"
+      },
+      {
+       "value": "21",
+       "text": "Sürücü aşırı yük (oL)"
+      },
+      {
+       "value": "22",
+       "text": "Elektronik termik röle koruması 1 (EoL1)"
+      },
+      {
+       "value": "23",
+       "text": "Elektronik termik röle koruması 2 (EoL2)"
+      },
+      {
+       "value": "24",
+       "text": "Motor PTC aşırı ısınma (oH3)"
+      },
+      {
+       "value": "26",
+       "text": "Aşırı tork 1 (ot1)"
+      },
+      {
+       "value": "27",
+       "text": "Aşırı tork 2 (ot2)"
+      },
+      {
+       "value": "28",
+       "text": "Düşük akım (uC)"
+      },
+      {
+       "value": "31",
+       "text": "Bellek okuma hatası (cF2)"
+      },
+      {
+       "value": "33",
+       "text": "U fazı akım algılama hatası (cd1)"
+      },
+      {
+       "value": "34",
+       "text": "V fazı akım algılama hatası (cd2)"
+      },
+      {
+       "value": "35",
+       "text": "W fazı akım algılama hatası (cd3)"
+      },
+      {
+       "value": "36",
+       "text": "Clamp akım algılama hatası (Hd0)"
+      },
+      {
+       "value": "37",
+       "text": "Aşırı akım algılama hatası (Hd1)"
+      },
+      {
+       "value": "40",
+       "text": "Auto tuning hatası (AUE)"
+      },
+      {
+       "value": "41",
+       "text": "PID geri besleme kaybı (AFE)"
+      },
+      {
+       "value": "42",
+       "text": "PG geri besleme hatası (PGF1)"
+      },
+      {
+       "value": "43",
+       "text": "PG geri besleme kaybı (PGF2)"
+      },
+      {
+       "value": "44",
+       "text": "PG geri besleme stall (PGF3)"
+      },
+      {
+       "value": "45",
+       "text": "PG kayma hatası (PGF4)"
+      },
+      {
+       "value": "48",
+       "text": "Analog akım girişi kaybı (ACE)"
+      },
+      {
+       "value": "49",
+       "text": "Harici arıza girişi (EF)"
+      },
+      {
+       "value": "50",
+       "text": "Acil duruş (EF1)"
+      },
+      {
+       "value": "51",
+       "text": "Harici Base Block (bb)"
+      },
+      {
+       "value": "52",
+       "text": "Şifre hatası (Pcod)"
+      },
+      {
+       "value": "54",
+       "text": "Haberleşme hatası (CE1)"
+      },
+      {
+       "value": "55",
+       "text": "Haberleşme hatası (CE2)"
+      },
+      {
+       "value": "56",
+       "text": "Haberleşme hatası (CE3)"
+      },
+      {
+       "value": "57",
+       "text": "Haberleşme hatası (CE4)"
+      },
+      {
+       "value": "58",
+       "text": "Haberleşme zaman aşımı (CE10)"
+      },
+      {
+       "value": "61",
+       "text": "Y / Δ bağlantı anahtarlama hatası (ydc)"
+      },
+      {
+       "value": "62",
+       "text": "Yavaşlama enerji yedekleme hatası (dEb)"
+      },
+      {
+       "value": "63",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "72",
+       "text": "Kanal 1 (S1~DCM) güvenlik döngüsü hatası (STL1)"
+      },
+      {
+       "value": "76",
+       "text": "Safety torque off (STo)"
+      },
+      {
+       "value": "77",
+       "text": "Kanal 2 (S2~DCM) güvenlik döngüsü hatası (STL2)"
+      },
+      {
+       "value": "78",
+       "text": "Dahili döngü hatası (STL3)"
+      },
+      {
+       "value": "79",
+       "text": "Çalışma öncesi U fazı aşırı akım (Aoc)"
+      },
+      {
+       "value": "80",
+       "text": "Çalışma öncesi V fazı aşırı akım (boc)"
+      },
+      {
+       "value": "81",
+       "text": "Çalışma öncesi W fazı aşırı akım (coc)"
+      },
+      {
+       "value": "82",
+       "text": "U fazı çıkış faz kaybı (oPL1)"
+      },
+      {
+       "value": "83",
+       "text": "V fazı çıkış faz kaybı (oPL2)"
+      },
+      {
+       "value": "84",
+       "text": "W fazı çıkış faz kaybı (oPL3)"
+      },
+      {
+       "value": "87",
+       "text": "Düşük frekansta sürücü aşırı yük (oL3)"
+      },
+      {
+       "value": "89",
+       "text": "Başlangıç rotor konumu algılama hatası (roPd)"
+      },
+      {
+       "value": "101",
+       "text": "CANopen yazılım bağlantı kesilmesi 1 (CGdE)"
+      },
+      {
+       "value": "102",
+       "text": "CANopen yazılım bağlantı kesilmesi 2 (CHbE)"
+      },
+      {
+       "value": "104",
+       "text": "CANopen donanım bağlantı kesilmesi (CbFE)"
+      },
+      {
+       "value": "105",
+       "text": "CANopen index ayar hatası (CIdE)"
+      },
+      {
+       "value": "106",
+       "text": "CANopen istasyon numarası ayar hatası (CAdE)"
+      },
+      {
+       "value": "107",
+       "text": "CANopen bellek hatası (CFrE)"
+      },
+      {
+       "value": "121",
+       "text": "Dahili haberleşme hatası (CP20)"
+      },
+      {
+       "value": "123",
+       "text": "Dahili haberleşme hatası (CP22)"
+      },
+      {
+       "value": "124",
+       "text": "Dahili haberleşme hatası (CP30)"
+      },
+      {
+       "value": "126",
+       "text": "Dahili haberleşme hatası (CP32)"
+      },
+      {
+       "value": "127",
+       "text": "Yazılım sürümü hatası (CP33)"
+      },
+      {
+       "value": "128",
+       "text": "Aşırı tork 3 (ot3)"
+      },
+      {
+       "value": "129",
+       "text": "Aşırı tork 4 (ot4)"
+      },
+      {
+       "value": "134",
+       "text": "Elektronik termik röle 3 koruması (EoL3)"
+      },
+      {
+       "value": "135",
+       "text": "Elektronik termik röle 4 koruması (EoL4)"
+      },
+      {
+       "value": "140",
+       "text": "Enerji verilirken toprak kaçağı algılandı (Hd6)"
+      },
+      {
+       "value": "141",
+       "text": "Çalışma öncesi toprak kaçağı (b4GFF)"
+      },
+      {
+       "value": "142",
+       "text": "Auto tuning hatası 1, DC test aşaması (AUE1)"
+      },
+      {
+       "value": "143",
+       "text": "Auto tuning hatası 2, yüksek frekans test aşaması (AUE2)"
+      },
+      {
+       "value": "144",
+       "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
+      }
+     ],
+     "description": "Geçmiş arıza kodu.",
+     "notes": [
+      "Duruşta LvS uyarısı kaydedilmez.",
+      "7~10. arıza kayıtları 14-70~14-73'tedir."
+     ],
+     "page": 165,
+     "address": "0x0611"
+    },
+    {
+     "code": "06-18",
+     "name": "Arıza kaydı 2",
+     "range": "0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 61, 62, 63, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 87, 89, 101, 102, 104, 105, 106, 107, 121, 123, 124, 126, 127, 128, 129, 134, 135, 140, 141, 142, 143, 144",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Arıza kaydı yok"
+      },
+      {
+       "value": "1",
+       "text": "Hızlanmada aşırı akım (ocA)"
+      },
+      {
+       "value": "2",
+       "text": "Yavaşlamada aşırı akım (ocd)"
+      },
+      {
+       "value": "3",
+       "text": "Sabit hızda aşırı akım (ocn)"
+      },
+      {
+       "value": "4",
+       "text": "Toprak kaçağı (GFF)"
+      },
+      {
+       "value": "6",
+       "text": "Duruşta aşırı akım (ocS)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanmada aşırı gerilim (ovA)"
+      },
+      {
+       "value": "8",
+       "text": "Yavaşlamada aşırı gerilim (ovd)"
+      },
+      {
+       "value": "9",
+       "text": "Sabit hızda aşırı gerilim (ovn)"
+      },
+      {
+       "value": "10",
+       "text": "Duruşta aşırı gerilim (ovS)"
+      },
+      {
+       "value": "11",
+       "text": "Hızlanmada düşük gerilim (LvA)"
+      },
+      {
+       "value": "12",
+       "text": "Yavaşlamada düşük gerilim (Lvd)"
+      },
+      {
+       "value": "13",
+       "text": "Sabit hızda düşük gerilim (Lvn)"
+      },
+      {
+       "value": "14",
+       "text": "Duruşta düşük gerilim (LvS)"
+      },
+      {
+       "value": "15",
+       "text": "Faz kaybı koruması (OrP)"
+      },
+      {
+       "value": "16",
+       "text": "IGBT aşırı ısınma (oH1)"
+      },
+      {
+       "value": "18",
+       "text": "TH1 açık: IGBT aşırı ısınma koruma hatası (tH1o)"
+      },
+      {
+       "value": "21",
+       "text": "Sürücü aşırı yük (oL)"
+      },
+      {
+       "value": "22",
+       "text": "Elektronik termik röle koruması 1 (EoL1)"
+      },
+      {
+       "value": "23",
+       "text": "Elektronik termik röle koruması 2 (EoL2)"
+      },
+      {
+       "value": "24",
+       "text": "Motor PTC aşırı ısınma (oH3)"
+      },
+      {
+       "value": "26",
+       "text": "Aşırı tork 1 (ot1)"
+      },
+      {
+       "value": "27",
+       "text": "Aşırı tork 2 (ot2)"
+      },
+      {
+       "value": "28",
+       "text": "Düşük akım (uC)"
+      },
+      {
+       "value": "31",
+       "text": "Bellek okuma hatası (cF2)"
+      },
+      {
+       "value": "33",
+       "text": "U fazı akım algılama hatası (cd1)"
+      },
+      {
+       "value": "34",
+       "text": "V fazı akım algılama hatası (cd2)"
+      },
+      {
+       "value": "35",
+       "text": "W fazı akım algılama hatası (cd3)"
+      },
+      {
+       "value": "36",
+       "text": "Clamp akım algılama hatası (Hd0)"
+      },
+      {
+       "value": "37",
+       "text": "Aşırı akım algılama hatası (Hd1)"
+      },
+      {
+       "value": "40",
+       "text": "Auto tuning hatası (AUE)"
+      },
+      {
+       "value": "41",
+       "text": "PID geri besleme kaybı (AFE)"
+      },
+      {
+       "value": "42",
+       "text": "PG geri besleme hatası (PGF1)"
+      },
+      {
+       "value": "43",
+       "text": "PG geri besleme kaybı (PGF2)"
+      },
+      {
+       "value": "44",
+       "text": "PG geri besleme stall (PGF3)"
+      },
+      {
+       "value": "45",
+       "text": "PG kayma hatası (PGF4)"
+      },
+      {
+       "value": "48",
+       "text": "Analog akım girişi kaybı (ACE)"
+      },
+      {
+       "value": "49",
+       "text": "Harici arıza girişi (EF)"
+      },
+      {
+       "value": "50",
+       "text": "Acil duruş (EF1)"
+      },
+      {
+       "value": "51",
+       "text": "Harici Base Block (bb)"
+      },
+      {
+       "value": "52",
+       "text": "Şifre hatası (Pcod)"
+      },
+      {
+       "value": "54",
+       "text": "Haberleşme hatası (CE1)"
+      },
+      {
+       "value": "55",
+       "text": "Haberleşme hatası (CE2)"
+      },
+      {
+       "value": "56",
+       "text": "Haberleşme hatası (CE3)"
+      },
+      {
+       "value": "57",
+       "text": "Haberleşme hatası (CE4)"
+      },
+      {
+       "value": "58",
+       "text": "Haberleşme zaman aşımı (CE10)"
+      },
+      {
+       "value": "61",
+       "text": "Y / Δ bağlantı anahtarlama hatası (ydc)"
+      },
+      {
+       "value": "62",
+       "text": "Yavaşlama enerji yedekleme hatası (dEb)"
+      },
+      {
+       "value": "63",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "72",
+       "text": "Kanal 1 (S1~DCM) güvenlik döngüsü hatası (STL1)"
+      },
+      {
+       "value": "76",
+       "text": "Safety torque off (STo)"
+      },
+      {
+       "value": "77",
+       "text": "Kanal 2 (S2~DCM) güvenlik döngüsü hatası (STL2)"
+      },
+      {
+       "value": "78",
+       "text": "Dahili döngü hatası (STL3)"
+      },
+      {
+       "value": "79",
+       "text": "Çalışma öncesi U fazı aşırı akım (Aoc)"
+      },
+      {
+       "value": "80",
+       "text": "Çalışma öncesi V fazı aşırı akım (boc)"
+      },
+      {
+       "value": "81",
+       "text": "Çalışma öncesi W fazı aşırı akım (coc)"
+      },
+      {
+       "value": "82",
+       "text": "U fazı çıkış faz kaybı (oPL1)"
+      },
+      {
+       "value": "83",
+       "text": "V fazı çıkış faz kaybı (oPL2)"
+      },
+      {
+       "value": "84",
+       "text": "W fazı çıkış faz kaybı (oPL3)"
+      },
+      {
+       "value": "87",
+       "text": "Düşük frekansta sürücü aşırı yük (oL3)"
+      },
+      {
+       "value": "89",
+       "text": "Başlangıç rotor konumu algılama hatası (roPd)"
+      },
+      {
+       "value": "101",
+       "text": "CANopen yazılım bağlantı kesilmesi 1 (CGdE)"
+      },
+      {
+       "value": "102",
+       "text": "CANopen yazılım bağlantı kesilmesi 2 (CHbE)"
+      },
+      {
+       "value": "104",
+       "text": "CANopen donanım bağlantı kesilmesi (CbFE)"
+      },
+      {
+       "value": "105",
+       "text": "CANopen index ayar hatası (CIdE)"
+      },
+      {
+       "value": "106",
+       "text": "CANopen istasyon numarası ayar hatası (CAdE)"
+      },
+      {
+       "value": "107",
+       "text": "CANopen bellek hatası (CFrE)"
+      },
+      {
+       "value": "121",
+       "text": "Dahili haberleşme hatası (CP20)"
+      },
+      {
+       "value": "123",
+       "text": "Dahili haberleşme hatası (CP22)"
+      },
+      {
+       "value": "124",
+       "text": "Dahili haberleşme hatası (CP30)"
+      },
+      {
+       "value": "126",
+       "text": "Dahili haberleşme hatası (CP32)"
+      },
+      {
+       "value": "127",
+       "text": "Yazılım sürümü hatası (CP33)"
+      },
+      {
+       "value": "128",
+       "text": "Aşırı tork 3 (ot3)"
+      },
+      {
+       "value": "129",
+       "text": "Aşırı tork 4 (ot4)"
+      },
+      {
+       "value": "134",
+       "text": "Elektronik termik röle 3 koruması (EoL3)"
+      },
+      {
+       "value": "135",
+       "text": "Elektronik termik röle 4 koruması (EoL4)"
+      },
+      {
+       "value": "140",
+       "text": "Enerji verilirken toprak kaçağı algılandı (Hd6)"
+      },
+      {
+       "value": "141",
+       "text": "Çalışma öncesi toprak kaçağı (b4GFF)"
+      },
+      {
+       "value": "142",
+       "text": "Auto tuning hatası 1, DC test aşaması (AUE1)"
+      },
+      {
+       "value": "143",
+       "text": "Auto tuning hatası 2, yüksek frekans test aşaması (AUE2)"
+      },
+      {
+       "value": "144",
+       "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
+      }
+     ],
+     "description": "Geçmiş arıza kodu.",
+     "notes": [
+      "Duruşta LvS uyarısı kaydedilmez."
+     ],
+     "page": 165,
+     "address": "0x0612"
+    },
+    {
+     "code": "06-19",
+     "name": "Arıza kaydı 3",
+     "range": "0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 61, 62, 63, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 87, 89, 101, 102, 104, 105, 106, 107, 121, 123, 124, 126, 127, 128, 129, 134, 135, 140, 141, 142, 143, 144",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Arıza kaydı yok"
+      },
+      {
+       "value": "1",
+       "text": "Hızlanmada aşırı akım (ocA)"
+      },
+      {
+       "value": "2",
+       "text": "Yavaşlamada aşırı akım (ocd)"
+      },
+      {
+       "value": "3",
+       "text": "Sabit hızda aşırı akım (ocn)"
+      },
+      {
+       "value": "4",
+       "text": "Toprak kaçağı (GFF)"
+      },
+      {
+       "value": "6",
+       "text": "Duruşta aşırı akım (ocS)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanmada aşırı gerilim (ovA)"
+      },
+      {
+       "value": "8",
+       "text": "Yavaşlamada aşırı gerilim (ovd)"
+      },
+      {
+       "value": "9",
+       "text": "Sabit hızda aşırı gerilim (ovn)"
+      },
+      {
+       "value": "10",
+       "text": "Duruşta aşırı gerilim (ovS)"
+      },
+      {
+       "value": "11",
+       "text": "Hızlanmada düşük gerilim (LvA)"
+      },
+      {
+       "value": "12",
+       "text": "Yavaşlamada düşük gerilim (Lvd)"
+      },
+      {
+       "value": "13",
+       "text": "Sabit hızda düşük gerilim (Lvn)"
+      },
+      {
+       "value": "14",
+       "text": "Duruşta düşük gerilim (LvS)"
+      },
+      {
+       "value": "15",
+       "text": "Faz kaybı koruması (OrP)"
+      },
+      {
+       "value": "16",
+       "text": "IGBT aşırı ısınma (oH1)"
+      },
+      {
+       "value": "18",
+       "text": "TH1 açık: IGBT aşırı ısınma koruma hatası (tH1o)"
+      },
+      {
+       "value": "21",
+       "text": "Sürücü aşırı yük (oL)"
+      },
+      {
+       "value": "22",
+       "text": "Elektronik termik röle koruması 1 (EoL1)"
+      },
+      {
+       "value": "23",
+       "text": "Elektronik termik röle koruması 2 (EoL2)"
+      },
+      {
+       "value": "24",
+       "text": "Motor PTC aşırı ısınma (oH3)"
+      },
+      {
+       "value": "26",
+       "text": "Aşırı tork 1 (ot1)"
+      },
+      {
+       "value": "27",
+       "text": "Aşırı tork 2 (ot2)"
+      },
+      {
+       "value": "28",
+       "text": "Düşük akım (uC)"
+      },
+      {
+       "value": "31",
+       "text": "Bellek okuma hatası (cF2)"
+      },
+      {
+       "value": "33",
+       "text": "U fazı akım algılama hatası (cd1)"
+      },
+      {
+       "value": "34",
+       "text": "V fazı akım algılama hatası (cd2)"
+      },
+      {
+       "value": "35",
+       "text": "W fazı akım algılama hatası (cd3)"
+      },
+      {
+       "value": "36",
+       "text": "Clamp akım algılama hatası (Hd0)"
+      },
+      {
+       "value": "37",
+       "text": "Aşırı akım algılama hatası (Hd1)"
+      },
+      {
+       "value": "40",
+       "text": "Auto tuning hatası (AUE)"
+      },
+      {
+       "value": "41",
+       "text": "PID geri besleme kaybı (AFE)"
+      },
+      {
+       "value": "42",
+       "text": "PG geri besleme hatası (PGF1)"
+      },
+      {
+       "value": "43",
+       "text": "PG geri besleme kaybı (PGF2)"
+      },
+      {
+       "value": "44",
+       "text": "PG geri besleme stall (PGF3)"
+      },
+      {
+       "value": "45",
+       "text": "PG kayma hatası (PGF4)"
+      },
+      {
+       "value": "48",
+       "text": "Analog akım girişi kaybı (ACE)"
+      },
+      {
+       "value": "49",
+       "text": "Harici arıza girişi (EF)"
+      },
+      {
+       "value": "50",
+       "text": "Acil duruş (EF1)"
+      },
+      {
+       "value": "51",
+       "text": "Harici Base Block (bb)"
+      },
+      {
+       "value": "52",
+       "text": "Şifre hatası (Pcod)"
+      },
+      {
+       "value": "54",
+       "text": "Haberleşme hatası (CE1)"
+      },
+      {
+       "value": "55",
+       "text": "Haberleşme hatası (CE2)"
+      },
+      {
+       "value": "56",
+       "text": "Haberleşme hatası (CE3)"
+      },
+      {
+       "value": "57",
+       "text": "Haberleşme hatası (CE4)"
+      },
+      {
+       "value": "58",
+       "text": "Haberleşme zaman aşımı (CE10)"
+      },
+      {
+       "value": "61",
+       "text": "Y / Δ bağlantı anahtarlama hatası (ydc)"
+      },
+      {
+       "value": "62",
+       "text": "Yavaşlama enerji yedekleme hatası (dEb)"
+      },
+      {
+       "value": "63",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "72",
+       "text": "Kanal 1 (S1~DCM) güvenlik döngüsü hatası (STL1)"
+      },
+      {
+       "value": "76",
+       "text": "Safety torque off (STo)"
+      },
+      {
+       "value": "77",
+       "text": "Kanal 2 (S2~DCM) güvenlik döngüsü hatası (STL2)"
+      },
+      {
+       "value": "78",
+       "text": "Dahili döngü hatası (STL3)"
+      },
+      {
+       "value": "79",
+       "text": "Çalışma öncesi U fazı aşırı akım (Aoc)"
+      },
+      {
+       "value": "80",
+       "text": "Çalışma öncesi V fazı aşırı akım (boc)"
+      },
+      {
+       "value": "81",
+       "text": "Çalışma öncesi W fazı aşırı akım (coc)"
+      },
+      {
+       "value": "82",
+       "text": "U fazı çıkış faz kaybı (oPL1)"
+      },
+      {
+       "value": "83",
+       "text": "V fazı çıkış faz kaybı (oPL2)"
+      },
+      {
+       "value": "84",
+       "text": "W fazı çıkış faz kaybı (oPL3)"
+      },
+      {
+       "value": "87",
+       "text": "Düşük frekansta sürücü aşırı yük (oL3)"
+      },
+      {
+       "value": "89",
+       "text": "Başlangıç rotor konumu algılama hatası (roPd)"
+      },
+      {
+       "value": "101",
+       "text": "CANopen yazılım bağlantı kesilmesi 1 (CGdE)"
+      },
+      {
+       "value": "102",
+       "text": "CANopen yazılım bağlantı kesilmesi 2 (CHbE)"
+      },
+      {
+       "value": "104",
+       "text": "CANopen donanım bağlantı kesilmesi (CbFE)"
+      },
+      {
+       "value": "105",
+       "text": "CANopen index ayar hatası (CIdE)"
+      },
+      {
+       "value": "106",
+       "text": "CANopen istasyon numarası ayar hatası (CAdE)"
+      },
+      {
+       "value": "107",
+       "text": "CANopen bellek hatası (CFrE)"
+      },
+      {
+       "value": "121",
+       "text": "Dahili haberleşme hatası (CP20)"
+      },
+      {
+       "value": "123",
+       "text": "Dahili haberleşme hatası (CP22)"
+      },
+      {
+       "value": "124",
+       "text": "Dahili haberleşme hatası (CP30)"
+      },
+      {
+       "value": "126",
+       "text": "Dahili haberleşme hatası (CP32)"
+      },
+      {
+       "value": "127",
+       "text": "Yazılım sürümü hatası (CP33)"
+      },
+      {
+       "value": "128",
+       "text": "Aşırı tork 3 (ot3)"
+      },
+      {
+       "value": "129",
+       "text": "Aşırı tork 4 (ot4)"
+      },
+      {
+       "value": "134",
+       "text": "Elektronik termik röle 3 koruması (EoL3)"
+      },
+      {
+       "value": "135",
+       "text": "Elektronik termik röle 4 koruması (EoL4)"
+      },
+      {
+       "value": "140",
+       "text": "Enerji verilirken toprak kaçağı algılandı (Hd6)"
+      },
+      {
+       "value": "141",
+       "text": "Çalışma öncesi toprak kaçağı (b4GFF)"
+      },
+      {
+       "value": "142",
+       "text": "Auto tuning hatası 1, DC test aşaması (AUE1)"
+      },
+      {
+       "value": "143",
+       "text": "Auto tuning hatası 2, yüksek frekans test aşaması (AUE2)"
+      },
+      {
+       "value": "144",
+       "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
+      }
+     ],
+     "description": "Geçmiş arıza kodu.",
+     "notes": [
+      "Duruşta LvS uyarısı kaydedilmez."
+     ],
+     "page": 165,
+     "address": "0x0613"
+    },
+    {
+     "code": "06-20",
+     "name": "Arıza kaydı 4",
+     "range": "0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 61, 62, 63, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 87, 89, 101, 102, 104, 105, 106, 107, 121, 123, 124, 126, 127, 128, 129, 134, 135, 140, 141, 142, 143, 144",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Arıza kaydı yok"
+      },
+      {
+       "value": "1",
+       "text": "Hızlanmada aşırı akım (ocA)"
+      },
+      {
+       "value": "2",
+       "text": "Yavaşlamada aşırı akım (ocd)"
+      },
+      {
+       "value": "3",
+       "text": "Sabit hızda aşırı akım (ocn)"
+      },
+      {
+       "value": "4",
+       "text": "Toprak kaçağı (GFF)"
+      },
+      {
+       "value": "6",
+       "text": "Duruşta aşırı akım (ocS)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanmada aşırı gerilim (ovA)"
+      },
+      {
+       "value": "8",
+       "text": "Yavaşlamada aşırı gerilim (ovd)"
+      },
+      {
+       "value": "9",
+       "text": "Sabit hızda aşırı gerilim (ovn)"
+      },
+      {
+       "value": "10",
+       "text": "Duruşta aşırı gerilim (ovS)"
+      },
+      {
+       "value": "11",
+       "text": "Hızlanmada düşük gerilim (LvA)"
+      },
+      {
+       "value": "12",
+       "text": "Yavaşlamada düşük gerilim (Lvd)"
+      },
+      {
+       "value": "13",
+       "text": "Sabit hızda düşük gerilim (Lvn)"
+      },
+      {
+       "value": "14",
+       "text": "Duruşta düşük gerilim (LvS)"
+      },
+      {
+       "value": "15",
+       "text": "Faz kaybı koruması (OrP)"
+      },
+      {
+       "value": "16",
+       "text": "IGBT aşırı ısınma (oH1)"
+      },
+      {
+       "value": "18",
+       "text": "TH1 açık: IGBT aşırı ısınma koruma hatası (tH1o)"
+      },
+      {
+       "value": "21",
+       "text": "Sürücü aşırı yük (oL)"
+      },
+      {
+       "value": "22",
+       "text": "Elektronik termik röle koruması 1 (EoL1)"
+      },
+      {
+       "value": "23",
+       "text": "Elektronik termik röle koruması 2 (EoL2)"
+      },
+      {
+       "value": "24",
+       "text": "Motor PTC aşırı ısınma (oH3)"
+      },
+      {
+       "value": "26",
+       "text": "Aşırı tork 1 (ot1)"
+      },
+      {
+       "value": "27",
+       "text": "Aşırı tork 2 (ot2)"
+      },
+      {
+       "value": "28",
+       "text": "Düşük akım (uC)"
+      },
+      {
+       "value": "31",
+       "text": "Bellek okuma hatası (cF2)"
+      },
+      {
+       "value": "33",
+       "text": "U fazı akım algılama hatası (cd1)"
+      },
+      {
+       "value": "34",
+       "text": "V fazı akım algılama hatası (cd2)"
+      },
+      {
+       "value": "35",
+       "text": "W fazı akım algılama hatası (cd3)"
+      },
+      {
+       "value": "36",
+       "text": "Clamp akım algılama hatası (Hd0)"
+      },
+      {
+       "value": "37",
+       "text": "Aşırı akım algılama hatası (Hd1)"
+      },
+      {
+       "value": "40",
+       "text": "Auto tuning hatası (AUE)"
+      },
+      {
+       "value": "41",
+       "text": "PID geri besleme kaybı (AFE)"
+      },
+      {
+       "value": "42",
+       "text": "PG geri besleme hatası (PGF1)"
+      },
+      {
+       "value": "43",
+       "text": "PG geri besleme kaybı (PGF2)"
+      },
+      {
+       "value": "44",
+       "text": "PG geri besleme stall (PGF3)"
+      },
+      {
+       "value": "45",
+       "text": "PG kayma hatası (PGF4)"
+      },
+      {
+       "value": "48",
+       "text": "Analog akım girişi kaybı (ACE)"
+      },
+      {
+       "value": "49",
+       "text": "Harici arıza girişi (EF)"
+      },
+      {
+       "value": "50",
+       "text": "Acil duruş (EF1)"
+      },
+      {
+       "value": "51",
+       "text": "Harici Base Block (bb)"
+      },
+      {
+       "value": "52",
+       "text": "Şifre hatası (Pcod)"
+      },
+      {
+       "value": "54",
+       "text": "Haberleşme hatası (CE1)"
+      },
+      {
+       "value": "55",
+       "text": "Haberleşme hatası (CE2)"
+      },
+      {
+       "value": "56",
+       "text": "Haberleşme hatası (CE3)"
+      },
+      {
+       "value": "57",
+       "text": "Haberleşme hatası (CE4)"
+      },
+      {
+       "value": "58",
+       "text": "Haberleşme zaman aşımı (CE10)"
+      },
+      {
+       "value": "61",
+       "text": "Y / Δ bağlantı anahtarlama hatası (ydc)"
+      },
+      {
+       "value": "62",
+       "text": "Yavaşlama enerji yedekleme hatası (dEb)"
+      },
+      {
+       "value": "63",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "72",
+       "text": "Kanal 1 (S1~DCM) güvenlik döngüsü hatası (STL1)"
+      },
+      {
+       "value": "76",
+       "text": "Safety torque off (STo)"
+      },
+      {
+       "value": "77",
+       "text": "Kanal 2 (S2~DCM) güvenlik döngüsü hatası (STL2)"
+      },
+      {
+       "value": "78",
+       "text": "Dahili döngü hatası (STL3)"
+      },
+      {
+       "value": "79",
+       "text": "Çalışma öncesi U fazı aşırı akım (Aoc)"
+      },
+      {
+       "value": "80",
+       "text": "Çalışma öncesi V fazı aşırı akım (boc)"
+      },
+      {
+       "value": "81",
+       "text": "Çalışma öncesi W fazı aşırı akım (coc)"
+      },
+      {
+       "value": "82",
+       "text": "U fazı çıkış faz kaybı (oPL1)"
+      },
+      {
+       "value": "83",
+       "text": "V fazı çıkış faz kaybı (oPL2)"
+      },
+      {
+       "value": "84",
+       "text": "W fazı çıkış faz kaybı (oPL3)"
+      },
+      {
+       "value": "87",
+       "text": "Düşük frekansta sürücü aşırı yük (oL3)"
+      },
+      {
+       "value": "89",
+       "text": "Başlangıç rotor konumu algılama hatası (roPd)"
+      },
+      {
+       "value": "101",
+       "text": "CANopen yazılım bağlantı kesilmesi 1 (CGdE)"
+      },
+      {
+       "value": "102",
+       "text": "CANopen yazılım bağlantı kesilmesi 2 (CHbE)"
+      },
+      {
+       "value": "104",
+       "text": "CANopen donanım bağlantı kesilmesi (CbFE)"
+      },
+      {
+       "value": "105",
+       "text": "CANopen index ayar hatası (CIdE)"
+      },
+      {
+       "value": "106",
+       "text": "CANopen istasyon numarası ayar hatası (CAdE)"
+      },
+      {
+       "value": "107",
+       "text": "CANopen bellek hatası (CFrE)"
+      },
+      {
+       "value": "121",
+       "text": "Dahili haberleşme hatası (CP20)"
+      },
+      {
+       "value": "123",
+       "text": "Dahili haberleşme hatası (CP22)"
+      },
+      {
+       "value": "124",
+       "text": "Dahili haberleşme hatası (CP30)"
+      },
+      {
+       "value": "126",
+       "text": "Dahili haberleşme hatası (CP32)"
+      },
+      {
+       "value": "127",
+       "text": "Yazılım sürümü hatası (CP33)"
+      },
+      {
+       "value": "128",
+       "text": "Aşırı tork 3 (ot3)"
+      },
+      {
+       "value": "129",
+       "text": "Aşırı tork 4 (ot4)"
+      },
+      {
+       "value": "134",
+       "text": "Elektronik termik röle 3 koruması (EoL3)"
+      },
+      {
+       "value": "135",
+       "text": "Elektronik termik röle 4 koruması (EoL4)"
+      },
+      {
+       "value": "140",
+       "text": "Enerji verilirken toprak kaçağı algılandı (Hd6)"
+      },
+      {
+       "value": "141",
+       "text": "Çalışma öncesi toprak kaçağı (b4GFF)"
+      },
+      {
+       "value": "142",
+       "text": "Auto tuning hatası 1, DC test aşaması (AUE1)"
+      },
+      {
+       "value": "143",
+       "text": "Auto tuning hatası 2, yüksek frekans test aşaması (AUE2)"
+      },
+      {
+       "value": "144",
+       "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
+      }
+     ],
+     "description": "Geçmiş arıza kodu.",
+     "notes": [
+      "Duruşta LvS uyarısı kaydedilmez."
+     ],
+     "page": 165,
+     "address": "0x0614"
+    },
+    {
+     "code": "06-21",
+     "name": "Arıza kaydı 5",
+     "range": "0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 61, 62, 63, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 87, 89, 101, 102, 104, 105, 106, 107, 121, 123, 124, 126, 127, 128, 129, 134, 135, 140, 141, 142, 143, 144",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Arıza kaydı yok"
+      },
+      {
+       "value": "1",
+       "text": "Hızlanmada aşırı akım (ocA)"
+      },
+      {
+       "value": "2",
+       "text": "Yavaşlamada aşırı akım (ocd)"
+      },
+      {
+       "value": "3",
+       "text": "Sabit hızda aşırı akım (ocn)"
+      },
+      {
+       "value": "4",
+       "text": "Toprak kaçağı (GFF)"
+      },
+      {
+       "value": "6",
+       "text": "Duruşta aşırı akım (ocS)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanmada aşırı gerilim (ovA)"
+      },
+      {
+       "value": "8",
+       "text": "Yavaşlamada aşırı gerilim (ovd)"
+      },
+      {
+       "value": "9",
+       "text": "Sabit hızda aşırı gerilim (ovn)"
+      },
+      {
+       "value": "10",
+       "text": "Duruşta aşırı gerilim (ovS)"
+      },
+      {
+       "value": "11",
+       "text": "Hızlanmada düşük gerilim (LvA)"
+      },
+      {
+       "value": "12",
+       "text": "Yavaşlamada düşük gerilim (Lvd)"
+      },
+      {
+       "value": "13",
+       "text": "Sabit hızda düşük gerilim (Lvn)"
+      },
+      {
+       "value": "14",
+       "text": "Duruşta düşük gerilim (LvS)"
+      },
+      {
+       "value": "15",
+       "text": "Faz kaybı koruması (OrP)"
+      },
+      {
+       "value": "16",
+       "text": "IGBT aşırı ısınma (oH1)"
+      },
+      {
+       "value": "18",
+       "text": "TH1 açık: IGBT aşırı ısınma koruma hatası (tH1o)"
+      },
+      {
+       "value": "21",
+       "text": "Sürücü aşırı yük (oL)"
+      },
+      {
+       "value": "22",
+       "text": "Elektronik termik röle koruması 1 (EoL1)"
+      },
+      {
+       "value": "23",
+       "text": "Elektronik termik röle koruması 2 (EoL2)"
+      },
+      {
+       "value": "24",
+       "text": "Motor PTC aşırı ısınma (oH3)"
+      },
+      {
+       "value": "26",
+       "text": "Aşırı tork 1 (ot1)"
+      },
+      {
+       "value": "27",
+       "text": "Aşırı tork 2 (ot2)"
+      },
+      {
+       "value": "28",
+       "text": "Düşük akım (uC)"
+      },
+      {
+       "value": "31",
+       "text": "Bellek okuma hatası (cF2)"
+      },
+      {
+       "value": "33",
+       "text": "U fazı akım algılama hatası (cd1)"
+      },
+      {
+       "value": "34",
+       "text": "V fazı akım algılama hatası (cd2)"
+      },
+      {
+       "value": "35",
+       "text": "W fazı akım algılama hatası (cd3)"
+      },
+      {
+       "value": "36",
+       "text": "Clamp akım algılama hatası (Hd0)"
+      },
+      {
+       "value": "37",
+       "text": "Aşırı akım algılama hatası (Hd1)"
+      },
+      {
+       "value": "40",
+       "text": "Auto tuning hatası (AUE)"
+      },
+      {
+       "value": "41",
+       "text": "PID geri besleme kaybı (AFE)"
+      },
+      {
+       "value": "42",
+       "text": "PG geri besleme hatası (PGF1)"
+      },
+      {
+       "value": "43",
+       "text": "PG geri besleme kaybı (PGF2)"
+      },
+      {
+       "value": "44",
+       "text": "PG geri besleme stall (PGF3)"
+      },
+      {
+       "value": "45",
+       "text": "PG kayma hatası (PGF4)"
+      },
+      {
+       "value": "48",
+       "text": "Analog akım girişi kaybı (ACE)"
+      },
+      {
+       "value": "49",
+       "text": "Harici arıza girişi (EF)"
+      },
+      {
+       "value": "50",
+       "text": "Acil duruş (EF1)"
+      },
+      {
+       "value": "51",
+       "text": "Harici Base Block (bb)"
+      },
+      {
+       "value": "52",
+       "text": "Şifre hatası (Pcod)"
+      },
+      {
+       "value": "54",
+       "text": "Haberleşme hatası (CE1)"
+      },
+      {
+       "value": "55",
+       "text": "Haberleşme hatası (CE2)"
+      },
+      {
+       "value": "56",
+       "text": "Haberleşme hatası (CE3)"
+      },
+      {
+       "value": "57",
+       "text": "Haberleşme hatası (CE4)"
+      },
+      {
+       "value": "58",
+       "text": "Haberleşme zaman aşımı (CE10)"
+      },
+      {
+       "value": "61",
+       "text": "Y / Δ bağlantı anahtarlama hatası (ydc)"
+      },
+      {
+       "value": "62",
+       "text": "Yavaşlama enerji yedekleme hatası (dEb)"
+      },
+      {
+       "value": "63",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "72",
+       "text": "Kanal 1 (S1~DCM) güvenlik döngüsü hatası (STL1)"
+      },
+      {
+       "value": "76",
+       "text": "Safety torque off (STo)"
+      },
+      {
+       "value": "77",
+       "text": "Kanal 2 (S2~DCM) güvenlik döngüsü hatası (STL2)"
+      },
+      {
+       "value": "78",
+       "text": "Dahili döngü hatası (STL3)"
+      },
+      {
+       "value": "79",
+       "text": "Çalışma öncesi U fazı aşırı akım (Aoc)"
+      },
+      {
+       "value": "80",
+       "text": "Çalışma öncesi V fazı aşırı akım (boc)"
+      },
+      {
+       "value": "81",
+       "text": "Çalışma öncesi W fazı aşırı akım (coc)"
+      },
+      {
+       "value": "82",
+       "text": "U fazı çıkış faz kaybı (oPL1)"
+      },
+      {
+       "value": "83",
+       "text": "V fazı çıkış faz kaybı (oPL2)"
+      },
+      {
+       "value": "84",
+       "text": "W fazı çıkış faz kaybı (oPL3)"
+      },
+      {
+       "value": "87",
+       "text": "Düşük frekansta sürücü aşırı yük (oL3)"
+      },
+      {
+       "value": "89",
+       "text": "Başlangıç rotor konumu algılama hatası (roPd)"
+      },
+      {
+       "value": "101",
+       "text": "CANopen yazılım bağlantı kesilmesi 1 (CGdE)"
+      },
+      {
+       "value": "102",
+       "text": "CANopen yazılım bağlantı kesilmesi 2 (CHbE)"
+      },
+      {
+       "value": "104",
+       "text": "CANopen donanım bağlantı kesilmesi (CbFE)"
+      },
+      {
+       "value": "105",
+       "text": "CANopen index ayar hatası (CIdE)"
+      },
+      {
+       "value": "106",
+       "text": "CANopen istasyon numarası ayar hatası (CAdE)"
+      },
+      {
+       "value": "107",
+       "text": "CANopen bellek hatası (CFrE)"
+      },
+      {
+       "value": "121",
+       "text": "Dahili haberleşme hatası (CP20)"
+      },
+      {
+       "value": "123",
+       "text": "Dahili haberleşme hatası (CP22)"
+      },
+      {
+       "value": "124",
+       "text": "Dahili haberleşme hatası (CP30)"
+      },
+      {
+       "value": "126",
+       "text": "Dahili haberleşme hatası (CP32)"
+      },
+      {
+       "value": "127",
+       "text": "Yazılım sürümü hatası (CP33)"
+      },
+      {
+       "value": "128",
+       "text": "Aşırı tork 3 (ot3)"
+      },
+      {
+       "value": "129",
+       "text": "Aşırı tork 4 (ot4)"
+      },
+      {
+       "value": "134",
+       "text": "Elektronik termik röle 3 koruması (EoL3)"
+      },
+      {
+       "value": "135",
+       "text": "Elektronik termik röle 4 koruması (EoL4)"
+      },
+      {
+       "value": "140",
+       "text": "Enerji verilirken toprak kaçağı algılandı (Hd6)"
+      },
+      {
+       "value": "141",
+       "text": "Çalışma öncesi toprak kaçağı (b4GFF)"
+      },
+      {
+       "value": "142",
+       "text": "Auto tuning hatası 1, DC test aşaması (AUE1)"
+      },
+      {
+       "value": "143",
+       "text": "Auto tuning hatası 2, yüksek frekans test aşaması (AUE2)"
+      },
+      {
+       "value": "144",
+       "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
+      }
+     ],
+     "description": "Geçmiş arıza kodu.",
+     "notes": [
+      "Duruşta LvS uyarısı kaydedilmez."
+     ],
+     "page": 165,
+     "address": "0x0615"
+    },
+    {
+     "code": "06-22",
+     "name": "Arıza kaydı 6",
+     "range": "0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 61, 62, 63, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 87, 89, 101, 102, 104, 105, 106, 107, 121, 123, 124, 126, 127, 128, 129, 134, 135, 140, 141, 142, 143, 144",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Arıza kaydı yok"
+      },
+      {
+       "value": "1",
+       "text": "Hızlanmada aşırı akım (ocA)"
+      },
+      {
+       "value": "2",
+       "text": "Yavaşlamada aşırı akım (ocd)"
+      },
+      {
+       "value": "3",
+       "text": "Sabit hızda aşırı akım (ocn)"
+      },
+      {
+       "value": "4",
+       "text": "Toprak kaçağı (GFF)"
+      },
+      {
+       "value": "6",
+       "text": "Duruşta aşırı akım (ocS)"
+      },
+      {
+       "value": "7",
+       "text": "Hızlanmada aşırı gerilim (ovA)"
+      },
+      {
+       "value": "8",
+       "text": "Yavaşlamada aşırı gerilim (ovd)"
+      },
+      {
+       "value": "9",
+       "text": "Sabit hızda aşırı gerilim (ovn)"
+      },
+      {
+       "value": "10",
+       "text": "Duruşta aşırı gerilim (ovS)"
+      },
+      {
+       "value": "11",
+       "text": "Hızlanmada düşük gerilim (LvA)"
+      },
+      {
+       "value": "12",
+       "text": "Yavaşlamada düşük gerilim (Lvd)"
+      },
+      {
+       "value": "13",
+       "text": "Sabit hızda düşük gerilim (Lvn)"
+      },
+      {
+       "value": "14",
+       "text": "Duruşta düşük gerilim (LvS)"
+      },
+      {
+       "value": "15",
+       "text": "Faz kaybı koruması (OrP)"
+      },
+      {
+       "value": "16",
+       "text": "IGBT aşırı ısınma (oH1)"
+      },
+      {
+       "value": "18",
+       "text": "TH1 açık: IGBT aşırı ısınma koruma hatası (tH1o)"
+      },
+      {
+       "value": "21",
+       "text": "Sürücü aşırı yük (oL)"
+      },
+      {
+       "value": "22",
+       "text": "Elektronik termik röle koruması 1 (EoL1)"
+      },
+      {
+       "value": "23",
+       "text": "Elektronik termik röle koruması 2 (EoL2)"
+      },
+      {
+       "value": "24",
+       "text": "Motor PTC aşırı ısınma (oH3)"
+      },
+      {
+       "value": "26",
+       "text": "Aşırı tork 1 (ot1)"
+      },
+      {
+       "value": "27",
+       "text": "Aşırı tork 2 (ot2)"
+      },
+      {
+       "value": "28",
+       "text": "Düşük akım (uC)"
+      },
+      {
+       "value": "31",
+       "text": "Bellek okuma hatası (cF2)"
+      },
+      {
+       "value": "33",
+       "text": "U fazı akım algılama hatası (cd1)"
+      },
+      {
+       "value": "34",
+       "text": "V fazı akım algılama hatası (cd2)"
+      },
+      {
+       "value": "35",
+       "text": "W fazı akım algılama hatası (cd3)"
+      },
+      {
+       "value": "36",
+       "text": "Clamp akım algılama hatası (Hd0)"
+      },
+      {
+       "value": "37",
+       "text": "Aşırı akım algılama hatası (Hd1)"
+      },
+      {
+       "value": "40",
+       "text": "Auto tuning hatası (AUE)"
+      },
+      {
+       "value": "41",
+       "text": "PID geri besleme kaybı (AFE)"
+      },
+      {
+       "value": "42",
+       "text": "PG geri besleme hatası (PGF1)"
+      },
+      {
+       "value": "43",
+       "text": "PG geri besleme kaybı (PGF2)"
+      },
+      {
+       "value": "44",
+       "text": "PG geri besleme stall (PGF3)"
+      },
+      {
+       "value": "45",
+       "text": "PG kayma hatası (PGF4)"
+      },
+      {
+       "value": "48",
+       "text": "Analog akım girişi kaybı (ACE)"
+      },
+      {
+       "value": "49",
+       "text": "Harici arıza girişi (EF)"
+      },
+      {
+       "value": "50",
+       "text": "Acil duruş (EF1)"
+      },
+      {
+       "value": "51",
+       "text": "Harici Base Block (bb)"
+      },
+      {
+       "value": "52",
+       "text": "Şifre hatası (Pcod)"
+      },
+      {
+       "value": "54",
+       "text": "Haberleşme hatası (CE1)"
+      },
+      {
+       "value": "55",
+       "text": "Haberleşme hatası (CE2)"
+      },
+      {
+       "value": "56",
+       "text": "Haberleşme hatası (CE3)"
+      },
+      {
+       "value": "57",
+       "text": "Haberleşme hatası (CE4)"
+      },
+      {
+       "value": "58",
+       "text": "Haberleşme zaman aşımı (CE10)"
+      },
+      {
+       "value": "61",
+       "text": "Y / Δ bağlantı anahtarlama hatası (ydc)"
+      },
+      {
+       "value": "62",
+       "text": "Yavaşlama enerji yedekleme hatası (dEb)"
+      },
+      {
+       "value": "63",
+       "text": "Kayma hatası (oSL)"
+      },
+      {
+       "value": "72",
+       "text": "Kanal 1 (S1~DCM) güvenlik döngüsü hatası (STL1)"
+      },
+      {
+       "value": "76",
+       "text": "Safety torque off (STo)"
+      },
+      {
+       "value": "77",
+       "text": "Kanal 2 (S2~DCM) güvenlik döngüsü hatası (STL2)"
+      },
+      {
+       "value": "78",
+       "text": "Dahili döngü hatası (STL3)"
+      },
+      {
+       "value": "79",
+       "text": "Çalışma öncesi U fazı aşırı akım (Aoc)"
+      },
+      {
+       "value": "80",
+       "text": "Çalışma öncesi V fazı aşırı akım (boc)"
+      },
+      {
+       "value": "81",
+       "text": "Çalışma öncesi W fazı aşırı akım (coc)"
+      },
+      {
+       "value": "82",
+       "text": "U fazı çıkış faz kaybı (oPL1)"
+      },
+      {
+       "value": "83",
+       "text": "V fazı çıkış faz kaybı (oPL2)"
+      },
+      {
+       "value": "84",
+       "text": "W fazı çıkış faz kaybı (oPL3)"
+      },
+      {
+       "value": "87",
+       "text": "Düşük frekansta sürücü aşırı yük (oL3)"
+      },
+      {
+       "value": "89",
+       "text": "Başlangıç rotor konumu algılama hatası (roPd)"
+      },
+      {
+       "value": "101",
+       "text": "CANopen yazılım bağlantı kesilmesi 1 (CGdE)"
+      },
+      {
+       "value": "102",
+       "text": "CANopen yazılım bağlantı kesilmesi 2 (CHbE)"
+      },
+      {
+       "value": "104",
+       "text": "CANopen donanım bağlantı kesilmesi (CbFE)"
+      },
+      {
+       "value": "105",
+       "text": "CANopen index ayar hatası (CIdE)"
+      },
+      {
+       "value": "106",
+       "text": "CANopen istasyon numarası ayar hatası (CAdE)"
+      },
+      {
+       "value": "107",
+       "text": "CANopen bellek hatası (CFrE)"
+      },
+      {
+       "value": "121",
+       "text": "Dahili haberleşme hatası (CP20)"
+      },
+      {
+       "value": "123",
+       "text": "Dahili haberleşme hatası (CP22)"
+      },
+      {
+       "value": "124",
+       "text": "Dahili haberleşme hatası (CP30)"
+      },
+      {
+       "value": "126",
+       "text": "Dahili haberleşme hatası (CP32)"
+      },
+      {
+       "value": "127",
+       "text": "Yazılım sürümü hatası (CP33)"
+      },
+      {
+       "value": "128",
+       "text": "Aşırı tork 3 (ot3)"
+      },
+      {
+       "value": "129",
+       "text": "Aşırı tork 4 (ot4)"
+      },
+      {
+       "value": "134",
+       "text": "Elektronik termik röle 3 koruması (EoL3)"
+      },
+      {
+       "value": "135",
+       "text": "Elektronik termik röle 4 koruması (EoL4)"
+      },
+      {
+       "value": "140",
+       "text": "Enerji verilirken toprak kaçağı algılandı (Hd6)"
+      },
+      {
+       "value": "141",
+       "text": "Çalışma öncesi toprak kaçağı (b4GFF)"
+      },
+      {
+       "value": "142",
+       "text": "Auto tuning hatası 1, DC test aşaması (AUE1)"
+      },
+      {
+       "value": "143",
+       "text": "Auto tuning hatası 2, yüksek frekans test aşaması (AUE2)"
+      },
+      {
+       "value": "144",
+       "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
+      }
+     ],
+     "description": "Geçmiş arıza kodu.",
+     "notes": [
+      "Duruşta LvS uyarısı kaydedilmez."
+     ],
+     "page": 165,
+     "address": "0x0616"
+    },
+    {
+     "code": "06-23",
+     "name": "Arıza çıkışı seçeneği 1",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 35) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "notes": [
+      "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
+      "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
+     ],
+     "page": 167,
+     "address": "0x0617"
+    },
+    {
+     "code": "06-24",
+     "name": "Arıza çıkışı seçeneği 2",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 36) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "notes": [
+      "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
+      "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
+     ],
+     "page": 167,
+     "address": "0x0618"
+    },
+    {
+     "code": "06-25",
+     "name": "Arıza çıkışı seçeneği 3",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 37) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "notes": [
+      "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
+      "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
+     ],
+     "page": 167,
+     "address": "0x0619"
+    },
+    {
+     "code": "06-26",
+     "name": "Arıza çıkışı seçeneği 4",
+     "range": "0~65535",
+     "default": "0",
+     "runChange": true,
+     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 38) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "notes": [
+      "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
+      "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
+     ],
+     "page": 167,
+     "address": "0x061A"
+    },
+    {
+     "code": "06-27",
+     "name": "Elektronik termik röle seçimi 2 (motor 2)",
+     "range": "0, 1, 2",
+     "default": "2",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Inverter motoru (harici zorlamalı soğutmalı)"
+      },
+      {
+       "value": "1",
+       "text": "Standart motor (mili üzerinde fanlı)"
+      },
+      {
+       "value": "2",
+       "text": "Devre dışı"
+      }
+     ],
+     "description": "Motor soğutma tipine göre termik koruma.",
+     "page": 167,
+     "address": "0x061B"
+    },
+    {
+     "code": "06-28",
+     "name": "Elektronik termik röle çalışma süresi 2 (motor 2)",
+     "range": "30.0~600.0 sn",
+     "default": "60.0",
+     "unit": "sn",
+     "runChange": true,
+     "page": 167,
+     "address": "0x061C"
+    },
+    {
+     "code": "06-29",
+     "name": "PTC algılama sonrası davranış",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Uyar ve çalışmaya devam et"
+      },
+      {
+       "value": "1",
+       "text": "Uyar ve rampayla dur"
+      },
+      {
+       "value": "2",
+       "text": "Uyar ve serbest duruş"
+      },
+      {
+       "value": "3",
+       "text": "Uyarı yok"
+      }
+     ],
+     "page": 167,
+     "address": "0x061D"
+    },
+    {
+     "code": "06-30",
+     "name": "PTC seviyesi",
+     "range": "0.0~100.0 %",
+     "default": "50.0",
+     "unit": "%",
+     "runChange": true,
+     "description": "Analog girişte PTC işlevi (03-00~03-01 = 6) için eşik; %100 = analog giriş maksimumu.",
+     "page": 167,
+     "address": "0x061E"
+    },
+    {
+     "code": "06-31",
+     "name": "Arıza anındaki frekans komutu",
+     "range": "0.00~599.00 Hz",
+     "default": "Salt okunur",
+     "unit": "Hz",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x061F"
+    },
+    {
+     "code": "06-32",
+     "name": "Arıza anındaki çıkış frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "Salt okunur",
+     "unit": "Hz",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0620"
+    },
+    {
+     "code": "06-33",
+     "name": "Arıza anındaki çıkış gerilimi",
+     "range": "0.0~6553.5 V",
+     "default": "Salt okunur",
+     "unit": "V",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0621"
+    },
+    {
+     "code": "06-34",
+     "name": "Arıza anındaki DC gerilimi",
+     "range": "0.0~6553.5 V",
+     "default": "Salt okunur",
+     "unit": "V",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0622"
+    },
+    {
+     "code": "06-35",
+     "name": "Arıza anındaki çıkış akımı",
+     "range": "0.00~655.35 A",
+     "default": "Salt okunur",
+     "unit": "A",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0623"
+    },
+    {
+     "code": "06-36",
+     "name": "Arıza anındaki IGBT sıcaklığı",
+     "range": "0.0~6553.5 °C",
+     "default": "Salt okunur",
+     "unit": "°C",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0624"
+    },
+    {
+     "code": "06-37",
+     "name": "Arıza anındaki kondansatör sıcaklığı",
+     "range": "0.0~6553.5 °C",
+     "default": "Salt okunur",
+     "unit": "°C",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0625"
+    },
+    {
+     "code": "06-38",
+     "name": "Arıza anındaki motor hızı",
+     "range": "0~65535 rpm",
+     "default": "Salt okunur",
+     "unit": "rpm",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0626"
+    },
+    {
+     "code": "06-40",
+     "name": "Arıza anında çok fonksiyonlu giriş durumu",
+     "range": "0000h~FFFFh",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0628"
+    },
+    {
+     "code": "06-41",
+     "name": "Arıza anında çok fonksiyonlu çıkış durumu",
+     "range": "0000h~FFFFh",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "page": 168,
+     "address": "0x0629"
+    },
+    {
+     "code": "06-42",
+     "name": "Arıza anında sürücü durumu",
+     "range": "0000h~FFFFh",
+     "default": "Salt okunur",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "notes": [
+      "Haberleşme adresi 2101H durum bilgisiyle aynıdır."
+     ],
+     "page": 168,
+     "address": "0x062A"
+    },
+    {
+     "code": "06-44",
+     "name": "STO kilitleme seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "STO Latch (kilitli)"
+      },
+      {
+       "value": "1",
+       "text": "STO No Latch (kilitsiz)"
+      }
+     ],
+     "description": "STO sonrası durumun kilitli kalıp kalmayacağı.",
+     "page": 168,
+     "address": "0x062C"
+    },
+    {
+     "code": "06-45",
+     "name": "Çıkış faz kaybı (OPHL) algılama davranışı",
+     "range": "0, 1, 2, 3",
+     "default": "3",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Uyar ve çalışmaya devam et"
+      },
+      {
+       "value": "1",
+       "text": "Uyar ve rampayla dur"
+      },
+      {
+       "value": "2",
+       "text": "Uyar ve serbest duruş"
+      },
+      {
+       "value": "3",
+       "text": "Uyarı yok"
+      }
+     ],
+     "page": 168,
+     "address": "0x062D"
+    },
+    {
+     "code": "06-46",
+     "name": "Çıkış faz kaybı algılama süresi",
+     "range": "0.000~65.535 sn",
+     "default": "0.500",
+     "unit": "sn",
+     "runChange": true,
+     "page": 168,
+     "address": "0x062E"
+    },
+    {
+     "code": "06-47",
+     "name": "Çıkış faz kaybı akım algılama seviyesi",
+     "range": "0.00~100.00 %",
+     "default": "1.00",
+     "unit": "%",
+     "runChange": true,
+     "page": 168,
+     "address": "0x062F"
+    },
+    {
+     "code": "06-48",
+     "name": "Çıkış faz kaybı DC fren süresi",
+     "range": "0.000~65.535 sn",
+     "default": "0.000",
+     "unit": "sn",
+     "runChange": true,
+     "page": 168,
+     "address": "0x0630"
+    },
+    {
+     "code": "06-49",
+     "name": "LvX otomatik reset",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "Düşük gerilim arızasının kendiliğinden sıfırlanması.",
+     "page": 168,
+     "address": "0x0631"
+    },
+    {
+     "code": "06-53",
+     "name": "Giriş faz kaybı (OrP) algılama davranışı",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Uyar ve rampayla dur"
+      },
+      {
+       "value": "1",
+       "text": "Uyar ve serbest duruş"
+      }
+     ],
+     "page": 168,
+     "address": "0x0635"
+    },
+    {
+     "code": "06-55",
+     "name": "Derating koruması",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Sabit anma akımı; taşıyıcı frekansı yük akımı ve sıcaklığa göre sınırlanır"
+      },
+      {
+       "value": "1",
+       "text": "Sabit taşıyıcı frekansı; yük akımı taşıyıcı ayarına göre sınırlanır"
+      },
+      {
+       "value": "2",
+       "text": "Sabit anma akımı (0 ile aynı), ancak akım sınırı kapalı"
+      }
+     ],
+     "page": 169,
+     "address": "0x0637"
+    },
+    {
+     "code": "06-56",
+     "name": "PT100 gerilim seviyesi 1",
+     "range": "0.000~10.000 V",
+     "default": "5.000",
+     "unit": "V",
+     "runChange": true,
+     "page": 169,
+     "address": "0x0638"
+    },
+    {
+     "code": "06-57",
+     "name": "PT100 gerilim seviyesi 2",
+     "range": "0.000~10.000 V",
+     "default": "7.000",
+     "unit": "V",
+     "runChange": true,
+     "page": 169,
+     "address": "0x0639"
+    },
+    {
+     "code": "06-58",
+     "name": "PT100 seviye 1 koruma frekansı",
+     "range": "0.00~599.00 Hz",
+     "default": "0.00",
+     "unit": "Hz",
+     "runChange": true,
+     "page": 169,
+     "address": "0x063A"
+    },
+    {
+     "code": "06-59",
+     "name": "PT100 seviye 1 frekans koruması gecikme süresi",
+     "range": "0~6000 sn",
+     "default": "60",
+     "unit": "sn",
+     "runChange": true,
+     "page": 169,
+     "address": "0x063B"
+    },
+    {
+     "code": "06-60",
+     "name": "Yazılımsal toprak kaçağı (GFF) akım seviyesi",
+     "range": "0.0~6553.5 %",
+     "default": "60.0",
+     "unit": "%",
+     "runChange": true,
+     "page": 169,
+     "address": "0x063C"
+    },
+    {
+     "code": "06-61",
+     "name": "Yazılımsal toprak kaçağı (GFF) filtre süresi",
+     "range": "0.00~655.35 sn",
+     "default": "0.10",
+     "unit": "sn",
+     "runChange": true,
+     "page": 169,
+     "address": "0x063D"
+    },
+    {
+     "code": "06-63",
+     "name": "Arıza kaydı 1 çalışma süresi (gün)",
+     "range": "0~65535 gün",
+     "default": "Salt okunur",
+     "unit": "gün",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "page": 169,
+     "address": "0x063F"
+    },
+    {
+     "code": "06-64",
+     "name": "Arıza kaydı 1 çalışma süresi (dakika)",
+     "range": "0~1439 dk",
+     "default": "Salt okunur",
+     "unit": "dk",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "page": 169,
+     "address": "0x0640"
+    },
+    {
+     "code": "06-65",
+     "name": "Arıza kaydı 2 çalışma süresi (gün)",
+     "range": "0~65535 gün",
+     "default": "Salt okunur",
+     "unit": "gün",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "page": 169,
+     "address": "0x0641"
+    },
+    {
+     "code": "06-66",
+     "name": "Arıza kaydı 2 çalışma süresi (dakika)",
+     "range": "0~1439 dk",
+     "default": "Salt okunur",
+     "unit": "dk",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "page": 169,
+     "address": "0x0642"
+    },
+    {
+     "code": "06-67",
+     "name": "Arıza kaydı 3 çalışma süresi (gün)",
+     "range": "0~65535 gün",
+     "default": "Salt okunur",
+     "unit": "gün",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "page": 169,
+     "address": "0x0643"
+    },
+    {
+     "code": "06-68",
+     "name": "Arıza kaydı 3 çalışma süresi (dakika)",
+     "range": "0~1439 dk",
+     "default": "Salt okunur",
+     "unit": "dk",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "page": 169,
+     "address": "0x0644"
+    },
+    {
+     "code": "06-69",
+     "name": "Arıza kaydı 4 çalışma süresi (gün)",
+     "range": "0~65535 gün",
+     "default": "Salt okunur",
+     "unit": "gün",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "page": 169,
+     "address": "0x0645"
+    },
+    {
+     "code": "06-70",
+     "name": "Arıza kaydı 4 çalışma süresi (dakika)",
+     "range": "0~1439 dk",
+     "default": "Salt okunur",
+     "unit": "dk",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "page": 169,
+     "address": "0x0646"
+    },
+    {
+     "code": "06-71",
+     "name": "Düşük akım ayar seviyesi",
+     "range": "0.0~100.0 %",
+     "default": "0.0",
+     "unit": "%",
+     "runChange": true,
+     "page": 169,
+     "address": "0x0647"
+    },
+    {
+     "code": "06-72",
+     "name": "Düşük akım algılama süresi",
+     "range": "0.00~360.00 sn",
+     "default": "0.00",
+     "unit": "sn",
+     "runChange": true,
+     "page": 169,
+     "address": "0x0648"
+    },
+    {
+     "code": "06-73",
+     "name": "Düşük akım algılanınca davranış",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlev yok"
+      },
+      {
+       "value": "1",
+       "text": "Uyar ve serbest duruş"
+      },
+      {
+       "value": "2",
+       "text": "Uyar ve 2. yavaşlama süresiyle rampayla dur"
+      },
+      {
+       "value": "3",
+       "text": "Uyar ve çalışmaya devam et"
+      }
+     ],
+     "page": 169,
+     "address": "0x0649"
+    },
+    {
+     "code": "06-90",
+     "name": "Arıza kaydı 5 çalışma süresi (gün)",
+     "range": "0~65535 gün",
+     "default": "Salt okunur",
+     "unit": "gün",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "page": 169,
+     "address": "0x065A"
+    },
+    {
+     "code": "06-91",
+     "name": "Arıza kaydı 5 çalışma süresi (dakika)",
+     "range": "0~1439 dk",
+     "default": "Salt okunur",
+     "unit": "dk",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "page": 169,
+     "address": "0x065B"
+    },
+    {
+     "code": "06-92",
+     "name": "Arıza kaydı 6 çalışma süresi (gün)",
+     "range": "0~65535 gün",
+     "default": "Salt okunur",
+     "unit": "gün",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "page": 170,
+     "address": "0x065C"
+    },
+    {
+     "code": "06-93",
+     "name": "Arıza kaydı 6 çalışma süresi (dakika)",
+     "range": "0~1439 dk",
+     "default": "Salt okunur",
+     "unit": "dk",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "page": 170,
+     "address": "0x065D"
     }
    ]
   }
