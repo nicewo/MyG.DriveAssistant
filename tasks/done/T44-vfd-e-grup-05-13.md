@@ -22,3 +22,16 @@ VFD-E kılavuzunun metni `logs/kilavuz/vfd-e.txt` içinde. Parametre özet tablo
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 18:37, sonnet)
+Local build: dotnet ok
+
+VFD-E grup 05–13 girildi: 187 parametrenin tamamı var, eksik kod yok. Veriler kılavuz metninden alındı, donanimda dogrulanmadi.
+- **Çalışırken değiştirme işareti:** Tablodaki işaret kılavuz metninden okunamıyor. Grup 00–04'teki yöntemi seçtim, çünkü değer uydurmak istemedim: yazılabilir parametrelerde `runChange` boş bırakıldı ve `notes`'a "okunamadı, sayfa N" yazıldı. Salt okunur ve ayrılmış parametrelerde `false`.
+- **Kılavuz içi çelişkiler:** İlgili parametrelerin `notes` alanına yazıldı (06.15, 07.19/07.26/07.33, 07.31, 08.22 ve arıza kodu 31).
+- **VFD\*E\*C CANopen parametreleri:** 09.20–09.27 yalnız sayfa 238'deki ek tabloda var (09.12–09.19 orada ayrılmış görünüyor). Görev sayfa 57–92 tablosunu istediği için girmedim.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant.Core/Data/manuals/delta/vfd-e.json (betikle üretildi); git dışı: logs/kilavuz/parca/vfd-e-05..13.json ve _vfde_05..13.py
+Build/Test: `python logs/kilavuz/kapsam.py denetle vfd-e 05 13` → eksik 0; `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 uyarı, 0 hata; `dotnet test --solution MyG.DriveAssistant.slnx --no-build` → 619/619 başarılı
+Remaining: `runChange` işareti PDF'ten gözle kontrol edilmeli; CANopen 09.20–09.27 girilmedi; vfd-e.json'da klemens tablosu, bağlantı şekilleri, register adresleri ve arıza kodları hâlâ eksik (bu görevin kapsamı dışında)
