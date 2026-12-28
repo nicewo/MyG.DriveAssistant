@@ -20,3 +20,19 @@ Kılavuz metni `logs/kilavuz/ms300.txt`. Yerler: şekiller ve klemensler: "Wirin
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 18:06, sonnet)
+Local build: dotnet ok
+
+MS300 ek verisi `logs/kilavuz/parca/ms300-ek.json` dosyasına yazıldı ve birleştirildi; `birlestir ms300` çıktısı "tam". İçerik: 38 klemens, 12 bağlantı şekli, 71 register, 148 arıza ve uyarı kodu. Veri yalnız kılavuz metninden çıkarıldı, donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Core/Data/manuals/delta/ms300.json` (birleştirme çıktısı); git'e girmeyenler: `logs/kilavuz/parca/ms300-ek.json`, `logs/kilavuz/parca/_genek.py`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: 0 uyarı, 0 hata. `dotnet test --solution MyG.DriveAssistant.slnx --no-build`: 618/618 başarılı
+Remaining:
+- **Uyarı panel yazıları:** kılavuz metninden yalnız `ANL` okunabildi. Diğer uyarılar `Uyarı <numara>` koduyla girildi ve nedenlerine "Panel yazısı okunamadı" notu eklendi.
+- **Şekiller:** metinde görünmüyor, klemens açıklamalarından kuruldu; `notes` içindeki sayfa numaralarıyla PDF'ten karşılaştırılmalı. Harici 24 V beslemeli NPN/PNP bağlantısı, potansiyometre değeri, RS-485 sonlandırma direnci ve MO1/MO2 besleme kutupları metinden çıkmadı.
+- **Kılavuz tutarsızlıkları:** 7-9 numaralı aşırı gerilim arızalarında bölüm 14 ile Pr. 06-17 listesi uyuşmuyor; Pr. 06-17 esas alındı. `2206H` adında hız, biriminde kW yazıyor.
+- **Register kapsamı:** ayrılmış register'lar ve `6000H` bloğu (Decoding Method 2) listede yok; `addressing` içinde belirtildi.
+- **Grup 13:** `birlestir` 13-02…13-49 için "TABLODA BULUNAMADI" uyarısı veriyor. Bu parametreler önceki görevin grup dosyasından geliyor, bu görevde dokunulmadı; kılavuzdan kontrol edilmeli.
+- `tasks/T49-kilavuz-ekrani-denetim.md` izlenmeyen dosya olarak duruyor; bu görevde oluşturulmadı.
