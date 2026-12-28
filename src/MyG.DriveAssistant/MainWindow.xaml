@@ -17,6 +17,10 @@
         <WindowChrome CaptionHeight="62" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1"
                       CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="{Binding Manual.OpenCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding Manual.EscapeCommand}" />
+    </Window.InputBindings>
     <Window.Resources>
         <Style x:Key="CaptionButton" TargetType="Button">
             <Setter Property="Width" Value="46" />
@@ -162,7 +166,17 @@
                 </DockPanel>
             </Border>
 
+            <!-- Kılavuz açıkken sihirbaz gizlenir ama yerinde kalır: adım, değerler ve kaydırma korunur -->
             <Grid Grid.Row="1">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Manual.IsOpen}" Value="True">
+                                <Setter Property="Visibility" Value="Hidden" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="320" />
                     <ColumnDefinition Width="14" />
@@ -227,6 +241,10 @@
                     <views:WizardView />
                 </Border>
             </Grid>
+
+            <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="20,16" Visibility="{Binding Manual.IsOpen, Converter={StaticResource BoolToVis}}">
+                <views:ManualView x:Name="ManualHost" DataContext="{Binding Manual}" />
+            </Border>
         </Grid>
 
         <!-- Kapanış örtüsü -->

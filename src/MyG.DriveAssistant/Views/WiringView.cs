@@ -13,12 +13,24 @@ public sealed class WiringView : FrameworkElement
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender,
             (d, e) => ((WiringView)d)._drawing = e.NewValue is SetupPlan p ? WiringDrawing.From(p) : null));
 
+    /// <summary>Kılavuz şekli; <see cref="Plan"/> yerine verilir.</summary>
+    public static readonly DependencyProperty DiagramProperty = DependencyProperty.Register(
+        nameof(Diagram), typeof(ManualDiagram), typeof(WiringView),
+        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender,
+            (d, e) => ((WiringView)d)._drawing = e.NewValue is ManualDiagram m ? WiringDrawing.From(m) : null));
+
     private WiringDrawing? _drawing;
 
     public SetupPlan? Plan
     {
         get => (SetupPlan?)GetValue(PlanProperty);
         set => SetValue(PlanProperty, value);
+    }
+
+    public ManualDiagram? Diagram
+    {
+        get => (ManualDiagram?)GetValue(DiagramProperty);
+        set => SetValue(DiagramProperty, value);
     }
 
     private static double ScaleFor(WiringDrawing d, double width) => double.IsFinite(width) ? Math.Min(1.25, width / d.Width) : 1;

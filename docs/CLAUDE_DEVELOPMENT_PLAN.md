@@ -44,6 +44,7 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - İsteğe bağlı: `diagrams` (`rows`: `from`, `to`, `via`, `label`), `terminals` (`section`: power|control|communication), `registers` (`section`: command|monitor|fault, `access`: r|w|rw, `bits`), `addressing`, `faults`.
 - `complete: true` ise profildeki her kod listede olmalı; adres iki yerde de varsa her durumda aynı olmalı. Dosyası olmayan seri profilden üretilen temel listeyi gösterir (`BasicOnly`).
 - Yalnız kılavuzda görülen veri yazılır; kılavuz resimleri kopyalanmaz, şekiller `WiringDrawing.From(ManualDiagram)` ile çizilir.
+- Ekran: `ViewModels/ManualViewModel` (sayfalar, arama, kurulum süzgeci) + `Views/ManualView`. Sihirbaz altta gizlenir, durumu değişmez. Satır nesneleri seri başına bir kez kurulur; liste değişmedikçe yeniden verilmez, böylece kaydırma yeri korunur. `--smoke` dört sayfayı uydurma "Deneme X1" verisiyle de çizer (`Services/SmokeManual`).
 
 ### Arayüz denetimi
 `MyG.DriveAssistant.exe --smoke <klasör>` bütün seri × tarif × adım ekranlarını açıp PNG'ye çizer; XAML/binding hatasında kod 1. CI yayından önce çalıştırır (artifact: `arayuz`).

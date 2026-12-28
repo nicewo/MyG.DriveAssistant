@@ -60,6 +60,8 @@ Ortak parçalar: motor ve rampa (`_motor`), haberleşme (`_modbus`). PID basın�
 5. **Parametreler:** panelden girilecek liste ya da Modbus ile **yedekle → farkı gör → onayla → yaz → geri oku, doğrula**. Yedekten yükleme ve aynı seri/güçteki sürücüye kopyalama da var.
 6. **Devreye alma raporu:** yapılan ayarlar, şema ve yedek bilgisi varsayılan olarak PDF üretilir (Microsoft Edge ile); Edge yoksa ya da PDF oluşmazsa HTML kaydedilir.
 
+Her adımda **Tüm parametreler** (F1): seçili sürücünün parametreleri, bağlantı şekilleri, register adresleri ve arıza kodları aranabilir, salt okunur bir ekranda açılır. Tam kılavuz verisi henüz hiçbir seriye girilmedi; şimdilik kurulumda kullanılan parametreler görünür ve ekran bunu yazar.
+
 ## Modbus ile yedekle / karşılaştır / yaz / doğrula
 - **Yedekle:** yazmadan önce ilgili parametreler CSV/JSON olarak kaydedilir.
 - **Karşılaştır:** mevcut değer ile yeni değer farkı (eski → yeni) gösterilir; onay alınmadan yazılmaz.

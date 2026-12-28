@@ -125,10 +125,28 @@
 
     <DockPanel>
         <!-- Adım geçişi her zaman altta görünür -->
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0" LastChildFill="False">
-            <Button Content="Geri" Command="{Binding BackCommand}" DockPanel.Dock="Left" MinWidth="90" />
-            <Button Content="İleri" Command="{Binding NextCommand}" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" MinWidth="110" />
-        </DockPanel>
+        <Grid DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button Content="Geri" Command="{Binding BackCommand}" MinWidth="90" />
+            <Button Grid.Column="1" Content="Tüm parametreler" Command="{Binding Manual.OpenCommand}" HorizontalAlignment="Center" Margin="10,0"
+                    ToolTipService.ShowOnDisabled="True">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                        <Setter Property="ToolTip" Value="Sürücünün kılavuzu: parametreler, şekiller, register’lar (F1)" />
+                        <Style.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="ToolTip" Value="Önce sürücü seç" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button Grid.Column="2" Content="İleri" Command="{Binding NextCommand}" Style="{StaticResource PrimaryButton}" MinWidth="110" />
+        </Grid>
         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
             <TextBlock FontSize="22" FontWeight="SemiBold">
                 <Run Text="{Binding SelectedStep.Number, Mode=OneWay}" Foreground="{StaticResource Orange}" />

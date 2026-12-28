@@ -21,8 +21,10 @@ public sealed partial class MainViewModel : ObservableObject
         _log = log;
         _updates = updates;
         VersionText = $"v{_updates.CurrentVersion}";
-        Wizard = new WizardViewModel(DriveCatalog.LoadEmbedded(), new VerificationStore(Path.Combine(AppPaths.DataFolder, VerificationStore.FileName)));
+        var catalog = DriveCatalog.LoadEmbedded();
+        Wizard = new WizardViewModel(catalog, new VerificationStore(Path.Combine(AppPaths.DataFolder, VerificationStore.FileName)));
         Wizard.Changed += UpdateState;
+        Manual = new ManualViewModel(Wizard, ManualCatalog.LoadEmbedded(catalog));
         Link = new DriveLinkViewModel(Wizard, linkHost, VersionText);
         SelectedStep = Steps[0];
         UpdateState();
@@ -30,6 +32,8 @@ public sealed partial class MainViewModel : ObservableObject
 
     public WizardViewModel Wizard { get; }
     public DriveLinkViewModel Link { get; }
+    /// <summary>"Tüm parametreler" ekranı.</summary>
+    public ManualViewModel Manual { get; }
 
     public IReadOnlyList<WizardStep> Steps { get; } =
     [

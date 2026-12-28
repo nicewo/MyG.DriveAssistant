@@ -47,3 +47,23 @@ Ekranın üstünde sekmeler vardır; her konu AYRI sayfadır:
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 17:53, opus)
+Local build: dotnet ok
+
+Files changed:
+- **New:** `src/MyG.DriveAssistant/ViewModels/ManualViewModel.cs`, `Views/ManualView.xaml` and `ManualView.xaml.cs`, `Services/SmokeManual.cs` (made-up "Deneme X1" data, used only by `--smoke` and tests), `tests/MyG.DriveAssistant.Core.Tests/ManualViewModelTests.cs`
+- **Changed:** `Core/Drives/ManualSearch.cs`, `MainWindow.xaml`, `Services/SmokeTest.cs`, `ViewModels/MainViewModel.cs`, `Views/WiringView.cs`, `Views/WizardView.xaml`, the test `.csproj`, `README.md`, `docs/CLAUDE_DEVELOPMENT_PLAN.md`
+- `tasks/T35` to `T45` showed up as untracked files during the session; I did not create them.
+Build/Test:
+- `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: 0 warnings, 0 errors
+- `dotnet test --solution MyG.DriveAssistant.slnx --no-build`: 618/618 passed
+- `MyG.DriveAssistant.exe --smoke <folder>`: not run, because the command needed approval
+Remaining:
+- **The new screen has never been opened.** These are checked only by build and view-model tests, so run `--smoke` or look at them by hand:
+  - layout, including the minimum window size and 150% scaling
+  - scrolling speed with 1000+ parameters, and the group/address jumps
+  - F1/Esc, focus and Ctrl+C row copy
+- **Step kept on close:** only the smoke run checks this. The unit tests cover the entered values and the plan.
+- **No real series has full manual data yet.** Every drive currently shows the basic list with the orange notice, and the "Arıza kodları" tab stays hidden.

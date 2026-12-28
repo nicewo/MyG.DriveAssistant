@@ -35,6 +35,7 @@ public static class SmokeTest
             Capture("0-bos");
             Wait(vm.Link.RefreshPortsAsync());
             LinkFlow();
+            ManualFlow();
             var w = vm.Wizard;
             foreach (var drive in w.Drives)
             {
@@ -88,6 +89,63 @@ public static class SmokeTest
             if (vm.Link.SelectedPort is null) report.Add("port seçimi kayboldu");
             if (w.Rows.Any(r => r.LinkState == "yazılacak")) report.Add($"simülasyon: yazılmayan satır kaldı ({vm.Link.Status})");
             Wait(vm.Link.CloseAsync());
+        }
+
+        // "Tüm parametreler": önce gerçek seri, sonra dört sayfası da dolu uydurma sürücü
+        void ManualFlow()
+        {
+            var step = vm.SelectedStep;
+            var current = vm.Wizard.MotorCurrent;
+            vm.Manual.OpenCommand.Execute(null);
+            if (!vm.Manual.IsOpen) report.Add("kılavuz: ekran açılmadı");
+            Pages(vm.Manual, "4-kilavuz");
+            vm.Manual.OnlySetup = true;
+            Capture("4-kilavuz_kurulum");
+            vm.Manual.OnlySetup = false;
+
+            var sample = SmokeManual.Create(vm.Wizard);
+            sample.OpenCommand.Execute(null);
+            window.ManualHost.DataContext = sample;
+            Pages(sample, "5-kilavuz-dolu");
+            sample.GoToGroupCommand.Execute(sample.Groups[7]);
+            Capture("5-kilavuz-dolu_grup");
+            if (sample.ActiveGroup != sample.Groups[7]) report.Add($"kılavuz: etkin grup {sample.ActiveGroup?.Code}, 07 olmalı");
+            sample.SelectCommand.Execute(sample.Faults);
+            Capture("5-kilavuz-dolu_ara-sayfa");
+            sample.SelectCommand.Execute(sample.Parameters);
+            Capture("5-kilavuz-dolu_geri");
+            if (sample.ActiveGroup != sample.Groups[7]) report.Add("kılavuz: sayfa değişince kaydırma yeri kayboldu");
+            sample.GoToRegisterCommand.Execute("07-42");
+            Capture("5-kilavuz-dolu_adrese-git");
+            sample.GoToParameterCommand.Execute("11-55");
+            Capture("5-kilavuz-dolu_koda-git");
+            if (sample.ActiveGroup != sample.Groups[11]) report.Add("kılavuz: koddan parametreye gidilmedi");
+
+            var (width, height) = (window.Width, window.Height);
+            (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+            sample.Query = "0120";
+            Capture("5-kilavuz-dolu_ara-kucuk-pencere");
+            sample.Query = "bulunmayan";
+            Capture("5-kilavuz-dolu_sonuc-yok");
+            window.ManualHost.ClearValue(FrameworkElement.DataContextProperty);
+            window.ManualHost.SetBinding(FrameworkElement.DataContextProperty, nameof(MainViewModel.Manual));
+            vm.Manual.CloseCommand.Execute(null);
+            Capture("6-kucuk-pencere");
+            (window.Width, window.Height) = (width, height);
+            if (vm.SelectedStep != step || vm.Wizard.MotorCurrent != current) report.Add("kılavuz: kapanınca adım ya da değer değişti");
+
+            void Pages(ManualViewModel manual, string name)
+            {
+                foreach (var page in manual.Pages.Where(p => p.IsVisible))
+                {
+                    manual.SelectCommand.Execute(page);
+                    Capture($"{name}_{page.Kind}");
+                }
+                manual.SelectCommand.Execute(manual.Parameters);
+                manual.Query = "frekans";
+                Capture($"{name}_ara");
+                manual.Query = "";
+            }
         }
 
         void Wait(Task task)
