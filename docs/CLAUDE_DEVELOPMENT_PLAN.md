@@ -38,6 +38,13 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - Seri uyuşmazlığı: okunan parametrelerin %20'den fazlası okunamaz ya da aralık dışıysa yazma kilitlenir. Motor akımı sürücü akımının %120'sini aşarsa da kilitlenir.
 - FR-D700/E700 parametre yazmayı yalnız ağ modunda ya da Pr.77 = 2 iken kabul edebilir; ilk bağlantıda bakılacak.
 
+### Tüm parametreler (kılavuz verisi)
+- `Data/manuals/<marka>/<seri>.json`, profilden ayrı ve salt okunur; kimlik yoldan gelir (`delta/ms300` → `delta-ms300`). Kod: `Drives/DriveManual`, `ManualCatalog` (seri istenince yükler), `ManualValidator`, `ManualSearch`.
+- Dosya: `schema`, `driveId`, `source` (`title`, `revision`, `url`), `complete`, `missing`, `groups` (`code`, `name`, `description`, `parameters`). Parametre: `code`, `name`, `range`, `default` (metin), `unit`, `address`, `runChange`, `readOnly`, `options` (`value`, `text`), `description`, `notes`, `models`, `page` (PDF sayfa numarası).
+- İsteğe bağlı: `diagrams` (`rows`: `from`, `to`, `via`, `label`), `terminals` (`section`: power|control|communication), `registers` (`section`: command|monitor|fault, `access`: r|w|rw, `bits`), `addressing`, `faults`.
+- `complete: true` ise profildeki her kod listede olmalı; adres iki yerde de varsa her durumda aynı olmalı. Dosyası olmayan seri profilden üretilen temel listeyi gösterir (`BasicOnly`).
+- Yalnız kılavuzda görülen veri yazılır; kılavuz resimleri kopyalanmaz, şekiller `WiringDrawing.From(ManualDiagram)` ile çizilir.
+
 ### Arayüz denetimi
 `MyG.DriveAssistant.exe --smoke <klasör>` bütün seri × tarif × adım ekranlarını açıp PNG'ye çizer; XAML/binding hatasında kod 1. CI yayından önce çalıştırır (artifact: `arayuz`).
 

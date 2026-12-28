@@ -17,7 +17,7 @@ public sealed record DrawLabel(double X, double Y, string Text, LabelStyle Style
 /// <summary>
 /// Plandaki bağlantıların çizimi. Ekran ve rapor aynı şekilleri çizer; bağlantı bilgisi yalnız <see cref="SetupPlan.Connections"/>'tan gelir.
 /// </summary>
-public sealed record WiringDrawing(double Width, double Height, IReadOnlyList<DrawShape> Shapes)
+public sealed partial record WiringDrawing(double Width, double Height, IReadOnlyList<DrawShape> Shapes)
 {
     private const double Edge = 240, Bus = 400, Row = 32;
 

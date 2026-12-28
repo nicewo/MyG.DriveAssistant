@@ -9,7 +9,7 @@ public sealed class DriveCatalog
 {
     public const int SchemaVersion = 1;
 
-    private static readonly JsonSerializerOptions Json = new()
+    internal static readonly JsonSerializerOptions Json = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
@@ -62,7 +62,7 @@ public sealed class DriveCatalog
     /// <summary>Yalnız ayrıştırır; ortak parçalar birleşince <see cref="Create"/> doğrular.</summary>
     public static Recipe ParseRecipe(string json, string name = "tarif") => Deserialize<Recipe>(json, name);
 
-    private static T Deserialize<T>(string json, string name)
+    internal static T Deserialize<T>(string json, string name)
     {
         try
         {
@@ -90,7 +90,7 @@ public sealed class DriveCatalog
         };
     }
 
-    private static string Read(Assembly asm, string name)
+    internal static string Read(Assembly asm, string name)
     {
         using var reader = new StreamReader(asm.GetManifestResourceStream(name)!);
         return reader.ReadToEnd();
