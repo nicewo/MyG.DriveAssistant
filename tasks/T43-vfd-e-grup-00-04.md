@@ -9,6 +9,7 @@ VFD-E kılavuzunun metni `logs/kilavuz/vfd-e.txt` içinde. Parametre özet tablo
 - `address` YAZMA, betik koddan hesaplar. `range` ve `default` kılavuzdaki değer; gerilim sınıfına ya da modele göre değişiyorsa hepsi yazılır. Çalışırken değişen parametrede (tablodaki işaret) `runChange: true`, öbürlerinde false.
 - Seçeneklerin hepsi `options`'a girer; hiçbiri "vb." diye kısaltılmaz. Aynı seçenek listesini paylaşan parametrelerde (çok fonksiyonlu girişler gibi) liste her parametrede tekrar yazılır; bunun için kısa bir python betiği kullanabilirsin.
 - Metin tablosunda satırlar kayık olabilir: kod, adının ve seçeneklerinin dikey ortasında durur. Belirsizse aynı parametrenin ayrıntılı anlatım sayfasına bak (dosyada kodu ara).
+- `description` her parametrede dolu olur: ne işe yaradığı, ne zaman değiştirildiği, hangi parametreyle birlikte çalıştığı (1-3 cümle). Kaynak ayrıntılı anlatım bölümü, yaklaşık sayfa 98-245. Orada formül, sınır, uyarı varsa `notes`'a girer. Ayrıntılı bölümde de anlatılmayan parametrede addan çıkan tek cümle yeter.
 - Kontrol: `python logs/kilavuz/kapsam.py denetle vfd-e 00 04` eksik 0 olana kadar. "TABLODA BULUNAMADI" çıkan kod kılavuzda gerçekten varsa kalır, yoksa silinir. Kılavuzda ayrılmış (reserved) olan kod da "Ayrılmış" adıyla girilir.
 - En son: `python logs/kilavuz/kapsam.py birlestir vfd-e`. Bu, `Data/manuals/delta/vfd-e.json` dosyasını üretir; o dosya elle düzenlenmez.
 
