@@ -5632,8 +5632,11 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 1. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
+     "notes": [
+      "En çok 15 kademe seçilebilir (04-00~04-14). İlgili parametreler: 01-22 JOG frekansı, 02-01~02-07."
+     ],
      "address": "0x0400"
     },
     {
@@ -5643,7 +5646,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 2. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0401"
     },
@@ -5654,7 +5657,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 3. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0402"
     },
@@ -5665,7 +5668,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 4. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0403"
     },
@@ -5676,7 +5679,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 5. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0404"
     },
@@ -5687,7 +5690,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 6. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0405"
     },
@@ -5698,7 +5701,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 7. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0406"
     },
@@ -5709,7 +5712,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 8. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0407"
     },
@@ -5720,7 +5723,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 9. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0408"
     },
@@ -5731,7 +5734,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 10. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x0409"
     },
@@ -5742,7 +5745,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 11. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x040A"
     },
@@ -5753,7 +5756,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 12. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x040B"
     },
@@ -5764,7 +5767,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 13. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x040C"
     },
@@ -5775,7 +5778,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 14. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x040D"
     },
@@ -5786,7 +5789,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Çok kademeli hız frekansı; kademe 02-01~02-07 giriş komutlarıyla (1~4) seçilir.",
+     "description": "Çok kademeli hızın 15. kademesinde kullanılacak frekans. Kademe, 02-01~02-07 ile çok kademeli hız komutu 1~4 (ayar 1~4) atanmış klemenslerden seçilir; çalış/dur komutu 00-21'deki kaynaktan verilir. Değer çalışma sırasında değiştirilebilir.",
      "page": 160,
      "address": "0x040E"
     },
@@ -5796,7 +5799,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 0 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0432"
     },
@@ -5806,7 +5809,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 1 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0433"
     },
@@ -5816,7 +5819,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 2 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0434"
     },
@@ -5826,7 +5829,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 3 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0435"
     },
@@ -5836,7 +5839,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 4 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0436"
     },
@@ -5846,7 +5849,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 5 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0437"
     },
@@ -5856,7 +5859,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 6 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0438"
     },
@@ -5866,7 +5869,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 7 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0439"
     },
@@ -5876,7 +5879,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 8 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x043A"
     },
@@ -5886,7 +5889,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 9 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x043B"
     },
@@ -5896,7 +5899,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 10 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x043C"
     },
@@ -5906,7 +5909,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 11 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x043D"
     },
@@ -5916,7 +5919,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 12 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x043E"
     },
@@ -5926,7 +5929,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 13 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x043F"
     },
@@ -5936,7 +5939,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 14 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0440"
     },
@@ -5946,7 +5949,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 15 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0441"
     },
@@ -5956,7 +5959,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 16 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0442"
     },
@@ -5966,7 +5969,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 17 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0443"
     },
@@ -5976,7 +5979,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 18 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0444"
     },
@@ -5986,7 +5989,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "PLC programının kullandığı genel amaçlı veri alanı.",
+     "description": "Dahili PLC programının veri saklamak/paylaşmak için kullandığı 19 numaralı genel amaçlı tampon. PLC uygulamasının gerektirdiği değere göre ayarlanır.",
      "page": 160,
      "address": "0x0445"
     }
@@ -6021,7 +6024,7 @@
        "text": "PM senkron motor için yüksek frekans stall testi"
       }
      ],
-     "description": "Motor parametrelerinin sürücü tarafından ölçülmesi.",
+     "description": "Motor parametrelerini sürücüye ölçtürür. Devreye almada ya da motor değiştiğinde, etiket değerleri girildikten sonra kullanılır; motor tipine (05-33) uygun test seçilir (1/2: asenkron, 13: PM).",
      "page": 161,
      "address": "0x0500"
     },
@@ -6032,9 +6035,10 @@
      "default": "#.##",
      "unit": "A",
      "runChange": false,
-     "description": "Motor etiketindeki anma akımı girilir.",
+     "description": "Motor 1 etiketindeki anma akımı. Koruma ve kompanzasyonlar bu değere dayandığından devreye almada girilir; 05-22 ile motor 1 seçildiğinde kullanılır.",
      "notes": [
-      "Fabrika değeri anma akımının %90'ıdır."
+      "Fabrika değeri anma akımının %90'ıdır.",
+      "Örnek: 7.5 HP (5.5 kW) sürücüde anma akımı 25 A ise fabrika değeri 22.5 A, ayar aralığı 2.5~30 A."
      ],
      "page": 161,
      "address": "0x0501"
@@ -6046,7 +6050,7 @@
      "default": "#.##",
      "unit": "kW",
      "runChange": true,
-     "description": "Fabrika değeri sürücünün gücüdür.",
+     "description": "Motor 1 anma gücü. Fabrika değeri sürücü gücüdür; farklı güçte motor bağlandığında etiket değeri girilir.",
      "page": 161,
      "address": "0x0502"
     },
@@ -6057,7 +6061,7 @@
      "default": "1710",
      "unit": "rpm",
      "runChange": true,
-     "description": "Motor etiketindeki anma devri.",
+     "description": "Motor 1 etiketindeki anma devri. 01-01 anma frekansı ve 05-04 kutup sayısıyla uyumlu olmalıdır.",
      "page": 161,
      "address": "0x0503"
     },
@@ -6067,8 +6071,11 @@
      "range": "2~20",
      "default": "4",
      "runChange": false,
-     "description": "Çift sayı olmalıdır.",
+     "description": "Motor 1 kutup sayısı (çift sayı). Ayarlamadan önce 01-01 ve 05-03 girilmelidir.",
      "page": 161,
+     "notes": [
+      "Motorun normal çalışması için önce 01-01 ve 05-03 ayarlanır."
+     ],
      "address": "0x0504"
     },
     {
@@ -6082,6 +6089,7 @@
       "Fabrika değeri motor anma akımının %40'ıdır."
      ],
      "page": 161,
+     "description": "Motor 1 yüksüz çalışırken çektiği akım; kayma ve tork kompanzasyonunda kullanılır. Üst sınırı 05-01 fabrika değeridir; auto tuning (05-00) ya da ölçümle düzeltilir.",
      "address": "0x0505"
     },
     {
@@ -6092,6 +6100,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 161,
+     "description": "Motor 1 stator direnci. Normalde auto tuning (05-00) ile elde edilir; biliniyorsa elle girilebilir.",
      "address": "0x0506"
     },
     {
@@ -6102,6 +6111,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 161,
+     "description": "Motor 1 rotor direnci. Normalde auto tuning (05-00) ile belirlenir; vektör kontrol doğruluğunu etkiler.",
      "address": "0x0507"
     },
     {
@@ -6112,6 +6122,7 @@
      "unit": "mH",
      "runChange": false,
      "page": 161,
+     "description": "Motor 1 mıknatıslama endüktansı. Normalde auto tuning (05-00) ile belirlenir; vektör kontrol doğruluğunu etkiler.",
      "address": "0x0508"
     },
     {
@@ -6122,6 +6133,7 @@
      "unit": "mH",
      "runChange": false,
      "page": 161,
+     "description": "Motor 1 stator endüktansı. Normalde auto tuning (05-00) ile belirlenir; vektör kontrol doğruluğunu etkiler.",
      "address": "0x0509"
     },
     {
@@ -6131,9 +6143,10 @@
      "default": "#.##",
      "unit": "A",
      "runChange": false,
-     "description": "Motor etiketindeki anma akımı girilir.",
+     "description": "Motor 2 etiketindeki anma akımı. Koruma ve kompanzasyonlar bu değere dayandığından devreye almada girilir; 05-22 ile motor 2 seçildiğinde kullanılır.",
      "notes": [
-      "Fabrika değeri anma akımının %90'ıdır."
+      "Fabrika değeri anma akımının %90'ıdır.",
+      "Örnek: 7.5 HP (5.5 kW) sürücüde anma akımı 25 A ise fabrika değeri 22.5 A, ayar aralığı 2.5~30 A."
      ],
      "page": 161,
      "address": "0x050D"
@@ -6145,7 +6158,7 @@
      "default": "#.##",
      "unit": "kW",
      "runChange": true,
-     "description": "Fabrika değeri sürücünün gücüdür.",
+     "description": "Motor 2 anma gücü. Fabrika değeri sürücü gücüdür; farklı güçte motor bağlandığında etiket değeri girilir.",
      "page": 161,
      "address": "0x050E"
     },
@@ -6156,7 +6169,7 @@
      "default": "1710",
      "unit": "rpm",
      "runChange": true,
-     "description": "Motor etiketindeki anma devri.",
+     "description": "Motor 2 etiketindeki anma devri. 01-35 anma frekansı ve 05-16 kutup sayısıyla uyumlu olmalıdır.",
      "page": 161,
      "address": "0x050F"
     },
@@ -6166,8 +6179,11 @@
      "range": "2~20",
      "default": "4",
      "runChange": false,
-     "description": "Çift sayı olmalıdır.",
+     "description": "Motor 2 kutup sayısı (çift sayı). Ayarlamadan önce 01-35 ve 05-15 girilmelidir.",
      "page": 161,
+     "notes": [
+      "Motorun normal çalışması için önce 01-35 ve 05-15 ayarlanır."
+     ],
      "address": "0x0510"
     },
     {
@@ -6181,6 +6197,7 @@
       "Fabrika değeri motor anma akımının %40'ıdır."
      ],
      "page": 161,
+     "description": "Motor 2 yüksüz çalışırken çektiği akım; kayma ve tork kompanzasyonunda kullanılır. Üst sınırı 05-13 fabrika değeridir; auto tuning (05-00) ya da ölçümle düzeltilir.",
      "address": "0x0511"
     },
     {
@@ -6191,6 +6208,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 161,
+     "description": "Motor 2 stator direnci. Normalde auto tuning (05-00) ile elde edilir; biliniyorsa elle girilebilir.",
      "address": "0x0512"
     },
     {
@@ -6201,6 +6219,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 161,
+     "description": "Motor 2 rotor direnci. Normalde auto tuning (05-00) ile belirlenir; vektör kontrol doğruluğunu etkiler.",
      "address": "0x0513"
     },
     {
@@ -6211,6 +6230,7 @@
      "unit": "mH",
      "runChange": false,
      "page": 161,
+     "description": "Motor 2 mıknatıslama endüktansı. Normalde auto tuning (05-00) ile belirlenir; vektör kontrol doğruluğunu etkiler.",
      "address": "0x0514"
     },
     {
@@ -6221,6 +6241,7 @@
      "unit": "mH",
      "runChange": false,
      "page": 162,
+     "description": "Motor 2 stator endüktansı. Normalde auto tuning (05-00) ile belirlenir; vektör kontrol doğruluğunu etkiler.",
      "address": "0x0515"
     },
     {
@@ -6247,9 +6268,10 @@
        "text": "Motor 4 (yalnız VF veya SVC kontrol modu)"
       }
      ],
-     "description": "Sürücünün çalıştırdığı motor parametre seti.",
+     "description": "Sürücünün hangi asenkron motor parametre setiyle çalışacağını seçer. Birden fazla motor tek sürücüden dönüşümlü sürülecekse kullanılır; kontrol modu tüm motorlar için ortaktır.",
      "notes": [
-      "Tüm motorlar aynı kontrol modunu kullanır."
+      "Tüm motorlar aynı kontrol modunu kullanır.",
+      "Motor 3 ve 4 yalnız VF veya SVC kontrol modunda kullanılır. Örnek: motor 1 SVC ise motor 2~4 de SVC çalışır."
      ],
      "page": 162,
      "address": "0x0516"
@@ -6261,7 +6283,7 @@
      "default": "60.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Motor sargısının Y'den Δ'ya geçeceği frekans.",
+     "description": "Geniş devir aralıklı motorda Y / Δ geçişinin yapılacağı frekans. 05-24 = 1 iken geçerlidir.",
      "page": 162,
      "address": "0x0517"
     },
@@ -6281,8 +6303,13 @@
        "text": "Etkin"
       }
      ],
-     "description": "Geniş devir aralıklı motorlarda Y / Δ geçişi.",
+     "description": "Çıkış frekansına göre Y / Δ sargı geçişini açar. Düşük hızda yüksek tork (Y), yüksek hızda yüksek devir (Δ) isteyen geniş aralıklı motorlarda 05-23 ve 05-25 ile kullanılır.",
      "page": 162,
+     "notes": [
+      "Kontaktör kumandası: 02-13 = 31 (Y) ve 32 (Δ) çıkışları; geçiş onayı: 02-01~02-07 = 29 (Y) ve 30 (Δ) girişleri.",
+      "Geçiş onayı gelmezse Y / Δ switch error oluşur (şekilde 2 saniye gösterilmiş, sayfa 263).",
+      "Geçiş sırasında ilgili motor parametreleri de birlikte değiştirilebilir."
+     ],
      "address": "0x0518"
     },
     {
@@ -6292,8 +6319,11 @@
      "default": "0.200",
      "unit": "sn",
      "runChange": true,
-     "description": "Y / Δ değişiminde çok fonksiyonlu çıkış aktif olmadan önceki gecikme.",
+     "description": "Geçiş frekansına ulaşıldıktan sonra Y / Δ çok fonksiyonlu çıkışı aktif olmadan önceki bekleme. Kontaktörlerin güvenle bırakması için 05-24 ile birlikte ayarlanır.",
      "page": 162,
+     "notes": [
+      "Sayfa 263'teki şekilde gecikme süresi Pr. 05-23 olarak etiketlenmiş; sayfa 262'deki metinde gecikme 05-25'tir."
+     ],
      "address": "0x0519"
     },
     {
@@ -6304,8 +6334,12 @@
      "unit": "W-sn",
      "runChange": false,
      "readOnly": true,
-     "description": "Motorun tükettiği enerji sayacı.",
+     "description": "Motorun tükettiği enerjinin Watt-saniye sayacının düşük word'ü; 05-27 ile birlikte okunur.",
      "page": 162,
+     "notes": [
+      "Motor toplam Watt-saniye = 05-27 x 65536 + 05-26. Örnek: 05-26 = 2548.1, 05-27 = 15.2 ise 998695.3.",
+      "Sayaç sürücü çalışınca birikir, durunca veya kapanınca kaydedilir; 00-02 = 5 ile sıfırlanır."
+     ],
      "address": "0x051A"
     },
     {
@@ -6316,8 +6350,12 @@
      "unit": "W-sn",
      "runChange": false,
      "readOnly": true,
-     "description": "Motorun tükettiği enerji sayacı.",
+     "description": "Motorun tükettiği enerjinin Watt-saniye sayacının yüksek word'ü; 05-26 ile birlikte okunur.",
      "page": 162,
+     "notes": [
+      "Motor toplam Watt-saniye = 05-27 x 65536 + 05-26. Örnek: 05-26 = 2548.1, 05-27 = 15.2 ise 998695.3.",
+      "Sayaç sürücü çalışınca birikir, durunca veya kapanınca kaydedilir; 00-02 = 5 ile sıfırlanır."
+     ],
      "address": "0x051B"
     },
     {
@@ -6328,7 +6366,7 @@
      "unit": "Wh",
      "runChange": false,
      "readOnly": true,
-     "description": "Motorun tükettiği enerji sayacı.",
+     "description": "Motorun tükettiği enerjinin Watt-saat sayacı; enerji takibi için okunur.",
      "page": 162,
      "address": "0x051C"
     },
@@ -6340,8 +6378,12 @@
      "unit": "kWh",
      "runChange": false,
      "readOnly": true,
-     "description": "Motorun tükettiği enerji sayacı.",
+     "description": "Motorun tükettiği enerjinin kWh sayacının düşük word'ü; 05-30 ile birlikte okunur.",
      "page": 162,
+     "notes": [
+      "Motor toplam kWh = 05-30 x 65536 + 05-29. Örnek: 05-29 = 3361.4, 05-30 = 11.2 ise 737346.6.",
+      "00-02 = 5 ile sıfırlanır."
+     ],
      "address": "0x051D"
     },
     {
@@ -6352,8 +6394,12 @@
      "unit": "kWh",
      "runChange": false,
      "readOnly": true,
-     "description": "Motorun tükettiği enerji sayacı.",
+     "description": "Motorun tükettiği enerjinin kWh sayacının yüksek word'ü; 05-29 ile birlikte okunur.",
      "page": 162,
+     "notes": [
+      "Motor toplam kWh = 05-30 x 65536 + 05-29. Örnek: 05-29 = 3361.4, 05-30 = 11.2 ise 737346.6.",
+      "00-02 = 5 ile sıfırlanır."
+     ],
      "address": "0x051E"
     },
     {
@@ -6363,8 +6409,11 @@
      "default": "0",
      "unit": "dk",
      "runChange": false,
-     "description": "Toplam çalışma süresinin dakika kısmı.",
+     "description": "Motorun toplam çalışma süresinin dakika kısmı; bakım takibi için 05-32 ile birlikte okunur.",
      "page": 162,
+     "notes": [
+      "Sıfırlamak için 05-31 ve 05-32 = 00 yapılır. 60 saniyeden kısa çalışma kaydedilmez."
+     ],
      "address": "0x051F"
     },
     {
@@ -6374,8 +6423,11 @@
      "default": "0",
      "unit": "gün",
      "runChange": false,
-     "description": "Toplam çalışma süresinin gün kısmı.",
+     "description": "Motorun toplam çalışma süresinin gün kısmı; 05-31 ile birlikte okunur.",
      "page": 162,
+     "notes": [
+      "Sıfırlamak için 05-31 ve 05-32 = 00 yapılır. 60 saniyeden kısa çalışma kaydedilmez."
+     ],
      "address": "0x0520"
     },
     {
@@ -6398,7 +6450,7 @@
        "text": "IPM"
       }
      ],
-     "description": "Kullanılan motor tipi.",
+     "description": "Sürülen motorun tipini seçer (asenkron, SPM veya IPM). PM motor bağlandığında ilk ayarlanacak parametredir; PM verileri 05-34~05-43'e girilir.",
      "page": 162,
      "address": "0x0521"
     },
@@ -6410,6 +6462,7 @@
      "unit": "A",
      "runChange": false,
      "page": 162,
+     "description": "PM senkron motorun etiketindeki anma akımı. 05-33 = 1 veya 2 iken geçerlidir.",
      "address": "0x0522"
     },
     {
@@ -6420,6 +6473,7 @@
      "unit": "kW",
      "runChange": false,
      "page": 162,
+     "description": "PM senkron motorun anma gücü. Fabrika değeri sürücü gücüdür; motor etiketine göre girilir.",
      "address": "0x0523"
     },
     {
@@ -6430,6 +6484,7 @@
      "unit": "rpm",
      "runChange": false,
      "page": 162,
+     "description": "PM senkron motorun etiketindeki anma devri; 05-37 kutup sayısıyla birlikte girilir.",
      "address": "0x0524"
     },
     {
@@ -6439,6 +6494,7 @@
      "default": "10",
      "runChange": false,
      "page": 162,
+     "description": "PM senkron motorun kutup sayısı. Motor verisine göre girilir.",
      "address": "0x0525"
     },
     {
@@ -6449,6 +6505,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 163,
+     "description": "PM senkron motorun stator direnci. Motor verisinden girilir ya da auto tuning (05-00 = 13) ile belirlenir.",
      "address": "0x0527"
     },
     {
@@ -6459,6 +6516,7 @@
      "unit": "mH",
      "runChange": false,
      "page": 163,
+     "description": "PM senkron motorun d ekseni endüktansı. Motor verisinden girilir ya da auto tuning ile belirlenir.",
      "address": "0x0528"
     },
     {
@@ -6469,6 +6527,7 @@
      "unit": "mH",
      "runChange": false,
      "page": 163,
+     "description": "PM senkron motorun q ekseni endüktansı. Motor verisinden girilir ya da auto tuning ile belirlenir.",
      "address": "0x0529"
     },
     {
@@ -6478,8 +6537,11 @@
      "default": "0",
      "unit": "V / 1000 rpm",
      "runChange": false,
-     "description": "Geri EMK sabiti.",
+     "description": "PM senkron motorun geri EMK sabiti (V / 1000 rpm). Motor verisinden girilir; 05-33 = 1 veya 2 iken kullanılır.",
      "page": 163,
+     "notes": [
+      "Birim V / 1000 rpm. Ayrıntılı bölümde aralık 0~65535 yazıyor (sayfa 265); özet tabloyla farklı."
+     ],
      "address": "0x052B"
     },
     {
@@ -6489,9 +6551,10 @@
      "default": "#.##",
      "unit": "A",
      "runChange": false,
-     "description": "Motor etiketindeki anma akımı girilir.",
+     "description": "Motor 3 etiketindeki anma akımı. Koruma ve kompanzasyonlar bu değere dayandığından devreye almada girilir; 05-22 ile motor 3 seçildiğinde kullanılır.",
      "notes": [
-      "Fabrika değeri anma akımının %90'ıdır."
+      "Fabrika değeri anma akımının %90'ıdır.",
+      "Örnek: 7.5 HP (5.5 kW) sürücüde anma akımı 25 A ise fabrika değeri 22.5 A, ayar aralığı 2.5~30 A."
      ],
      "page": 163,
      "address": "0x0540"
@@ -6503,7 +6566,7 @@
      "default": "#.##",
      "unit": "kW",
      "runChange": true,
-     "description": "Fabrika değeri sürücünün gücüdür.",
+     "description": "Motor 3 anma gücü. Fabrika değeri sürücü gücüdür; farklı güçte motor bağlandığında etiket değeri girilir.",
      "page": 163,
      "address": "0x0541"
     },
@@ -6514,7 +6577,7 @@
      "default": "1710",
      "unit": "rpm",
      "runChange": true,
-     "description": "Motor etiketindeki anma devri.",
+     "description": "Motor 3 etiketindeki anma devri. 01-54 anma frekansı ve 05-67 kutup sayısıyla uyumlu olmalıdır.",
      "page": 163,
      "address": "0x0542"
     },
@@ -6524,8 +6587,11 @@
      "range": "2~20",
      "default": "4",
      "runChange": false,
-     "description": "Çift sayı olmalıdır.",
+     "description": "Motor 3 kutup sayısı (çift sayı). Ayarlamadan önce 01-54 ve 05-66 girilmelidir.",
      "page": 163,
+     "notes": [
+      "Motorun normal çalışması için önce 01-54 ve 05-66 ayarlanır."
+     ],
      "address": "0x0543"
     },
     {
@@ -6539,6 +6605,7 @@
       "Fabrika değeri motor anma akımının %40'ıdır."
      ],
      "page": 163,
+     "description": "Motor 3 yüksüz çalışırken çektiği akım; kayma ve tork kompanzasyonunda kullanılır. Üst sınırı 05-64 fabrika değeridir; auto tuning (05-00) ya da ölçümle düzeltilir.",
      "address": "0x0544"
     },
     {
@@ -6549,6 +6616,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 163,
+     "description": "Motor 3 stator direnci. Normalde auto tuning (05-00) ile elde edilir; biliniyorsa elle girilebilir.",
      "address": "0x0545"
     },
     {
@@ -6558,9 +6626,10 @@
      "default": "#.##",
      "unit": "A",
      "runChange": false,
-     "description": "Motor etiketindeki anma akımı girilir.",
+     "description": "Motor 4 etiketindeki anma akımı. Koruma ve kompanzasyonlar bu değere dayandığından devreye almada girilir; 05-22 ile motor 4 seçildiğinde kullanılır.",
      "notes": [
-      "Fabrika değeri anma akımının %90'ıdır."
+      "Fabrika değeri anma akımının %90'ıdır.",
+      "Örnek: 7.5 HP (5.5 kW) sürücüde anma akımı 25 A ise fabrika değeri 22.5 A, ayar aralığı 2.5~30 A."
      ],
      "page": 163,
      "address": "0x0546"
@@ -6572,7 +6641,7 @@
      "default": "#.##",
      "unit": "kW",
      "runChange": true,
-     "description": "Fabrika değeri sürücünün gücüdür.",
+     "description": "Motor 4 anma gücü. Fabrika değeri sürücü gücüdür; farklı güçte motor bağlandığında etiket değeri girilir.",
      "page": 163,
      "address": "0x0547"
     },
@@ -6583,7 +6652,7 @@
      "default": "1710",
      "unit": "rpm",
      "runChange": true,
-     "description": "Motor etiketindeki anma devri.",
+     "description": "Motor 4 etiketindeki anma devri. 01-63 anma frekansı ve 05-73 kutup sayısıyla uyumlu olmalıdır.",
      "page": 163,
      "address": "0x0548"
     },
@@ -6593,8 +6662,11 @@
      "range": "2~20",
      "default": "4",
      "runChange": false,
-     "description": "Çift sayı olmalıdır.",
+     "description": "Motor 4 kutup sayısı (çift sayı). Ayarlamadan önce 01-63 ve 05-72 girilmelidir.",
      "page": 163,
+     "notes": [
+      "Motorun normal çalışması için önce 01-63 ve 05-72 ayarlanır."
+     ],
      "address": "0x0549"
     },
     {
@@ -6608,6 +6680,7 @@
       "Fabrika değeri motor anma akımının %40'ıdır."
      ],
      "page": 163,
+     "description": "Motor 4 yüksüz çalışırken çektiği akım; kayma ve tork kompanzasyonunda kullanılır. Üst sınırı 05-70 fabrika değeridir; auto tuning (05-00) ya da ölçümle düzeltilir.",
      "address": "0x054A"
     },
     {
@@ -6618,6 +6691,7 @@
      "unit": "Ω",
      "runChange": false,
      "page": 163,
+     "description": "Motor 4 stator direnci. Normalde auto tuning (05-00) ile elde edilir; biliniyorsa elle girilebilir.",
      "address": "0x054B"
     }
    ]
@@ -6634,8 +6708,12 @@
      "default": "110V / 230V: 180.0; 460V: 360.0",
      "unit": "Vdc",
      "runChange": true,
-     "description": "DC BUS gerilimi bu değerin altına inince çıkış kesilir.",
+     "description": "DC BUS bu seviyenin altına inince sürücünün çıkışı kesip motoru serbest bıraktığı düşük gerilim eşiği. Şebeke gerilimi düşük tesislerde ayarlanır; kesinti sonrası davranış 07-06 ve 07-07 ile belirlenir.",
      "page": 164,
+     "notes": [
+      "Çalışırken oluşan LvA / Lvd / Lvn arızaları elle RESET ister; 07-06 / 07-07 ile yeniden başlatma ayarlıysa sürücü kendisi kalkar.",
+      "Dururken oluşan LvS kaydedilmez; gerilim LV seviyesinin 30 V (230V serisi) / 60 V (460V serisi) üstüne çıkınca kendiliğinden düzelir."
+     ],
      "address": "0x0600"
     },
     {
@@ -6645,8 +6723,12 @@
      "default": "110V / 230V: 380.0; 460V: 760.0",
      "unit": "Vdc",
      "runChange": true,
-     "description": "Yavaşlamada DC BUS yükselince rampayı uzatır. 0 ise kapalıdır (fren ünitesi / direnci kullanılırken önerilir).",
+     "description": "Yavaşlamada DC BUS gerilimi bu seviyeye yükselince yavaşlamayı bekleterek ov arızasını önler. Fren ünitesi/direnci bağlıysa 0.0 yapılıp kapatılması önerilir.",
      "page": 164,
+     "notes": [
+      "Çok düşük değer korumayı sık devreye sokar ve yavaşlama süresini uzatabilir; besleme ve yüke göre ayarlayın.",
+      "İlgili: 01-13/15/17/19 yavaşlama süreleri, 02-13, 02-16~02-17 çıkışları, 06-02."
+     ],
      "address": "0x0601"
     },
     {
@@ -6665,8 +6747,11 @@
        "text": "Akıllı aşırı gerilim stall önleme"
       }
      ],
-     "description": "Yavaşlama sırasında aşırı gerilimden korunma yöntemi.",
+     "description": "Aşırı gerilim önlemenin yöntemini seçer: klasik (frekansı sabit tutar) ya da akıllı (DC BUS gerilimini koruyarak yavaşlar). Yük ataleti belirsizse akıllı yöntem kullanışlıdır; 06-01 ile çalışır.",
      "page": 164,
+     "notes": [
+      "Koruma devreye girince yavaşlama ayarlanandan uzun sürer. Sorun olursa yavaşlama süresini artırın veya fren direnci takın (bölüm 7-1)."
+     ],
      "address": "0x0602"
     },
     {
@@ -6676,9 +6761,11 @@
      "default": "Normal Load: 120; Heavy Load: 180",
      "unit": "%",
      "runChange": true,
-     "description": "Akım seviyesi aşılınca hızlanma bekletilir.",
+     "description": "Hızlanırken çıkış akımı bu seviyeyi aşarsa hızlanmayı bekletir, akım düşünce devam eder. Ağır yükte ya da kısa hızlanmada OL / oc oluşuyorsa ayarlanır; 06-16 ile birlikte çalışır.",
      "notes": [
-      "Yalnız VF, VFPG ve SVC modunda çalışır."
+      "Yalnız VF, VFPG ve SVC modunda çalışır.",
+      "Devreye girince gerçek hızlanma süresi uzar. Motor küçükse ya da fabrika ayarında sık oluşuyorsa 06-03'ü düşürün.",
+      "Sorunda hızlanma süresini artırmayı veya 01-44 = 1, 3, 4 (otomatik) seçmeyi deneyin."
      ],
      "page": 164,
      "address": "0x0603"
@@ -6690,9 +6777,10 @@
      "default": "Normal Load: 120; Heavy Load: 180",
      "unit": "%",
      "runChange": true,
-     "description": "Akım seviyesi aşılınca çıkış frekansı düşürülür.",
+     "description": "Sabit hızda yük aniden artıp akım bu seviyeyi aşarsa çıkış frekansını düşürür, akım azalınca ayar frekansına geri çıkar. Rampa süresi 06-05 ile seçilir; 06-16 ile de ilişkilidir.",
      "notes": [
-      "Yalnız VF, VFPG ve SVC modunda çalışır."
+      "Yalnız VF, VFPG ve SVC modunda çalışır.",
+      "Şekilde geri dönüş eşiği: 06-04 ayarı - sürücü anma akımı x 5 % (sayfa 271)."
      ],
      "page": 164,
      "address": "0x0604"
@@ -6729,7 +6817,7 @@
        "text": "Otomatik hızlanma / yavaşlama"
       }
      ],
-     "description": "Sabit hızda stall önleme devreye girdiğinde kullanılan rampa.",
+     "description": "06-04 stall önleme devredeyken frekans düşürülüp yükseltilirken kullanılacak hızlanma/yavaşlama süresini seçer.",
      "page": 164,
      "address": "0x0605"
     },
@@ -6762,9 +6850,11 @@
       }
      ],
      "notes": [
-      "1 ve 3: uyarı görünür, arıza kaydı tutulmaz. 2 ve 4: uyarı görünür ve arıza kaydedilir."
+      "1 ve 3: uyarı görünür, arıza kaydı tutulmaz. 2 ve 4: uyarı görünür ve arıza kaydedilir.",
+      "Uyarı ot1 (motor 1) / ot2 (motor 2) olarak görünür. 2 ve 4 ayarında sürücü durur, elle reset sonrası çalışır."
      ],
      "page": 164,
+     "description": "Motor 1 için aşırı tork (aşırı akım) algılamanın ne zaman yapılacağını ve algılayınca durup durmayacağını seçer. Seviye 06-07, süre 06-08'dir; mekanik sıkışma izlemede kullanılır.",
      "address": "0x0606"
     },
     {
@@ -6775,9 +6865,11 @@
      "unit": "%",
      "runChange": true,
      "notes": [
-      "Özet tabloda 110~250 %, ayrıntılı anlatımda 10~250 % yazıyor (sayfa 164 ve 272)."
+      "Özet tabloda 110~250 %, ayrıntılı anlatımda 10~250 % yazıyor (sayfa 164 ve 272).",
+      "Uyarının kalkma eşiği için metin, akımın algılama seviyesinin 5 %'inden küçük olmasını yazıyor; şekil ise seviye x 95 % gösteriyor (sayfa 272)."
      ],
      "page": 164,
+     "description": "Motor 1 için aşırı tork sayılacak çıkış akımı eşiği. 06-06 ile etkinleştirilir, 06-08 süresiyle değerlendirilir; çok fonksiyonlu çıkış 7 veya 8 ile dışarı bildirilebilir.",
      "address": "0x0607"
     },
     {
@@ -6788,6 +6880,7 @@
      "unit": "sn",
      "runChange": true,
      "page": 164,
+     "description": "Akımın 06-07 seviyesini kesintisiz bu süre aşması durumunda aşırı tork algılanır. Anlık yük darbelerinde yanlış alarmı önlemek için artırılır.",
      "address": "0x0608"
     },
     {
@@ -6819,9 +6912,11 @@
       }
      ],
      "notes": [
-      "1 ve 3: uyarı görünür, arıza kaydı tutulmaz. 2 ve 4: uyarı görünür ve arıza kaydedilir."
+      "1 ve 3: uyarı görünür, arıza kaydı tutulmaz. 2 ve 4: uyarı görünür ve arıza kaydedilir.",
+      "Uyarı ot1 (motor 1) / ot2 (motor 2) olarak görünür. 2 ve 4 ayarında sürücü durur, elle reset sonrası çalışır."
      ],
      "page": 165,
+     "description": "Motor 2 için aşırı tork algılama modu; seviye 06-10, süre 06-11 ile ayarlanır.",
      "address": "0x0609"
     },
     {
@@ -6832,6 +6927,10 @@
      "unit": "%",
      "runChange": true,
      "page": 165,
+     "description": "Motor 2 için aşırı tork akım eşiği; 06-09 ve 06-11 ile birlikte çalışır.",
+     "notes": [
+      "Uyarının kalkma eşiği için metin, akımın algılama seviyesinin 5 %'inden küçük olmasını yazıyor; şekil ise seviye x 95 % gösteriyor (sayfa 272)."
+     ],
      "address": "0x060A"
     },
     {
@@ -6842,6 +6941,7 @@
      "unit": "sn",
      "runChange": true,
      "page": 165,
+     "description": "Motor 2 için aşırı tork algılama süresi; akım 06-10'u bu süre aşarsa 06-09'daki işlem yapılır.",
      "address": "0x060B"
     },
     {
@@ -6864,8 +6964,12 @@
        "text": "Devre dışı"
       }
      ],
-     "description": "Motor soğutma tipine göre termik koruma.",
+     "description": "Motor 1 için elektronik termik korumayı soğutma tipine göre seçer: bağımsız fanlı inverter motor, mil fanlı standart motor ya da kapalı. Özellikle düşük hızda ısınmaya karşıdır; süre 06-14'tür.",
      "page": 165,
+     "notes": [
+      "Sürücünün enerjisi kapanınca termik birikim sıfırlanır; sık aç/kapa yapılıyorsa koruma yetersiz kalabilir.",
+      "Tek sürücüye birden fazla motor bağlıysa her motora ayrı termik röle takın."
+     ],
      "address": "0x060D"
     },
     {
@@ -6876,6 +6980,11 @@
      "unit": "sn",
      "runChange": true,
      "page": 165,
+     "description": "Motor 1 elektronik termik rölesinin motor anma akımının 150 %'sinde açma süresi. Motorun termik dayanımına göre 06-13 ile birlikte ayarlanır.",
+     "notes": [
+      "Süre dolunca EoL1 / EoL2 gösterilir ve motor serbest durur. Açma I²t eğrisine göredir; akım yükseldikçe süre kısalır, frekansa da bağlıdır.",
+      "Sayfa 274'te standart (mil fanlı) motor maddesi de '0' olarak yazılmış; 06-13 seçeneklerine göre standart motor 1'dir."
+     ],
      "address": "0x060E"
     },
     {
@@ -6886,6 +6995,11 @@
      "unit": "°C",
      "runChange": true,
      "page": 165,
+     "description": "IGBT sıcaklığı bu değere ulaşınca OH uyarısı verir. Aşırı ısınmadan önce erken uyarı istenirse düşürülür.",
+     "notes": [
+      "Heavy Duty veya Sensorless modda 06-15 düşürülmezse OH uyarısı verilmez; sıcaklık 100 °C olunca sürücü IGBT aşırı sıcaklık arızasıyla durur.",
+      "Metne göre Normal Duty veya Sensorless dışındaki modlarda 06-15 = 110 °C ise durma 110 °C'de olur (ifade belirsiz, sayfa 274)."
+     ],
      "address": "0x060F"
     },
     {
@@ -6895,8 +7009,11 @@
      "default": "100",
      "unit": "%",
      "runChange": true,
-     "description": "06-03 ve 06-04 seviyelerine bağlı stall sınırı.",
+     "description": "Çalışma frekansı 01-01'in üzerindeyken 06-03 ve 06-04 stall seviyelerini bu oranla düşürür.",
      "page": 165,
+     "notes": [
+      "Seviye = 06-03 (veya 06-04) x 06-16. Örnek: 06-03 = 150 %, 06-04 = 100 %, 06-16 = 80 % ise hızlanmada 120 %, çalışmada 80 %."
+     ],
      "address": "0x0610"
     },
     {
@@ -7231,10 +7348,11 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "Geçmiş arıza kodu.",
+     "description": "En son oluşan arızanın kodu. Arıza teşhisinde 06-31~06-42 anlık değerleri ve 06-63~06-64 süre kaydıyla birlikte okunur.",
      "notes": [
       "Duruşta LvS uyarısı kaydedilmez.",
-      "7~10. arıza kayıtları 14-70~14-73'tedir."
+      "7~10. arıza kayıtları 14-70~14-73'tedir.",
+      "dEb etkin ve devreye girdiğinde kod 62 kaydedilir."
      ],
      "page": 165,
      "address": "0x0611"
@@ -7571,9 +7689,10 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "Geçmiş arıza kodu.",
+     "description": "Sondan 2. arızanın kodu; yeni arıza geldikçe kayıtlar bir sıra kayar. Tekrarlayan arızaları görmek için okunur.",
      "notes": [
-      "Duruşta LvS uyarısı kaydedilmez."
+      "Duruşta LvS uyarısı kaydedilmez.",
+      "dEb etkin ve devreye girdiğinde kod 62 kaydedilir."
      ],
      "page": 165,
      "address": "0x0612"
@@ -7910,9 +8029,10 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "Geçmiş arıza kodu.",
+     "description": "Sondan 3. arızanın kodu; yeni arıza geldikçe kayıtlar bir sıra kayar. Tekrarlayan arızaları görmek için okunur.",
      "notes": [
-      "Duruşta LvS uyarısı kaydedilmez."
+      "Duruşta LvS uyarısı kaydedilmez.",
+      "dEb etkin ve devreye girdiğinde kod 62 kaydedilir."
      ],
      "page": 165,
      "address": "0x0613"
@@ -8249,9 +8369,10 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "Geçmiş arıza kodu.",
+     "description": "Sondan 4. arızanın kodu; yeni arıza geldikçe kayıtlar bir sıra kayar. Tekrarlayan arızaları görmek için okunur.",
      "notes": [
-      "Duruşta LvS uyarısı kaydedilmez."
+      "Duruşta LvS uyarısı kaydedilmez.",
+      "dEb etkin ve devreye girdiğinde kod 62 kaydedilir."
      ],
      "page": 165,
      "address": "0x0614"
@@ -8588,9 +8709,10 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "Geçmiş arıza kodu.",
+     "description": "Sondan 5. arızanın kodu; yeni arıza geldikçe kayıtlar bir sıra kayar. Tekrarlayan arızaları görmek için okunur.",
      "notes": [
-      "Duruşta LvS uyarısı kaydedilmez."
+      "Duruşta LvS uyarısı kaydedilmez.",
+      "dEb etkin ve devreye girdiğinde kod 62 kaydedilir."
      ],
      "page": 165,
      "address": "0x0615"
@@ -8927,9 +9049,10 @@
        "text": "Auto tuning hatası 3, döner test aşaması (AUE3)"
       }
      ],
-     "description": "Geçmiş arıza kodu.",
+     "description": "Sondan 6. arızanın kodu; yeni arıza geldikçe kayıtlar bir sıra kayar. Tekrarlayan arızaları görmek için okunur.",
      "notes": [
-      "Duruşta LvS uyarısı kaydedilmez."
+      "Duruşta LvS uyarısı kaydedilmez.",
+      "dEb etkin ve devreye girdiğinde kod 62 kaydedilir."
      ],
      "page": 165,
      "address": "0x0616"
@@ -8940,7 +9063,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 35) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "description": "Arıza çıkışı 1 için hangi arıza gruplarının (bit maskesi) izleneceğini belirler. Bit değeri onluk sayıya çevrilip girilir; çok fonksiyonlu çıkış ayarı 35~38 ile kullanılır.",
      "notes": [
       "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
       "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
@@ -8954,7 +9077,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 36) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "description": "Arıza çıkışı 2 için hangi arıza gruplarının (bit maskesi) izleneceğini belirler. Bit değeri onluk sayıya çevrilip girilir; çok fonksiyonlu çıkış ayarı 35~38 ile kullanılır.",
      "notes": [
       "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
       "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
@@ -8968,7 +9091,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 37) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "description": "Arıza çıkışı 3 için hangi arıza gruplarının (bit maskesi) izleneceğini belirler. Bit değeri onluk sayıya çevrilip girilir; çok fonksiyonlu çıkış ayarı 35~38 ile kullanılır.",
      "notes": [
       "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
       "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
@@ -8982,7 +9105,7 @@
      "range": "0~65535",
      "default": "0",
      "runChange": true,
-     "description": "Seçilen arıza gruplarında çok fonksiyonlu çıkışı (ayar 38) aktif eder; bit değeri ondalığa çevrilip yazılır.",
+     "description": "Arıza çıkışı 4 için hangi arıza gruplarının (bit maskesi) izleneceğini belirler. Bit değeri onluk sayıya çevrilip girilir; çok fonksiyonlu çıkış ayarı 35~38 ile kullanılır.",
      "notes": [
       "bit 0: current, bit 1: Volt., bit 2: OL, bit 3: SYS, bit 4: FBK, bit 5: EXI, bit 6: CE.",
       "Arıza kodu / bit eşleştirme tablosu: sayfa 277-280."
@@ -9010,8 +9133,12 @@
        "text": "Devre dışı"
       }
      ],
-     "description": "Motor soğutma tipine göre termik koruma.",
+     "description": "Motor 2 için elektronik termik koruma tipi; süresi 06-28 ile ayarlanır.",
      "page": 167,
+     "notes": [
+      "Sürücünün enerjisi kapanınca termik birikim sıfırlanır; sık aç/kapa yapılıyorsa koruma yetersiz kalabilir.",
+      "Tek sürücüye birden fazla motor bağlıysa her motora ayrı termik röle takın."
+     ],
      "address": "0x061B"
     },
     {
@@ -9022,6 +9149,11 @@
      "unit": "sn",
      "runChange": true,
      "page": 167,
+     "description": "Motor 2 elektronik termik rölesinin 150 % akımda açma süresi; 06-27 ile birlikte çalışır.",
+     "notes": [
+      "Süre dolunca EoL1 / EoL2 gösterilir ve motor serbest durur. Açma I²t eğrisine göredir; akım yükseldikçe süre kısalır, frekansa da bağlıdır.",
+      "Sayfa 274'te standart (mil fanlı) motor maddesi de '0' olarak yazılmış; 06-13 seçeneklerine göre standart motor 1'dir."
+     ],
      "address": "0x061C"
     },
     {
@@ -9049,6 +9181,7 @@
       }
      ],
      "page": 167,
+     "description": "PTC (ya da PT100 seviye 2) aşırı sıcaklık algılandığında sürücünün davranışını seçer. 06-30 seviyesiyle birlikte çalışır.",
      "address": "0x061D"
     },
     {
@@ -9058,7 +9191,7 @@
      "default": "50.0",
      "unit": "%",
      "runChange": true,
-     "description": "Analog girişte PTC işlevi (03-00~03-01 = 6) için eşik; %100 = analog giriş maksimumu.",
+     "description": "Motor PTC termistörünün algılama eşiği; 100 % analog girişin maksimum değeridir. AVI / ACI işlevi (03-00~03-02) 6 (PTC) yapılmalıdır.",
      "page": 167,
      "address": "0x061E"
     },
@@ -9070,7 +9203,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki frekans komutu; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x061F"
     },
@@ -9082,7 +9215,7 @@
      "unit": "Hz",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki çıkış frekansı; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0620"
     },
@@ -9094,7 +9227,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki çıkış gerilimi; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0621"
     },
@@ -9106,7 +9239,7 @@
      "unit": "V",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki DC BUS gerilimi; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0622"
     },
@@ -9118,7 +9251,7 @@
      "unit": "A",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki çıkış akımı; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0623"
     },
@@ -9130,7 +9263,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki IGBT sıcaklığı; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0624"
     },
@@ -9142,7 +9275,7 @@
      "unit": "°C",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki kondansatör sıcaklığı; arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0625"
     },
@@ -9154,7 +9287,7 @@
      "unit": "rpm",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki motor devri (rpm); arızanın hangi koşulda oluştuğunu incelemek için 06-17 ile birlikte okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0626"
     },
@@ -9165,7 +9298,7 @@
      "default": "Salt okunur",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anında çok fonksiyonlu giriş klemenslerinin durumu; arıza anındaki komut/sinyalleri incelemek için okunur. Yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0628"
     },
@@ -9176,7 +9309,7 @@
      "default": "Salt okunur",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anında çok fonksiyonlu çıkışların durumu; yeni arızada üzerine yazılır.",
      "page": 168,
      "address": "0x0629"
     },
@@ -9187,7 +9320,7 @@
      "default": "Salt okunur",
      "runChange": false,
      "readOnly": true,
-     "description": "Son arızada kaydedilen değer; yeni arızada üzerine yazılır.",
+     "description": "Son arıza anındaki sürücü durum word'ü (2101H); yeni arızada üzerine yazılır.",
      "notes": [
       "Haberleşme adresi 2101H durum bilgisiyle aynıdır."
      ],
@@ -9210,8 +9343,11 @@
        "text": "STO No Latch (kilitsiz)"
       }
      ],
-     "description": "STO sonrası durumun kilitli kalıp kalmayacağı.",
+     "description": "STO nedeni ortadan kalkınca alarmın reset ile mi (kilitli) yoksa kendiliğinden mi silineceğini seçer. Makinenin güvenlik değerlendirmesine göre ayarlanır.",
      "page": 168,
+     "notes": [
+      "STL1~STL3 hataları her zaman kilitlidir; 06-44 bunlara etki etmez."
+     ],
      "address": "0x062C"
     },
     {
@@ -9239,6 +9375,7 @@
       }
      ],
      "page": 168,
+     "description": "Motor faz kaybı (OPHL) algılanınca sürücünün davranışını seçer; 3 dışındaki değerlerde koruma etkindir. 06-46~06-48 ile birlikte çalışır.",
      "address": "0x062D"
     },
     {
@@ -9249,6 +9386,7 @@
      "unit": "sn",
      "runChange": true,
      "page": 168,
+     "description": "Herhangi bir faz akımı 06-47 seviyesinin altında bu süreden uzun kalırsa çıkış faz kaybı kabul edilir.",
      "address": "0x062E"
     },
     {
@@ -9259,6 +9397,10 @@
      "unit": "%",
      "runChange": true,
      "page": 168,
+     "description": "Çıkış faz kaybı sayılacak faz akımı eşiği. 06-46 süresiyle birlikte değerlendirilir; 06-48 sırasındaki DC fren akımını da belirler.",
+     "notes": [
+      "06-48 süresince uygulanan DC fren akımı, 06-47 ayarının 20 katıdır."
+     ],
      "address": "0x062F"
     },
     {
@@ -9269,6 +9411,12 @@
      "unit": "sn",
      "runChange": true,
      "page": 168,
+     "description": "Kalkıştan önce DC akım basıp motor fazlarının bağlı olup olmadığını denetleme süresi. 07-02 ≠ 0 ise önce 06-48, ardından 07-01 akımıyla 07-02 DC freni uygulanır.",
+     "notes": [
+      "Bu süre içinde faz kaybı görülürse 06-45'teki işlem, 06-48'in yarısı kadar sayıldıktan sonra uygulanır.",
+      "Metinde '06-48 = 0 iken OPHL algılama kapalı' yazar; aynı bölümdeki durum anlatımında 06-48 = 0 iken çalışma sırasında algılama yapılır (sayfa 282-283). Kalkış öncesi denetimin kapanması olarak anlaşılır.",
+      "06-48 = 0 ve 07-02 ≠ 0 ise DC fren süresince OPHL algılaması yapılmaz."
+     ],
      "address": "0x0630"
     },
     {
@@ -9287,7 +9435,7 @@
        "text": "Etkin"
       }
      ],
-     "description": "Düşük gerilim arızasının kendiliğinden sıfırlanması.",
+     "description": "Düşük gerilim (LvX) arızasının gerilim düzelince elle reset beklemeden silinip silinmeyeceğini seçer.",
      "page": 168,
      "address": "0x0631"
     },
@@ -9308,6 +9456,11 @@
       }
      ],
      "page": 168,
+     "description": "Giriş faz kaybı algılandığında rampayla mı serbest mi duracağını seçer. DC BUS dalgalanmasına göre çalışan korumadır.",
+     "notes": [
+      "DC BUS dalgalanması 06-52 değerini 06-50 süresince aşarsa 30 saniye sonra koruma uygulanır; bu süre (06-50 + 30 sn) içinde dalgalanma düşerse sayım yeniden başlar.",
+      "06-50 ve 06-52 metinde geçiyor; parametre tablosunda yer almıyor."
+     ],
      "address": "0x0635"
     },
     {
@@ -9331,6 +9484,15 @@
       }
      ],
      "page": 169,
+     "description": "Sıcaklık ve aşırı yükte akım mı yoksa taşıyıcı frekansı mı düşürüleceğini seçer. Motor sesinin sabit kalması ya da yüksek taşıyıcıda yüksek kalkış akımı istenmesi durumunda 00-16 ve 00-17 ile birlikte ayarlanır.",
+     "notes": [
+      "0: anma akımı sabit, taşıyıcı frekansı ortam sıcaklığı, akım ve aşırı yük süresine göre otomatik düşer; aşırı yük kapasitesi anma akımının 150 %'sidir.",
+      "1: taşıyıcı ayarlanan değerde kalır, anma akımı düşürülür. Örnek: VFD9A0MS43ANSAA Normal Duty, 10 kHz'de akım 55 %; OL 120 % x 55 % = 66 %'de 1 dakikada çalışır.",
+      "2: 0 gibidir ancak akım sınırı kapatılır (derating oranı x 120 % Normal Duty, x 180 % Heavy Duty); kalkış akımı yüksek olur, aşırı yükte taşıyıcı kolay düşer.",
+      "Stall önleme seviyesi: 06-55 = 0 veya 1 iken oran x 06-03; 2 iken 06-03.",
+      "VF, SVC, VFPG modunda maksimum çıkış frekansı 599 Hz ise minimum taşıyıcı 6 kHz'dir.",
+      "Örnek (VFD9A0MS43ANSAA, Normal Duty, UL open-type, bağımsız montaj, 10 kHz): 40 °C'de 75 %, 50 °C'de 55 %, 60 °C'de 55 % x 75 % anma akımı. Derating eğrileri ve 11-41: sayfa 286-287."
+     ],
      "address": "0x0637"
     },
     {
@@ -9341,6 +9503,12 @@
      "unit": "V",
      "runChange": true,
      "page": 169,
+     "description": "PT100 sensör gerilimi bu seviyeye ulaşınca 06-59 gecikmesinden sonra frekansı 06-58'e düşürür. Motor sıcaklığı PT100 ile izlenirken ayarlanır.",
+     "notes": [
+      "Kurulum: AVI/ACI gerilim tipi girişte PT100 seçilir (03-00 = 11 veya 03-01 = 11 ve 03-29 = 1); 03-20 = 23, 03-32 = 45 % (9 mA), kontrol kartında AFM 0-20 mA; AFM '+', ACM '-', AFM ile AVI köprülenir.",
+      "Örnek: 135 °C = 151.71 Ω, 9 mA'de yaklaşık 1.37 V (06-56); 150 °C = 157.33 Ω, yaklaşık 1.42 V (06-57). 06-58 = 10 Hz, 06-29 = 1.",
+      "Anahtar konumu için metin içinde 0-10V ve 0-20 mA ifadeleri birlikte geçiyor (sayfa 288); bağlantıyı kılavuz şekliyle doğrulayın."
+     ],
      "address": "0x0638"
     },
     {
@@ -9351,6 +9519,12 @@
      "unit": "V",
      "runChange": true,
      "page": 169,
+     "description": "PT100 gerilimi bu ikinci seviyeye ulaşınca 06-29'daki işlem uygulanır (motor aşırı ısınmasına karşı). 06-56'dan büyük olmalıdır.",
+     "notes": [
+      "Kurulum: AVI/ACI gerilim tipi girişte PT100 seçilir (03-00 = 11 veya 03-01 = 11 ve 03-29 = 1); 03-20 = 23, 03-32 = 45 % (9 mA), kontrol kartında AFM 0-20 mA; AFM '+', ACM '-', AFM ile AVI köprülenir.",
+      "Örnek: 135 °C = 151.71 Ω, 9 mA'de yaklaşık 1.37 V (06-56); 150 °C = 157.33 Ω, yaklaşık 1.42 V (06-57). 06-58 = 10 Hz, 06-29 = 1.",
+      "Anahtar konumu için metin içinde 0-10V ve 0-20 mA ifadeleri birlikte geçiyor (sayfa 288); bağlantıyı kılavuz şekliyle doğrulayın."
+     ],
      "address": "0x0639"
     },
     {
@@ -9361,6 +9535,12 @@
      "unit": "Hz",
      "runChange": true,
      "page": 169,
+     "description": "PT100 seviye 1 aşıldığında motorun çalıştırılacağı düşük frekans. 0.00 bu işlevi kapatır.",
+     "notes": [
+      "Kurulum: AVI/ACI gerilim tipi girişte PT100 seçilir (03-00 = 11 veya 03-01 = 11 ve 03-29 = 1); 03-20 = 23, 03-32 = 45 % (9 mA), kontrol kartında AFM 0-20 mA; AFM '+', ACM '-', AFM ile AVI köprülenir.",
+      "Örnek: 135 °C = 151.71 Ω, 9 mA'de yaklaşık 1.37 V (06-56); 150 °C = 157.33 Ω, yaklaşık 1.42 V (06-57). 06-58 = 10 Hz, 06-29 = 1.",
+      "Anahtar konumu için metin içinde 0-10V ve 0-20 mA ifadeleri birlikte geçiyor (sayfa 288); bağlantıyı kılavuz şekliyle doğrulayın."
+     ],
      "address": "0x063A"
     },
     {
@@ -9371,6 +9551,12 @@
      "unit": "sn",
      "runChange": true,
      "page": 169,
+     "description": "PT100 seviye 1 aşıldıktan sonra frekans düşürülmeden önceki gecikme; 06-56 ve 06-58 ile çalışır.",
+     "notes": [
+      "Kurulum: AVI/ACI gerilim tipi girişte PT100 seçilir (03-00 = 11 veya 03-01 = 11 ve 03-29 = 1); 03-20 = 23, 03-32 = 45 % (9 mA), kontrol kartında AFM 0-20 mA; AFM '+', ACM '-', AFM ile AVI köprülenir.",
+      "Örnek: 135 °C = 151.71 Ω, 9 mA'de yaklaşık 1.37 V (06-56); 150 °C = 157.33 Ω, yaklaşık 1.42 V (06-57). 06-58 = 10 Hz, 06-29 = 1.",
+      "Anahtar konumu için metin içinde 0-10V ve 0-20 mA ifadeleri birlikte geçiyor (sayfa 288); bağlantıyı kılavuz şekliyle doğrulayın."
+     ],
      "address": "0x063B"
     },
     {
@@ -9381,6 +9567,7 @@
      "unit": "%",
      "runChange": true,
      "page": 169,
+     "description": "Üç faz çıkış akımı dengesizliği bu seviyeyi aşarsa GFF (toprak kaçağı) koruması çıkışı keser. 06-61 filtre süresiyle birlikte çalışır.",
      "address": "0x063C"
     },
     {
@@ -9391,6 +9578,7 @@
      "unit": "sn",
      "runChange": true,
      "page": 169,
+     "description": "Yazılımsal GFF algılamasının filtre süresi; gürültüden kaynaklanan yanlış açmaları azaltmak için 06-60 ile birlikte ayarlanır.",
      "address": "0x063D"
     },
     {
@@ -9401,8 +9589,11 @@
      "unit": "gün",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "description": "1. arıza kaydı oluştuğundaki sürücü çalışma süresinin gün kısmı; 06-64 (dakika) ve arıza kodu 06-17 ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x063F"
     },
     {
@@ -9413,8 +9604,11 @@
      "unit": "dk",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "description": "1. arıza kaydı oluştuğundaki sürücü çalışma süresinin dakika kısmı; 06-63 (gün) ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0640"
     },
     {
@@ -9425,8 +9619,11 @@
      "unit": "gün",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "description": "2. arıza kaydı oluştuğundaki sürücü çalışma süresinin gün kısmı; 06-66 (dakika) ve arıza kodu 06-18 ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0641"
     },
     {
@@ -9437,8 +9634,11 @@
      "unit": "dk",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "description": "2. arıza kaydı oluştuğundaki sürücü çalışma süresinin dakika kısmı; 06-65 (gün) ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0642"
     },
     {
@@ -9449,8 +9649,11 @@
      "unit": "gün",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "description": "3. arıza kaydı oluştuğundaki sürücü çalışma süresinin gün kısmı; 06-68 (dakika) ve arıza kodu 06-19 ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0643"
     },
     {
@@ -9461,8 +9664,11 @@
      "unit": "dk",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "description": "3. arıza kaydı oluştuğundaki sürücü çalışma süresinin dakika kısmı; 06-67 (gün) ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0644"
     },
     {
@@ -9473,8 +9679,11 @@
      "unit": "gün",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "description": "4. arıza kaydı oluştuğundaki sürücü çalışma süresinin gün kısmı; 06-70 (dakika) ve arıza kodu 06-20 ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0645"
     },
     {
@@ -9485,8 +9694,11 @@
      "unit": "dk",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "description": "4. arıza kaydı oluştuğundaki sürücü çalışma süresinin dakika kısmı; 06-69 (gün) ile birlikte okunur.",
      "page": 169,
+     "notes": [
+      "Kayıtlar arasındaki süre farkı arıza sıklığını gösterir. Örnek: 1000 dakikada bir oluşan arızaların gün/dakika değerleri 06-63~06-70 boyunca kayar (sayfa 289-290)."
+     ],
      "address": "0x0646"
     },
     {
@@ -9497,6 +9709,10 @@
      "unit": "%",
      "runChange": true,
      "page": 169,
+     "description": "Çıkış akımı bu seviyenin altına inerse düşük akım algılanır; kayış kopması ya da pompanın kuru çalışması gibi yük kaybını yakalamak için 06-72 ve 06-73 ile ayarlanır.",
+     "notes": [
+      "Uyku veya bekleme durumunda düşük akım algılama çalışmaz. Çok fonksiyonlu çıkış 44 ile dışarı bildirilebilir."
+     ],
      "address": "0x0647"
     },
     {
@@ -9507,6 +9723,10 @@
      "unit": "sn",
      "runChange": true,
      "page": 169,
+     "description": "Akımın 06-71 altında bu süreden uzun kalması durumunda düşük akım işlemi yapılır.",
+     "notes": [
+      "Uyku veya bekleme durumunda düşük akım algılama çalışmaz. Çok fonksiyonlu çıkış 44 ile dışarı bildirilebilir."
+     ],
      "address": "0x0648"
     },
     {
@@ -9534,6 +9754,10 @@
       }
      ],
      "page": 169,
+     "description": "Düşük akım algılandığında yapılacak işlemi seçer: serbest dur, 2. yavaşlama süresiyle dur ya da uyarıp çalışmaya devam et.",
+     "notes": [
+      "Uyku veya bekleme durumunda düşük akım algılama çalışmaz. Çok fonksiyonlu çıkış 44 ile dışarı bildirilebilir."
+     ],
      "address": "0x0649"
     },
     {
@@ -9544,7 +9768,7 @@
      "unit": "gün",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "description": "5. arıza kaydı oluştuğundaki sürücü çalışma süresinin gün kısmı; 06-91 (dakika) ve arıza kodu 06-21 ile birlikte okunur.",
      "page": 169,
      "address": "0x065A"
     },
@@ -9556,7 +9780,7 @@
      "unit": "dk",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "description": "5. arıza kaydı oluştuğundaki sürücü çalışma süresinin dakika kısmı; 06-90 (gün) ile birlikte okunur.",
      "page": 169,
      "address": "0x065B"
     },
@@ -9568,7 +9792,7 @@
      "unit": "gün",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, gün kısmı.",
+     "description": "6. arıza kaydı oluştuğundaki sürücü çalışma süresinin gün kısmı; 06-93 (dakika) ve arıza kodu 06-22 ile birlikte okunur.",
      "page": 170,
      "address": "0x065C"
     },
@@ -9580,7 +9804,7 @@
      "unit": "dk",
      "runChange": false,
      "readOnly": true,
-     "description": "Arıza anındaki toplam çalışma süresi, dakika kısmı.",
+     "description": "6. arıza kaydı oluştuğundaki sürücü çalışma süresinin dakika kısmı; 06-92 (gün) ile birlikte okunur.",
      "page": 170,
      "address": "0x065D"
     }
@@ -9598,8 +9822,11 @@
      "default": "110 V / 230 V: 370.0; 460 V: 740.0",
      "unit": "Vdc",
      "runChange": true,
-     "description": "Fren transistörünün devreye girdiği DC BUS gerilimi.",
+     "description": "Fren transistörünün iletime geçtiği DC BUS gerilimi. Fren direnci kullanıldığında yavaşlama başarımını ayarlamak için değiştirilir.",
      "page": 171,
+     "notes": [
+      "Fren direnci seçimi: bölüm 7."
+     ],
      "address": "0x0700"
     },
     {
@@ -9609,7 +9836,7 @@
      "default": "0",
      "unit": "%",
      "runChange": true,
-     "description": "Kalkış ve duruşta motora verilen DC fren akımı; 100 % = anma akımı.",
+     "description": "Kalkışta ve duruşta motora basılan DC fren akımı (100 % = anma akımı). 07-02, 07-03 ve 07-04 ile birlikte çalışır.",
      "notes": [
       "Anma akımı aşılamaz; düşük değerden başlayıp kademeli artırın. DC fren mekanik tutma yerine kullanılmaz."
      ],
@@ -9623,7 +9850,7 @@
      "default": "0.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Kalkıştan önce dönen motoru durdurmak için DC fren süresi. 0.0 = kapalı.",
+     "description": "Kalkıştan önce, dış kuvvet ya da ataletle dönen motoru 07-01 akımıyla durdurma süresi (0.0 = kapalı). Fan ve pompa gibi dururken dönebilen yüklerde kullanılır.",
      "page": 171,
      "address": "0x0702"
     },
@@ -9634,7 +9861,7 @@
      "default": "0.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Duruşta motoru tam durdurmak için DC fren süresi.",
+     "description": "Çıkış kesildikten sonra motorun tam durması için DC fren uygulama süresi. Vinç, kesme makinesi gibi hızlı duruş/konumlama gereken yerlerde 07-01 ve 07-04 ile ayarlanır.",
      "notes": [
       "00-22 = 0 (rampa ile dur) iken geçerlidir."
      ],
@@ -9648,9 +9875,10 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Rampayla duruşta DC frenin başladığı frekans.",
+     "description": "Rampayla duruşta DC frenin devreye girdiği frekans; 07-03 ile birlikte kullanılır.",
      "notes": [
-      "01-09 başlatma frekansından küçükse minimum frekanstan başlar."
+      "01-09 başlatma frekansından küçükse minimum frekanstan başlar.",
+      "İlgili parametreler: 00-22 durma yöntemi, 01-09 başlatma frekansı."
      ],
      "page": 171,
      "address": "0x0704"
@@ -9662,7 +9890,7 @@
      "default": "100",
      "unit": "%",
      "runChange": true,
-     "description": "Hız izleme sırasında gerilim artış hızı; oL / oc oluşursa ayarlanır (izleme süresi uzar).",
+     "description": "Hız izleme sırasında gerilimin yükselme hızını belirler. İzlemede oL veya oc oluşuyorsa gerilim artışını yavaşlatmak için ayarlanır.",
      "page": 171,
      "address": "0x0705"
     },
@@ -9686,9 +9914,10 @@
        "text": "Minimum çıkış frekansından hız izleme"
       }
      ],
-     "description": "Kısa enerji kesintisinden sonraki davranış.",
+     "description": "Anlık enerji kesintisinden sonra sürücünün durup durmayacağını ya da hız izlemeyle nereden devam edeceğini seçer. 07-07~07-09 ile birlikte çalışır.",
      "notes": [
-      "PG kontrol modunda bu ayar 0 değilse hız izleme PG hızına göre otomatik yapılır."
+      "PG kontrol modunda bu ayar 0 değilse hız izleme PG hızına göre otomatik yapılır.",
+      "1: büyük ataletli, düşük dirençli yüklerde (ör. volan) önerilir. 2: küçük ataletli, büyük dirençli yüklerde önerilir."
      ],
      "page": 171,
      "address": "0x0706"
@@ -9700,8 +9929,11 @@
      "default": "2.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Bu süreden uzun kesintide sürücü çıkışı keser.",
+     "description": "07-06 ile yeniden başlatmanın kabul edileceği en uzun enerji kesintisi. Daha uzun kesintide sürücü çıkışı keser.",
      "page": 171,
+     "notes": [
+      "07-06, sürücü 'LU' gösterirken ve izin verilen süre içinde geçerlidir; aşırı yük nedeniyle kapanmada süre uygun olsa da uygulanmaz."
+     ],
      "address": "0x0707"
     },
     {
@@ -9711,7 +9943,7 @@
      "default": "0.5",
      "unit": "sn",
      "runChange": true,
-     "description": "Kesinti algılandığında çıkış kapalı bekleme süresi; motor artık geriliminin sönmesini sağlar.",
+     "description": "Kesinti (B.B.) algılanınca çıkışın kapalı tutulduğu bekleme süresi. Motor artık geriliminin 0 V'a inmesine yetecek kadar ayarlanır.",
      "page": 171,
      "address": "0x0708"
     },
@@ -9722,9 +9954,10 @@
      "default": "100",
      "unit": "%",
      "runChange": true,
-     "description": "Hız izleme sırasında izin verilen akım seviyesi.",
+     "description": "Hız izlemede kullanılan akım sınırı. Senkronizasyon yavaşsa artırılır, aşırı yük koruması açıyorsa düşürülür.",
      "notes": [
-      "Büyük değer senkronizasyonu hızlandırır; çok büyük değer aşırı yük korumasını tetikleyebilir."
+      "Büyük değer senkronizasyonu hızlandırır; çok büyük değer aşırı yük korumasını tetikleyebilir.",
+      "Ayrıntılı bölüm, hız izlemenin yalnız çıkış akımı 07-09 değerinden büyükken yapıldığını yazıyor (sayfa 294)."
      ],
      "page": 171,
      "address": "0x0709"
@@ -9749,7 +9982,7 @@
        "text": "Minimum çıkış frekansından hız izleme"
       }
      ],
-     "description": "bb, oc, ov, occ sonrası yeniden başlatma yöntemi.",
+     "description": "bb, oc, ov, occ arızasından sonra motorun hız izlemeyle nasıl yeniden alınacağını seçer. oc, ov, occ için 07-11 ile birlikte kullanılır.",
      "notes": [
       "oc, ov, occ sonrası yeniden başlatma için 07-11 sıfır olmamalıdır."
      ],
@@ -9762,8 +9995,11 @@
      "range": "0~10",
      "default": "0",
      "runChange": true,
-     "description": "oc, ov, occ arızalarından sonra otomatik reset / yeniden başlatma sayısı. Aşılırsa elle RESET gerekir.",
+     "description": "oc, ov, occ arızalarından sonra otomatik yeniden başlatma hakkı sayısı. Sayaç 07-33 süresine göre sıfırlanır.",
      "page": 171,
+     "notes": [
+      "Sınır aşılınca elle RESET yapıp çalışma komutunu yeniden vermek gerekir."
+     ],
      "address": "0x070B"
     },
     {
@@ -9790,7 +10026,7 @@
        "text": "Minimum çıkış frekansından hız izleme"
       }
      ],
-     "description": "Büyük ataletli yüklerde (pres, fan) dönen motoru yakalayarak kalkış.",
+     "description": "Kalkışta dönmekte olan motoru yakalamak için hız izleme yöntemini seçer. Pres volanı, fan gibi büyük ataletli yüklerde durmayı beklememek için açılır.",
      "notes": [
       "PG kontrol modunda bu ayar 0 değilse hız izleme PG hızına göre otomatik yapılır."
      ],
@@ -9817,10 +10053,14 @@
        "text": "Otomatik hızlanma / yavaşlama ile dEb; enerji dönünce frekans geri gelir"
       }
      ],
-     "description": "Anlık enerji kesintisinde motoru kontrollü yavaşlatma (Deceleration Energy Backup).",
+     "description": "Enerji kesintisinde motoru kontrollü yavaşlatan dEb işlevini ve gerilim dönünce yeniden hızlanıp hızlanmayacağını seçer. 07-62 kazancı ve 06-00 LV seviyesiyle ilişkilidir.",
      "notes": [
       "Otomatik dEb yavaşlamasında STOP (RESET) etkisizdir; hemen serbest duruş için EF kullanılır.",
-      "dEb sırasında B.B. fonksiyonu çalışmaz."
+      "dEb sırasında B.B. fonksiyonu çalışmaz.",
+      "LV seviyesi 06-00'dır. LV dönüş seviyesi (220V serisi): Frame A~D = 06-00 + 60 V / 30 V, Frame E ve üstü = 06-00 + 80 V / 40 V.",
+      "1: gerilim dönse de doğrusal yavaşlayıp durur; 'dEb' uyarısı elle reset edilene kadar kalır.",
+      "2: DC BUS dEb dönüş seviyesini aşınca frekansı 3 sn tutup yeniden hızlanır; uyarı kendiliğinden silinir.",
+      "dEb sırasında ryF, ov, oc, occ, EF gibi korumalar işlemi kesebilir; MO = 10 (düşük gerilim uyarısı) çalışmaya devam eder."
      ],
      "page": 171,
      "address": "0x070D"
@@ -9832,7 +10072,7 @@
      "default": "0.00",
      "unit": "sn",
      "runChange": true,
-     "description": "Ağır yükte hızlanırken frekansın sabit tutulduğu süre.",
+     "description": "Hızlanırken frekansın 07-16 değerinde sabit tutulacağı süre. Vinç, asansör gibi ağır yüklerde OV / OC'yi önlemek için kullanılır.",
      "page": 171,
      "address": "0x070F"
     },
@@ -9843,7 +10083,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Hızlanırken beklemenin yapıldığı frekans.",
+     "description": "Hızlanmada beklemenin yapılacağı frekans; süresi 07-15 ile belirlenir.",
      "page": 171,
      "address": "0x0710"
     },
@@ -9854,7 +10094,7 @@
      "default": "0.00",
      "unit": "sn",
      "runChange": true,
-     "description": "Yavaşlarken frekansın sabit tutulduğu süre.",
+     "description": "Yavaşlarken frekansın 07-18 değerinde sabit tutulacağı süre. Ağır yükte frekansı geçici olarak kararlı tutmak için kullanılır.",
      "page": 171,
      "address": "0x0711"
     },
@@ -9865,7 +10105,7 @@
      "default": "0.00",
      "unit": "Hz",
      "runChange": true,
-     "description": "Yavaşlarken beklemenin yapıldığı frekans.",
+     "description": "Yavaşlamada beklemenin yapılacağı frekans; süresi 07-17 ile belirlenir.",
      "page": 171,
      "address": "0x0712"
     },
@@ -9893,7 +10133,7 @@
        "text": "Sıcaklık yaklaşık 60 °C olunca fan çalışır"
       }
      ],
-     "description": "Soğutma fanının çalışma koşulu.",
+     "description": "Soğutma fanının ne zaman çalışacağını seçer. Fan ömrü, gürültü ve soğutma ihtiyacına göre değiştirilir.",
      "notes": [
       "3 ayarında IGBT veya kondansatör 60 °C üstünde fan açılır, ikisi de 40 °C altına inince durur."
      ],
@@ -9936,7 +10176,7 @@
        "text": "Otomatik yavaşlama"
       }
      ],
-     "description": "Çok fonksiyonlu giriş EF (10) veya zorlamalı duruş (18) aktifken duruş biçimi.",
+     "description": "Klemensten EF (10) veya zorlamalı duruş (18) geldiğinde motorun nasıl durdurulacağını seçer. İstenen acil duruş rampasına göre 1~4. yavaşlama süreleriyle birlikte ayarlanır.",
      "page": 172,
      "address": "0x0714"
     },
@@ -9956,7 +10196,7 @@
        "text": "Etkin"
       }
      ],
-     "description": "Sabit hızda çıkış gerilimini yüke göre düşürür.",
+     "description": "Sabit hızda yük azaldıkça çıkış gerilimini otomatik düşürerek güç tüketimini azaltır; hızlanma tam gerilimle yapılır. Kazancı 07-22'dir.",
      "notes": [
       "Sürekli değişen veya tam yüke yakın yüklere uygun değildir."
      ],
@@ -9970,8 +10210,11 @@
      "default": "100",
      "unit": "%",
      "runChange": true,
-     "description": "07-21 = 1 iken tasarruf kazancı; motor salınıyorsa artırılır.",
+     "description": "07-21 açıkken enerji tasarrufu kazancı. Sonuç iyi değilse azaltılır, motor salınıyorsa artırılır.",
      "page": 172,
+     "notes": [
+      "Yüksek hızlı spindle gibi motor ısınmasının önemli olduğu yerlerde, boşta motor akımını azaltmak için değer düşürülebilir."
+     ],
      "address": "0x0716"
     },
     {
@@ -9994,8 +10237,13 @@
        "text": "Yavaşlama sırasında AVR devre dışı"
       }
      ],
-     "description": "Giriş gerilimi değişse de çıkışı motor anma geriliminde tutar.",
+     "description": "Giriş gerilimi değişse de motora anma gerilimini aşmayan çıkış veren AVR işlevini ayarlar. Daha hızlı ve kararlı duruş için yavaşlamada kapatılabilir (2).",
      "page": 172,
+     "notes": [
+      "0: çıkış gerilimi gerçek DC BUS'a göre hesaplanır ve DC BUS değişiminden etkilenmez. 1: çıkış DC BUS ile birlikte değişir; akım yetersizliği, aşırı akım veya sarsıntı olabilir.",
+      "2: otomatik hızlanma/yavaşlama ile birlikte yavaşlama daha kısa ve kararlı olur.",
+      "AVR kapalıyken motor anma geriliminin 12~20 % üstünde çalışırsa ısınma, yalıtım hasarı ve kararsız tork oluşur."
+     ],
      "address": "0x0717"
     },
     {
@@ -10005,7 +10253,7 @@
      "default": "0.050",
      "unit": "sn",
      "runChange": true,
-     "description": "Büyük değer kararlı ama yavaş, küçük değer hızlı ama kararsız yanıt verir.",
+     "description": "V/F ve SVC modunda tork komutunun filtre süresi. Kontrol kararsızsa artırılır, yanıt yavaşsa azaltılır.",
      "page": 172,
      "address": "0x0718"
     },
@@ -10016,8 +10264,11 @@
      "default": "0.100",
      "unit": "sn",
      "runChange": true,
-     "description": "Kayma kompanzasyonunun yanıt süresi.",
+     "description": "V/F ve SVC modunda kayma kompanzasyonunun yanıt süresi. 07-24 ile birlikte kararlılık/hız dengesine göre ayarlanır.",
      "page": 172,
+     "notes": [
+      "07-24 ve 07-25 = 10 sn kompanzasyonun en yavaş yanıtıdır; çok kısa süre sistemi kararsız yapabilir."
+     ],
      "address": "0x0719"
     },
     {
@@ -10026,8 +10277,11 @@
      "range": "IM: 0~10 (05-33 = 0); PM: 0~5000 (05-33 = 1 veya 2)",
      "default": "1",
      "runChange": true,
-     "description": "Stator direncindeki gerilim düşümünü telafi eder; fazla değer aşırı akım ve ısınmaya yol açar.",
+     "description": "Motor 1 için stator direncindeki gerilim kaybını yüke göre telafi ederek hava aralığı akısını korur. Düşük hızda kalkış torku yetersizse kademeli artırılır.",
      "page": 172,
+     "notes": [
+      "V/F kontrolde düşük frekansta tork düşer; bu kompanzasyon çıkış gerilimini artırır. Fazlası aşırı akı, aşırı akım, ısınma veya koruma açmasına yol açar."
+     ],
      "address": "0x071A"
     },
     {
@@ -10036,9 +10290,11 @@
      "range": "0.00~10.00",
      "default": "0.00",
      "runChange": true,
-     "description": "Yük altında motor hızını senkron hıza yaklaştırır.",
+     "description": "Motor 1 için yük arttıkça büyüyen kaymayı çıkış frekansı ekleyerek telafi eder. Yük altında hız beklenenden düşükse küçükten başlayıp artırılır.",
      "notes": [
-      "SVC modunda varsayılan değer 1'dir."
+      "SVC modunda varsayılan değer 1'dir.",
+      "00-11 ile V/F'den vektör moduna geçilince değer otomatik 1.00 olur.",
+      "Çıkış akımı boşta akımından (motor 1: 05-05) büyükken uygulanır. Anma yükünde eklenen frekans = motor anma kayması x kazanç."
      ],
      "page": 172,
      "address": "0x071B"
@@ -10050,7 +10306,7 @@
      "default": "0",
      "unit": "%",
      "runChange": true,
-     "description": "İzin verilen kayma sapması.",
+     "description": "İzin verilen en büyük kayma sapması (0 = algılama kapalı). 07-30 süresi ve 07-31 davranışıyla birlikte çalışır.",
      "page": 172,
      "address": "0x071D"
     },
@@ -10061,7 +10317,7 @@
      "default": "1.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Sapmanın arıza sayılması için süre.",
+     "description": "Kayma sapmasının 07-29 üzerinde bu süre kalması durumunda 07-31'deki işlem yapılır.",
      "page": 172,
      "address": "0x071E"
     },
@@ -10089,7 +10345,7 @@
        "text": "Uyarı yok"
       }
      ],
-     "description": "07-29 / 07-30 aşıldığında yapılacak işlem.",
+     "description": "Aşırı kayma algılandığında uyarıp devam etme, rampayla/serbest durma ya da uyarısız seçeneklerinden birini seçer.",
      "page": 172,
      "address": "0x071F"
     },
@@ -10099,7 +10355,7 @@
      "range": "0~10000",
      "default": "1000",
      "runChange": true,
-     "description": "Belirli bölgelerdeki akım dalgalanmasını bastırır.",
+     "description": "Belirli hız bölgelerinde motor akımındaki dalgalanmayı bastırır. Titreşim/akım salınımı görüldüğünde ayarlanır.",
      "notes": [
       "Yüksek frekansta veya PG ile 0 yapılabilir; düşük frekansta yüksek güçte dalgalanma varsa artırılır."
      ],
@@ -10113,7 +10369,7 @@
      "default": "60.0",
      "unit": "sn",
      "runChange": true,
-     "description": "Bu süre içinde arıza sayısı 07-11'i aşmazsa sayaç sıfırlanır.",
+     "description": "Arıza sonrası yeniden başlatmaları sayan zaman penceresi. Bu süre içinde arıza sayısı 07-11'i aşmazsa sayaç sonraki arızada sıfırdan başlar.",
      "page": 172,
      "address": "0x0721"
     },
@@ -10124,7 +10380,7 @@
      "default": "1.0",
      "unit": "sn",
      "runChange": false,
-     "description": "Yük dengesizliği (Out Of Balance) algılama örnekleme süresi.",
+     "description": "Yük dengesizliği (OOB) ölçümünde örnekleme süresi; çamaşır makinesi gibi uygulamalarda 07-47 ile birlikte kullanılır.",
      "page": 172,
      "address": "0x072E"
     },
@@ -10134,7 +10390,7 @@
      "range": "00~32",
      "default": "20",
      "runChange": false,
-     "description": "OOB algılamada alınan örnek sayısı.",
+     "description": "OOB ölçümünde alınacak örnek sayısı; 07-46 süresiyle birlikte 07-48 ortalamasını belirler.",
      "page": 172,
      "address": "0x072F"
     },
@@ -10145,9 +10401,10 @@
      "default": "#.#",
      "runChange": false,
      "readOnly": true,
-     "description": "Ölçülen ortalama açı (Δθ); büyükse yük dengesizdir.",
+     "description": "OOB ölçümünün sonucu olan ortalama açı (Δθ). PLC ya da üst kontrolör bu değer büyükse frekans komutunu düşürür, küçükse yüksek devre çıkar.",
      "notes": [
-      "Çok fonksiyonlu giriş 82 (OOB) ON olunca ölçülür (ayar 02-01~02-07)."
+      "Çok fonksiyonlu giriş 82 (OOB) ON olunca ölçülür (ayar 02-01~02-07).",
+      "OOB işlevi PLC programıyla birlikte kullanılır."
      ],
      "page": 172,
      "address": "0x0730"
@@ -10158,7 +10415,7 @@
      "range": "0~65535",
      "default": "8000",
      "runChange": true,
-     "description": "dEb (kesintide yavaşlama) kazancı.",
+     "description": "dEb (kesintide yavaşlama) işlevinin kazancı; 07-13 etkinken kullanılır.",
      "page": 172,
      "address": "0x073E"
     },
@@ -10168,8 +10425,11 @@
      "range": "IM: 0~10 (05-33 = 0); PM: 0~5000 (05-33 = 1 veya 2)",
      "default": "1",
      "runChange": true,
-     "description": "Stator direncindeki gerilim düşümünü telafi eder; fazla değer aşırı akım ve ısınmaya yol açar.",
+     "description": "Motor 2 için stator direncindeki gerilim kaybını yüke göre telafi ederek hava aralığı akısını korur. Düşük hızda kalkış torku yetersizse kademeli artırılır.",
      "page": 172,
+     "notes": [
+      "V/F kontrolde düşük frekansta tork düşer; bu kompanzasyon çıkış gerilimini artırır. Fazlası aşırı akı, aşırı akım, ısınma veya koruma açmasına yol açar."
+     ],
      "address": "0x0747"
     },
     {
@@ -10178,9 +10438,11 @@
      "range": "0.00~10.00",
      "default": "0.00",
      "runChange": true,
-     "description": "Yük altında motor hızını senkron hıza yaklaştırır.",
+     "description": "Motor 2 için yük arttıkça büyüyen kaymayı çıkış frekansı ekleyerek telafi eder. Yük altında hız beklenenden düşükse küçükten başlayıp artırılır.",
      "notes": [
-      "SVC modunda varsayılan değer 1'dir."
+      "SVC modunda varsayılan değer 1'dir.",
+      "00-11 ile V/F'den vektör moduna geçilince değer otomatik 1.00 olur.",
+      "Çıkış akımı boşta akımından (motor 1: 05-05) büyükken uygulanır. Anma yükünde eklenen frekans = motor anma kayması x kazanç."
      ],
      "page": 173,
      "address": "0x0748"
@@ -10191,8 +10453,11 @@
      "range": "IM: 0~10 (05-33 = 0); PM: 0~5000 (05-33 = 1 veya 2)",
      "default": "1",
      "runChange": true,
-     "description": "Stator direncindeki gerilim düşümünü telafi eder; fazla değer aşırı akım ve ısınmaya yol açar.",
+     "description": "Motor 3 için stator direncindeki gerilim kaybını yüke göre telafi ederek hava aralığı akısını korur. Düşük hızda kalkış torku yetersizse kademeli artırılır.",
      "page": 173,
+     "notes": [
+      "V/F kontrolde düşük frekansta tork düşer; bu kompanzasyon çıkış gerilimini artırır. Fazlası aşırı akı, aşırı akım, ısınma veya koruma açmasına yol açar."
+     ],
      "address": "0x0749"
     },
     {
@@ -10201,9 +10466,11 @@
      "range": "0.00~10.00",
      "default": "0.00",
      "runChange": true,
-     "description": "Yük altında motor hızını senkron hıza yaklaştırır.",
+     "description": "Motor 3 için yük arttıkça büyüyen kaymayı çıkış frekansı ekleyerek telafi eder. Yük altında hız beklenenden düşükse küçükten başlayıp artırılır.",
      "notes": [
-      "SVC modunda varsayılan değer 1'dir."
+      "SVC modunda varsayılan değer 1'dir.",
+      "00-11 ile V/F'den vektör moduna geçilince değer otomatik 1.00 olur.",
+      "Çıkış akımı boşta akımından (motor 1: 05-05) büyükken uygulanır. Anma yükünde eklenen frekans = motor anma kayması x kazanç."
      ],
      "page": 173,
      "address": "0x074A"
@@ -10214,8 +10481,11 @@
      "range": "IM: 0~10 (05-33 = 0); PM: 0~5000 (05-33 = 1 veya 2)",
      "default": "1",
      "runChange": true,
-     "description": "Stator direncindeki gerilim düşümünü telafi eder; fazla değer aşırı akım ve ısınmaya yol açar.",
+     "description": "Motor 4 için stator direncindeki gerilim kaybını yüke göre telafi ederek hava aralığı akısını korur. Düşük hızda kalkış torku yetersizse kademeli artırılır.",
      "page": 173,
+     "notes": [
+      "V/F kontrolde düşük frekansta tork düşer; bu kompanzasyon çıkış gerilimini artırır. Fazlası aşırı akı, aşırı akım, ısınma veya koruma açmasına yol açar."
+     ],
      "address": "0x074B"
     },
     {
@@ -10224,9 +10494,11 @@
      "range": "0.00~10.00",
      "default": "0.00",
      "runChange": true,
-     "description": "Yük altında motor hızını senkron hıza yaklaştırır.",
+     "description": "Motor 4 için yük arttıkça büyüyen kaymayı çıkış frekansı ekleyerek telafi eder. Yük altında hız beklenenden düşükse küçükten başlayıp artırılır.",
      "notes": [
-      "SVC modunda varsayılan değer 1'dir."
+      "SVC modunda varsayılan değer 1'dir.",
+      "00-11 ile V/F'den vektör moduna geçilince değer otomatik 1.00 olur.",
+      "Çıkış akımı boşta akımından (motor 1: 05-05) büyükken uygulanır. Anma yükünde eklenen frekans = motor anma kayması x kazanç."
      ],
      "page": 173,
      "address": "0x074C"

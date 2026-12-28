@@ -18,3 +18,12 @@ max_turns: 60
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-28 18:15, sonnet)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Core/Data/manuals/delta/ms300.json` (`birlestir` ile üretildi); git dışında: `logs/kilavuz/parca/ms300-04.json` … `ms300-07.json`, `logs/kilavuz/acikla04.py` … `acikla07.py`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 uyarı, 0 hata; `dotnet test --solution MyG.DriveAssistant.slnx --no-build` → 619/619 başarılı; `kapsam.py denetle ms300 04 07` → 198/198, eksik 0; `kapsam.py birlestir ms300` → tam
+Remaining: Kılavuzdaki çelişkili ya da belirsiz yerler ilgili parametrelerin `notes` alanına yazıldı (05-25, 05-43, 06-07/06-10, 06-14/06-28, 06-15, 06-48, 06-56~59); `birlestir` sırasında grup 04–07 dışındaki 13-02~13-49 kodları için "TABLODA BULUNAMADI" uyarısı çıkıyor, bu görevde incelenmedi
