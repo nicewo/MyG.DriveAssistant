@@ -131,6 +131,7 @@
      "name": "Parametre sıfırlama",
      "range": "0, 1, 6, 8, 9, 10",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -162,8 +163,7 @@
      "notes": [
       "1 seçiliyken yazabilmek için önce 0 yapılır.",
       "8 seçiliyken tuş takımı kapalıdır ama haberleşmeyle yazılabilir; açmak için Enter 5 saniye basılı tutulup 00.02 = 0 yapılır.",
-      "9 ve 10 PLC programını silmez; bunun için 6 gerekir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 57."
+      "9 ve 10 PLC programını silmez; bunun için 6 gerekir."
      ],
      "page": 57,
      "address": "0x0002"
@@ -173,6 +173,7 @@
      "name": "Açılış ekranı seçimi",
      "range": "0 ~ 5",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -203,8 +204,7 @@
      "description": "Enerji verildiğinde tuş takımında ilk gösterilecek büyüklüğü belirler. 3 seçildiğinde gösterilen değer 00.04 ile seçilir.",
      "notes": [
       "5 seçeneğinde PLC0 kapalı, PLC1 programı çalıştır, PLC2 programı sürücüye okuma/yazma demektir.",
-      "Özet tabloda (sayfa 57) 2 ve 3 farklı yazılmış; ayrıntılı anlatım (sayfa 99) esas alındı.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 57."
+      "Özet tabloda (sayfa 57) 2 ve 3 farklı yazılmış; ayrıntılı anlatım (sayfa 99) esas alındı."
      ],
      "page": 57,
      "address": "0x0003"
@@ -214,6 +214,7 @@
      "name": "Çok işlevli ekran içeriği",
      "range": "0 ~ 16",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -286,9 +287,6 @@
       }
      ],
      "description": "00.03 = 3 iken ekranda gösterilecek büyüklüğü seçer. 0 ve 16 seçeneklerinde katsayı 00.05'ten alınır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 57."
-     ],
      "page": 57,
      "address": "0x0004"
     },
@@ -297,13 +295,13 @@
      "name": "Kullanıcı tanımlı katsayı K",
      "range": "0.1 ~ 160.0",
      "default": "1.0",
+     "runChange": true,
      "readOnly": false,
      "description": "Kullanıcı tanımlı birimde (devir, hat hızı vb.) gösterim için çarpan. 00.04 = 0 veya 16 iken kullanılır.",
      "notes": [
       "00.04 = 0: U = çıkış frekansı (H) × K.",
       "00.04 = 16: U = çıkış frekansı (F) × K ya da PID frekans ayarı × K.",
-      "Örnek: 4 kutuplu motor 60 Hz'de 120 × 60 / 4 = 1800 rpm (kayma yok sayılır), K = 30.0.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 58."
+      "Örnek: 4 kutuplu motor 60 Hz'de 120 × 60 / 4 = 1800 rpm (kayma yok sayılır), K = 30.0."
      ],
      "page": 58,
      "address": "0x0005"
@@ -335,11 +333,11 @@
      "name": "Parola girişi",
      "range": "0 ~ 9999",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "description": "00.09'da belirlenen parola buraya girilerek parametre değiştirme açılır. Ekranda hatalı deneme sayısı (0 ~ 2) görünür.",
      "notes": [
-      "3 hatalı denemeden sonra 'codE' yanıp söner; yeniden denemek için sürücünün enerjisi kapatılıp açılır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 58."
+      "3 hatalı denemeden sonra 'codE' yanıp söner; yeniden denemek için sürücünün enerjisi kapatılıp açılır."
      ],
      "page": 58,
      "address": "0x0008"
@@ -349,13 +347,13 @@
      "name": "Parola belirleme",
      "range": "0 ~ 9999",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "description": "Parametreleri yetkisiz değişikliğe karşı parolayla korur; açmak için 00.08 kullanılır. Parolayı kaldırmak için doğru parola girildikten sonra 0 yazılır.",
      "notes": [
       "Ekranda 0: parola yok ya da doğru girilmiş; 1: parola tanımlı.",
       "Parola 1 ~ 4 hanelidir, kaydedin.",
-      "Açtıktan sonra yeniden kilitlemek için 00.09'a parola tekrar yazılır ya da sürücü yeniden başlatılır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 58."
+      "Açtıktan sonra yeniden kilitlemek için 00.09'a parola tekrar yazılır ya da sürücü yeniden başlatılır."
      ],
      "page": 58,
      "address": "0x0009"
@@ -365,6 +363,7 @@
      "name": "Kontrol yöntemi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -377,9 +376,6 @@
       }
      ],
      "description": "Motorun V/f ya da vektör yöntemiyle sürüleceğini belirler; pompa ve konveyör gibi yüklerde V/f, hızlı tork tepkisi isteyen yüklerde vektör kullanılır. V/f'de düşük frekans torku 07.02 ile desteklenir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 58."
-     ],
      "page": 58,
      "address": "0x000A"
     },
@@ -399,6 +395,7 @@
      "name": "50 Hz taban gerilimi seçimi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -411,9 +408,6 @@
       }
      ],
      "description": "50 Hz uygulamalarda taban gerilimini belirler; 00.02 = 9 ile fabrika ayarına dönülürken bu seçim uygulanır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 58."
-     ],
      "page": 58,
      "address": "0x000C"
     }
@@ -430,11 +424,11 @@
      "range": "50.00 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Sürücünün çıkış frekansı üst ölçeği; analog frekans komutları (0 ~ 10 V, 4 ~ 20 mA) bu aralığa ölçeklenir. 04.12, 04.14, 04.16, 04.18, 04.21 ve 04.23 yüzdeleri buna göredir.",
      "notes": [
-      "V/f'de 07.03 kayma kompanzasyonu açıkken ya da vektör kontrolde kayma telafisi nedeniyle çıkış frekansı bu aralığın dışına çıkabilir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "V/f'de 07.03 kayma kompanzasyonu açıkken ya da vektör kontrolde kayma telafisi nedeniyle çıkış frekansı bu aralığın dışına çıkabilir."
      ],
      "page": 59,
      "address": "0x0100"
@@ -445,12 +439,12 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Motor etiketindeki anma frekansına ayarlanır; V/f eğrisinin eğimini belirler.",
      "notes": [
       "Orta nokta frekansına eşit ya da ondan büyük olmalıdır.",
-      "Motor anma frekansından küçük ayar aşırı akım ve motor hasarı, büyük ayar yetersiz tork yapabilir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Motor anma frekansından küçük ayar aşırı akım ve motor hasarı, büyük ayar yetersiz tork yapabilir."
      ],
      "page": 59,
      "address": "0x0101"
@@ -461,12 +455,12 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 220.0; 460V serisi: 440.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Çıkış geriliminin üst değeridir; motor etiketindeki anma gerilimine göre ayarlanır.",
      "notes": [
       "Motor anma gerilimini aşmamalı, orta nokta gerilimine eşit ya da ondan büyük olmalıdır.",
-      "Çıkış, şebeke giriş geriliminin izin verdiğinden yüksek olamaz.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Çıkış, şebeke giriş geriliminin izin verdiğinden yüksek olamaz."
      ],
      "page": 59,
      "address": "0x0102"
@@ -477,12 +471,12 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının frekansı; düşük hızdaki V/f oranını biçimlendirir.",
      "notes": [
       "Fmin < Fmid <= Fbase olmalıdır; uygun olmayan ayar aşırı akım ya da yetersiz tork yapabilir.",
-      "Vektör kontrolde (00.10 = 1) bu parametre geçersizdir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Vektör kontrolde (00.10 = 1) bu parametre geçersizdir."
      ],
      "page": 59,
      "address": "0x0103"
@@ -493,12 +487,12 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının gerilimi; düşük hız torkunu ayarlamak için Fmid ile birlikte kullanılır.",
      "notes": [
       "Minimum çıkış gerilimine eşit ya da ondan büyük olmalıdır.",
-      "Vektör kontrolde (00.10 = 1) bu parametre geçersizdir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Vektör kontrolde (00.10 = 1) bu parametre geçersizdir."
      ],
      "page": 59,
      "address": "0x0104"
@@ -509,13 +503,13 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Sürücünün çıkış vermeye başladığı en düşük frekans; komut bunun altındaysa çıkış verilmeden hazırda bekler.",
      "notes": [
       "Uygun olmayan ayar aşırı akım yapabilir.",
       "08.04 = 1 iken hız arama sırasında V/f eğrisiyle çalışmaz.",
-      "Vektör kontrolde de en düşük çıkış frekansı olarak geçerlidir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Vektör kontrolde de en düşük çıkış frekansı olarak geçerlidir."
      ],
      "page": 59,
      "address": "0x0105"
@@ -526,13 +520,13 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Minimum frekansta uygulanan gerilim; kalkış torkunu etkiler.",
      "notes": [
       "Fazla yüksek ayar aşırı akım ve motor hasarı, fazla düşük ayar yetersiz tork yapar.",
       "Koşul: Vmax >= Vmid >= Vmin ve Fbase >= Fmid >= Fmin.",
-      "Vektör kontrolde (00.10 = 1) bu parametre geçersizdir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Vektör kontrolde (00.10 = 1) bu parametre geçersizdir."
      ],
      "page": 59,
      "address": "0x0106"
@@ -543,12 +537,12 @@
      "range": "0.1 ~ 120.0 %",
      "default": "110.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "Çıkış frekansını 01.00'ın yüzdesi olarak sınırlar; komut daha yüksek olsa da aşılmaz. Kayma kompanzasyonu (07.03) ve PID (grup 10) açıkken de sınır geçerlidir.",
      "notes": [
       "Üst sınır frekansı = 01.00 × 01.07 / 100.",
-      "01.08'e eşit ya da ondan büyük olmalıdır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "01.08'e eşit ya da ondan büyük olmalıdır."
      ],
      "page": 59,
      "address": "0x0107"
@@ -559,14 +553,14 @@
      "range": "0.0 ~ 100.0 %",
      "default": "0.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "Frekans komutu ya da PID çıkışı bu değerin altındaysa çıkış alt sınırda tutulur; mekanik hasarı önlemek için kullanılır.",
      "notes": [
       "Alt sınır frekansı = 01.00 × 01.08 / 100.",
       "Komut 01.05'in altındaysa sürücü çıkış vermeden hazırda bekler.",
       "Kalkışta 01.05'ten hedefe V/f eğrisiyle hızlanırken bu sınır uygulanmaz.",
-      "01.07'ye eşit ya da ondan küçük olmalıdır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "01.07'ye eşit ya da ondan küçük olmalıdır."
      ],
      "page": 59,
      "address": "0x0108"
@@ -577,13 +571,13 @@
      "range": "0.1 ~ 600.0 s / 0.01 ~ 600.0 s",
      "default": "10.0",
      "unit": "s",
+     "runChange": true,
      "readOnly": false,
      "description": "0 Hz'den 01.00 frekansına çıkış süresi. Rampa 1 ile 2 arasında geçiş, 7 görevli çok işlevli girişle yapılır; fabrikada rampa 1 etkindir.",
      "notes": [
       "Süre birimi 01.19 ile seçilir.",
       "Çok kısa süre aşırı akım/gerilim korumasını tetikleyebilir ya da gerçek süre ayardan uzun olur; hızlı duruş için fren direnci kullanılır.",
-      "S eğrisi (01.17, 01.18) açıksa gerçek süre uzar.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "S eğrisi (01.17, 01.18) açıksa gerçek süre uzar."
      ],
      "page": 59,
      "address": "0x0109"
@@ -594,13 +588,13 @@
      "range": "0.1 ~ 600.0 s / 0.01 ~ 600.0 s",
      "default": "10.0",
      "unit": "s",
+     "runChange": true,
      "readOnly": false,
      "description": "01.00 frekansından 0 Hz'e iniş süresi. Rampa 1 ile 2 arasında geçiş, 7 görevli çok işlevli girişle yapılır; fabrikada rampa 1 etkindir.",
      "notes": [
       "Süre birimi 01.19 ile seçilir.",
       "Çok kısa süre aşırı akım/gerilim korumasını tetikleyebilir ya da gerçek süre ayardan uzun olur; hızlı duruş için fren direnci kullanılır.",
-      "S eğrisi (01.17, 01.18) açıksa gerçek süre uzar.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "S eğrisi (01.17, 01.18) açıksa gerçek süre uzar."
      ],
      "page": 59,
      "address": "0x010A"
@@ -611,14 +605,14 @@
      "range": "0.1 ~ 600.0 s / 0.01 ~ 600.0 s",
      "default": "10.0",
      "unit": "s",
+     "runChange": true,
      "readOnly": false,
      "description": "0 Hz'den 01.00 frekansına çıkış süresi. Rampa 1 ile 2 arasında geçiş, 7 görevli çok işlevli girişle yapılır; fabrikada rampa 1 etkindir.",
      "notes": [
       "Süre birimi 01.19 ile seçilir.",
       "Çok kısa süre aşırı akım/gerilim korumasını tetikleyebilir ya da gerçek süre ayardan uzun olur; hızlı duruş için fren direnci kullanılır.",
       "S eğrisi (01.17, 01.18) açıksa gerçek süre uzar.",
-      "VFD*E*C modellerinde fabrika değeri 1.0'dır (sayfa 4-176).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "VFD*E*C modellerinde fabrika değeri 1.0'dır (sayfa 4-176)."
      ],
      "page": 59,
      "address": "0x010B"
@@ -629,14 +623,14 @@
      "range": "0.1 ~ 600.0 s / 0.01 ~ 600.0 s",
      "default": "10.0",
      "unit": "s",
+     "runChange": true,
      "readOnly": false,
      "description": "01.00 frekansından 0 Hz'e iniş süresi. Rampa 1 ile 2 arasında geçiş, 7 görevli çok işlevli girişle yapılır; fabrikada rampa 1 etkindir.",
      "notes": [
       "Süre birimi 01.19 ile seçilir.",
       "Çok kısa süre aşırı akım/gerilim korumasını tetikleyebilir ya da gerçek süre ayardan uzun olur; hızlı duruş için fren direnci kullanılır.",
       "S eğrisi (01.17, 01.18) açıksa gerçek süre uzar.",
-      "VFD*E*C modellerinde fabrika değeri 1.0'dır (sayfa 4-176).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "VFD*E*C modellerinde fabrika değeri 1.0'dır (sayfa 4-176)."
      ],
      "page": 59,
      "address": "0x010C"
@@ -647,11 +641,9 @@
      "range": "0.1 ~ 600.0 s / 0.01 ~ 600.0 s",
      "default": "1.0",
      "unit": "s",
+     "runChange": true,
      "readOnly": false,
      "description": "Jog (01.15) çalışmasında kullanılan rampa süresi; birimi 01.19 belirler.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
-     ],
      "page": 59,
      "address": "0x010D"
     },
@@ -661,11 +653,9 @@
      "range": "0.1 ~ 600.0 s / 0.01 ~ 600.0 s",
      "default": "1.0",
      "unit": "s",
+     "runChange": true,
      "readOnly": false,
      "description": "Jog (01.15) çalışmasında kullanılan rampa süresi; birimi 01.19 belirler.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
-     ],
      "page": 59,
      "address": "0x010E"
     },
@@ -675,11 +665,11 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "6.00",
      "unit": "Hz",
+     "runChange": true,
      "readOnly": false,
      "description": "Jog girişi aktifken çalışılan frekans; MI3 ~ MI12 girişlerinden biri 8 yapılarak kullanılır (MI7 ~ MI12 opsiyonel). Rampaları 01.13 ve 01.14'tür.",
      "notes": [
-      "Jog komutu yalnız sürücü duruyorken başlatılabilir; jog sırasında tuş takımındaki FORWARD, REVERSE ve STOP dışındaki komutlar kabul edilmez.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Jog komutu yalnız sürücü duruyorken başlatılabilir; jog sırasında tuş takımındaki FORWARD, REVERSE ve STOP dışındaki komutlar kabul edilmez."
      ],
      "page": 59,
      "address": "0x010F"
@@ -689,6 +679,7 @@
      "name": "Otomatik hızlanma / yavaşlama",
      "range": "0 ~ 6",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -724,7 +715,7 @@
      "notes": [
       "4 seçeneğinde gerçek süre 01.09 ~ 01.12'ye eşit ya da daha uzun olur.",
       "Fren direnci ya da fren ünitesi varsa otomatik yavaşlama önerilmez; yavaşlama süresini uzatır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 59."
+      "Çalışırken değiştirilebilme: ayrıntılı anlatımda (sayfa 110) işaretli, özet tabloda (sayfa 59) işaretsiz."
      ],
      "page": 59,
      "address": "0x0110"
@@ -735,11 +726,11 @@
      "range": "0.0 ~ 10.0 s / 0.00 ~ 10.00 s",
      "default": "0.0 / 0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "Rampa başı ve sonunu yumuşatır; 0 kapalıdır, büyük değer daha yumuşak geçiş verir. S eğrisi açıkken 01.09 ~ 01.12 süreleri aynen uygulanmaz.",
      "notes": [
-      "Toplam hızlanma süresi = 01.09 + 01.17 ya da 01.11 + 01.17; yavaşlama = 01.10 + 01.18 ya da 01.12 + 01.18.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
+      "Toplam hızlanma süresi = 01.09 + 01.17 ya da 01.11 + 01.17; yavaşlama = 01.10 + 01.18 ya da 01.12 + 01.18."
      ],
      "page": 60,
      "address": "0x0111"
@@ -750,11 +741,11 @@
      "range": "0.0 ~ 10.0 s / 0.00 ~ 10.00 s",
      "default": "0.0 / 0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "Rampa başı ve sonunu yumuşatır; 0 kapalıdır, büyük değer daha yumuşak geçiş verir. S eğrisi açıkken 01.09 ~ 01.12 süreleri aynen uygulanmaz.",
      "notes": [
-      "Toplam hızlanma süresi = 01.09 + 01.17 ya da 01.11 + 01.17; yavaşlama = 01.10 + 01.18 ya da 01.12 + 01.18.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
+      "Toplam hızlanma süresi = 01.09 + 01.17 ya da 01.11 + 01.17; yavaşlama = 01.10 + 01.18 ya da 01.12 + 01.18."
      ],
      "page": 60,
      "address": "0x0112"
@@ -764,6 +755,7 @@
      "name": "Hızlanma / yavaşlama süresi birimi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -776,9 +768,6 @@
       }
      ],
      "description": "Rampa sürelerinin çözünürlüğünü seçer (01.09 ~ 01.14). Daha ince ayar gereken hızlı rampalarda 0.01 s kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0113"
     },
@@ -788,12 +777,12 @@
      "range": "0.00 ~ 600.00 s",
      "default": "0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "25 görevli giriş aktif olduğunda, 0 Hz hız noktasında yavaşlamaya başlamadan önce beklenen süre; ara hızlarda 01.20 ~ 01.25 birlikte kullanılır.",
      "notes": [
       "Hassas konumlama değildir.",
-      "Yol: S = n × (tx + (tx + t2)) / 2; n devir/s, tx gecikme, t2 yavaşlama süresi (kılavuz formülü şekilde, sayfa 112).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
+      "Yol: S = n × (tx + (tx + t2)) / 2; n devir/s, tx gecikme, t2 yavaşlama süresi (kılavuz formülü şekilde, sayfa 112)."
      ],
      "page": 60,
      "address": "0x0114"
@@ -804,11 +793,9 @@
      "range": "0.00 ~ 600.00 s",
      "default": "0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "25 görevli giriş aktif olduğunda, 10 Hz hız noktasında yavaşlamaya başlamadan önce beklenen süre; ara hızlarda 01.20 ~ 01.25 birlikte kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0115"
     },
@@ -818,11 +805,9 @@
      "range": "0.00 ~ 600.00 s",
      "default": "0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "25 görevli giriş aktif olduğunda, 20 Hz hız noktasında yavaşlamaya başlamadan önce beklenen süre; ara hızlarda 01.20 ~ 01.25 birlikte kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0116"
     },
@@ -832,11 +817,9 @@
      "range": "0.00 ~ 600.00 s",
      "default": "0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "25 görevli giriş aktif olduğunda, 30 Hz hız noktasında yavaşlamaya başlamadan önce beklenen süre; ara hızlarda 01.20 ~ 01.25 birlikte kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0117"
     },
@@ -846,11 +829,9 @@
      "range": "0.00 ~ 600.00 s",
      "default": "0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "25 görevli giriş aktif olduğunda, 40 Hz hız noktasında yavaşlamaya başlamadan önce beklenen süre; ara hızlarda 01.20 ~ 01.25 birlikte kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0118"
     },
@@ -860,11 +841,9 @@
      "range": "0.00 ~ 600.00 s",
      "default": "0.00",
      "unit": "s",
+     "runChange": false,
      "readOnly": false,
      "description": "25 görevli giriş aktif olduğunda, 50 Hz hız noktasında yavaşlamaya başlamadan önce beklenen süre; ara hızlarda 01.20 ~ 01.25 birlikte kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0119"
     },
@@ -874,11 +853,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Motor etiketindeki anma frekansına ayarlanır; V/f eğrisinin eğimini belirler. Motor 1 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x011A"
     },
@@ -888,11 +865,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 220.0; 460V serisi: 440.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Çıkış geriliminin üst değeridir; motor etiketindeki anma gerilimine göre ayarlanır. Motor 1 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x011B"
     },
@@ -902,11 +877,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının frekansı; düşük hızdaki V/f oranını biçimlendirir. Motor 1 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x011C"
     },
@@ -916,11 +889,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının gerilimi; düşük hız torkunu ayarlamak için Fmid ile birlikte kullanılır. Motor 1 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x011D"
     },
@@ -930,11 +901,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Sürücünün çıkış vermeye başladığı en düşük frekans; komut bunun altındaysa çıkış verilmeden hazırda bekler. Motor 1 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x011E"
     },
@@ -944,11 +913,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Minimum frekansta uygulanan gerilim; kalkış torkunu etkiler. Motor 1 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x011F"
     },
@@ -958,11 +925,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Motor etiketindeki anma frekansına ayarlanır; V/f eğrisinin eğimini belirler. Motor 2 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 60."
-     ],
      "page": 60,
      "address": "0x0120"
     },
@@ -972,11 +937,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 220.0; 460V serisi: 440.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Çıkış geriliminin üst değeridir; motor etiketindeki anma gerilimine göre ayarlanır. Motor 2 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0121"
     },
@@ -986,11 +949,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının frekansı; düşük hızdaki V/f oranını biçimlendirir. Motor 2 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0122"
     },
@@ -1000,11 +961,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının gerilimi; düşük hız torkunu ayarlamak için Fmid ile birlikte kullanılır. Motor 2 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0123"
     },
@@ -1014,11 +973,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Sürücünün çıkış vermeye başladığı en düşük frekans; komut bunun altındaysa çıkış verilmeden hazırda bekler. Motor 2 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0124"
     },
@@ -1028,11 +985,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Minimum frekansta uygulanan gerilim; kalkış torkunu etkiler. Motor 2 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0125"
     },
@@ -1042,11 +997,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Motor etiketindeki anma frekansına ayarlanır; V/f eğrisinin eğimini belirler. Motor 3 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0126"
     },
@@ -1056,11 +1009,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 220.0; 460V serisi: 440.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Çıkış geriliminin üst değeridir; motor etiketindeki anma gerilimine göre ayarlanır. Motor 3 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0127"
     },
@@ -1070,11 +1021,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının frekansı; düşük hızdaki V/f oranını biçimlendirir. Motor 3 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0128"
     },
@@ -1084,11 +1033,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "V/f eğrisinin ara noktasının gerilimi; düşük hız torkunu ayarlamak için Fmid ile birlikte kullanılır. Motor 3 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x0129"
     },
@@ -1098,11 +1045,9 @@
      "range": "0.10 ~ 599.00 Hz",
      "default": "1.50",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Sürücünün çıkış vermeye başladığı en düşük frekans; komut bunun altındaysa çıkış verilmeden hazırda bekler. Motor 3 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x012A"
     },
@@ -1112,11 +1057,9 @@
      "range": "115V/230V serisi: 0.1 ~ 255.0 V; 460V serisi: 0.1 ~ 510.0 V",
      "default": "115V/230V serisi: 10.0; 460V serisi: 20.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "Minimum frekansta uygulanan gerilim; kalkış torkunu etkiler. Motor 3 eğrisi, 27 ve 28 görevli çok işlevli girişlerle seçilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 61."
-     ],
      "page": 61,
      "address": "0x012B"
     }
@@ -1132,6 +1075,7 @@
      "name": "Birinci ana frekans komut kaynağı",
      "range": "0 ~ 4 (VFD*E*C: 0 ~ 5)",
      "default": "1 (VFD*E*C: 5)",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -1163,8 +1107,7 @@
      "notes": [
       "Sağ üstteki 3 numaralı anahtar ON iken bu parametre zorla 2 olur ve anahtar OFF yapılmadan değiştirilemez.",
       "Harici klemensle kontrolde 02.05'e de bakın.",
-      "Tuş takımı opsiyoneldir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 62."
+      "Tuş takımı opsiyoneldir."
      ],
      "page": 62,
      "address": "0x0200"
@@ -1174,6 +1117,7 @@
      "name": "Birinci çalışma komut kaynağı",
      "range": "0 ~ 4 (VFD*E*C: 0 ~ 5)",
      "default": "1 (VFD*E*C: 5)",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -1202,9 +1146,6 @@
       }
      ],
      "description": "Çalıştır/durdur komutunun tuş takımı, klemens ya da haberleşmeden alınmasını seçer. Klemens kontrolünde 02.05 ve 04.04 ile birlikte ayarlanır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 62."
-     ],
      "page": 62,
      "address": "0x0201"
     },
@@ -1213,6 +1154,7 @@
      "name": "Durdurma yöntemi",
      "range": "0 ~ 3",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1236,8 +1178,7 @@
      "notes": [
       "Sağ üstteki 2 numaralı anahtar ON iken bu parametre zorla 1 olur ve anahtar OFF yapılmadan değiştirilemez.",
       "E.F. için 04.05 ~ 04.08'den biri 14 yapılır; arıza RESET edilene kadar motor çalışmaz.",
-      "Personel güvenliği gerektiren uygulamalarda rampayla duruş önerilir; yüksek ataletli yüklerde serbest duruş seçilebilir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 62."
+      "Personel güvenliği gerektiren uygulamalarda rampayla duruş önerilir; yüksek ataletli yüklerde serbest duruş seçilebilir."
      ],
      "page": 62,
      "address": "0x0202"
@@ -1248,12 +1189,12 @@
      "range": "1 ~ 15 kHz",
      "default": "8",
      "unit": "kHz",
+     "runChange": false,
      "readOnly": false,
      "description": "Çıkış anahtarlama frekansı; yüksek değer motor gürültüsünü azaltır ama ısınmayı, kaçak akımı ve elektromanyetik gürültüyü artırır. 02.18 otomatik düşürme davranışını belirler.",
      "notes": [
       "Aralık 0.25 ~ 15 HP (0.2 ~ 22 kW) tüm 115V/230V/460V modellerde aynıdır.",
-      "Sürücü ısısı ve çıkış akımına göre taşıyıcı otomatik düşebilir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 62."
+      "Sürücü ısısı ve çıkış akımına göre taşıyıcı otomatik düşebilir."
      ],
      "page": 62,
      "address": "0x0203"
@@ -1263,6 +1204,7 @@
      "name": "Motor dönüş yönü kontrolü",
      "range": "0 ~ 2",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1279,9 +1221,6 @@
       }
      ],
      "description": "Bir dönüş yönünü kapatarak yanlış komutla mekanik hasarı önler. Yön ayrıca 21 görevli çok işlevli girişle de sınırlanabilir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 62."
-     ],
      "page": 62,
      "address": "0x0204"
     },
@@ -1290,6 +1229,7 @@
      "name": "Enerji verme ve komut kaynağı değişiminde çalışma davranışı",
      "range": "0 ~ 4",
      "default": "1",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1317,8 +1257,7 @@
      "notes": [
       "Uyarı: 1 ya da 3 seçilse bile motorun hiç çalışmayacağı garanti değildir; arızalı anahtar motoru hareketlendirebilir.",
       "Enerji verme davranışı yalnız MI1 ve MI2 klemensleri için geçerlidir.",
-      "Özet tabloda (sayfa 63) 2 'durum korunur', ayrıntılı tabloda (sayfa 120-121) 'yeni kaynağa göre değişir' yazar; ayrıntılı tablo esas alındı.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 63."
+      "Özet tabloda (sayfa 63) 2 'durum korunur', ayrıntılı tabloda (sayfa 120-121) 'yeni kaynağa göre değişir' yazar; ayrıntılı tablo esas alındı."
      ],
      "page": 63,
      "address": "0x0205"
@@ -1328,6 +1267,7 @@
      "name": "ACI (4-20 mA) sinyali kaybında davranış",
      "range": "0 ~ 2",
      "default": "1",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1346,8 +1286,7 @@
      "description": "Analog akım komutu kesilince yapılacak işi seçer; rampayla duruşta 01.10 / 01.12 süreleri kullanılır.",
      "notes": [
       "1 seçiliyken çıkış hemen kesilir ve 'AErr' RESET ile silinir.",
-      "0 ve 2 seçeneklerinde sinyal geri gelince uyarı yanıp sönmeyi bırakır; RESET ile silinir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 63."
+      "0 ve 2 seçeneklerinde sinyal geri gelince uyarı yanıp sönmeyi bırakır; RESET ile silinir."
      ],
      "page": 63,
      "address": "0x0206"
@@ -1357,6 +1296,7 @@
      "name": "UP/DOWN kipi",
      "range": "0 ~ 3",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1378,8 +1318,7 @@
      ],
      "description": "10 (UP) ve 11 (DOWN) görevli girişlerle ana frekansın nasıl artıp azalacağını seçer. 2 ve 3 seçeneklerinde adım 02.08'dir.",
      "notes": [
-      "2 seçeneğinde girişin ON süresi 2 ms'den uzun olmalıdır; 3 seçeneğinde her OFF → ON geçişi bir darbedir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 63."
+      "2 seçeneğinde girişin ON süresi 2 ms'den uzun olmalıdır; 3 seçeneğinde her OFF → ON geçişi bir darbedir."
      ],
      "page": 63,
      "address": "0x0207"
@@ -1390,11 +1329,9 @@
      "range": "0.01 ~ 10.00 Hz/2ms",
      "default": "0.01",
      "unit": "Hz/2ms",
+     "runChange": false,
      "readOnly": false,
      "description": "02.07 = 2 ya da 3 iken UP/DOWN girişiyle frekansın değişim hızını (adımını) belirler.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 63."
-     ],
      "page": 63,
      "address": "0x0208"
     },
@@ -1403,6 +1340,7 @@
      "name": "İkinci frekans komut kaynağı",
      "range": "0 ~ 4 (VFD*E*C: 0 ~ 5)",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -1432,8 +1370,7 @@
      ],
      "description": "22 görevli çok işlevli giriş aktifken kullanılan frekans kaynağıdır; birinci kaynak 02.00'dır. 02.10 ile ikisi toplanıp çıkarılabilir.",
      "notes": [
-      "Yalnız 04.05 ~ 04.08'den biri 22 iken geçerlidir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 63."
+      "Yalnız 04.05 ~ 04.08'den biri 22 iken geçerlidir."
      ],
      "page": 63,
      "address": "0x0209"
@@ -1443,6 +1380,7 @@
      "name": "Birinci ve ikinci frekans komutunun birleştirilmesi",
      "range": "0 ~ 2",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -1459,9 +1397,6 @@
       }
      ],
      "description": "02.00 ve 02.09 kaynaklarının toplamını ya da farkını hız komutu yapar; örneğin ACI ana hız, AVI düzeltme sinyali olarak kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 63."
-     ],
      "page": 63,
      "address": "0x020A"
     },
@@ -1471,11 +1406,9 @@
      "range": "0.00 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": true,
      "readOnly": false,
      "description": "Tuş takımından verilen frekans komutunu okumak ya da yazmak için kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
-     ],
      "page": 64,
      "address": "0x020B"
     },
@@ -1485,11 +1418,9 @@
      "range": "0.00 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": true,
      "readOnly": false,
      "description": "Haberleşmeyle verilen frekans komutunu okumak ya da yazmak için kullanılır; uzaktan hız ayarında işe yarar.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
-     ],
      "page": 64,
      "address": "0x020C"
     },
@@ -1498,6 +1429,7 @@
      "name": "Tuş takımı / haberleşme frekans komutunu saklama",
      "range": "0 ~ 2",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1514,9 +1446,6 @@
       }
      ],
      "description": "Enerji kesilince hangi frekans komutunun kalıcı saklanacağını seçer; frekans kaynağı (02.00 / 02.09) tuş takımı (0) ya da haberleşme (3) iken geçerlidir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
-     ],
      "page": 64,
      "address": "0x020D"
     },
@@ -1525,6 +1454,7 @@
      "name": "Başlangıç frekansı seçimi (tuş takımı ve RS485/USB)",
      "range": "0 ~ 2",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1541,9 +1471,6 @@
       }
      ],
      "description": "Duruşta tuş takımı ya da haberleşme frekans komutunun hangi değeri alacağını belirler. 2 seçiliyse değer 02.15'tir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
-     ],
      "page": 64,
      "address": "0x020E"
     },
@@ -1553,11 +1480,9 @@
      "range": "0.00 ~ 599.00 Hz",
      "default": "60.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "02.14 = 2 iken kullanılan başlangıç frekansı değeri.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
-     ],
      "page": 64,
      "address": "0x020F"
     },
@@ -1638,6 +1563,7 @@
      "name": "Taşıyıcı frekans modülasyonu seçimi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1652,8 +1578,7 @@
      "description": "02.03 taşıyıcı frekansının sürücüyü korumak için neye göre düşürüleceğini seçer. Sabit taşıyıcı istenirse 1 seçilir ve akım eğriye göre sınırlı tutulur.",
      "notes": [
       "Örnek (460 V, 15 kHz, 35 °C, montaj yöntemi A): akım anma akımının %80'ini aşınca taşıyıcı otomatik düşer; %100 akımda 15 kHz'den 12 kHz'e iner.",
-      "1 seçiliyken taşıyıcıyı sabit tutmak için anma akımı eğrideki orana indirilmelidir (sayfa 128-130).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
+      "1 seçiliyken taşıyıcıyı sabit tutmak için anma akımı eğrideki orana indirilmelidir (sayfa 128-130)."
      ],
      "page": 64,
      "address": "0x0212"
@@ -1663,6 +1588,7 @@
      "name": "Sıfır hız kontrol kipi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1675,9 +1601,6 @@
       }
      ],
      "description": "Sıfır hız durumunda sürücünün beklemeye geçmesini ya da DC fren uygulamasını seçer.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 64."
-     ],
      "page": 64,
      "address": "0x0213"
     }
@@ -1693,6 +1616,7 @@
      "name": "Çok işlevli röle çıkışı (RA1, RB1, RC1)",
      "range": "0 ~ 25",
      "default": "8",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1802,8 +1726,7 @@
      ],
      "description": "Röle kontağının hangi durumda çekeceğini seçer; fabrikada arıza göstergesidir. Frekans, sayaç ve fren eşikleri 03.02, 03.05, 03.06, 03.11, 03.12 ve 03.14'tür.",
      "notes": [
-      "Sayfa 138'e göre 24 seçilirse 03.11, 03.12'den büyük olmalıdır; aksi halde kontak hep açık kalır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 65."
+      "Sayfa 138'e göre 24 seçilirse 03.11, 03.12'den büyük olmalıdır; aksi halde kontak hep açık kalır."
      ],
      "page": 65,
      "address": "0x0300"
@@ -1813,6 +1736,7 @@
      "name": "Çok işlevli çıkış klemensi MO1",
      "range": "0 ~ 25",
      "default": "1",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -1922,8 +1846,7 @@
      ],
      "description": "MO1 transistör çıkışının görevini seçer; seçenekler 03.00 ile aynıdır.",
      "notes": [
-      "Sayfa 138'e göre 24 seçilirse 03.11, 03.12'den büyük olmalıdır; aksi halde kontak hep açık kalır.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 65."
+      "Sayfa 138'e göre 24 seçilirse 03.11, 03.12'den büyük olmalıdır; aksi halde kontak hep açık kalır."
      ],
      "page": 65,
      "address": "0x0301"
@@ -1934,11 +1857,11 @@
      "range": "0.00 ~ 599.00 Hz",
      "default": "0.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Görevi 9 olan çıkış (03.00 / 03.01), çıkış frekansı bu değere ulaşınca etkinleşir.",
      "notes": [
-      "Çıkış frekansı hedefe ±2 Hz yaklaşınca algılanır (OFF → ON), ±4 Hz dışına çıkınca bırakır (ON → OFF); istenen frekans algılama aralığı -2 Hz'dir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 65."
+      "Çıkış frekansı hedefe ±2 Hz yaklaşınca algılanır (OFF → ON), ±4 Hz dışına çıkınca bırakır (ON → OFF); istenen frekans algılama aralığı -2 Hz'dir."
      ],
      "page": 65,
      "address": "0x0302"
@@ -1948,6 +1871,7 @@
      "name": "Analog çıkış sinyali seçimi (AFM)",
      "range": "0, 1",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -1960,9 +1884,6 @@
       }
      ],
      "description": "AFM klemensindeki 0 ~ +10 VDC çıkışın (ortak ACM) neyi göstereceğini seçer. Ölçek 03.04 ile ayarlanır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 65."
-     ],
      "page": 65,
      "address": "0x0303"
     },
@@ -1972,11 +1893,11 @@
      "range": "1 ~ 200 %",
      "default": "100",
      "unit": "%",
+     "runChange": true,
      "readOnly": false,
      "description": "AFM çıkışının gerilim aralığını ölçekler. %100'de 03.03 = 0 iken 01.00 frekansı, 03.03 = 1 iken anma akımının 2.5 katı +10 VDC olur.",
      "notes": [
-      "Ölçü aleti 10 V'tan düşük tam skalalıysa 03.04 = (tam skala gerilimi / 10) × %100; örneğin 5 V için %50.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 65."
+      "Ölçü aleti 10 V'tan düşük tam skalalıysa 03.04 = (tam skala gerilimi / 10) × %100; örneğin 5 V için %50."
      ],
      "page": 65,
      "address": "0x0304"
@@ -1986,11 +1907,11 @@
      "name": "Sayaç terminal değeri",
      "range": "0 ~ 9999",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "description": "Dahili sayacın hedef değeri; 12 görevli girişle sayılır ve ulaşılınca görevi 10 olan çıkış etkinleşir, sayaç sıfırlanır.",
      "notes": [
-      "Ekrandaki c555 555 sayımdır; kılavuz 5550 ~ 5559 için de benzer bir gösterim tarif eder, ayırt edici işaret metinden okunamadı (sayfa 134).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 65."
+      "Ekrandaki c555 555 sayımdır; kılavuz 5550 ~ 5559 için de benzer bir gösterim tarif eder, ayırt edici işaret metinden okunamadı (sayfa 134)."
      ],
      "page": 65,
      "address": "0x0305"
@@ -2000,11 +1921,11 @@
      "name": "Sayaç ön değeri",
      "range": "0 ~ 9999",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "description": "Sayaç bu değere gelince görevi 11 olan çıkış etkinleşir; örneğin hedefe yaklaşırken düşük hıza geçmek için kullanılır. Terminal değeri 03.05'tir.",
      "notes": [
-      "Sayaç darbe genişliği en az 2 ms olmalıdır (< 250 Hz).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 66."
+      "Sayaç darbe genişliği en az 2 ms olmalıdır (< 250 Hz)."
      ],
      "page": 66,
      "address": "0x0306"
@@ -2014,6 +1935,7 @@
      "name": "Terminal sayaç değerinde harici arıza (EF)",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2026,9 +1948,6 @@
       }
      ],
      "description": "Sayaç 03.05'e ulaşınca sürücünün çalışmayı sürdürmesini ya da EF vererek durmasını seçer.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 66."
-     ],
      "page": 66,
      "address": "0x0307"
     },
@@ -2037,6 +1956,7 @@
      "name": "Fan kontrolü",
      "range": "0 ~ 3",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2057,9 +1977,6 @@
       }
      ],
      "description": "Soğutma fanının çalışma koşulunu seçer; fan ömrü ve gürültü için kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 66."
-     ],
      "page": 66,
      "address": "0x0308"
     },
@@ -2146,11 +2063,9 @@
      "range": "0.00 ~ 20.00 Hz",
      "default": "0.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Mekanik fren kontrolünde (çıkış görevi 21) çıkış frekansı bu değere ulaşınca çıkış etkinleşir. Kalkışta ve duruşta DC fren (08.01, 08.02) ile birlikte kullanılır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 66."
-     ],
      "page": 66,
      "address": "0x030B"
     },
@@ -2160,11 +2075,9 @@
      "range": "0.00 ~ 20.00 Hz",
      "default": "0.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Mekanik fren kontrolünde STOP sonrası frekans bu değere inince fren devreye alınır; 0 Hz yakınındaki titreşimi önler. 03.11 ile birlikte ayarlanır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 66."
-     ],
      "page": 66,
      "address": "0x030C"
     },
@@ -2222,11 +2135,11 @@
      "range": "0.00 ~ 599.00 Hz",
      "default": "0.00",
      "unit": "Hz",
+     "runChange": false,
      "readOnly": false,
      "description": "Görevi 23 olan çıkış (03.00 / 03.01), çıkış frekansı bu değere ulaşınca etkinleşir.",
      "notes": [
-      "Çıkış frekansı hedefe ±2 Hz yaklaşınca algılanır (OFF → ON), ±4 Hz dışına çıkınca bırakır (ON → OFF); istenen frekans algılama aralığı -2 Hz'dir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 67."
+      "Çıkış frekansı hedefe ±2 Hz yaklaşınca algılanır (OFF → ON), ±4 Hz dışına çıkınca bırakır (ON → OFF); istenen frekans algılama aralığı -2 Hz'dir."
      ],
      "page": 67,
      "address": "0x030E"
@@ -2244,11 +2157,11 @@
      "range": "0.0 ~ 200.0 %",
      "default": "0.0",
      "unit": "%",
+     "runChange": true,
      "readOnly": false,
      "description": "Potansiyometre (ya da analog ayar) 0 konumundayken frekansa eklenen kayma; yönü 04.01, kazancı 04.02 ile belirlenir. Kullanım için 02.00 = 4 yapılır.",
      "notes": [
-      "Bias (%) = (bias frekansı / 01.00) / (kazanç / %100) × 100.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
+      "Bias (%) = (bias frekansı / 01.00) / (kazanç / %100) × 100."
      ],
      "page": 68,
      "address": "0x0400"
@@ -2258,6 +2171,7 @@
      "name": "Potansiyometre ofset yönü",
      "range": "0, 1",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "options": [
       {
@@ -2270,9 +2184,6 @@
       }
      ],
      "description": "04.00 ofsetinin artı mı eksi mi uygulanacağını seçer; gürültülü ortamda eksi ofset gürültü payı bırakır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
-     ],
      "page": 68,
      "address": "0x0401"
     },
@@ -2282,11 +2193,9 @@
      "range": "0.1 ~ 200.0 %",
      "default": "100.0",
      "unit": "%",
+     "runChange": true,
      "readOnly": false,
      "description": "Potansiyometre giriş aralığını ölçekler; örneğin 0 ~ 5 V kaynakta tam frekans için %200.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
-     ],
      "page": 68,
      "address": "0x0402"
     },
@@ -2295,6 +2204,7 @@
      "name": "Negatif ofsette geri yön hareketi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2307,9 +2217,6 @@
       }
      ],
      "description": "Negatif ofsetle oluşan eksi komutun motoru geri yönde döndürüp döndürmeyeceğini seçer. Etkinleştirildiğinde harici FWD/REV kontrolleri devre dışı kalır.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
-     ],
      "page": 68,
      "address": "0x0403"
     },
@@ -2318,6 +2225,7 @@
      "name": "2 telli / 3 telli çalışma kontrol kipi (MI1, MI2)",
      "range": "0 ~ 2",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2334,9 +2242,6 @@
       }
      ],
      "description": "MI1 ve MI2 klemenslerinin çalıştırma ve yön mantığını seçer; 02.01 harici klemens iken geçerlidir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
-     ],
      "page": 68,
      "address": "0x0404"
     },
@@ -2345,6 +2250,7 @@
      "name": "Çok işlevli giriş klemensi (MI3)",
      "range": "0 ~ 28",
      "default": "1",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2470,8 +2376,7 @@
       "Çok kademeli hızlar 05.00 ~ 05.14'te tanımlıdır; 1 ~ 4 girişleri ikilik kodla 15 hız seçer.",
       "UP ve DOWN aynı anda ON ise frekans değişimi durur; davranış 02.07 ve 02.08'e bağlıdır.",
       "Motor seçimi (27, 28) yalnız sürücü dururken yapılabilir: ikisi OFF motor 0; yalnız bit 0 motor 1; yalnız bit 1 motor 2; ikisi ON motor 3.",
-      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
+      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C)."
      ],
      "page": 68,
      "address": "0x0405"
@@ -2481,6 +2386,7 @@
      "name": "Çok işlevli giriş klemensi (MI4)",
      "range": "0 ~ 28",
      "default": "2",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2606,8 +2512,7 @@
       "Çok kademeli hızlar 05.00 ~ 05.14'te tanımlıdır; 1 ~ 4 girişleri ikilik kodla 15 hız seçer.",
       "UP ve DOWN aynı anda ON ise frekans değişimi durur; davranış 02.07 ve 02.08'e bağlıdır.",
       "Motor seçimi (27, 28) yalnız sürücü dururken yapılabilir: ikisi OFF motor 0; yalnız bit 0 motor 1; yalnız bit 1 motor 2; ikisi ON motor 3.",
-      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
+      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C)."
      ],
      "page": 68,
      "address": "0x0406"
@@ -2617,6 +2522,7 @@
      "name": "Çok işlevli giriş klemensi (MI5)",
      "range": "0 ~ 28",
      "default": "3",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2742,8 +2648,7 @@
       "Çok kademeli hızlar 05.00 ~ 05.14'te tanımlıdır; 1 ~ 4 girişleri ikilik kodla 15 hız seçer.",
       "UP ve DOWN aynı anda ON ise frekans değişimi durur; davranış 02.07 ve 02.08'e bağlıdır.",
       "Motor seçimi (27, 28) yalnız sürücü dururken yapılabilir: ikisi OFF motor 0; yalnız bit 0 motor 1; yalnız bit 1 motor 2; ikisi ON motor 3.",
-      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
+      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C)."
      ],
      "page": 68,
      "address": "0x0407"
@@ -2753,6 +2658,7 @@
      "name": "Çok işlevli giriş klemensi (MI6)",
      "range": "0 ~ 28",
      "default": "4 (VFD*E*C: 23)",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -2878,8 +2784,7 @@
       "Çok kademeli hızlar 05.00 ~ 05.14'te tanımlıdır; 1 ~ 4 girişleri ikilik kodla 15 hız seçer.",
       "UP ve DOWN aynı anda ON ise frekans değişimi durur; davranış 02.07 ve 02.08'e bağlıdır.",
       "Motor seçimi (27, 28) yalnız sürücü dururken yapılabilir: ikisi OFF motor 0; yalnız bit 0 motor 1; yalnız bit 1 motor 2; ikisi ON motor 3.",
-      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C).",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 68."
+      "Quick Stop yalnız 02.01 = 5 iken geçerlidir (VFD*E*C)."
      ],
      "page": 68,
      "address": "0x0408"
@@ -2889,13 +2794,13 @@
      "name": "Çok işlevli giriş kontak tipi (NO/NC)",
      "range": "0 ~ 4095",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "description": "Her dijital girişin normalde açık (0) ya da normalde kapalı (1) çalışacağını bit olarak belirler; 6 bitlik ikilik değerin ondalık karşılığı girilir.",
      "notes": [
       "bit0 = MI1 ... bit5 = MI6; genişleme kartıyla bit11 = MI12'ye kadar.",
       "Örnek: MI3, MI5, MI6 NC ise 32 + 16 + 4 = 52.",
-      "Komut kaynağı harici klemens (2/3 telli) iken MI1 ~ MI3 ayarı geçersizdir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Komut kaynağı harici klemens (2/3 telli) iken MI1 ~ MI3 ayarı geçersizdir."
      ],
      "page": 69,
      "address": "0x0409"
@@ -2906,11 +2811,11 @@
      "range": "1 ~ 20 (×2 ms)",
      "default": "1",
      "unit": "2 ms",
+     "runChange": false,
      "readOnly": false,
      "description": "Dijital girişlerdeki parazitin yanlış komut oluşturmasını önlemek için sinyali geciktirir.",
      "notes": [
-      "Komuttan yürütmeye gecikme: 2 ms + (04.10 + 1) × 2 ms; 04.10 = 4 için 12 ms.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Komuttan yürütmeye gecikme: 2 ms + (04.10 + 1) × 2 ms; 04.10 = 4 için 12 ms."
      ],
      "page": 69,
      "address": "0x040A"
@@ -2921,11 +2826,11 @@
      "range": "0.0 ~ 10.0 V",
      "default": "0.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "AVI ölçeklemesinin alt gerilim noktası; 04.12 frekansına karşılık gelir.",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x040B"
@@ -2936,11 +2841,11 @@
      "range": "0.0 ~ 100.0 %",
      "default": "0.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "04.11 gerilimine karşılık gelen frekans (01.00'ın yüzdesi).",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x040C"
@@ -2951,11 +2856,11 @@
      "range": "0.0 ~ 10.0 V",
      "default": "10.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "AVI ölçeklemesinin üst gerilim noktası; 04.14 frekansına karşılık gelir.",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x040D"
@@ -2966,11 +2871,11 @@
      "range": "0.0 ~ 100.0 %",
      "default": "100.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "04.13 gerilimine karşılık gelen frekans (01.00'ın yüzdesi).",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x040E"
@@ -2981,11 +2886,11 @@
      "range": "0.0 ~ 20.0 mA",
      "default": "4.0",
      "unit": "mA",
+     "runChange": false,
      "readOnly": false,
      "description": "ACI ölçeklemesinin alt akım noktası; 04.16 frekansına karşılık gelir.",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x040F"
@@ -2996,11 +2901,11 @@
      "range": "0.0 ~ 100.0 %",
      "default": "0.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "04.15 akımına karşılık gelen frekans (01.00'ın yüzdesi).",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x0410"
@@ -3011,11 +2916,11 @@
      "range": "0.0 ~ 20.0 mA",
      "default": "20.0",
      "unit": "mA",
+     "runChange": false,
      "readOnly": false,
      "description": "ACI ölçeklemesinin üst akım noktası; 04.18 frekansına karşılık gelir.",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x0411"
@@ -3026,11 +2931,11 @@
      "range": "0.0 ~ 100.0 %",
      "default": "100.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "04.17 akımına karşılık gelen frekans (01.00'ın yüzdesi).",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 69,
      "address": "0x0412"
@@ -3040,6 +2945,7 @@
      "name": "ACI / AVI2 klemens kipi",
      "range": "0, 1",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "options": [
       {
@@ -3053,8 +2959,7 @@
      ],
      "description": "ACI/AVI2 girişinin akım mı gerilim mi okuyacağını seçer; sürücüdeki ACI/AVI2 anahtarıyla aynı olmalıdır.",
      "notes": [
-      "Anahtar ile parametre uyuşmazsa 'AErr' gösterilir; RESET ile silinir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 69."
+      "Anahtar ile parametre uyuşmazsa 'AErr' gösterilir; RESET ile silinir."
      ],
      "page": 69,
      "address": "0x0413"
@@ -3065,11 +2970,11 @@
      "range": "0.0 ~ 10.0 V",
      "default": "0.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "AVI2 ölçeklemesinin alt gerilim noktası; 04.21 frekansına karşılık gelir.",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 70."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 70,
      "address": "0x0414"
@@ -3080,11 +2985,11 @@
      "range": "0.0 ~ 100.0 %",
      "default": "0.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "04.20 gerilimine karşılık gelen frekans (01.00'ın yüzdesi).",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 70."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 70,
      "address": "0x0415"
@@ -3095,11 +3000,11 @@
      "range": "0.0 ~ 10.0 V",
      "default": "10.0",
      "unit": "V",
+     "runChange": false,
      "readOnly": false,
      "description": "AVI2 ölçeklemesinin üst gerilim noktası; 04.23 frekansına karşılık gelir.",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 70."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 70,
      "address": "0x0416"
@@ -3110,11 +3015,11 @@
      "range": "0.0 ~ 100.0 %",
      "default": "100.0",
      "unit": "%",
+     "runChange": false,
      "readOnly": false,
      "description": "04.22 gerilimine karşılık gelen frekans (01.00'ın yüzdesi).",
      "notes": [
-      "Frekans yüzdeleri açık çevrimde 01.00'a göredir.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 70."
+      "Frekans yüzdeleri açık çevrimde 01.00'a göredir."
      ],
      "page": 70,
      "address": "0x0417"
@@ -3286,12 +3191,12 @@
      "name": "Dahili / harici çok işlevli giriş seçimi",
      "range": "0 ~ 4095",
      "default": "0",
+     "runChange": false,
      "readOnly": false,
      "description": "Her girişin fiziksel klemens (0) mi dahili (1) mi olacağını bit olarak seçer; dahili girişler 04.28 ile sürülür.",
      "notes": [
       "Bir klemens aynı anda hem dahili hem harici olamaz.",
-      "Örnek: MI3, MI5, MI6 dahili ise 52.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 71."
+      "Örnek: MI3, MI5, MI6 dahili ise 52."
      ],
      "page": 71,
      "address": "0x041B"
@@ -3301,11 +3206,11 @@
      "name": "Dahili klemens durumu",
      "range": "0 ~ 4095",
      "default": "0",
+     "runChange": true,
      "readOnly": false,
      "description": "04.27 ile dahili yapılan girişleri tuş takımı, haberleşme ya da PLC üzerinden ON/OFF yapar (bit: 1 = ON).",
      "notes": [
-      "Örnek: MI3, MI5, MI6 ON için 52.",
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 71."
+      "Örnek: MI3, MI5, MI6 ON için 52."
      ],
      "page": 71,
      "address": "0x041C"
@@ -3316,11 +3221,9 @@
      "range": "0 ~ 9999 (×2 ms)",
      "default": "50",
      "unit": "2 ms",
+     "runChange": false,
      "readOnly": false,
      "description": "ACI analog girişindeki gürültüyü süzer; büyük değer daha kararlı ama daha yavaş tepki verir.",
-     "notes": [
-      "Çalışırken değiştirilebilme işareti kılavuz metninden okunamadı, sayfa 71."
-     ],
      "page": 71,
      "address": "0x041D"
     }
