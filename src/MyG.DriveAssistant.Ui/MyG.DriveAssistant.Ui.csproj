@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!-- Web ve (ileride) mobil kabuğun ortak ekranları -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Sihirbaz mantığı WPF türü kullanmaz; masaüstüyle aynı kaynak -->
+    <Compile Include="..\MyG.DriveAssistant\ViewModels\WizardViewModel.cs" Link="ViewModels\WizardViewModel.cs" />
+    <Compile Include="..\MyG.DriveAssistant\ViewModels\ManualViewModel.cs" Link="ViewModels\ManualViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MyG.DriveAssistant.Core\MyG.DriveAssistant.Core.csproj" />
+  </ItemGroup>
+</Project>

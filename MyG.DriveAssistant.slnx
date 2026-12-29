@@ -11,6 +11,8 @@
   <Folder Name="/src/">
     <Project Path="src/MyG.DriveAssistant.Core/MyG.DriveAssistant.Core.csproj" />
     <Project Path="src/MyG.DriveAssistant/MyG.DriveAssistant.csproj" />
+    <Project Path="src/MyG.DriveAssistant.Ui/MyG.DriveAssistant.Ui.csproj" />
+    <Project Path="src/MyG.DriveAssistant.Web/MyG.DriveAssistant.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MyG.DriveAssistant.Core.Tests/MyG.DriveAssistant.Core.Tests.csproj" />

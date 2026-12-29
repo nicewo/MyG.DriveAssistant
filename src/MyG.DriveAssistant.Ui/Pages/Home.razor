@@ -1,0 +1,7 @@
+@page "/"
+@inject DriveCatalog Catalog
+
+<PageTitle>MyG Drive Assistant</PageTitle>
+
+<h1>MyG Drive Assistant</h1>
+<p>@Catalog.Drives.Select(d => d.Brand).Distinct().Count() marka, @Catalog.Drives.Count seri</p>
