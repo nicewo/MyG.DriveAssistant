@@ -1,0 +1,206 @@
+@implements IAsyncDisposable
+@using System.Reflection
+@using Microsoft.JSInterop
+@inject IJSRuntime Js
+
+<div class="result">
+    @if (!Wizard.IsReady || Wizard.Plan is not { } plan)
+    {
+        <ul class="messages" role="status">
+            @foreach (var m in Wizard.Problems)
+            {
+                <li class="error">@m.Text</li>
+            }
+        </ul>
+    }
+    else
+    {
+        @if (Wizard.Advice.Count > 0)
+        {
+            <ul class="messages">
+                @foreach (var m in Wizard.Advice)
+                {
+                    <li class="@(m.Level == MessageLevel.Warning ? "warn" : "muted")">@m.Text</li>
+                }
+            </ul>
+        }
+
+        <details class="card param">
+            <summary>Panelden giriş ve fabrika ayarına dönüş</summary>
+            @if (plan.Drive.EntrySteps.Count > 0)
+            {
+                <ol class="options">
+                    @foreach (var step in plan.Drive.EntrySteps)
+                    {
+                        <li>@step</li>
+                    }
+                </ol>
+            }
+            <p><b>Fabrika ayarı:</b> @plan.Drive.FactoryReset</p>
+        </details>
+
+        <h2>Parametreler</h2>
+        <p class="progress" role="status">@Wizard.ProgressText</p>
+        <div class="cards">
+            @foreach (var row in Wizard.Rows)
+            {
+                var item = row.Item;
+                <button type="button" class="card param row-pick @(row.IsDone ? "done" : "")" @key="row"
+                        aria-pressed="@(row.IsDone ? "true" : "false")" @onclick="() => row.IsDone = !row.IsDone">
+                    <span class="param-head">
+                        <span class="param-code">@item.Code</span>
+                        <span class="card-title">@item.Name</span>
+                    </span>
+                    <span class="row-value">@item.ValueText</span>
+                    @if (item.Meaning.Length > 0)
+                    {
+                        <span>@item.Meaning</span>
+                    }
+                    <span class="muted small">Fabrika: @item.DefaultText</span>
+                    @if (item.Parameter.EnterFirst)
+                    {
+                        <span class="row-flag">Önce bunu gir</span>
+                    }
+                    @if (item.Parameter.PanelOnly)
+                    {
+                        <span class="row-flag">Yalnız panelden girilir</span>
+                    }
+                    @if (!string.IsNullOrEmpty(item.Note))
+                    {
+                        <span class="muted small">@item.Note</span>
+                    }
+                </button>
+            }
+        </div>
+        <div class="actions">
+            <button type="button" class="button" @onclick="CopyList">Listeyi kopyala</button>
+        </div>
+
+        <h2>Bağlantı şeması</h2>
+        <div class="drawing">
+            <div class="drawing-sheet">@((MarkupString)WiringDrawing.From(plan).ToSvg())</div>
+        </div>
+
+        @if (Wizard.HasRegisters)
+        {
+            <h2>PLC register’ları</h2>
+            <div class="table-scroll">
+                <table class="registers">
+                    <thead><tr><th>Adres</th><th>Ad</th><th>Açıklama</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in plan.Registers)
+                        {
+                            <tr><td class="param-code">@r.Address</td><td>@r.Name</td><td>@r.Description</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h2>Rapor</h2>
+        <div class="fields">
+            <div class="field"><label>Müşteri <input type="text" @bind="Wizard.Customer" @bind:event="oninput" /></label></div>
+            <div class="field"><label>Makine <input type="text" @bind="Wizard.Machine" @bind:event="oninput" /></label></div>
+            <div class="field"><label>Sürücü seri no <input type="text" @bind="Wizard.DriveSerial" @bind:event="oninput" /></label></div>
+            <div class="field"><label>Devreye alan <input type="text" @bind="Wizard.Technician" @bind:event="oninput" /></label></div>
+        </div>
+        <div class="actions">
+            <button type="button" class="button primary" @onclick="Share">Paylaş</button>
+            <button type="button" class="button" @onclick="Print">Yazdır / PDF</button>
+        </div>
+    }
+    @if (status.Length > 0)
+    {
+        <p class="muted" role="status">@status</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public WizardViewModel Wizard { get; set; } = default!;
+
+    private static readonly string Version =
+        (Assembly.GetEntryAssembly() ?? typeof(ResultStep).Assembly)
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "";
+
+    private Task<IJSObjectReference>? module;
+    private string status = "";
+
+    private Task<IJSObjectReference> Module =>
+        module ??= Js.InvokeAsync<IJSObjectReference>("import", "./_content/MyG.DriveAssistant.Ui/app.js").AsTask();
+
+    // Modül önceden yüklenir: paylaşma ve yazdırma dokunuşun hemen ardından çalışmalı
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            await (await Module).InvokeVoidAsync("keepAwake");
+        }
+        catch (JSException)
+        {
+            // Wake Lock yoksa adım yine çalışır
+        }
+    }
+
+    private string Html() => SetupReport.ToHtml(Wizard.Plan!, Wizard.ReportInfo, Wizard.DoneCodes, Wizard.VerifiedCodes, Version, Wizard.SelectedDriveBadge);
+
+    private async Task CopyList()
+    {
+        try
+        {
+            await (await Module).InvokeVoidAsync("copyText", Wizard.ListAsText());
+            status = "Liste kopyalandı.";
+        }
+        catch (JSException)
+        {
+            status = "Pano izni yok; liste kopyalanamadı.";
+        }
+    }
+
+    private async Task Share()
+    {
+        try
+        {
+            var name = $"devreye-alma-{DateTime.Now:yyyyMMdd-HHmm}.html";
+            var result = await (await Module).InvokeAsync<string>("shareFile", name, Html());
+            status = result switch
+            {
+                "shared" => "Rapor paylaşıldı.",
+                "downloaded" => $"Rapor indirildi: {name}",
+                _ => "",
+            };
+        }
+        catch (JSException)
+        {
+            status = "Rapor paylaşılamadı.";
+        }
+    }
+
+    private async Task Print()
+    {
+        try
+        {
+            var opened = await (await Module).InvokeAsync<bool>("printHtml", Html());
+            status = opened ? "" : "Yeni pencere engellendi; açılır pencereye izin ver.";
+        }
+        catch (JSException)
+        {
+            status = "Rapor yazdırılamadı.";
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is null) return;
+        try
+        {
+            var js = await module;
+            await js.InvokeVoidAsync("allowSleep");
+            await js.DisposeAsync();
+        }
+        catch (JSException)
+        {
+            // Sayfa kapanırken bırakılamazsa tarayıcı kendisi bırakır
+        }
+    }
+}

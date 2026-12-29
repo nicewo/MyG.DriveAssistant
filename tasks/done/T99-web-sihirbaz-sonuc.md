@@ -26,3 +26,17 @@ Amaç: pano başında parametreleri tek tek girip işaretlemek, bağlantı şema
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-29 23:52, sonnet)
+Local build: dotnet ok
+
+Sonuç adımını sihirbazın 3. adımına ekledim. Derleme komutuna izin verilmediği için derlenmedi; tarayıcıda da denenmedi.
+- **Plan hazır değilse:** yalnız sorunlar listelenir.
+- **Plan hazırsa:** uyarılar en üstte, ardından açılır giriş ve fabrika ayarı bilgisi, parametreler, şema, register tablosu ve rapor alanları gelir.
+- **Üst başlık:** ilerleme satırı yapışabilsin diye bu adımda sayfayla birlikte kayar (Kılavuz sayfasındaki yöntem).
+- **Denetlenecekler:** telefonda paylaşma, yazdırma penceresi ve ekranın açık kalması tarayıcıda denenmeli.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Ui/Components/ResultStep.razor` (yeni), `src/MyG.DriveAssistant.Ui/wwwroot/app.js` (yeni), `src/MyG.DriveAssistant.Ui/Pages/Wizard.razor`, `src/MyG.DriveAssistant.Ui/wwwroot/app.css`
+Build/Test: not run (`dotnet build MyG.DriveAssistant.slnx -v q -nologo` için izin verilmedi)
+Remaining: derleme yapılacak; paylaşma, yazdırma, pano ve Wake Lock tarayıcıda denetlenecek

@@ -497,3 +497,78 @@ body:has(.manual) .top {
     opacity: .5;
     cursor: default;
 }
+
+/* Sonuç adımı: ilerleme yapışır, üst başlık kayar */
+body:has(.result) .top {
+    position: static;
+}
+
+.result h2 {
+    margin: 20px 0 8px;
+    font-size: 1.05rem;
+}
+
+.result summary {
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.progress {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    margin: 0 0 8px;
+    padding: max(8px, env(safe-area-inset-top)) 0 8px;
+    background: var(--bg);
+    font-weight: 600;
+}
+
+.row-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.row-pick.done {
+    border-color: var(--blue);
+    opacity: .6;
+}
+
+.row-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.row-flag {
+    color: var(--orange);
+    font-size: .85rem;
+}
+
+.result .drawing-sheet {
+    overflow-x: auto;
+    cursor: default;
+}
+
+.result .drawing-sheet svg {
+    min-width: 520px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.registers {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.registers th, .registers td {
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
