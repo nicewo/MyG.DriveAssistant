@@ -1,0 +1,77 @@
+<article class="card param" tabindex="-1" @ref="element">
+    <div class="param-head">
+        <span class="param-code">@Row.Code</span>
+        <span class="card-title">@Row.Name</span>
+    </div>
+    @if (Row.SetupText.Length > 0)
+    {
+        <p class="param-setup">@Row.SetupText</p>
+    }
+    @if (Row.Facts.Count > 0)
+    {
+        <dl class="facts">
+            @foreach (var f in Row.Facts)
+            {
+                <div>
+                    <dt>@f.Label</dt>
+                    <dd>
+                        @if (f.IsLink)
+                        {
+                            <button type="button" class="link" @onclick="() => OnLink.InvokeAsync(f.LinkCode!)">@f.Value</button>
+                        }
+                        else
+                        {
+                            @f.Value
+                        }
+                    </dd>
+                </div>
+            }
+        </dl>
+    }
+    @if (Row.RunChange.Length > 0)
+    {
+        <p class="run @(Row.NeedsStop ? "stop" : "")">@Row.RunChange</p>
+    }
+    @if (Row.Options.Count > 0)
+    {
+        <ul class="options">
+            @foreach (var o in Row.Options)
+            {
+                <li><b>@o.Value</b> @o.Text</li>
+            }
+        </ul>
+    }
+    @if (Row.Description.Length > 0)
+    {
+        <p class="multi">@Row.Description</p>
+    }
+    @if (Row.Notes.Length > 0)
+    {
+        <p class="multi muted">@Row.Notes</p>
+    }
+    @if (Row.Models.Length > 0)
+    {
+        <p class="muted">@Row.Models</p>
+    }
+    @if (Row.Page.Length > 0)
+    {
+        <p class="muted small">@Row.Page</p>
+    }
+</article>
+
+@code {
+    [Parameter, EditorRequired] public ManualParameterRow Row { get; set; } = null!;
+    [Parameter] public EventCallback<string> OnLink { get; set; }
+    /// <summary>Bu satıra gidilmek isteniyor: çizildikten sonra odaklanıp görünür olur.</summary>
+    [Parameter] public bool Focus { get; set; }
+    [Parameter] public EventCallback OnFocused { get; set; }
+
+    private ElementReference element;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!Focus) return;
+        await OnFocused.InvokeAsync();
+        await element.FocusAsync();
+    }
+}

@@ -221,3 +221,140 @@ h1:focus {
 .loading-progress-text {
     color: var(--text);
 }
+
+/* Kılavuz: arama çubuğu yapışır, üst başlık bu sayfada kayar */
+body:has(.manual) .top {
+    position: static;
+}
+
+.manual-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    padding: max(8px, env(safe-area-inset-top)) 0 8px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.tab, .group-head, .link {
+    min-height: 44px;
+    font: inherit;
+    color: var(--text);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.tab {
+    flex: 1 0 auto;
+    padding: 4px 10px;
+    border-bottom: 3px solid transparent;
+}
+
+.tab.on {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+}
+
+.status {
+    margin: 8px 0 0;
+    color: var(--orange);
+    font-size: .85rem;
+}
+
+.group {
+    margin-bottom: 8px;
+}
+
+.group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.param {
+    padding: 12px;
+    scroll-margin: 200px 0 80px;
+}
+
+.param p {
+    margin: 8px 0 0;
+}
+
+.param-head {
+    display: flex;
+    gap: 10px;
+}
+
+.param-code {
+    color: var(--blue);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.param-setup, .run {
+    color: var(--muted);
+}
+
+.run.stop {
+    color: var(--orange);
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 8px 0 0;
+}
+
+.facts dt {
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+.facts dd {
+    margin: 0;
+}
+
+.link {
+    padding: 0;
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+.options {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.multi {
+    white-space: pre-line;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: .85rem;
+}
+
+.more {
+    width: 100%;
+    margin-top: 12px;
+}

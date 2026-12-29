@@ -25,3 +25,13 @@ Amaç: seçili serinin tüm parametrelerini telefonda kılavuz gibi okumak.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-29 23:48, sonnet)
+Local build: dotnet ok
+
+Web kılavuzun parametre sayfası (`/kilavuz`) eklendi ve çözüm hatasız derlendi. Tarayıcıda denemedim; telefonda arama, yapışkan çubuk, grup açma ve Modbus bağlantısını kontrol etmen gerekiyor.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Ui/Pages/Manual.razor` (yeni), `src/MyG.DriveAssistant.Ui/Components/ParameterCard.razor` (yeni), `src/MyG.DriveAssistant.Ui/_Imports.razor`, `src/MyG.DriveAssistant.Ui/wwwroot/app.css`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → başarılı, 0 uyarı, 0 hata; test çalıştırılmadı
+Remaining: Arayüz tarayıcıda doğrulanmadı. Diğer üç sekme henüz boş; Modbus bağlantısı register sekmesinde yalnız hedef adres kartını ve "Parametreye dön" düğmesini gösteriyor.
