@@ -1,7 +1,10 @@
 @page "/"
 @using System.ComponentModel
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.JSInterop
 @implements IDisposable
 @inject WizardViewModel Wizard
+@inject NavigationManager Nav
 
 <PageTitle>MyG Drive Assistant</PageTitle>
 
@@ -9,6 +12,19 @@
 
 <input class="search" type="search" placeholder="Marka veya seri ara" aria-label="Marka veya seri ara"
        @bind="search" @bind:event="oninput" />
+
+<div class="actions">
+    <label class="button">
+        Ayar dosyası aç
+        <InputFile @key="picker" class="sr-only" accept=".mygdrive,application/json,application/octet-stream" OnChange="OpenSetup" />
+    </label>
+</div>
+@if (error.Length > 0)
+{
+    <ul class="messages" role="alert">
+        <li class="error">@error</li>
+    </ul>
+}
 
 <div class="chips">
     @foreach (var b in Wizard.Brands)
@@ -53,6 +69,29 @@
 @code {
     private string search = "";
     private string? brand;
+    private string error = "";
+    private int picker; // aynı dosya yeniden seçilebilsin
+
+    private async Task OpenSetup(InputFileChangeEventArgs e)
+    {
+        error = "";
+        try
+        {
+            if (e.File.Size > SetupFile.MaxBytes) throw new FormatException("Ayar dosyası 1 MB sınırını aşıyor.");
+            using var reader = new StreamReader(e.File.OpenReadStream(SetupFile.MaxBytes));
+            Wizard.Apply(SetupFile.Parse(await reader.ReadToEndAsync()));
+            Nav.NavigateTo("sihirbaz?adim=3");
+        }
+        catch (FormatException ex)
+        {
+            error = ex.Message;
+        }
+        catch (Exception ex) when (ex is IOException or JSException)
+        {
+            error = "Dosya okunamadı.";
+        }
+        picker++;
+    }
 
     private IEnumerable<DriveProfile> Filtered => Wizard.Drives.Where(d =>
         (brand is null || d.Brand == brand) &&

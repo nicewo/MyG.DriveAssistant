@@ -16,8 +16,8 @@ function download(file) {
 }
 
 // Dönüş: "shared", "downloaded" veya "cancelled"
-export async function shareFile(name, html) {
-    const file = new File([html], name, { type: 'text/html' });
+export async function shareFile(name, content, type = 'text/html') {
+    const file = new File([content], name, { type });
     if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
             await navigator.share({ files: [file], title: name });

@@ -181,6 +181,80 @@ public sealed partial class WizardViewModel : ObservableObject
     public string ListAsText() => Plan is null ? "" : string.Join(Environment.NewLine,
         Plan.Items.Select(i => $"{i.Code} = {i.ValueText}   {i.Name}{(i.Meaning.Length > 0 ? $" ({i.Meaning})" : "")}").Prepend($"{Plan.Drive} — {Plan.Recipe.Name}"));
 
+    /// <summary>Ekrandaki girişler ve işaretler; "sürücüde doğrulandı" bilgisi alınmaz.</summary>
+    public SetupFile ToSetupFile() => new()
+    {
+        Schema = SetupFile.CurrentSchema,
+        DriveId = SelectedDrive?.Id ?? "",
+        SupplyId = SelectedSupply?.Id ?? "",
+        RecipeId = SelectedRecipe?.Id ?? "",
+        MotorPower = MotorPower,
+        MotorVoltage = MotorVoltage,
+        MotorCurrent = MotorCurrent,
+        MotorFrequency = MotorFrequency,
+        MotorSpeed = MotorSpeed,
+        ForcedCooling = ForcedCooling,
+        Inputs = Inputs.ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal),
+        Customer = Customer,
+        Machine = Machine,
+        DriveSerial = DriveSerial,
+        Technician = Technician,
+        Done = [.. Rows.Where(r => r.IsDone).Select(r => new SetupMark(r.Item.Code, r.Item.Value))],
+    };
+
+    /// <summary>
+    /// Dosyayı ekrana yükler. Plan yeniden hesaplanır; işaret yalnız kod ve değer aynıysa gelir.
+    /// Dosya bu programla açılamıyorsa hiçbir şeyi değiştirmeden <see cref="FormatException"/> atar.
+    /// </summary>
+    public void Apply(SetupFile file)
+    {
+        ArgumentNullException.ThrowIfNull(file);
+        var drive = Drives.FirstOrDefault(d => d.Id == file.DriveId)
+            ?? throw new FormatException($"Dosyadaki sürücü serisi bu programda yok: \"{file.DriveId}\".");
+        var supply = drive.VoltageClasses.FirstOrDefault(s => s.Id == file.SupplyId)
+            ?? throw new FormatException($"Dosyadaki besleme sınıfı {drive.Brand} {drive.Series} serisinde yok: \"{file.SupplyId}\".");
+        var recipe = Recipes.FirstOrDefault(r => r.Id == file.RecipeId)
+            ?? throw new FormatException($"Dosyadaki uygulama bu programda yok: \"{file.RecipeId}\".");
+        foreach (var input in recipe.Inputs)
+        {
+            if (!file.Inputs.TryGetValue(input.Key, out var v) || v.Length == 0) continue;
+            var options = PlanBuilder.SupportedOptions(drive, recipe, input);
+            var valid = input.Kind switch
+            {
+                InputKind.Choice => options.Count == 0 || options.Any(o => o.Key == v),
+                InputKind.Bool => v is "true" or "false",
+                _ => true,
+            };
+            if (!valid) throw new FormatException($"Dosyadaki \"{input.Label}\" değeri bu sürücüde geçersiz: \"{v}\".");
+        }
+
+        SelectedRecipe = null; // ekrandaki elle girişler yeni dosyaya taşınmasın
+        SelectedBrand = drive.Brand;
+        SelectedDrive = drive;
+        SelectedSupply = supply;
+        MotorPower = file.MotorPower;
+        MotorVoltage = file.MotorVoltage;
+        MotorCurrent = file.MotorCurrent;
+        MotorFrequency = file.MotorFrequency;
+        MotorSpeed = file.MotorSpeed;
+        ForcedCooling = file.ForcedCooling;
+        SelectedRecipe = recipe;
+        foreach (var i in Inputs)
+        {
+            // Varsayılanla aynı olan giriş "elle değiştirildi" sayılmaz
+            if (file.Inputs.TryGetValue(i.Key, out var v) && v != i.Value) i.Value = v;
+        }
+        Customer = file.Customer;
+        Machine = file.Machine;
+        DriveSerial = file.DriveSerial;
+        Technician = file.Technician;
+
+        Rows = []; // önceki işaret ve doğrulamalar bu dosyaya ait değil
+        Rebuild();
+        var done = file.Done.Select(m => (m.Code, m.Value)).ToHashSet();
+        foreach (var r in Rows) r.IsDone = done.Contains((r.Item.Code, r.Item.Value));
+    }
+
     partial void OnSelectedBrandChanged(string? value)
     {
         BrandDrives = [.. Drives.Where(d => d.Brand == value)];

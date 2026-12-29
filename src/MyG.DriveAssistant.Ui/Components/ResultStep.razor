@@ -107,6 +107,7 @@
         <div class="actions">
             <button type="button" class="button primary" @onclick="Share">Paylaş</button>
             <button type="button" class="button" @onclick="Print">Yazdır / PDF</button>
+            <button type="button" class="button" @onclick="SaveSetup">Ayarı kaydet</button>
         </div>
     }
     @if (status.Length > 0)
@@ -173,6 +174,25 @@
         catch (JSException)
         {
             status = "Rapor paylaşılamadı.";
+        }
+    }
+
+    private async Task SaveSetup()
+    {
+        try
+        {
+            var name = $"ayar-{DateTime.Now:yyyyMMdd-HHmm}{SetupFile.Extension}";
+            var result = await (await Module).InvokeAsync<string>("shareFile", name, Wizard.ToSetupFile().ToJson(), "application/json");
+            status = result switch
+            {
+                "shared" => "Ayar paylaşıldı.",
+                "downloaded" => $"Ayar indirildi: {name}",
+                _ => "",
+            };
+        }
+        catch (JSException)
+        {
+            status = "Ayar kaydedilemedi.";
         }
     }
 
