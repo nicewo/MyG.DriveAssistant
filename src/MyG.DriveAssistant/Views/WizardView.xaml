@@ -162,6 +162,7 @@
 
                 <!-- ================= 1 Sürücü ================= -->
                 <StackPanel Visibility="{Binding SelectedStep.Number, Converter={StaticResource StepVis}, ConverterParameter=1}">
+                    <Button Content="Ayar aç" Command="{Binding OpenSetupCommand}" HorizontalAlignment="Left" ToolTip="Kayıtlı .mygdrive dosyasını yükle" />
                     <TextBlock Style="{StaticResource Section}" Text="Marka" />
                     <ListBox Style="{StaticResource CardList}" ItemsSource="{Binding Wizard.Brands}" SelectedItem="{Binding Wizard.SelectedBrand}">
                         <ListBox.ItemsPanel>
@@ -504,7 +505,11 @@
                             <Run Text="Parametreler:" />
                             <Run Text="{Binding Wizard.ProgressText, Mode=OneWay}" />
                         </TextBlock>
-                        <Button Content="Raporu kaydet ve aç" Command="{Binding SaveReportCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" />
+                        <WrapPanel>
+                            <Button Content="Raporu kaydet ve aç" Command="{Binding SaveReportCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8" />
+                            <Button Content="Ayarı kaydet" Command="{Binding SaveSetupCommand}" Margin="0,0,8,8" />
+                            <Button Content="Ayar aç" Command="{Binding OpenSetupCommand}" Margin="0,0,8,8" />
+                        </WrapPanel>
                         <TextBlock Style="{StaticResource Hint}" Margin="0,10,0,0" Text="Rapor tarayıcıda açılır. PDF için Ctrl+P → PDF olarak kaydet. Boş bıraktığın alanlar elle doldurulabilir." />
                     </StackPanel>
                 </StackPanel>

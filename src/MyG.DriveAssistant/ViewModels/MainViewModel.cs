@@ -130,6 +130,57 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
+    private const string SetupFilter = "MyG sürücü ayarı (*.mygdrive)|*" + SetupFile.Extension;
+
+    [RelayCommand]
+    private async Task SaveSetupAsync()
+    {
+        if (Wizard.SelectedDrive is not { } drive || Wizard.SelectedSupply is null || Wizard.SelectedRecipe is null)
+        {
+            MessageBox.Show("Önce sürücü, besleme ve uygulamayı seç.", "MyG Drive Assistant", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var name = $"{drive.Series} {Wizard.Machine}".Trim();
+        var dialog = new SaveFileDialog
+        {
+            Title = "Ayarı kaydet",
+            Filter = SetupFilter,
+            DefaultExt = SetupFile.Extension,
+            FileName = string.Concat(name.Split(Path.GetInvalidFileNameChars())) + SetupFile.Extension,
+        };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            await File.WriteAllTextAsync(dialog.FileName, Wizard.ToSetupFile().ToJson());
+            _log.Success($"Ayar kaydedildi: {dialog.FileName}");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _log.Error($"Ayar dosyası: {ex.Message}");
+            MessageBox.Show($"Ayar kaydedilemedi:\n{ex.Message}", "MyG Drive Assistant", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    /// <summary>Yalnız ekranı doldurur; sürücüye hiçbir şey yazmaz.</summary>
+    [RelayCommand]
+    private async Task OpenSetupAsync()
+    {
+        var dialog = new OpenFileDialog { Title = "Ayar aç", Filter = SetupFilter };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            // Çok büyük dosya belleğe alınmadan reddedilir
+            if (new FileInfo(dialog.FileName).Length > SetupFile.MaxBytes) throw new FormatException("Ayar dosyası 1 MB sınırını aşıyor.");
+            Wizard.Apply(SetupFile.Parse(await File.ReadAllTextAsync(dialog.FileName)));
+            _log.Success($"Ayar açıldı: {dialog.FileName}");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
+        {
+            _log.Error($"Ayar dosyası: {ex.Message}");
+            MessageBox.Show($"Ayar açılamadı:\n{ex.Message}", "MyG Drive Assistant", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     public Task InitializeAsync()
     {
         _log.Info($"MyG Drive Assistant {VersionText} açıldı.");
