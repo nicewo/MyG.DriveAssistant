@@ -25,6 +25,15 @@
 
 > **Durum:** Erken geliştirme (0.1.x). Profiller, tarifler, sihirbaz ekranları ve Modbus akışı (bul, yedekle, karşılaştır, yaz, doğrula, geri al) hazır. **Hiçbir sürücü serisi gerçek sürücüde denenmedi; bu sürüm donanımda doğrulanmadı.** Profil verisi üretici kılavuzlarından çıkarıldı. Her profilin `source` alanı, ilk gerçek kullanımda neyin ayrıca kontrol edileceğini yazar. Yol haritası: [docs/CLAUDE_DEVELOPMENT_PLAN.md](docs/CLAUDE_DEVELOPMENT_PLAN.md).
 
+## Web sürümü (telefon / tarayıcı)
+**https://nicewo.github.io/MyG.DriveAssistant/**
+
+Kurulum gerektirmez: sürücü serisini seç, parametre kılavuzunda ara, sihirbazda tarifi ve motor etiketini gir; parametre listesi ve bağlantı şeması hazırlanır, rapor indirilir, paylaşılır ya da yazdırılır. İlk açılıştan sonra internetsiz de açılır.
+
+- **Sürücüye bağlanmaz:** okuma, yazma, start komutu yoktur; parametreler panelden elle girilir. Modbus ile yazma yalnız Windows programındadır.
+- **Telefona kurma:** Android (Chrome): sağ üstteki ☰ menüsünde **Ana ekrana ekle**, ya da tarayıcı menüsünden aynı adlı seçenek. iPhone (Safari): **Paylaş → Ana Ekrana Ekle**.
+- **Güncelleme:** yeni sürüm inince altta **Yeni sürüm hazır · Yenile** şeridi çıkar. Sayfa kendiliğinden yenilenmez; **Yenile** sayfayı baştan açtığı için girişleri bitirince bas.
+
 ## Desteklenen markalar ve seriler
 Seri adları, profil dosyalarındaki `brand` ve `series` alanlarından alınmıştır (`src/MyG.DriveAssistant.Core/Data/profiles/<marka>/<seri>.json`).
 
@@ -103,6 +112,8 @@ dotnet test --solution MyG.DriveAssistant.slnx
 | `src/MyG.DriveAssistant.Core` | Arayüzden bağımsız mantık: Modbus RTU/ASCII master, algılama, toplu okuma/yazma, sürücü planı, bağlantı çizimi ve Modbus ile yedek/yazma (`Link`) |
 | `src/MyG.DriveAssistant.Core/Data` | Sürücü profilleri (`profiles/<marka>/<seri>.json`) ve tarifler (`recipes/*.json`) |
 | `src/MyG.DriveAssistant` | WPF uygulaması, oto güncelleme |
+| `src/MyG.DriveAssistant.Ui` | Paylaşılan Blazor ekranları (sürücü, kılavuz, sihirbaz) |
+| `src/MyG.DriveAssistant.Web` | Blazor WebAssembly uygulaması (PWA), GitHub Pages'e yayınlanır |
 | `tests/MyG.DriveAssistant.Core.Tests` | xUnit v3 (Linux'ta da koşar) |
 
 `main`'e her push'ta `src/` değiştiyse GitHub Actions `0.1.<çalıştırma no>` sürümünü yayınlar; kurulu programlar otomatik alır. Elle yayın: *Actions → build → Run workflow*.

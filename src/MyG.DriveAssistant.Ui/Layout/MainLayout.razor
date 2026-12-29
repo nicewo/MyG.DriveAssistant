@@ -7,7 +7,17 @@
 
 <header class="top">
     <span class="top-title">MyG Drive Assistant</span>
-    <span class="top-drive">@(Wizard.SelectedDrive?.ToString() ?? "Sürücü seçilmedi")</span>
+    <div class="top-end">
+        <span class="top-drive">@(Wizard.SelectedDrive?.ToString() ?? "Sürücü seçilmedi")</span>
+        <details class="menu">
+            <summary aria-label="Menü">☰</summary>
+            <div class="menu-body">
+                <span class="muted small">Sürüm @Version</span>
+                @* Tarayıcı kurulum önermedikçe gizli (index.html) *@
+                <button type="button" class="button install" onclick="window.mygInstall()">Ana ekrana ekle</button>
+            </div>
+        </details>
+    </div>
 </header>
 
 <main class="page">
@@ -30,6 +40,7 @@
 
 @code {
     private const string DriveKey = "myg.drive";
+    private static readonly string Version = typeof(MainLayout).Assembly.GetName().Version?.ToString(3) ?? "?";
 
     protected override void OnInitialized() => Wizard.PropertyChanged += OnWizardChanged;
 

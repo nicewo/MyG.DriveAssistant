@@ -113,3 +113,40 @@ code {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+#update-bar {
+    position: fixed;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    left: 8px;
+    right: 8px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+}
+
+#update-bar[hidden] {
+    display: none;
+}
+
+#update-bar button {
+    min-height: 44px;
+    padding: 0 16px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--orange);
+    border: 0;
+    border-radius: 8px;
+}
+
+/* Şerit sayfanın altındaki düğmeleri örtmesin */
+body:has(#update-bar:not([hidden])) .page {
+    padding-bottom: calc(150px + env(safe-area-inset-bottom));
+}

@@ -58,7 +58,7 @@ jobs:
           grep -qF "const base = \"$BASE_PATH\";" $web/service-worker.published.js || { echo "::error::service worker base değiştirilemedi"; exit 1; }
 
       - name: Publish
-        run: dotnet publish src/MyG.DriveAssistant.Web/MyG.DriveAssistant.Web.csproj -c Release -o publish
+        run: dotnet publish src/MyG.DriveAssistant.Web/MyG.DriveAssistant.Web.csproj -c Release -p:Version=0.1.${{ github.run_number }} -o publish
 
       - name: Pages dosyaları
         run: |

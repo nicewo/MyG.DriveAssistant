@@ -31,8 +31,45 @@
         <a href="." class="reload">Yeniden yükle</a>
         <span class="dismiss">🗙</span>
     </div>
+    <div id="update-bar" role="status" hidden>
+        <span>Yeni sürüm hazır</span> ·
+        <button type="button">Yenile</button>
+    </div>
+    <script>
+        // "Ana ekrana ekle": olay Blazor açılmadan gelebilir, burada tutulur. Menüdeki düğme .can-install ile görünür.
+        (() => {
+            let prompt = null;
+            const set = value => {
+                prompt = value;
+                document.documentElement.classList.toggle('can-install', value !== null);
+            };
+            window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); set(e); });
+            window.addEventListener('appinstalled', () => set(null));
+            window.mygInstall = () => { prompt?.prompt(); set(null); }; // olay bir kez kullanılabilir
+        })();
+
+        // Yeni sürüm bekletilir; sayfa yalnız "Yenile"ye basılınca yenilenir
+        (() => {
+            const bar = document.getElementById('update-bar');
+            let requested = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => { if (requested) location.reload(); });
+            navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' }).then(reg => {
+                const show = () => { if (reg.waiting && navigator.serviceWorker.controller) bar.hidden = false; };
+                const watch = worker => worker?.addEventListener('statechange', show);
+                bar.querySelector('button').addEventListener('click', () => {
+                    if (!reg.waiting) return location.reload(); // başka sekme güncellemiş
+                    requested = true;
+                    reg.waiting.postMessage('skip-waiting');
+                });
+                reg.addEventListener('updatefound', () => watch(reg.installing));
+                watch(reg.installing);
+                show();
+                // Telefonda arka plandan dönen uygulama sayfayı yeniden yüklemez
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { }); });
+            });
+        })();
+    </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
-    <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
 </body>
 
 </html>
