@@ -1,0 +1,35 @@
+<div class="cards">
+    @foreach (var row in Rows.OfType<ManualFaultRow>())
+    {
+        <details class="card param fault" open="@Expanded" @key="row">
+            <summary>
+                <span class="fault-code">@row.Code</span>
+                <span class="card-title">@row.Name</span>
+            </summary>
+            @if (row.Number.Length > 0)
+            {
+                <p class="muted">@row.Number</p>
+            }
+            @if (row.Causes.Length > 0)
+            {
+                <p class="muted">Olası nedenler</p>
+                <p class="multi">@row.Causes</p>
+            }
+            @if (row.Remedies.Length > 0)
+            {
+                <p class="muted">Ne yapılacak</p>
+                <p class="multi">@row.Remedies</p>
+            }
+            @if (row.Page.Length > 0)
+            {
+                <p class="muted small">@row.Page</p>
+            }
+        </details>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ManualRow> Rows { get; set; } = [];
+    /// <summary>Arama açıkken kartlar açık gelir.</summary>
+    [Parameter] public bool Expanded { get; set; }
+}

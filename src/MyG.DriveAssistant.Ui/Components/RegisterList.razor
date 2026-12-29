@@ -1,0 +1,104 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime Js
+
+<div class="cards">
+    @foreach (var row in Rows.Take(limit))
+    {
+        @switch (row)
+        {
+            case ManualHeadingRow heading:
+                <div class="heading" @key="row">
+                    <h2>@heading.Title</h2>
+                    @if (heading.Text.Length > 0)
+                    {
+                        <p class="muted multi">@heading.Text</p>
+                    }
+                </div>
+                break;
+            case ManualRegisterRow register:
+                <article class="card param" @key="row">
+                    <div class="param-head">
+                        <span class="param-code">@register.Address</span>
+                        <span class="muted">(@register.Decimal)</span>
+                        <span class="card-title">@register.Name</span>
+                    </div>
+                    <p class="muted">@register.Access@(register.Scale.Length > 0 ? $" · {register.Scale}" : "")</p>
+                    @if (register.Description.Length > 0)
+                    {
+                        <p class="multi">@register.Description</p>
+                    }
+                    @if (register.Bits.Count > 0)
+                    {
+                        <ul class="options">
+                            @foreach (var bit in register.Bits)
+                            {
+                                <li><b>bit @bit.Bit</b> @bit.Text</li>
+                            }
+                        </ul>
+                    }
+                    @if (register.Page.Length > 0)
+                    {
+                        <p class="muted small">@register.Page</p>
+                    }
+                    <button type="button" class="button copy" @onclick="() => Copy(register)">@(copied == register ? "Kopyalandı" : "Kopyala")</button>
+                </article>
+                break;
+            case ManualAddressRow address:
+                <article class="card param" tabindex="-1" @key="row" @ref="elements[row]">
+                    <div class="param-head">
+                        <span class="param-code">@address.Address</span>
+                        <span class="muted">(@address.Decimal)</span>
+                        <button type="button" class="link param-code" title="Parametreye git" @onclick="() => OnLink.InvokeAsync(address.Code)">@address.Code</button>
+                    </div>
+                    <p>@address.Name</p>
+                    <button type="button" class="button copy" @onclick="() => Copy(address)">@(copied == address ? "Kopyalandı" : "Kopyala")</button>
+                </article>
+                break;
+        }
+    }
+</div>
+@if (Rows.Count > limit)
+{
+    <button type="button" class="button more" @onclick="() => limit += PageSize">Daha fazla göster (@(Rows.Count - limit))</button>
+}
+
+@code {
+    private const int PageSize = 100;
+
+    [Parameter, EditorRequired] public IReadOnlyList<ManualRow> Rows { get; set; } = [];
+    [Parameter] public EventCallback<string> OnLink { get; set; }
+    /// <summary>Bu satıra gidilmek isteniyor: çizildikten sonra odaklanıp görünür olur.</summary>
+    [Parameter] public ManualRow? Target { get; set; }
+    [Parameter] public EventCallback OnFocused { get; set; }
+
+    private readonly Dictionary<ManualRow, ElementReference> elements = [];
+    private ManualRow? copied;
+    private int limit = PageSize;
+
+    protected override void OnParametersSet()
+    {
+        if (Target is null) return;
+        var index = Rows.TakeWhile(r => r != Target).Count();
+        if (index < Rows.Count && index >= limit) limit = index + 1;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Target is null || !elements.TryGetValue(Target, out var element)) return;
+        await OnFocused.InvokeAsync();
+        await element.FocusAsync();
+    }
+
+    private async Task Copy(ManualRow row)
+    {
+        try
+        {
+            await Js.InvokeVoidAsync("navigator.clipboard.writeText", row.CopyText);
+            copied = row;
+        }
+        catch (JSException)
+        {
+            // Pano izni yoksa düğme "Kopyalandı" demez
+        }
+    }
+}

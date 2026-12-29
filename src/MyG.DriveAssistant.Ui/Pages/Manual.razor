@@ -31,19 +31,23 @@
 
         <p class="muted small">@Vm.SourceText</p>
 
-        @if (Vm.SelectedPage != Vm.Parameters)
+        @if (Vm.SelectedPage is { } other && other != Vm.Parameters)
         {
-            <p class="muted">Bu sayfa web sürümünde henüz hazır değil.</p>
-            @if (register is not null && Vm.SelectedPage == Vm.Registers)
+            if (other.EmptyText.Length > 0)
             {
-                <article class="card param">
-                    <div class="param-head">
-                        <span class="param-code">@register.Code</span>
-                        <span class="card-title">@register.Name</span>
-                    </div>
-                    <p>Modbus adresi: <b>@register.Address</b> (ondalık @register.Decimal)</p>
-                    <button type="button" class="button" @onclick="() => Vm.GoToParameterCommand.Execute(register.Code)">Parametreye dön</button>
-                </article>
+                <p class="muted">@other.EmptyText</p>
+            }
+            else if (other == Vm.Diagrams)
+            {
+                <DiagramList Rows="other.Rows" />
+            }
+            else if (other == Vm.Registers)
+            {
+                <RegisterList Rows="other.Rows" OnLink="GoToParameter" Target="register" OnFocused="() => register = null" />
+            }
+            else
+            {
+                <FaultList Rows="other.Rows" Expanded="Vm.Query.Trim().Length > 0" />
             }
         }
         else if (Vm.Parameters.EmptyText.Length > 0)
@@ -107,7 +111,7 @@
     protected override void OnInitialized()
     {
         Vm.PropertyChanged += OnChanged;
-        Vm.Parameters.PropertyChanged += OnChanged;
+        foreach (var page in Vm.Pages) page.PropertyChanged += OnChanged;
         Vm.ScrollRequested += OnScrollRequested;
         Wizard.PropertyChanged += OnWizardChanged;
         OpenManual();
@@ -173,6 +177,8 @@
 
     private void GoToRegister(string code) => Vm.GoToRegisterCommand.Execute(code);
 
+    private void GoToParameter(string code) => Vm.GoToParameterCommand.Execute(code);
+
     private void OnScrollRequested(ManualPage page, ManualRow row)
     {
         search = Vm.Query;
@@ -190,7 +196,7 @@
     public void Dispose()
     {
         Vm.PropertyChanged -= OnChanged;
-        Vm.Parameters.PropertyChanged -= OnChanged;
+        foreach (var page in Vm.Pages) page.PropertyChanged -= OnChanged;
         Vm.ScrollRequested -= OnScrollRequested;
         Wizard.PropertyChanged -= OnWizardChanged;
         delay?.Cancel();

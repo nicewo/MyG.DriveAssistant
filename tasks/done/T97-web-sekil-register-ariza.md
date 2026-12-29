@@ -24,3 +24,16 @@ Amaç: kılavuzun kalan üç sekmesi.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-29 23:49, sonnet)
+Local build: dotnet ok
+
+Kılavuzun kalan üç sekmesi web'e eklendi ve çözüm uyarısız, hatasız derlendi. Arayüzü tarayıcıda denemedim.
+- **Şekiller:** çizim beyaz zeminde gösteriliyor. Dokununca tam ekran açılıyor. İki parmakla büyütme tarayıcının kendi yakınlaştırmasına dayanıyor; bunu telefonda denetlemen gerekiyor.
+- **Register:** adres hex ve ondalık olarak yazılıyor. Liste 100'er gösteriliyor ve "Kopyala" düğmesi var. Parametre kartındaki Modbus bağlantısı artık doğrudan ilgili satıra götürüyor, satırdaki kod da parametreye geri dönüyor.
+- **Arıza:** kartlar kapalı geliyor, arama açıkken açık.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Ui/Pages/Manual.razor`, `src/MyG.DriveAssistant.Ui/Components/DiagramList.razor` (yeni), `src/MyG.DriveAssistant.Ui/Components/RegisterList.razor` (yeni), `src/MyG.DriveAssistant.Ui/Components/FaultList.razor` (yeni), `src/MyG.DriveAssistant.Ui/wwwroot/app.css`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: 0 uyarı, 0 hata. Test çalıştırılmadı.
+Remaining: Tam ekran şekil, iki parmakla büyütme ve panoya kopyalama telefonda denenmeli.

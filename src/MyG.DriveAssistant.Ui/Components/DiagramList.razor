@@ -1,0 +1,77 @@
+@using MyG.DriveAssistant.Core.Drives
+
+<div class="cards">
+    @foreach (var row in Rows)
+    {
+        @switch (row)
+        {
+            case ManualHeadingRow heading:
+                <div class="heading" @key="row">
+                    <h2>@heading.Title</h2>
+                    @if (heading.Text.Length > 0)
+                    {
+                        <p class="muted multi">@heading.Text</p>
+                    }
+                </div>
+                break;
+            case ManualDiagramRow diagram:
+                <article class="card param" @key="row">
+                    <div class="card-title">@diagram.Title</div>
+                    <div class="drawing @(full == diagram ? "full" : "")">
+                        @if (full == diagram)
+                        {
+                            <button type="button" class="button drawing-close" @onclick="() => full = null">Kapat</button>
+                        }
+                        <div class="drawing-sheet" role="button" tabindex="0" aria-label="@($"{diagram.Title}: tam ekran aç")"
+                             @onclick="() => full = diagram" @onkeydown="e => OnKey(e, diagram)">
+                            @Svg(diagram)
+                        </div>
+                    </div>
+                    @if (diagram.Notes.Length > 0)
+                    {
+                        <p class="multi muted">@diagram.Notes</p>
+                    }
+                    @if (diagram.Page.Length > 0)
+                    {
+                        <p class="muted small">@diagram.Page</p>
+                    }
+                </article>
+                break;
+            case ManualTerminalRow terminal:
+                <article class="card param" @key="row">
+                    <div class="param-head">
+                        <span class="param-code">@terminal.Name</span>
+                        <span>@terminal.Description</span>
+                    </div>
+                    @if (terminal.Rating.Length > 0)
+                    {
+                        <p>@terminal.Rating</p>
+                    }
+                    @if (terminal.Page.Length > 0)
+                    {
+                        <p class="muted small">@terminal.Page</p>
+                    }
+                </article>
+                break;
+        }
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ManualRow> Rows { get; set; } = [];
+
+    private readonly Dictionary<ManualDiagramRow, MarkupString> drawings = [];
+    private ManualDiagramRow? full;
+
+    private MarkupString Svg(ManualDiagramRow row)
+    {
+        if (!drawings.TryGetValue(row, out var svg)) drawings[row] = svg = new(WiringDrawing.From(row.Drawing).ToSvg());
+        return svg;
+    }
+
+    private void OnKey(KeyboardEventArgs e, ManualDiagramRow row)
+    {
+        if (e.Key == "Escape") full = null;
+        else if (e.Key is "Enter" or " ") full = row;
+    }
+}

@@ -358,3 +358,62 @@ body:has(.manual) .top {
     width: 100%;
     margin-top: 12px;
 }
+
+.heading h2 {
+    margin: 8px 0 0;
+    font-size: 1.05rem;
+}
+
+.heading p {
+    margin: 4px 0 0;
+}
+
+/* Çizim renkleri açık zemine göredir */
+.drawing {
+    margin-top: 8px;
+}
+
+.drawing-sheet {
+    padding: 8px;
+    background: #fff;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
+.drawing.full {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    margin: 0;
+    padding: max(8px, env(safe-area-inset-top)) 8px 8px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y pinch-zoom;
+    background: #fff;
+}
+
+.drawing.full .drawing-sheet {
+    padding: 0;
+    cursor: default;
+}
+
+.drawing-close {
+    display: block;
+    margin: 0 0 8px auto;
+}
+
+.copy {
+    margin-top: 8px;
+}
+
+.fault summary {
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.fault-code {
+    margin-right: 10px;
+    color: var(--orange);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
