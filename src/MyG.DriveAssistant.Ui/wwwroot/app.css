@@ -417,3 +417,83 @@ body:has(.manual) .top {
     font-size: 1.5rem;
     font-weight: 700;
 }
+
+.steps {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.steps li {
+    flex: 1;
+    padding: 6px 4px;
+    text-align: center;
+    color: var(--muted);
+    border-bottom: 3px solid var(--line);
+}
+
+.steps li.on {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    align-items: start;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.field > label, label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field p {
+    margin: 4px 0 0;
+}
+
+.field input[type="text"], .field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.field > label.check, label.field.check {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+}
+
+.check input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--blue);
+}
+
+.messages {
+    padding-left: 20px;
+}
+
+.messages .error, .messages .warn {
+    color: var(--orange);
+}
+
+.wizard-nav {
+    margin-top: 16px;
+}
+
+.wizard-nav .button:disabled {
+    opacity: .5;
+    cursor: default;
+}

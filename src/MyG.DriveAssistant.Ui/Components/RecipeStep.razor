@@ -1,0 +1,61 @@
+<div class="cards">
+    @foreach (var r in Wizard.Recipes)
+    {
+        var selected = Wizard.SelectedRecipe == r;
+        <article class="card @(selected ? "on" : "")" @key="r.Id">
+            <button type="button" class="card-pick" aria-pressed="@(selected ? "true" : "false")" @onclick="() => Wizard.SelectedRecipe = r">
+                <span class="card-title">@r.Name</span>
+                <span class="card-text">@r.Description</span>
+            </button>
+        </article>
+    }
+</div>
+
+<div class="fields">
+    @foreach (var input in Wizard.Inputs.Where(i => i.IsVisible))
+    {
+        <div class="field" @key="input">
+            @if (input.IsBool)
+            {
+                <label class="check">
+                    <input type="checkbox" checked="@input.Flag" @onchange="e => input.Flag = e.Value is true" />
+                    @input.Label
+                </label>
+            }
+            else
+            {
+                <label>
+                    <span>@input.Label</span>
+                    @if (input.IsChoice)
+                    {
+                        <select value="@input.Value" @onchange="e => input.Value = Text(e)">
+                            @foreach (var o in input.Options)
+                            {
+                                <option value="@o.Key" @key="o.Key" selected="@(o.Key == input.Value)">@o.Text</option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        <input type="text" inputmode="decimal" value="@Shown(input)" placeholder="@(Shown(input).Length == 0 ? "motor frekansından hesaplanır" : null)"
+                               @oninput="e => input.Value = Text(e)" />
+                    }
+                </label>
+            }
+            @if (input.HasHelp)
+            {
+                <p class="muted small">@input.Help</p>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public WizardViewModel Wizard { get; set; } = default!;
+
+    private static string Text(ChangeEventArgs e) => e.Value?.ToString() ?? "";
+
+    // Motor frekansı girilmeden hesaplanan 0 değeri gerçek bir öneri gibi gösterilmez
+    private string Shown(RecipeInputViewModel input) =>
+        !input.IsTouched && input.Value == "0" && Wizard.Motor.Frequency <= 0 ? "" : input.Value;
+}

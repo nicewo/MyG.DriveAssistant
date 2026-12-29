@@ -24,3 +24,17 @@ Amaç: tarif seçimi ve motor etiketi girişi.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-29 23:51, sonnet)
+Local build: dotnet ok
+
+Sihirbazın Uygulama ve Motor adımlarını `/sihirbaz` adresine ekledim; Sonuç adımı şimdilik boş yer tutucu. Derleme geçti, ama arayüzü tarayıcıda denemedim.
+- **Adımlar:** Adım `?adim=2` olarak adreste tutuluyor, bu yüzden tarayıcının geri tuşu önceki adıma dönüyor. Sayfa yenilenirse ulaşılabilen adıma düşülüyor.
+- **Motor frekansı:** Masaüstünde varsayılan 50 Hz. Web'de tüm alanlar boş başlasın diye `Program.cs` içinde `""` yaptım; masaüstü değişmedi.
+- **Frekans girilmeden:** Ona bağlı tarif girişleri sahte "0" yerine boş görünüyor ve bu yüzden oluşan hatalar gizleniyor.
+- **Mesajların dağılımı:** Motor kontrolünden gelen uyarılar Motor adımında, diğerleri Uygulama adımında. Motor adımında Sonuç'a geçişi engelleyen tüm hatalar listeleniyor.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Ui/Pages/Wizard.razor`, `src/MyG.DriveAssistant.Ui/Components/RecipeStep.razor`, `src/MyG.DriveAssistant.Ui/Components/MotorStep.razor`, `src/MyG.DriveAssistant.Ui/wwwroot/app.css`, `src/MyG.DriveAssistant.Web/Program.cs`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: başarılı, 0 uyarı, 0 hata; test çalıştırılmadı
+Remaining: arayüz tarayıcıda denetlenmedi (adımlar, geri tuşu, telefon görünümü); Sonuç adımı sonraki görevde

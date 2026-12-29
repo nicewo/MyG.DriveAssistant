@@ -1,0 +1,133 @@
+@page "/sihirbaz"
+@implements IDisposable
+@using Microsoft.JSInterop
+@inject WizardViewModel Vm
+@inject NavigationManager Nav
+@inject IJSRuntime Js
+
+<PageTitle>Sihirbaz — MyG Drive Assistant</PageTitle>
+
+<h1 class="sr-only">Devreye alma sihirbazı</h1>
+
+@if (Vm.SelectedDrive is null || Vm.SelectedSupply is null)
+{
+    <p class="muted">Önce <a href="">Sürücü ekranında</a> sürücü serisini ve besleme sınıfını seç.</p>
+}
+else
+{
+    <ol class="steps">
+        @for (var i = 0; i < Titles.Length; i++)
+        {
+            <li class="@(i + 1 == Step ? "on" : "")" aria-current="@(i + 1 == Step ? "step" : null)">@(i + 1) @Titles[i]</li>
+        }
+    </ol>
+
+    @if (Step == 1)
+    {
+        <RecipeStep Wizard="Vm" />
+    }
+    else if (Step == 2)
+    {
+        <MotorStep Wizard="Vm" />
+    }
+    else
+    {
+        <p class="muted">Sonuç ekranı henüz hazır değil.</p>
+    }
+
+    @if (Blockers.Count > 0)
+    {
+        <ul class="messages" role="status">
+            @foreach (var text in Blockers)
+            {
+                <li class="error">@text</li>
+            }
+        </ul>
+    }
+
+    @if (Advice.Count > 0)
+    {
+        <ul class="messages">
+            @foreach (var m in Advice)
+            {
+                <li class="@(m.Level == MessageLevel.Warning ? "warn" : "muted")">@m.Text</li>
+            }
+        </ul>
+    }
+
+    <div class="actions wizard-nav">
+        @if (Step == 1)
+        {
+            <a class="button" href="">Geri</a>
+        }
+        else
+        {
+            <button type="button" class="button" @onclick="Back">Geri</button>
+        }
+        @if (Step < Titles.Length)
+        {
+            <button type="button" class="button primary" disabled="@(Step >= MaxStep)" @onclick="Next">İleri</button>
+        }
+    </div>
+}
+
+@code {
+    private static readonly string[] Titles = ["Uygulama", "Motor", "Sonuç"];
+
+    // Adım adreste tutulur: tarayıcının geri tuşu önceki adıma döner
+    [SupplyParameterFromQuery(Name = "adim")]
+    public int? RequestedStep { get; set; }
+
+    private int Step => Math.Clamp(RequestedStep ?? 1, 1, MaxStep);
+
+    private int MaxStep =>
+        Vm.SelectedRecipe is null || (HasFrequency && AppProblems.Any()) ? 1
+        : Vm.IsReady ? 3 : 2;
+
+    // Frekans boşken tarif girişlerinin varsayılanları hesaplanamaz; o hatalar henüz gösterilmez
+    private bool HasFrequency => Vm.Motor.Frequency > 0;
+
+    private IReadOnlyList<PlanMessage> MotorMessages =>
+        Vm.SelectedSupply is { } supply ? Vm.Motor.Check(supply) : [];
+
+    private IEnumerable<PlanMessage> AppProblems => Vm.Problems.Except(MotorMessages);
+
+    private List<string> Blockers
+    {
+        get
+        {
+            if (Step == 1)
+            {
+                if (Vm.SelectedRecipe is null) return ["Devam etmek için uygulamayı seç."];
+                return HasFrequency ? [.. AppProblems.Select(m => m.Text)] : [];
+            }
+            return Step == 2 ? [.. Vm.Problems.Select(m => m.Text)] : [];
+        }
+    }
+
+    private List<PlanMessage> Advice => Step switch
+    {
+        1 => [.. Vm.Advice.Except(MotorMessages)],
+        2 => [.. Vm.Advice.Intersect(MotorMessages)],
+        _ => [],
+    };
+
+    protected override void OnInitialized() => Vm.Changed += OnChanged;
+
+    // Sayfa yenilendiyse veya adres elle yazıldıysa ulaşılabilen adıma dönülür
+    protected override void OnParametersSet()
+    {
+        if (RequestedStep > MaxStep) GoTo(MaxStep, replace: true);
+    }
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private void GoTo(int step, bool replace = false) =>
+        Nav.NavigateTo(step == 1 ? "sihirbaz" : $"sihirbaz?adim={step}", replace: replace);
+
+    private void Next() => GoTo(Step + 1);
+
+    private async Task Back() => await Js.InvokeVoidAsync("history.back");
+
+    public void Dispose() => Vm.Changed -= OnChanged;
+}

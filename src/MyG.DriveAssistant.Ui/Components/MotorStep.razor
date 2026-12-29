@@ -1,0 +1,39 @@
+<p class="muted">
+    Değerleri motor etiketinden gir. Gerilim ve akımı motorun bağlantısına göre oku: 230/400 V Δ/Y etiketinde
+    üçgen (Δ) bağlı motorda 230 V, yıldız (Y) bağlı motorda 400 V satırındaki değerler girilir.
+</p>
+
+<div class="fields">
+    <label class="field">
+        <span>Güç (kW)</span>
+        <input type="text" inputmode="decimal" value="@Wizard.MotorPower" @oninput="e => Wizard.MotorPower = Text(e)" />
+    </label>
+    <label class="field">
+        <span>Gerilim (V)</span>
+        <input type="text" inputmode="decimal" value="@Wizard.MotorVoltage" @oninput="e => Wizard.MotorVoltage = Text(e)" />
+    </label>
+    <label class="field">
+        <span>Akım (A)</span>
+        <input type="text" inputmode="decimal" value="@Wizard.MotorCurrent" @oninput="e => Wizard.MotorCurrent = Text(e)" />
+    </label>
+    <label class="field">
+        <span>Frekans (Hz)</span>
+        <input type="text" inputmode="decimal" value="@Wizard.MotorFrequency" @oninput="e => Wizard.MotorFrequency = Text(e)" />
+    </label>
+    <label class="field">
+        <span>Devir (d/dk)</span>
+        <input type="text" inputmode="decimal" value="@Wizard.MotorSpeed" @oninput="e => Wizard.MotorSpeed = Text(e)" />
+    </label>
+    <label class="field check">
+        <input type="checkbox" checked="@Wizard.ForcedCooling" @onchange="e => Wizard.ForcedCooling = e.Value is true" />
+        Motorda harici (cebri) soğutma fanı var
+    </label>
+</div>
+
+<p class="status" role="status">@Wizard.MotorSummary</p>
+
+@code {
+    [Parameter, EditorRequired] public WizardViewModel Wizard { get; set; } = default!;
+
+    private static string Text(ChangeEventArgs e) => e.Value?.ToString() ?? "";
+}
