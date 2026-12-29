@@ -37,6 +37,25 @@ public class DriveCatalogTests
     }
 
     [Fact]
+    public void Live_registers_are_listed_first_with_speed_hint_only_without_speed_register()
+    {
+        var ms300 = Plan("delta-ms300", "modbus-control");
+        Assert.Equal([RegisterKind.OutputFrequency, RegisterKind.OutputCurrent, RegisterKind.MotorSpeed], ms300.LiveRegisters.Select(r => r.Kind!.Value));
+        Assert.Null(ms300.SpeedHint);
+        Assert.DoesNotContain(ms300.OtherRegisters, r => r.Kind is not null);
+        Assert.Equal("2104H · 8452", ms300.LiveRegisters[1].AddressText);
+
+        var vfde = Plan("delta-vfd-e", "modbus-control", Motor with { Speed = 1410 });
+        Assert.Equal([RegisterKind.OutputFrequency, RegisterKind.OutputCurrent], vfde.LiveRegisters.Select(r => r.Kind!.Value));
+        Assert.Equal("Devir register'ı yok. Yaklaşık devir = çıkış frekansı (Hz) × 28,2 (motor etiketi 1410 d/dk, 50 Hz)", vfde.SpeedHint);
+
+        var hidden = Plan("delta-vfd-e", "two-wire-pot");
+        Assert.Empty(hidden.LiveRegisters);
+        Assert.Empty(hidden.OtherRegisters);
+        Assert.Null(hidden.SpeedHint);
+    }
+
+    [Fact]
     public void Every_drive_has_live_output_registers()
     {
         foreach (var d in Catalog.Drives)

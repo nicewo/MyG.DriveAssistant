@@ -83,18 +83,18 @@
 
         @if (Wizard.HasRegisters)
         {
-            <h2>PLC register’ları</h2>
-            <div class="table-scroll">
-                <table class="registers">
-                    <thead><tr><th>Adres</th><th>Ad</th><th>Açıklama</th></tr></thead>
-                    <tbody>
-                        @foreach (var r in plan.Registers)
-                        {
-                            <tr><td class="param-code">@r.Address</td><td>@r.Name</td><td>@r.Description</td></tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+            <h2>Anlık izleme (oku)</h2>
+            @RegisterTable(plan.LiveRegisters)
+            @if (plan.SpeedHint is { } hint)
+            {
+                <p>@hint</p>
+            }
+            <p class="muted small">@SetupPlan.ReadNote</p>
+            @if (plan.OtherRegisters.Count > 0)
+            {
+                <h2>Diğer PLC register’ları</h2>
+                @RegisterTable(plan.OtherRegisters)
+            }
         }
 
         <h2>Rapor</h2>
@@ -140,6 +140,35 @@
         catch (JSException)
         {
             // Wake Lock yoksa adım yine çalışır
+        }
+    }
+
+    private RenderFragment RegisterTable(IReadOnlyList<DriveRegister> registers) => @<div class="table-scroll">
+        <table class="registers">
+            <thead><tr><th>Ad</th><th>Adres</th><th>Açıklama</th></tr></thead>
+            <tbody>
+                @foreach (var r in registers)
+                {
+                    <tr>
+                        <td>@r.Name</td>
+                        <td><button type="button" class="param-code address-copy" title="Ondalık adresi kopyala" @onclick="() => CopyAddress(r)">@r.AddressText</button></td>
+                        <td>@r.Description</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>;
+
+    private async Task CopyAddress(DriveRegister register)
+    {
+        try
+        {
+            await (await Module).InvokeVoidAsync("copyText", register.DecimalAddress);
+            status = $"Adres kopyalandı: {register.DecimalAddress}";
+        }
+        catch (JSException)
+        {
+            status = "Pano izni yok; adres kopyalanamadı.";
         }
     }
 

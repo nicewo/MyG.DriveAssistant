@@ -187,6 +187,10 @@ public sealed record DriveRegister
     public required string Address { get; init; }
     public required string Name { get; init; }
     public required string Description { get; init; }
+    /// <summary>Hex ve ondalık adres: "2104H · 8452".</summary>
+    public string AddressText => DriveParameter.TryParseAddress(Address, out var a) ? $"{a:X4}H · {a}" : Address;
+    /// <summary>PLC'ye yazılacak ondalık adres.</summary>
+    public string DecimalAddress => DriveParameter.TryParseAddress(Address, out var a) ? $"{a}" : Address;
     /// <summary>Start / dur komutu: start klemensten verilen tariflerde gösterilmez.</summary>
     public bool RunCommand { get; init; }
     /// <summary>Canlı okunan değerin türü; diğer satırlarda boş.</summary>

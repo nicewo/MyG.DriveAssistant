@@ -30,3 +30,15 @@ Amaç: PLC programcısı akım, frekans ve devir adreslerini sonuç sayfasında 
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-30 00:30, sonnet)
+Local build: dotnet ok
+
+Sonuç sayfasında artık önce "Anlık izleme (oku)" bölümü geliyor: frekans, akım ve devir adresleri hex ve ondalık gösteriliyor. Bu web, masaüstü ve raporda aynı. Devir register'ı olmayan sürücüde yaklaşık devir ipucu çıkıyor, web'de adrese dokununca ondalık adres kopyalanıyor. Arayüz çalıştırılmadı; WPF ve web görünümünü gözle kontrol et.
+- "Diğer register'lar" tablosunda da adres artık `2000H · 8192` biçiminde. Eski `0x2000` biçimini arayan rapor testini buna göre güncelledim.
+- Sütun sırası web ve raporda Ad, Adres, Açıklama oldu.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant.Core/Drives/SetupPlan.cs, src/MyG.DriveAssistant.Core/Drives/DriveProfile.cs, src/MyG.DriveAssistant.Core/Drives/SetupReport.cs, src/MyG.DriveAssistant/Views/WizardView.xaml, src/MyG.DriveAssistant.Ui/Components/ResultStep.razor, src/MyG.DriveAssistant.Ui/wwwroot/app.css, tests/MyG.DriveAssistant.Core.Tests/DriveCatalogTests.cs, tests/MyG.DriveAssistant.Core.Tests/WizardViewModelTests.cs
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo` 0 uyarı, 0 hata; `dotnet test --solution MyG.DriveAssistant.slnx --no-build` 634/634 başarılı
+Remaining: WPF ve web görünümü gözle kontrol edilmedi; PLC tarafında adres kayması donanimda dogrulanmadi

@@ -33,5 +33,19 @@ public sealed record SetupPlan(
     public IReadOnlyList<DriveRegister> Registers =>
         !Recipe.ShowRegisters ? [] : [.. Drive.Registers.Where(r => !(r.RunCommand && Recipe.RunFromTerminals))];
 
+    public const string ReadNote = "FC03 ile okunur. Cevap kaymış geliyorsa PLC'nin adresi 1 eksik ya da fazla isteyip istemediğine bak.";
+
+    /// <summary>Anlık izlenen değerler: frekans, akım, devir sırasıyla.</summary>
+    public IReadOnlyList<DriveRegister> LiveRegisters => [.. Registers.Where(r => r.Kind is not null).OrderBy(r => r.Kind)];
+
+    public IReadOnlyList<DriveRegister> OtherRegisters => [.. Registers.Where(r => r.Kind is null)];
+
+    /// <summary>Sürücüde devir register'ı yoksa devrin frekanstan nasıl hesaplanacağı.</summary>
+    public string? SpeedHint =>
+        Registers.Count == 0 || Registers.Any(r => r.Kind == RegisterKind.MotorSpeed) || Motor.Speed <= 0 || Motor.Frequency <= 0
+            ? null
+            : string.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"),
+                $"Devir register'ı yok. Yaklaşık devir = çıkış frekansı (Hz) × {Motor.Speed / Motor.Frequency:0.0} (motor etiketi {Motor.Speed:0} d/dk, {Motor.Frequency:0.##} Hz)");
+
     public bool HasErrors => Messages.Any(m => m.Level == MessageLevel.Error);
 }

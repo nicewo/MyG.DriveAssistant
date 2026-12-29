@@ -573,6 +573,14 @@ body:has(.result) .top {
     vertical-align: top;
 }
 
+.address-copy {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
 .top-end {
     display: flex;
     align-items: center;

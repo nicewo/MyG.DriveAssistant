@@ -127,6 +127,6 @@ public class WizardViewModelTests
         var html = SetupReport.ToHtml(w.Plan!, w.ReportInfo, w.DoneCodes, w.VerifiedCodes, "v0");
         Assert.Contains("&lt;b&gt;A&amp;B", html, StringComparison.Ordinal);
         Assert.Contains($"{w.Rows.Count} parametreden 1 tanesi", html, StringComparison.Ordinal);
-        Assert.Contains("0x2000", html, StringComparison.Ordinal);
+        Assert.Contains("2000H &#183; 8192", html, StringComparison.Ordinal);
     }
 }

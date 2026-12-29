@@ -68,9 +68,10 @@ public static class SetupReport
 
         if (plan.Registers.Count > 0)
         {
-            b.Append("<h2>PLC register’ları</h2><table><thead><tr><th>Adres</th><th>Ad</th><th>Açıklama</th></tr></thead>");
-            foreach (var r in plan.Registers) Cells(("c", r.Address), ("", r.Name), ("", r.Description));
-            b.Append("</table>");
+            Registers("Anlık izleme (oku)", plan.LiveRegisters);
+            if (plan.SpeedHint is { } hint) b.Append("<p>").Append(H(hint)).Append("</p>");
+            b.Append("<p><small>").Append(H(SetupPlan.ReadNote)).Append("</small></p>");
+            Registers("Diğer PLC register’ları", plan.OtherRegisters);
         }
 
         b.Append("<h2>Uyarılar</h2><ul>");
@@ -78,6 +79,14 @@ public static class SetupReport
         b.Append("</ul><h2>Teslim</h2><table class=\"sign\"><tr><td>Devreye alan (ad, imza)</td><td>Teslim alan (ad, imza)</td></tr></table>");
         b.Append("<p><small>Veri kaynağı: ").Append(H(plan.Drive.Source)).Append("</small></p></body></html>");
         return b.ToString();
+
+        void Registers(string title, IReadOnlyList<DriveRegister> registers)
+        {
+            if (registers.Count == 0) return;
+            b.Append("<h2>").Append(H(title)).Append("</h2><table><thead><tr><th>Ad</th><th>Adres</th><th>Açıklama</th></tr></thead>");
+            foreach (var r in registers) Cells(("", r.Name), ("c", r.AddressText), ("", r.Description));
+            b.Append("</table>");
+        }
 
         void Row(string name, string value) =>
             b.Append("<tr><th style=\"width:32%\">").Append(H(name)).Append("</th><td>").Append(string.IsNullOrWhiteSpace(value) ? "&nbsp;" : H(value)).Append("</td></tr>");

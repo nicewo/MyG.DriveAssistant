@@ -456,26 +456,39 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <StackPanel Visibility="{Binding Wizard.HasRegisters, Converter={StaticResource BoolToVis}}" Margin="0,18,0,0">
-                            <TextBlock Style="{StaticResource Section}" Text="PLC tarafında kullanılacak register’lar" />
+                            <StackPanel.Resources>
+                                <DataTemplate x:Key="RegisterRow">
+                                    <Border Style="{StaticResource Line}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="190" />
+                                                <ColumnDefinition Width="130" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Style="{StaticResource Cell}" Text="{Binding Name}" />
+                                            <TextBlock Grid.Column="1" Style="{StaticResource Code}" Text="{Binding AddressText, Mode=OneWay}" />
+                                            <TextBlock Grid.Column="2" Style="{StaticResource Cell}" Text="{Binding Description}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </StackPanel.Resources>
+                            <TextBlock Style="{StaticResource Section}" Text="Anlık izleme (oku)" />
+                            <ItemsControl ItemsSource="{Binding Wizard.Plan.LiveRegisters, Mode=OneWay}" ItemTemplate="{StaticResource RegisterRow}" />
+                            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Wizard.Plan.SpeedHint, Mode=OneWay}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Wizard.Plan.SpeedHint}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="FC03 ile okunur. Cevap kaymış geliyorsa PLC’nin adresi 1 eksik ya da fazla isteyip istemediğine bak." />
+                            <TextBlock Style="{StaticResource Section}" Margin="0,18,0,0" Text="Diğer PLC register’ları" />
                             <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" Text="Okuma FC03, yazma FC06 / FC10. Adresler 0 tabanlıdır. Bu program komut register’ına yazmaz." />
-                            <ItemsControl ItemsSource="{Binding Wizard.Plan.Registers}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Style="{StaticResource Line}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="80" />
-                                                    <ColumnDefinition Width="190" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Style="{StaticResource Code}" Text="{Binding Address}" />
-                                                <TextBlock Grid.Column="1" Style="{StaticResource Cell}" Text="{Binding Name}" />
-                                                <TextBlock Grid.Column="2" Style="{StaticResource Cell}" Text="{Binding Description}" />
-                                            </Grid>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                            <ItemsControl ItemsSource="{Binding Wizard.Plan.OtherRegisters, Mode=OneWay}" ItemTemplate="{StaticResource RegisterRow}" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
