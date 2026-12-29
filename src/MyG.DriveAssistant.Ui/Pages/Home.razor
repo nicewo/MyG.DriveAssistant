@@ -1,7 +1,76 @@
 @page "/"
-@inject DriveCatalog Catalog
+@using System.ComponentModel
+@implements IDisposable
+@inject WizardViewModel Wizard
 
 <PageTitle>MyG Drive Assistant</PageTitle>
 
-<h1>MyG Drive Assistant</h1>
-<p>@Catalog.Drives.Select(d => d.Brand).Distinct().Count() marka, @Catalog.Drives.Count seri</p>
+<h1 class="sr-only">Sürücü seç</h1>
+
+<input class="search" type="search" placeholder="Marka veya seri ara" aria-label="Marka veya seri ara"
+       @bind="search" @bind:event="oninput" />
+
+<div class="chips">
+    @foreach (var b in Wizard.Brands)
+    {
+        <button type="button" class="chip @(b == brand ? "on" : "")" aria-pressed="@(b == brand ? "true" : "false")"
+                @onclick="() => brand = brand == b ? null : b">@b</button>
+    }
+</div>
+
+<div class="cards">
+    @foreach (var d in Filtered)
+    {
+        var selected = Wizard.SelectedDrive == d;
+        var badge = Wizard.BadgeFor(d);
+        <article class="card @(selected ? "on" : "")" @key="d.Id">
+            <button type="button" class="card-pick" aria-pressed="@(selected ? "true" : "false")" @onclick="() => Select(d)">
+                <span class="card-title">@d.Brand @d.Series</span>
+                <span class="card-text">@d.Description</span>
+                <span class="badge @(badge.IsVerified ? "ok" : "")">@badge.Text</span>
+            </button>
+            @if (selected)
+            {
+                <div class="card-more">
+                    <div class="chips">
+                        @foreach (var s in Wizard.Supplies)
+                        {
+                            <button type="button" class="chip @(Wizard.SelectedSupply == s ? "on" : "")"
+                                    aria-pressed="@(Wizard.SelectedSupply == s ? "true" : "false")"
+                                    @onclick="() => Wizard.SelectedSupply = s">@s.Name</button>
+                        }
+                    </div>
+                    <div class="actions">
+                        <a class="button" href="kilavuz">Kılavuz</a>
+                        <a class="button primary" href="sihirbaz">Devreye al</a>
+                    </div>
+                </div>
+            }
+        </article>
+    }
+</div>
+
+@code {
+    private string search = "";
+    private string? brand;
+
+    private IEnumerable<DriveProfile> Filtered => Wizard.Drives.Where(d =>
+        (brand is null || d.Brand == brand) &&
+        $"{d.Brand} {d.Series} {d.Description}".Contains(search.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    // Son seçim tarayıcıdan sonradan yüklenebilir; kartlar da yenilensin
+    protected override void OnInitialized() => Wizard.PropertyChanged += OnWizardChanged;
+
+    private void OnWizardChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(WizardViewModel.SelectedDrive)) _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void Select(DriveProfile drive)
+    {
+        Wizard.SelectedBrand = drive.Brand;
+        Wizard.SelectedDrive = drive;
+    }
+
+    public void Dispose() => Wizard.PropertyChanged -= OnWizardChanged;
+}

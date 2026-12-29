@@ -1,5 +1,71 @@
+@using System.ComponentModel
+@using Microsoft.JSInterop
 @inherits LayoutComponentBase
+@implements IDisposable
+@inject WizardViewModel Wizard
+@inject IJSRuntime Js
 
-<main>
+<header class="top">
+    <span class="top-title">MyG Drive Assistant</span>
+    <span class="top-drive">@(Wizard.SelectedDrive?.ToString() ?? "Sürücü seçilmedi")</span>
+</header>
+
+<main class="page">
     @Body
 </main>
+
+<nav class="bottom">
+    <NavLink href="" Match="NavLinkMatch.All">Sürücü</NavLink>
+    @if (Wizard.SelectedDrive is not null)
+    {
+        <NavLink href="kilavuz">Kılavuz</NavLink>
+        <NavLink href="sihirbaz">Sihirbaz</NavLink>
+    }
+    else
+    {
+        <span aria-disabled="true">Kılavuz</span>
+        <span aria-disabled="true">Sihirbaz</span>
+    }
+</nav>
+
+@code {
+    private const string DriveKey = "myg.drive";
+
+    protected override void OnInitialized() => Wizard.PropertyChanged += OnWizardChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || Wizard.SelectedDrive is not null) return;
+        try
+        {
+            var id = await Js.InvokeAsync<string?>("localStorage.getItem", DriveKey);
+            if (Wizard.SelectedDrive is null && Wizard.Drives.FirstOrDefault(d => d.Id == id) is { } drive)
+            {
+                Wizard.SelectedBrand = drive.Brand;
+                Wizard.SelectedDrive = drive;
+            }
+        }
+        catch (JSException)
+        {
+            // Depolama kapalıysa (gizli pencere vb.) seçim hatırlanmaz
+        }
+    }
+
+    private async void OnWizardChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is not (nameof(WizardViewModel.SelectedDrive) or nameof(WizardViewModel.SelectedSupply))) return;
+        var id = Wizard.SelectedDrive?.Id;
+        await InvokeAsync(StateHasChanged);
+        if (e.PropertyName != nameof(WizardViewModel.SelectedDrive) || id is null) return;
+        try
+        {
+            await Js.InvokeVoidAsync("localStorage.setItem", DriveKey, id);
+        }
+        catch (JSException)
+        {
+            // Depolama yoksa sessizce geç
+        }
+    }
+
+    public void Dispose() => Wizard.PropertyChanged -= OnWizardChanged;
+}
