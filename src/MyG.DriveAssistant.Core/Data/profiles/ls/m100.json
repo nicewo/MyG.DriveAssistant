@@ -63,8 +63,9 @@
   "registers": [
     {"address": "0x0005", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz"},
     {"address": "0x0006", "name": "Komut (yaz)", "runCommand": true, "description": "Bit 0 dur · bit 1 ileri · bit 2 geri · bit 3 arıza reset"},
-    {"address": "0x0009", "name": "Çıkış akımı (oku)", "description": "× 0.1 A"},
-    {"address": "0x000A", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"}
+    {"address": "0x0009", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "× 0.1 A"},
+    {"address": "0x000A", "kind": "outputFrequency", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x0015", "kind": "motorSpeed", "name": "Motor devri (oku)", "description": "1 = 1 d/dk. Kılavuzdan doğrula."}
   ],
   "manuals": [
     {"title": "LSLV-M100 User Manual", "url": "https://www.ip-systemes.com/media/3277/2276-manuel-utilisateur-m100.pdf"}

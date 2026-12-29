@@ -78,7 +78,9 @@
     {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 25.00 Hz = 2500"},
     {"address": "0x2100", "name": "Arıza kodu (oku)", "description": "0 = arıza yok; kod karşılığı kılavuzda"},
     {"address": "0x2102", "name": "Frekans komutu (oku)", "description": "× 0.01 Hz"},
-    {"address": "0x2103", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"}
+    {"address": "0x2103", "kind": "outputFrequency", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x2104", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."},
+    {"address": "0x2207", "kind": "motorSpeed", "name": "Motor devri (oku)", "description": "1 = 1 d/dk, işaretli sayı. Kılavuzdan doğrula."}
   ],
   "manuals": [
     {"title": "C2000 Plus Catalogue (EN)", "url": "https://assets.rs-online.com/v1700594840/Datasheets/e585301592613dd222aab882105a08a1.pdf"}

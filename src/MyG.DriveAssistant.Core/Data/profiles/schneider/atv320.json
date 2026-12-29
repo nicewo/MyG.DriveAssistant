@@ -65,7 +65,9 @@
     {"address": "0x2135", "name": "8501 Kontrol kelimesi CMD (yaz)", "runCommand": true, "description": "Sırayla 0006H → 0007H → 000FH çalıştırır; 0007H durdurur; bit 7 arıza reset; bit 11 geri yön"},
     {"address": "0x2136", "name": "8502 Hız komutu LFr (yaz)", "description": "× 0.1 Hz: 25.0 Hz = 250"},
     {"address": "0x0C81", "name": "3201 Durum kelimesi ETA (oku)", "description": "Bit 3 arıza"},
-    {"address": "0x0C82", "name": "3202 Çıkış frekansı rFr (oku)", "description": "× 0.1 Hz"}
+    {"address": "0x0C82", "kind": "outputFrequency", "name": "3202 Çıkış frekansı rFr (oku)", "description": "× 0.1 Hz"},
+    {"address": "0x0C84", "kind": "outputCurrent", "name": "3204 Motor akımı LCR (oku)", "description": "× 0.1 A: 1,9 A = 19"},
+    {"address": "0x219C", "kind": "motorSpeed", "name": "8604 Motor devri RFRD (oku)", "description": "1 = 1 d/dk, işaretli sayı"}
   ],
   "manuals": [
     {"title": "ATV320 Programming Manual (EN)", "url": "https://download.schneider-electric.com/doc/NVE41295/ATV320_Programming_Manual_EN_NVE41295_04.pdf"},

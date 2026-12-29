@@ -67,7 +67,10 @@
   ],
   "registers": [
     {"address": "0x2000", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz"},
-    {"address": "0x2001", "name": "Komut (yaz)", "runCommand": true, "description": "0001H ileri · 0002H geri · 0005H rampayla dur · 0006H serbest dur · 0007H reset"}
+    {"address": "0x2001", "name": "Komut (yaz)", "runCommand": true, "description": "0001H ileri · 0002H geri · 0005H rampayla dur · 0006H serbest dur · 0007H reset"},
+    {"address": "0x2101", "kind": "outputFrequency", "name": "Çıkış frekansı (oku)", "description": "C00.01, × 0.1 Hz: 50,0 Hz = 500"},
+    {"address": "0x2102", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "C00.02, × 0.1 A: 1,9 A = 19"},
+    {"address": "0x2105", "kind": "motorSpeed", "name": "Motor devri (oku)", "description": "C00.05, 1 = 1 d/dk"}
   ],
   "manuals": [
     {"title": "AC310 Manual V1.6 (EN)", "url": "https://pivexin-tech.com/wp-content/uploads/2026/01/Falowniki-AC310-instrukcja-obslugi-V1.6-EN.pdf"}

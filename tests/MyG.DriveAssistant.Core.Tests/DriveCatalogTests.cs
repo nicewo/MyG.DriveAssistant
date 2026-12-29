@@ -37,6 +37,25 @@ public class DriveCatalogTests
     }
 
     [Fact]
+    public void Every_drive_has_live_output_registers()
+    {
+        foreach (var d in Catalog.Drives)
+        {
+            Assert.Contains(d.Registers, r => r.Kind == RegisterKind.OutputFrequency);
+            Assert.Contains(d.Registers, r => r.Kind == RegisterKind.OutputCurrent);
+        }
+    }
+
+    [Theory]
+    [InlineData("delta-ms300", "0x2103", "0x2104", "0x210C")]
+    [InlineData("siemens-v20", "0x0155", "0x0158", "0x0154")]
+    public void Live_register_addresses_match_manual(string drive, string frequency, string current, string speed)
+    {
+        string At(RegisterKind kind) => Drive(drive).Registers.Single(r => r.Kind == kind).Address;
+        Assert.Equal([frequency, current, speed], [At(RegisterKind.OutputFrequency), At(RegisterKind.OutputCurrent), At(RegisterKind.MotorSpeed)]);
+    }
+
+    [Fact]
     public void Delta_addresses_follow_parameter_code()
     {
         foreach (var p in Catalog.Drives.Where(d => d.Brand == "Delta").SelectMany(d => d.Parameters).Where(p => p.Address is not null))

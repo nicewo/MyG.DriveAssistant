@@ -67,7 +67,8 @@
   "registers": [
     {"address": "0x0705", "name": "S05 Frekans komutu (yaz)", "description": "× 0.01 Hz. Kılavuzdan doğrula."},
     {"address": "0x0706", "name": "S06 Çalışma komutu (yaz)", "runCommand": true, "description": "Bit 0 ileri · bit 1 geri. Kılavuzdan doğrula."},
-    {"address": "0x0809", "name": "M09 Çıkış frekansı (oku)", "description": "× 0.01 Hz. Kılavuzdan doğrula."}
+    {"address": "0x0809", "kind": "outputFrequency", "name": "M09 Çıkış frekansı (oku)", "description": "× 0.01 Hz. Kılavuzdan doğrula."},
+    {"address": "0x080B", "kind": "outputCurrent", "name": "M11 Çıkış akımı (oku)", "description": "× 0.01 %: 10000 = sürücü etiket akımının %100’ü (amper değildir)"}
   ],
   "manuals": [
     {"title": "FRENIC-Mini (C2) User Manual 24A7-E-0023d (EN)", "url": "https://americas.fujielectric.com/files/24A7-E-0023d.pdf"},

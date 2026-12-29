@@ -63,7 +63,9 @@
   ],
   "registers": [
     {"address": "0x0001", "name": "Komut (yaz)", "runCommand": true, "description": "Bit 0 ileri · bit 1 geri. Kılavuzdan doğrula."},
-    {"address": "0x0002", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz"}
+    {"address": "0x0002", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz"},
+    {"address": "0x0024", "kind": "outputFrequency", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz (o1-03 fabrika ayarında). Kılavuzdan doğrula."},
+    {"address": "0x0026", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "Ölçeğini ilk okumada paneldeki U1-03 ile karşılaştır. Kılavuzdan doğrula."}
   ],
   "manuals": [
     {"title": "V1000 Quick Start Guide (EN)", "url": "https://www.tme.com/Document/46a1e06470ecee6a6b20744d5b84b295/V1000-EN-INS.pdf"}

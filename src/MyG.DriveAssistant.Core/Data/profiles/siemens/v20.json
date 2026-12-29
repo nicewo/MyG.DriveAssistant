@@ -67,7 +67,10 @@
     {"address": "0x0063", "name": "Kontrol kelimesi 40100 (yaz)", "description": "047EH dur / hazır · 047FH ileri çalış · 0C7FH geri çalış. Kılavuzun Modbus tablosuyla karşılaştır."},
     {"address": "0x0064", "name": "Hız referansı 40101 (yaz)", "description": "4000H (16384) = P2000 referans frekansı"},
     {"address": "0x006D", "name": "Durum kelimesi 40110 (oku)", "description": "Bit 2 çalışıyor · bit 3 arıza"},
-    {"address": "0x006E", "name": "Gerçek hız 40111 (oku)", "description": "4000H = P2000"}
+    {"address": "0x006E", "name": "Gerçek hız 40111 (oku)", "description": "4000H = P2000"},
+    {"address": "0x0155", "kind": "outputFrequency", "name": "40342 Çıkış frekansı (oku)", "description": "r0024, × 0.01 Hz: 50,00 Hz = 5000. İşaretli sayı"},
+    {"address": "0x0158", "kind": "outputCurrent", "name": "40345 Çıkış akımı (oku)", "description": "r0027, × 0.01 A: 1,90 A = 190"},
+    {"address": "0x0154", "kind": "motorSpeed", "name": "40341 Motor devri (oku)", "description": "r0022, 1 = 1 d/dk. İşaretli sayı"}
   ],
   "manuals": [
     {"title": "V20 Operating Instructions (EN)", "url": "https://cache.industry.siemens.com/dl/files/056/104426056/att_70877/v1/v20_operating_instructions_complete_en-US_en-US.pdf"}

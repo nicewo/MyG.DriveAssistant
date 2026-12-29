@@ -179,6 +179,8 @@ public sealed record InputJumper
     public required string Note { get; init; }
 }
 
+public enum RegisterKind { OutputFrequency, OutputCurrent, MotorSpeed }
+
 /// <summary>PLC programcısı için bilgi satırı. Program bu register'lara yazmaz.</summary>
 public sealed record DriveRegister
 {
@@ -187,6 +189,8 @@ public sealed record DriveRegister
     public required string Description { get; init; }
     /// <summary>Start / dur komutu: start klemensten verilen tariflerde gösterilmez.</summary>
     public bool RunCommand { get; init; }
+    /// <summary>Canlı okunan değerin türü; diğer satırlarda boş.</summary>
+    public RegisterKind? Kind { get; init; }
 }
 
 public sealed record ManualLink

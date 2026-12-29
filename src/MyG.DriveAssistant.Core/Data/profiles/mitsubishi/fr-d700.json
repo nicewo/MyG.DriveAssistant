@@ -66,7 +66,8 @@
   "registers": [
     {"address": "0x0008", "name": "Komut / durum 40009", "runCommand": true, "description": "Yaz: 0002H ileri · 0004H geri · 0000H dur. Kılavuzun Modbus tablosuyla karşılaştır."},
     {"address": "0x000D", "name": "Frekans komutu 40014 (yaz)", "description": "× 0.01 Hz, RAM’e yazılır"},
-    {"address": "0x00C8", "name": "Çıkış frekansı 40201 (oku)", "description": "× 0.01 Hz"}
+    {"address": "0x00C8", "kind": "outputFrequency", "name": "Çıkış frekansı 40201 (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x00C9", "kind": "outputCurrent", "name": "Çıkış akımı 40202 (oku)", "description": "× 0.01 A: 1,90 A = 190"}
   ],
   "manuals": [
     {"title": "FR-D700 Instruction Manual, Applied (EN)", "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/inv/ib0600366eng/ib0600366engh.pdf"}

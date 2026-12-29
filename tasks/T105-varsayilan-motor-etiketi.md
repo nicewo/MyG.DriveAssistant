@@ -1,0 +1,33 @@
+---
+model: sonnet
+max_turns: 28
+---
+# Motor etiketine varsayılan değer (3/3)
+
+Amaç: motor sayfası dolu gelsin; kullanıcı isterse değiştirsin, istemezse doğrudan geçsin.
+
+## Dosyalar
+- `src/MyG.DriveAssistant/ViewModels/WizardViewModel.cs`: motor alanları, `OnSelectedSupplyChanged`, `Rebuild`, `Apply(SetupFile)`
+- `src/MyG.DriveAssistant/Views/WizardView.xaml`: satır ~253-274
+- `src/MyG.DriveAssistant.Ui/Components/MotorStep.razor`
+- `src/MyG.DriveAssistant.Core/Drives/SetupReport.cs`
+- `tests/MyG.DriveAssistant.Core.Tests/WizardViewModelTests.cs`
+
+## Yapılacak
+- Varsayılan: 0,75 kW, 50 Hz, 1410 d/dk. Besleme sınıfının `MaxMotorVoltage` değeri 380 V ve üstüyse 400 V / 1,9 A (yıldız), altındaysa 230 V / 3,3 A (üçgen). Sınıf seçilmemişse 400 V.
+- Kullanıcı motor alanlarından birini değiştirene kadar besleme sınıfı değişince varsayılan yenilenir; değiştirdikten sonra hiçbir alanın üstüne yazılmaz.
+- `IsDefaultMotor`: beş alan da varsayılandaysa true. Ayar dosyasından gelen değerler kullanıcı değeri sayılır.
+- `IsDefaultMotor` iken motor ve sonuç sayfasında, raporda sarı uyarı: "Varsayılan motor değerleri kullanılıyor (0,75 kW, 1,9 A). Motor farklıysa etiketten gir; akım ve termik koruma buna göre ayarlanır." İlerlemeyi engellemez, onay istemez.
+- "Varsayılana dön" düğmesi. Alana dokununca metnin tamamı seçilsin ki yazınca eskisi silinsin.
+- Etiket uyumsuzluğu denetimi (`MotorNameplate.Check`) aynen çalışır: gücü değiştirip akımı eski bırakan kişi uyarılmalı.
+
+## Kabul
+- Test: hiç dokunmadan plan `IsReady`; 230 V sınıfında 3,3 A; elle girilen değer besleme değişince korunur; 5,5 kW + 1,9 A uyarı ya da hata verir.
+
+## Ortak kurallar
+- Program register'lara yazmaz, start komutu vermez; bu ilke değişmez.
+- `obj`, `bin` ve `Data` dosyalarının tamamı açılmaz; `grep -n` kullan.
+- Belge ve commit metninde yapay zekâ adı geçmez.
+
+## Verify
+`dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`

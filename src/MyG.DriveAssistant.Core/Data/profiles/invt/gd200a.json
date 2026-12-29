@@ -65,7 +65,9 @@
     {"address": "0x2000", "name": "Komut (yaz)", "runCommand": true, "description": "0001H ileri · 0002H geri · 0005H dur · 0007H arıza reset"},
     {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 10.00 Hz = 1000"},
     {"address": "0x2100", "name": "Durum (oku)", "description": "1 ileri çalışıyor · 2 geri çalışıyor · 3 duruyor · 4 arıza"},
-    {"address": "0x3000", "name": "Çalışma frekansı (oku)", "description": "× 0.01 Hz"}
+    {"address": "0x3000", "kind": "outputFrequency", "name": "Çalışma frekansı (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x3004", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "× 0.1 A: 1,9 A = 19"},
+    {"address": "0x3005", "kind": "motorSpeed", "name": "Motor devri (oku)", "description": "1 = 1 d/dk"}
   ],
   "manuals": [
     {"title": "Goodrive200A Manual V3.1 (EN)", "url": "https://www.invt.com/uploads/file1/20260805/GD200A_Manual_EN_V3.1.pdf"}

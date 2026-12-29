@@ -61,7 +61,8 @@
     {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 25.00 Hz = 2500"},
     {"address": "0x2100", "name": "Arıza kodu (oku)", "description": "0 = arıza yok; kod karşılığı kılavuzda"},
     {"address": "0x2102", "name": "Frekans komutu (oku)", "description": "× 0.01 Hz"},
-    {"address": "0x2103", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"}
+    {"address": "0x2103", "kind": "outputFrequency", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x2104", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "× 0.1 A: 1,9 A = 19"}
   ],
   "manuals": [
     {"title": "VFD-F User Manual (EN)", "url": "https://dn760101.eu.archive.org/0/items/manualsonline-id-05da77d5-92ef-4aa8-b8c0-d98a8c813de0/05da77d5-92ef-4aa8-b8c0-d98a8c813de0.pdf"}

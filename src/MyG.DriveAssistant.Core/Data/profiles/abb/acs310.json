@@ -64,7 +64,9 @@
     {"address": "0x0000", "name": "Kontrol kelimesi 40001 (yaz)", "runCommand": true, "description": "Sırayla 0476H → 0477H → 047FH çalıştırır; 0477H durdurur. Bit 7 arıza reset. Bit tablosunu kılavuzdan doğrula."},
     {"address": "0x0001", "name": "Referans 40002 (yaz)", "description": "20000 = parametre 1105 (tam hız); eksi değer geri yön"},
     {"address": "0x0003", "name": "Durum kelimesi 40004 (oku)", "description": "Bit 3 arıza · bit 8 hedef hızda"},
-    {"address": "0x0066", "name": "Çıkış frekansı 40103 (oku)", "description": "× 0.1 Hz (parametre 0103). 40005 fabrikada boştur; 5310’a bağlıdır"}
+    {"address": "0x0066", "kind": "outputFrequency", "name": "Çıkış frekansı 40103 (oku)", "description": "× 0.1 Hz (parametre 0103). 40005 fabrikada boştur; 5310’a bağlıdır"},
+    {"address": "0x0065", "kind": "motorSpeed", "name": "Motor devri 40102 (oku)", "description": "Parametre 0102, 1 = 1 d/dk"},
+    {"address": "0x0067", "kind": "outputCurrent", "name": "Çıkış akımı 40104 (oku)", "description": "Parametre 0104, × 0.1 A: 1,9 A = 19"}
   ],
   "manuals": [
     {"title": "ACS310 User’s Manual (EN)", "url": "https://www-acc.gsi.de/wiki/pub/IC/Manuals/EN_ACS310_UM_D_A4.pdf"},

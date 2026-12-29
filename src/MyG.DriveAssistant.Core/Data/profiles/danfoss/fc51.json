@@ -68,7 +68,8 @@
     {"address": "0x0AF9", "name": "2810 Kontrol kelimesi (yaz)", "runCommand": true, "description": "Bit 10 = 1 olmadan geçerli sayılmaz · bit 6 start · bit 7 reset (kılavuzdaki FC profili)"},
     {"address": "0x0AFA", "name": "2811 Hız referansı (yaz)", "description": "16384 = %100 (3-03)"},
     {"address": "0x0B5D", "name": "2910 Durum kelimesi (oku)", "description": "FC profili"},
-    {"address": "0x0B5E", "name": "2911 Çıkış frekansı (oku)", "description": "16384 = %100"}
+    {"address": "0x0B5E", "kind": "outputFrequency", "name": "2911 Çıkış frekansı (oku)", "description": "16384 = %100"},
+    {"address": "0x3F0B", "kind": "outputCurrent", "name": "16-14 Motor akımı (oku)", "description": "Register = parametre no × 10 − 1; 32 bit, 2 register oku, × 0.01 A. Kılavuzdan doğrula."}
   ],
   "manuals": [
     {"title": "FC 51 Programming Guide MG02C702 (EN)", "url": "https://files.danfoss.com/test/Drives/MG02C702.pdf"},

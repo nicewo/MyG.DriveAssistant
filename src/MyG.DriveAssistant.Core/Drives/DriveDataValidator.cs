@@ -49,7 +49,9 @@ public static partial class DriveDataValidator
         foreach (var r in p.Registers)
         {
             if (!DriveParameter.TryParseAddress(r.Address, out _)) e.Add($"register {r.Name}: geçersiz adres '{r.Address}'");
+            if (r.Kind is not null && r.RunCommand) e.Add($"register {r.Name}: okuma türü olan satır komut olamaz");
         }
+        e.AddRange(p.Registers.Where(r => r.Kind is not null).GroupBy(r => r.Kind).Where(g => g.Count() > 1).Select(g => $"register türü iki kez: {g.Key}"));
         if (p.FieldVerified is { } fv && string.IsNullOrWhiteSpace(fv.Drive)) e.Add("fieldVerified: sürücü modeli boş");
         foreach (var m in p.Manuals)
         {

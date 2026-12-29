@@ -75,7 +75,8 @@
     {"address": "0x2001", "name": "Frekans komutu (yaz)", "description": "× 0.01 Hz: 25.00 Hz = 2500"},
     {"address": "0x2100", "name": "Arıza kodu (oku)", "description": "0 = arıza yok; kod karşılığı kılavuzda"},
     {"address": "0x2102", "name": "Frekans komutu (oku)", "description": "× 0.01 Hz"},
-    {"address": "0x2103", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"}
+    {"address": "0x2103", "kind": "outputFrequency", "name": "Çıkış frekansı (oku)", "description": "× 0.01 Hz"},
+    {"address": "0x2104", "kind": "outputCurrent", "name": "Çıkış akımı (oku)", "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."}
   ],
   "manuals": [
     {"title": "VFD-VE User Manual (EN)", "url": "https://www.mouser.com/datasheet/3/1208/1/Delta_VFD_VE_User_Manual.pdf"}

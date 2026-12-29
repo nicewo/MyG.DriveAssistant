@@ -1,0 +1,639 @@
+{
+ "ekle": [
+  {
+   "driveId": "delta-ms300",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.01 A: 1,90 A = 190. 655,35 A üstünde × 0.1 A olur"
+  },
+  {
+   "driveId": "delta-me300",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.01 A: 1,90 A = 190. 655,35 A üstünde × 0.1 A olur"
+  },
+  {
+   "driveId": "delta-mh300",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.01 A: 1,90 A = 190. 655,35 A üstünde × 0.1 A olur"
+  },
+  {
+   "driveId": "delta-ms300",
+   "address": "0x210C",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk"
+  },
+  {
+   "driveId": "delta-me300",
+   "address": "0x210C",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk"
+  },
+  {
+   "driveId": "delta-c2000",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "delta-c200",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağı güce göre değişebilir; ilk okumada paneldeki akımla karşılaştır"
+  },
+  {
+   "driveId": "delta-ch2000",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağı güce göre değişebilir; ilk okumada paneldeki akımla karşılaştır"
+  },
+  {
+   "driveId": "delta-c2000",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, sürücünün tahmini ya da enkoder. İşaretli sayı: geri yönde eksi"
+  },
+  {
+   "driveId": "delta-c200",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, sürücünün tahmini ya da enkoder. İşaretli sayı: geri yönde eksi"
+  },
+  {
+   "driveId": "delta-ch2000",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, sürücünün tahmini ya da enkoder. İşaretli sayı: geri yönde eksi"
+  },
+  {
+   "driveId": "delta-c2000-plus",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-cp2000",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-cfp2000",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-ct2000",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-c2000-plus",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, işaretli sayı. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-cp2000",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, işaretli sayı. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-cfp2000",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, işaretli sayı. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-ct2000",
+   "address": "0x2207",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk, işaretli sayı. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-vfd-e",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "delta-vfd-el",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "delta-vfd-f",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "delta-vfd-s",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.01 A: 1,90 A = 190"
+  },
+  {
+   "driveId": "delta-vfd-b",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-vfd-m",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-vfd-l",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-vfd-ve",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "delta-vfd-el-w",
+   "address": "0x2104",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ondalık basamağını ilk okumada paneldeki akımla karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "invt-gd20",
+   "address": "0x3004",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "invt-gd200a",
+   "address": "0x3004",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "invt-gd20",
+   "address": "0x3005",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk"
+  },
+  {
+   "driveId": "invt-gd200a",
+   "address": "0x3005",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk"
+  },
+  {
+   "driveId": "ls-g100",
+   "address": "0x0015",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk"
+  },
+  {
+   "driveId": "ls-m100",
+   "address": "0x0015",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "ls-s100",
+   "address": "0x0015",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "ls-ig5a",
+   "address": "0x0015",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "1 = 1 d/dk. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "veichi-ac310",
+   "address": "0x2101",
+   "kind": "outputFrequency",
+   "name": "Çıkış frekansı (oku)",
+   "description": "C00.01, × 0.1 Hz: 50,0 Hz = 500"
+  },
+  {
+   "driveId": "veichi-ac310",
+   "address": "0x2102",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "C00.02, × 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "veichi-ac310",
+   "address": "0x2105",
+   "kind": "motorSpeed",
+   "name": "Motor devri (oku)",
+   "description": "C00.05, 1 = 1 d/dk"
+  },
+  {
+   "driveId": "mitsubishi-fr-d700",
+   "address": "0x00C9",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı 40202 (oku)",
+   "description": "× 0.01 A: 1,90 A = 190"
+  },
+  {
+   "driveId": "mitsubishi-fr-e700",
+   "address": "0x00C9",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı 40202 (oku)",
+   "description": "× 0.01 A: 1,90 A = 190. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "abb-acs355",
+   "address": "0x0065",
+   "kind": "motorSpeed",
+   "name": "Motor devri 40102 (oku)",
+   "description": "Parametre 0102, 1 = 1 d/dk"
+  },
+  {
+   "driveId": "abb-acs310",
+   "address": "0x0065",
+   "kind": "motorSpeed",
+   "name": "Motor devri 40102 (oku)",
+   "description": "Parametre 0102, 1 = 1 d/dk"
+  },
+  {
+   "driveId": "abb-acs355",
+   "address": "0x0067",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı 40104 (oku)",
+   "description": "Parametre 0104, × 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "abb-acs310",
+   "address": "0x0067",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı 40104 (oku)",
+   "description": "Parametre 0104, × 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "siemens-v20",
+   "address": "0x0155",
+   "kind": "outputFrequency",
+   "name": "40342 Çıkış frekansı (oku)",
+   "description": "r0024, × 0.01 Hz: 50,00 Hz = 5000. İşaretli sayı"
+  },
+  {
+   "driveId": "siemens-g120c",
+   "address": "0x0155",
+   "kind": "outputFrequency",
+   "name": "40342 Çıkış frekansı (oku)",
+   "description": "r0024, × 0.01 Hz: 50,00 Hz = 5000. İşaretli sayı"
+  },
+  {
+   "driveId": "siemens-g120-cu240e2",
+   "address": "0x0155",
+   "kind": "outputFrequency",
+   "name": "40342 Çıkış frekansı (oku)",
+   "description": "r0024, × 0.01 Hz: 50,00 Hz = 5000. İşaretli sayı"
+  },
+  {
+   "driveId": "siemens-v20",
+   "address": "0x0158",
+   "kind": "outputCurrent",
+   "name": "40345 Çıkış akımı (oku)",
+   "description": "r0027, × 0.01 A: 1,90 A = 190"
+  },
+  {
+   "driveId": "siemens-g120c",
+   "address": "0x0158",
+   "kind": "outputCurrent",
+   "name": "40345 Çıkış akımı (oku)",
+   "description": "r0027, × 0.01 A: 1,90 A = 190"
+  },
+  {
+   "driveId": "siemens-g120-cu240e2",
+   "address": "0x0158",
+   "kind": "outputCurrent",
+   "name": "40345 Çıkış akımı (oku)",
+   "description": "r0027, × 0.01 A: 1,90 A = 190"
+  },
+  {
+   "driveId": "siemens-v20",
+   "address": "0x0154",
+   "kind": "motorSpeed",
+   "name": "40341 Motor devri (oku)",
+   "description": "r0022, 1 = 1 d/dk. İşaretli sayı"
+  },
+  {
+   "driveId": "siemens-g120c",
+   "address": "0x0154",
+   "kind": "motorSpeed",
+   "name": "40341 Motor devri (oku)",
+   "description": "r0022, 1 = 1 d/dk. İşaretli sayı"
+  },
+  {
+   "driveId": "siemens-g120-cu240e2",
+   "address": "0x0154",
+   "kind": "motorSpeed",
+   "name": "40341 Motor devri (oku)",
+   "description": "r0022, 1 = 1 d/dk. İşaretli sayı"
+  },
+  {
+   "driveId": "fuji-frenic-mini-c2",
+   "address": "0x080B",
+   "kind": "outputCurrent",
+   "name": "M11 Çıkış akımı (oku)",
+   "description": "× 0.01 %: 10000 = sürücü etiket akımının %100’ü (amper değildir)"
+  },
+  {
+   "driveId": "schneider-atv320",
+   "address": "0x0C84",
+   "kind": "outputCurrent",
+   "name": "3204 Motor akımı LCR (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "schneider-atv12",
+   "address": "0x0C84",
+   "kind": "outputCurrent",
+   "name": "3204 Motor akımı LCR (oku)",
+   "description": "× 0.1 A: 1,9 A = 19"
+  },
+  {
+   "driveId": "schneider-atv320",
+   "address": "0x219C",
+   "kind": "motorSpeed",
+   "name": "8604 Motor devri RFRD (oku)",
+   "description": "1 = 1 d/dk, işaretli sayı"
+  },
+  {
+   "driveId": "schneider-atv12",
+   "address": "0x219C",
+   "kind": "motorSpeed",
+   "name": "8604 Motor devri RFRD (oku)",
+   "description": "1 = 1 d/dk, işaretli sayı. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "yaskawa-v1000",
+   "address": "0x0024",
+   "kind": "outputFrequency",
+   "name": "Çıkış frekansı (oku)",
+   "description": "× 0.01 Hz (o1-03 fabrika ayarında). Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "yaskawa-ga500",
+   "address": "0x0024",
+   "kind": "outputFrequency",
+   "name": "Çıkış frekansı (oku)",
+   "description": "× 0.01 Hz (o1-03 fabrika ayarında). Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "yaskawa-v1000",
+   "address": "0x0026",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ölçeğini ilk okumada paneldeki U1-03 ile karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "yaskawa-ga500",
+   "address": "0x0026",
+   "kind": "outputCurrent",
+   "name": "Çıkış akımı (oku)",
+   "description": "Ölçeğini ilk okumada paneldeki U1-03 ile karşılaştır. Kılavuzdan doğrula."
+  },
+  {
+   "driveId": "danfoss-fc51",
+   "address": "0x3F0B",
+   "kind": "outputCurrent",
+   "name": "16-14 Motor akımı (oku)",
+   "description": "Register = parametre no × 10 − 1; 32 bit, 2 register oku, × 0.01 A. Kılavuzdan doğrula."
+  }
+ ],
+ "turVer": [
+  {
+   "driveId": "abb-acs310",
+   "address": "0x0066",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "abb-acs355",
+   "address": "0x0066",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-c200",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-c2000",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-c2000-plus",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-cfp2000",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-ch2000",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-cp2000",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-ct2000",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-me300",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-mh300",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-ms300",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-b",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-e",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-el",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-el-w",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-f",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-l",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-m",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-s",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "delta-vfd-ve",
+   "address": "0x2103",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "fuji-frenic-mini-c2",
+   "address": "0x0809",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "invt-gd20",
+   "address": "0x3000",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "invt-gd200a",
+   "address": "0x3000",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "ls-g100",
+   "address": "0x0009",
+   "kind": "outputCurrent"
+  },
+  {
+   "driveId": "ls-g100",
+   "address": "0x000A",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "ls-ig5a",
+   "address": "0x0009",
+   "kind": "outputCurrent"
+  },
+  {
+   "driveId": "ls-ig5a",
+   "address": "0x000A",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "ls-m100",
+   "address": "0x0009",
+   "kind": "outputCurrent"
+  },
+  {
+   "driveId": "ls-m100",
+   "address": "0x000A",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "ls-s100",
+   "address": "0x0009",
+   "kind": "outputCurrent"
+  },
+  {
+   "driveId": "ls-s100",
+   "address": "0x000A",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "mitsubishi-fr-d700",
+   "address": "0x00C8",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "mitsubishi-fr-e700",
+   "address": "0x00C8",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "schneider-atv12",
+   "address": "0x0C82",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "schneider-atv320",
+   "address": "0x0C82",
+   "kind": "outputFrequency"
+  },
+  {
+   "driveId": "danfoss-fc51",
+   "address": "0x0B5E",
+   "kind": "outputFrequency"
+  }
+ ]
+}

@@ -70,7 +70,10 @@
     {"address": "0x0063", "name": "40100 Kontrol kelimesi (yaz)", "description": "047EH = dur, hazır (start değildir). 047FH = çalış, yalnız start haberleşmedeyse. Bit 7 arıza reset · bit 11 geri yön"},
     {"address": "0x0064", "name": "40101 Hız komutu (yaz)", "description": "16384 = %100 = p2000"},
     {"address": "0x006D", "name": "40110 Durum kelimesi (oku)", "description": "Bit 3 arıza"},
-    {"address": "0x006E", "name": "40111 Gerçek hız (oku)", "description": "16384 = %100 = p2000"}
+    {"address": "0x006E", "name": "40111 Gerçek hız (oku)", "description": "16384 = %100 = p2000"},
+    {"address": "0x0155", "kind": "outputFrequency", "name": "40342 Çıkış frekansı (oku)", "description": "r0024, × 0.01 Hz: 50,00 Hz = 5000. İşaretli sayı"},
+    {"address": "0x0158", "kind": "outputCurrent", "name": "40345 Çıkış akımı (oku)", "description": "r0027, × 0.01 A: 1,90 A = 190"},
+    {"address": "0x0154", "kind": "motorSpeed", "name": "40341 Motor devri (oku)", "description": "r0022, 1 = 1 d/dk. İşaretli sayı"}
   ],
   "manuals": [
     {"title": "CU240B-2 / CU240E-2 Operating Instructions 01/2011 (EN)", "url": "https://pogoni.etf.bg.ac.rs/PLC_PLUS/Control_Units_CU240B-2_and_CU240E-2_en-US.pdf"},
