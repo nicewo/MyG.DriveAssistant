@@ -107,7 +107,7 @@ else
 
     private List<PlanMessage> Advice => Step switch
     {
-        1 => [.. Vm.Advice.Except(MotorMessages)],
+        1 => [.. Vm.Advice.Except(MotorMessages).Where(m => m.Text != Vm.DefaultMotorWarning)],
         2 => [.. Vm.Advice.Intersect(MotorMessages)],
         _ => [],
     };

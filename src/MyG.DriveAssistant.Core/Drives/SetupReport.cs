@@ -75,7 +75,7 @@ public static class SetupReport
         }
 
         b.Append("<h2>Uyarılar</h2><ul>");
-        foreach (var w in plan.Messages) b.Append("<li>").Append(H(w.Text)).Append("</li>");
+        foreach (var w in plan.Messages) b.Append(w.Level == MessageLevel.Warning ? "<li class=\"open\">" : "<li>").Append(H(w.Text)).Append("</li>");
         b.Append("</ul><h2>Teslim</h2><table class=\"sign\"><tr><td>Devreye alan (ad, imza)</td><td>Teslim alan (ad, imza)</td></tr></table>");
         b.Append("<p><small>Veri kaynağı: ").Append(H(plan.Drive.Source)).Append("</small></p></body></html>");
         return b.ToString();

@@ -28,6 +28,58 @@ public class WizardViewModelTests
         Assert.Empty(w.Rows);
     }
 
+    [Theory]
+    [InlineData("230", "230", "3,3")]
+    [InlineData("460", "400", "1,9")]
+    public void Untouched_default_motor_is_ready_and_warned(string supply, string voltage, string current)
+    {
+        var w = new WizardViewModel(DriveCatalog.LoadEmbedded());
+        w.SelectedDrive = w.Drives.Single(d => d.Id == "delta-ms300");
+        w.SelectedSupply = w.Supplies.Single(s => s.Id == supply);
+        w.SelectedRecipe = w.Recipes.Single(r => r.Id == "two-wire-pot");
+        Assert.True(w.IsReady);
+        Assert.True(w.IsDefaultMotor);
+        Assert.Equal(voltage, w.MotorVoltage);
+        Assert.Equal(current, w.MotorCurrent);
+        Assert.Contains(w.Advice, m => m.Text == w.DefaultMotorWarning);
+        Assert.Contains(w.Plan!.Messages, m => m.Text == w.DefaultMotorWarning);
+    }
+
+    [Fact]
+    public void Typed_motor_values_survive_supply_change_until_reset()
+    {
+        var w = Filled();
+        w.SelectedSupply = w.Supplies.Single(s => s.Id == "230");
+        Assert.Equal("1,5", w.MotorPower);
+        Assert.Equal("3,4", w.MotorCurrent);
+        Assert.False(w.IsDefaultMotor);
+        w.ResetMotorCommand.Execute(null);
+        Assert.True(w.IsDefaultMotor);
+        Assert.Equal("3,3", w.MotorCurrent);
+    }
+
+    [Fact]
+    public void Changing_power_but_keeping_default_current_warns()
+    {
+        var w = Filled("delta-ms300");
+        w.ResetMotorCommand.Execute(null);
+        w.MotorPower = "5,5";
+        Assert.False(w.IsDefaultMotor);
+        Assert.Contains(w.Plan!.Messages, m => m.Level != MessageLevel.Info && m.Text.Contains("birbirini tutmuyor"));
+    }
+
+    [Fact]
+    public void Values_from_a_setup_file_count_as_typed()
+    {
+        var source = new WizardViewModel(DriveCatalog.LoadEmbedded());
+        source.SelectedDrive = source.Drives.Single(d => d.Id == "delta-ms300");
+        source.SelectedSupply = source.Supplies.Single(s => s.Id == "460");
+        source.SelectedRecipe = source.Recipes.Single(r => r.Id == "two-wire-pot");
+        var w = new WizardViewModel(DriveCatalog.LoadEmbedded());
+        w.Apply(source.ToSetupFile());
+        Assert.False(w.IsDefaultMotor);
+    }
+
     [Fact]
     public void Ready_after_all_steps_and_not_ready_when_a_value_is_cleared()
     {

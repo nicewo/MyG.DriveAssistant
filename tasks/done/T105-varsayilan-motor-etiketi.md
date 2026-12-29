@@ -31,3 +31,16 @@ Amaç: motor sayfası dolu gelsin; kullanıcı isterse değiştirsin, istemezse 
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `dotnet test --solution MyG.DriveAssistant.slnx --no-build`
+
+
+## Result (2026-12-30 00:31, sonnet)
+Local build: dotnet ok
+
+Motor sayfası artık varsayılan değerlerle dolu geliyor: 0,75 kW, 50 Hz, 1410 d/dk; besleme sınıfına göre 400 V / 1,9 A ya da 230 V / 3,3 A. Hiçbir alana dokunmadan plan hazır oluyor.
+- **Uyarı:** Varsayılan değerler kullanıldığı sürece motor sayfasında, sonuç sayfasında ve raporda görünüyor; ilerlemeyi engellemiyor. Uygulamadaki mevcut uyarı rengini (turuncu/amber) kullandım. Raporda diğer "Warning" uyarıları da artık aynı renkte.
+- **Ayar dosyası:** Dosyadan gelen değerler, varsayılanla aynı olsa bile kullanıcı değeri sayılıyor ve uyarı çıkmıyor. Yani hiç dokunmadan kaydedilen bir ayar tekrar açıldığında uyarı görünmez.
+- **Elle denenmesi gereken:** WPF ve web arayüzünü çalıştırmadım. "Varsayılana dön" düğmesine ve alana tıklayınca metnin tamamının seçilmesine bakman gerekiyor.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant/ViewModels/WizardViewModel.cs, src/MyG.DriveAssistant/Views/WizardView.xaml, src/MyG.DriveAssistant/Views/WizardView.xaml.cs, src/MyG.DriveAssistant.Ui/Components/MotorStep.razor, src/MyG.DriveAssistant.Ui/Pages/Wizard.razor, src/MyG.DriveAssistant.Core/Drives/SetupReport.cs, tests/MyG.DriveAssistant.Core.Tests/WizardViewModelTests.cs
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: 0 uyarı, 0 hata; `dotnet test --solution MyG.DriveAssistant.slnx --no-build`: 639/639 başarılı
+Remaining: arayüz davranışı elle denenmedi (WPF ve web)

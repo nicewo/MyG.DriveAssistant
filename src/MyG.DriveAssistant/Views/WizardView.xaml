@@ -247,7 +247,7 @@
 
                 <!-- ================= 3 Motor ================= -->
                 <StackPanel Visibility="{Binding SelectedStep.Number, Converter={StaticResource StepVis}, ConverterParameter=3}">
-                    <WrapPanel>
+                    <WrapPanel GotKeyboardFocus="OnMotorFieldFocus" PreviewMouseLeftButtonDown="OnMotorFieldClick">
                         <StackPanel Width="125" Margin="0,0,16,0">
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Güç (kW)" />
                             <TextBox Text="{Binding Wizard.MotorPower, UpdateSourceTrigger=PropertyChanged}" />
@@ -269,6 +269,8 @@
                             <TextBox Text="{Binding Wizard.MotorSpeed, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </WrapPanel>
+                    <Button Content="Varsayılana dön" Command="{Binding Wizard.ResetMotorCommand}" HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    <TextBlock Text="{Binding Wizard.DefaultMotorWarning}" Foreground="{StaticResource Orange}" TextWrapping="Wrap" Margin="0,10,0,0" />
                     <CheckBox Content="Motorun ayrı beslenen soğutma fanı var" IsChecked="{Binding Wizard.ForcedCooling}" Margin="0,16,0,8" />
                     <TextBlock Style="{StaticResource Hint}" Text="Fan motor miline bağlıysa işaretleme: düşük devirde motor az soğur, termik koruma buna göre ayarlanır." />
                     <TextBlock Text="{Binding Wizard.MotorSummary}" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="0,12,0,12" />

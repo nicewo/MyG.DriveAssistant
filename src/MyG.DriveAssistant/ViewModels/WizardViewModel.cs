@@ -139,12 +139,21 @@ public sealed partial class WizardViewModel : ObservableObject
     // 2 — tarif
     [ObservableProperty] public partial Recipe? SelectedRecipe { get; set; }
 
-    // 3 — motor etiketi (bilerek boş başlar: örnek değer yanlışlıkla sürücüye girilmesin)
-    [ObservableProperty] public partial string MotorPower { get; set; } = "";
-    [ObservableProperty] public partial string MotorVoltage { get; set; } = "";
-    [ObservableProperty] public partial string MotorCurrent { get; set; } = "";
-    [ObservableProperty] public partial string MotorFrequency { get; set; } = "50";
-    [ObservableProperty] public partial string MotorSpeed { get; set; } = "";
+    // 3 — motor etiketi: varsayılanla dolu gelir, kullanıcı değiştirmedikçe besleme sınıfını izler
+    private const string DefaultPower = "0,75";
+    private const string DefaultFrequency = "50";
+    private const string DefaultSpeed = "1410";
+    private bool _settingDefaults;
+    private bool _motorEdited;
+    private bool _motorFromFile;
+
+    [ObservableProperty] public partial string MotorPower { get; set; } = DefaultPower;
+    [ObservableProperty] public partial string MotorVoltage { get; set; } = "400";
+    [ObservableProperty] public partial string MotorCurrent { get; set; } = "1,9";
+    [ObservableProperty] public partial string MotorFrequency { get; set; } = DefaultFrequency;
+    [ObservableProperty] public partial string MotorSpeed { get; set; } = DefaultSpeed;
+    [ObservableProperty] public partial bool IsDefaultMotor { get; private set; }
+    [ObservableProperty] public partial string DefaultMotorWarning { get; private set; } = "";
     [ObservableProperty] public partial bool ForcedCooling { get; set; }
     [ObservableProperty] public partial string MotorSummary { get; private set; } = "";
 
@@ -237,6 +246,7 @@ public sealed partial class WizardViewModel : ObservableObject
         MotorCurrent = file.MotorCurrent;
         MotorFrequency = file.MotorFrequency;
         MotorSpeed = file.MotorSpeed;
+        _motorEdited = _motorFromFile = true; // dosyadaki değerler kullanıcının değeridir
         ForcedCooling = file.ForcedCooling;
         SelectedRecipe = recipe;
         foreach (var i in Inputs)
@@ -271,7 +281,53 @@ public sealed partial class WizardViewModel : ObservableObject
         Rebuild();
     }
 
-    partial void OnSelectedSupplyChanged(VoltageClass? value) => Rebuild();
+    partial void OnSelectedSupplyChanged(VoltageClass? value)
+    {
+        if (!_motorEdited) FillDefaultMotor();
+        Rebuild();
+    }
+
+    /// <summary>Besleme sınıfına göre 0,75 kW motor: 400 V yıldız ya da 230 V üçgen. Sınıf yoksa 400 V.</summary>
+    private (string Voltage, string Current) DefaultConnection() =>
+        SelectedSupply is { MaxMotorVoltage: < 380 } ? ("230", "3,3") : ("400", "1,9");
+
+    private void FillDefaultMotor()
+    {
+        var (voltage, current) = DefaultConnection();
+        var rebuilding = _rebuilding;
+        _rebuilding = _settingDefaults = true; // ara değerlerle plan kurulmaz, işaretler kaybolmaz
+        try
+        {
+            MotorPower = DefaultPower;
+            MotorVoltage = voltage;
+            MotorCurrent = current;
+            MotorFrequency = DefaultFrequency;
+            MotorSpeed = DefaultSpeed;
+        }
+        finally
+        {
+            _rebuilding = rebuilding;
+            _settingDefaults = false;
+        }
+    }
+
+    [RelayCommand]
+    private void ResetMotor()
+    {
+        _motorEdited = _motorFromFile = false;
+        FillDefaultMotor();
+        Rebuild();
+    }
+
+    private void OnMotorEdited()
+    {
+        if (!_settingDefaults)
+        {
+            _motorEdited = true;
+            _motorFromFile = false;
+        }
+        Rebuild();
+    }
 
     partial void OnSelectedRecipeChanged(Recipe? value)
     {
@@ -298,10 +354,10 @@ public sealed partial class WizardViewModel : ObservableObject
         foreach (var i in Inputs) i.SetOptions(PlanBuilder.SupportedOptions(SelectedDrive, r, i.Input));
     }
 
-    partial void OnMotorPowerChanged(string value) => Rebuild();
-    partial void OnMotorVoltageChanged(string value) => Rebuild();
-    partial void OnMotorCurrentChanged(string value) => Rebuild();
-    partial void OnMotorSpeedChanged(string value) => Rebuild();
+    partial void OnMotorPowerChanged(string value) => OnMotorEdited();
+    partial void OnMotorVoltageChanged(string value) => OnMotorEdited();
+    partial void OnMotorCurrentChanged(string value) => OnMotorEdited();
+    partial void OnMotorSpeedChanged(string value) => OnMotorEdited();
     partial void OnForcedCoolingChanged(bool value) => Rebuild();
 
     partial void OnMotorFrequencyChanged(string value)
@@ -311,7 +367,7 @@ public sealed partial class WizardViewModel : ObservableObject
             var defaults = PlanBuilder.DefaultInputs(r, Motor);
             foreach (var i in Inputs.Where(i => !i.IsTouched)) i.SetDefault(defaults[i.Key]);
         }
-        Rebuild();
+        OnMotorEdited();
     }
 
     [RelayCommand]
@@ -332,6 +388,14 @@ public sealed partial class WizardViewModel : ObservableObject
                 ? $"{motor.Poles} kutup · senkron {motor.SynchronousSpeed:0} d/dk"
                 : "";
 
+            var (voltage, current) = DefaultConnection();
+            IsDefaultMotor = !_motorFromFile
+                && motor.Power == Number(DefaultPower) && motor.Voltage == Number(voltage) && motor.Current == Number(current)
+                && motor.Frequency == Number(DefaultFrequency) && motor.Speed == Number(DefaultSpeed);
+            DefaultMotorWarning = IsDefaultMotor
+                ? $"Varsayılan motor değerleri kullanılıyor (0,75 kW, {current} A). Motor farklıysa etiketten gir; akım ve termik koruma buna göre ayarlanır."
+                : "";
+
             var values = Inputs.ToDictionary(i => i.Key, i => i.Value, StringComparer.Ordinal);
             foreach (var i in Inputs) i.IsVisible = PlanBuilder.Applies(SelectedDrive, i.Input) && PlanBuilder.IsActive(i.Input.When, values);
 
@@ -343,6 +407,8 @@ public sealed partial class WizardViewModel : ObservableObject
             Plan = SelectedDrive is { } d && SelectedSupply is { } s && SelectedRecipe is { } r
                 ? PlanBuilder.Build(d, s, r, motor, values)
                 : null;
+            if (Plan is not null && IsDefaultMotor)
+                Plan = Plan with { Messages = [.. Plan.Messages, new(MessageLevel.Warning, DefaultMotorWarning)] };
 
             var messages = Plan?.Messages ?? missing;
             Problems = [.. messages.Where(m => m.Level == MessageLevel.Error)];
