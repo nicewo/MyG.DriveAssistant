@@ -1,0 +1,88 @@
+name: web
+
+# main'e push: web sürümünü derle → tarayıcıda denetle → GitHub Pages'e yayınla.
+# https://nicewo.github.io/MyG.DriveAssistant/
+# Denetim başarısızsa yayınlanmaz; gizli anahtar gerekmez.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/MyG.DriveAssistant.Core/**'
+      - 'src/MyG.DriveAssistant.Ui/**'
+      - 'src/MyG.DriveAssistant.Web/**'
+      - 'src/MyG.DriveAssistant/ViewModels/**'
+      - 'Directory.*.props'
+      - 'tests/web-smoke/**'
+      - '.github/workflows/web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  BASE_PATH: /MyG.DriveAssistant/
+  PLAYWRIGHT_VERSION: '1' # ana sürüm
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      # Yayından ÖNCE kaynakta değiştirilir: sonradan değiştirilen index.html service worker bütünlük özetini bozar
+      - name: Alt yol (base href)
+        run: |
+          web=src/MyG.DriveAssistant.Web/wwwroot
+          sed -i "s|<base href=\"/\" />|<base href=\"$BASE_PATH\" />|" $web/index.html
+          sed -i "s|^const base = \"/\";|const base = \"$BASE_PATH\";|" $web/service-worker.published.js
+          grep -qF "<base href=\"$BASE_PATH\" />" $web/index.html || { echo "::error::index.html base href değiştirilemedi"; exit 1; }
+          grep -qF "const base = \"$BASE_PATH\";" $web/service-worker.published.js || { echo "::error::service worker base değiştirilemedi"; exit 1; }
+
+      - name: Publish
+        run: dotnet publish src/MyG.DriveAssistant.Web/MyG.DriveAssistant.Web.csproj -c Release -o publish
+
+      - name: Pages dosyaları
+        run: |
+          cp publish/wwwroot/index.html publish/wwwroot/404.html
+          touch publish/wwwroot/.nojekyll
+
+      - name: Yayın öncesi denetim
+        run: |
+          npm install --no-save --no-package-lock --prefix tests/web-smoke playwright@$PLAYWRIGHT_VERSION
+          npx --prefix tests/web-smoke playwright install --with-deps chromium
+          node tests/web-smoke/smoke.mjs publish/wwwroot "$BASE_PATH"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: publish/wwwroot
+          include-hidden-files: true # .nojekyll
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

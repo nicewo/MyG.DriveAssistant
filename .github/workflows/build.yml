@@ -82,7 +82,7 @@ jobs:
             echo "Önceki release yok: ilk release yayınlanacak." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          app=$(git diff --name-only "$last" HEAD | grep -E '^(src/|Directory\.(Build|Packages)\.props$|global\.json$|MyG\.DriveAssistant\.slnx$)' || true)
+          app=$(git diff --name-only "$last" HEAD | grep -E '^(src/|Directory\.(Build|Packages)\.props$|global\.json$|MyG\.DriveAssistant\.slnx$)' | grep -vE '^src/MyG\.DriveAssistant\.(Web|Ui)/' || true)
           if [ -n "$app" ]; then
             echo "release=true" >> "$GITHUB_OUTPUT"
             { echo "**$last** sonrası uygulama dosyaları değişti → release yayınlanacak:"; echo '```'; echo "$app"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

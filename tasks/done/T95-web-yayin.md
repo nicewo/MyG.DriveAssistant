@@ -26,3 +26,16 @@ Amaç: main'e her gönderimde web sürümü https://nicewo.github.io/MyG.DriveAs
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo` ve `node --check tests/web-smoke/smoke.mjs`
+
+
+## Result (2026-12-29 23:46, sonnet)
+Local build: dotnet ok
+
+İşler yazıldı. Tarayıcı denetimi (`smoke.mjs`) henüz hiç çalıştırılmadı; ilk gerçek sınaması GitHub Actions'taki ilk koşu olacak.
+Görevdeki dosya listesine eklediklerim:
+- **`index.html`:** olmayan `MyG.DriveAssistant.Web.styles.css` bağlantısını sildim. Yerel publish çıktısında bu dosya yok; kalsaydı 404 verir ve denetim her seferinde yayını durdururdu.
+- **Service worker:** `web.yml`, `base href` ile birlikte `service-worker.published.js` içindeki `base` değerini de yayından önce `/MyG.DriveAssistant/` yapıyor. Kaynak dosyada `"/"` olarak kalıyor.
+STATUS: SUCCESS
+Files changed: `.github/workflows/web.yml` (yeni), `tests/web-smoke/smoke.mjs` (yeni), `.github/workflows/build.yml`, `src/MyG.DriveAssistant.Web/wwwroot/index.html`
+Build/Test: `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: başarılı (0 uyarı, 0 hata). `node --check tests/web-smoke/smoke.mjs`: başarılı. Yerel Web publish başarılı. Testler, Playwright denetimi ve workflow çalıştırılmadı.
+Remaining: Action sürümleri (`checkout@v6`, `setup-dotnet@v5`, `setup-node@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) internetten doğrulanamadı (`gh` ve WebFetch izni yoktu), ezbere yazıldı. İlk Actions koşusu kontrol edilmeli.
