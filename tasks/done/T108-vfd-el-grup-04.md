@@ -29,3 +29,12 @@ Amaç: bu gruptaki BÜTÜN parametreleri kılavuzdan veri dosyasına geçirmek.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-30 13:42, haiku)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: logs/kilavuz/parca/vfd-el-04.json (yeni), logs/kilavuz/parca/_gen_vfd_el_04.py (yeni üretici betik)
+Build/Test: `python logs/kilavuz/kapsam.py denetle vfd-el 04 04` → beklenen 30, girilen 30, eksik 0. `python logs/kilavuz/kapsam.py deger vfd-el 04 04` → şüpheli 1 (04.26 üst sınır 63, sayfa 84'te geçiyor; notes'ta açıklandı). `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 Uyarı, 0 Hata.
+Remaining: 04.20–04.24 (özet tabloda tek "04.19–04.25 Reserved" aralığı olarak geçiyor, denetle beklenen listesinde yok) JSON'a eklenmedi. 04.29–04.34 birimi kılavuzda "Hz" yazıyor; gecikme süresi olduğu için şüpheli, notes'ta belirtildi. runChange bilgisi kılavuzun okunan bölümlerinde yok; tüm parametrelerde "Kılavuzdan okunamadı" notu var. Donanımda doğrulanmadı.
