@@ -25,3 +25,12 @@ Amaç: kılavuzun klemens, haberleşme register'ı ve arıza tablolarını veri 
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-30 13:50, haiku)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: logs/kilavuz/parca/vfd-el-ek.json (yeni; terminals 26, registers 16, addressing, faults 36)
+Build/Test: `python -I -c "import json; ..."` (JSON geçerli, dört alan dolu); `dotnet build MyG.DriveAssistant.slnx -v q -nologo` başarılı, 0 uyarı, 0 hata. Donanımda doğrulanmadı.
+Remaining: Sayfa 21 tablosunda Frame A/B satır eşlemesi net değil, tork ve kablo değerleri doğrulanmalı. RS-485 pin ataması sayfa 20-24'te yok. Panel kodu metinde okunmayan arızalar (Low voltage, External Base Block, EEPROM, OV or LV, Temperature sensor error, PID arızaları) `? (ad)` olarak yazıldı. CF1.0, CF2.0, cF3.4, PtC1 ve cF3.3 için neden/çözüm sayfa 146-148'de yok ve notes'ta belirtildi. `page` değerleri kapsam aracının sayfa numarası (PDF sırası), basılı sayfa numarası değil.
