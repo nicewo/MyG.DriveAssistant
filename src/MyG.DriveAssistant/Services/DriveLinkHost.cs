@@ -28,10 +28,10 @@ public sealed class DriveLinkHost(AppLog log) : IDriveLinkHost
 
     private static string BackupFolder => Path.Combine(AppPaths.DataFolder, "yedek");
 
-    public string? OpenBackup()
+    public Task<string?> OpenBackupAsync()
     {
         var dialog = new OpenFileDialog { Title = "Yedekten yükle", Filter = "Sürücü yedeği (*.json)|*.json", InitialDirectory = BackupFolder };
-        return dialog.ShowDialog() == true ? File.ReadAllText(dialog.FileName) : null;
+        return Task.FromResult(dialog.ShowDialog() == true ? File.ReadAllText(dialog.FileName) : null);
     }
 
     public string SaveBackup(DriveBackup backup)
@@ -48,8 +48,8 @@ public sealed class DriveLinkHost(AppLog log) : IDriveLinkHost
     /// <summary>Arayüz denetiminde (--smoke) pencere açılmasın.</summary>
     public bool AutoConfirm { get; init; }
 
-    public bool Confirm(string title, string text) =>
-        AutoConfirm || MessageBox.Show(text, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+    public Task<bool> ConfirmAsync(string title, string text) =>
+        Task.FromResult(AutoConfirm || MessageBox.Show(text, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes);
 
     public void Log(string text, bool error)
     {

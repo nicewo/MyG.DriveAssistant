@@ -21,8 +21,8 @@ public interface IDriveLinkHost
     /// <summary>Yedeği yazar, dosya yolunu döndürür.</summary>
     string SaveBackup(DriveBackup backup);
     /// <summary>Yedek dosyası seçtirir ve içeriğini (JSON) verir; vazgeçilirse null.</summary>
-    string? OpenBackup();
-    bool Confirm(string title, string text);
+    Task<string?> OpenBackupAsync();
+    Task<bool> ConfirmAsync(string title, string text);
     void Log(string text, bool error);
 }
 
@@ -224,7 +224,8 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         DriveBackup backup;
         try
         {
-            if (_host.OpenBackup() is not { } json) return;
+            if (await _host.OpenBackupAsync() is not { } json) return;
+            if (!CanRestore()) return; // dosya seçilirken bağlantı kopmuş olabilir
             backup = DriveBackup.FromJson(json);
             steps = DriveTuner.RestoreSteps(_drive!, backup, _current, IsSimulated);
         }
@@ -248,10 +249,14 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         static string Shown(DriveParameter p, ushort raw) => p.Format(p.FromRaw(raw));
     }
 
+    /// <summary>Onay alınır; beklerken bağlantı kopmuş ya da işlem iptal edilmişse onay geçersizdir.</summary>
+    private async Task<bool> ConfirmedAsync(string title, string text, CancellationToken ct) =>
+        await _host.ConfirmAsync(title, text) && !ct.IsCancellationRequested && IsConnected;
+
     private Task WriteStepsAsync(string title, string text, IReadOnlyList<WriteStep> steps, bool markable = false) => RunAsync(async ct =>
     {
         CanMarkWorked = false;
-        if (!_host.Confirm(title, $"{_drive}{(IsSimulated ? " (simülasyon)" : "")}{Environment.NewLine}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}Bu {steps.Count} değer sürücüye yazılsın mı?")) return;
+        if (!await ConfirmedAsync(title, $"{_drive}{(IsSimulated ? " (simülasyon)" : "")}{Environment.NewLine}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}Bu {steps.Count} değer sürücüye yazılsın mı?", ct)) return;
         var n = 0;
         var bad = 0;
         try
@@ -307,7 +312,7 @@ public sealed partial class DriveLinkViewModel : ObservableObject
         var changes = LineChanges;
         var target = TargetLine!;
         var text = string.Join(Environment.NewLine, changes.Select(c => $"{c.Item.Code}  {c.CurrentText} → {c.Item.ValueText}   {c.Item.Meaning}"));
-        if (!_host.Confirm("Haberleşme ayarını değiştir", $"{_drive}{(IsSimulated ? " (simülasyon)" : "")}{Environment.NewLine}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}Şimdiki: {_setting}{Environment.NewLine}Yeni: {target}{Environment.NewLine}{Environment.NewLine}Ayar yazılıp yeni ayarla yeniden bağlanılsın mı?")) return;
+        if (!await ConfirmedAsync("Haberleşme ayarını değiştir", $"{_drive}{(IsSimulated ? " (simülasyon)" : "")}{Environment.NewLine}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}Şimdiki: {_setting}{Environment.NewLine}Yeni: {target}{Environment.NewLine}{Environment.NewLine}Ayar yazılıp yeni ayarla yeniden bağlanılsın mı?", ct)) return;
         var changer = new LineChanger(_drive!, ConnectLineAsync);
         try
         {

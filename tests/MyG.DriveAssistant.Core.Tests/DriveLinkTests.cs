@@ -264,8 +264,15 @@ public class DriveLinkTests
         public Task<DriveLine> OpenAsync(string port, ScanCombo combo, Action<string> lost) => throw new IOException("port yok");
         public string SaveBackup(DriveBackup backup) { Backups.Add(backup); return "yedek.csv"; }
         public string? BackupJson { get; set; }
-        public string? OpenBackup() => BackupJson;
-        public bool Confirm(string title, string text) => Answer;
+        public TaskCompletionSource<string?>? PendingBackup { get; set; }
+        public TaskCompletionSource<bool>? PendingAnswer { get; set; }
+        public int Asked { get; private set; }
+        public Task<string?> OpenBackupAsync() => PendingBackup?.Task ?? Task.FromResult(BackupJson);
+        public Task<bool> ConfirmAsync(string title, string text)
+        {
+            Asked++;
+            return PendingAnswer?.Task ?? Task.FromResult(Answer);
+        }
         public void Log(string text, bool error) { }
     }
 
@@ -321,5 +328,53 @@ public class DriveLinkTests
         Assert.Contains("okunamadı", link.Status, StringComparison.Ordinal);
         w.SelectedDrive = w.Drives.Single(d => d.Id == "delta-me300");
         Assert.False(link.IsConnected);
+    }
+
+    [Fact]
+    public async Task View_model_writes_nothing_when_cancelled_or_disconnected_while_waiting()
+    {
+        var w = new WizardViewModel(Catalog);
+        w.SelectedDrive = w.Drives.Single(d => d.Id == "delta-ms300");
+        w.SelectedSupply = w.Supplies[^1];
+        w.SelectedRecipe = w.Recipes[0];
+        (w.MotorPower, w.MotorVoltage, w.MotorCurrent, w.MotorSpeed) = ("1.5", "400", "3.4", "1420");
+        var host = new Host();
+        var link = new DriveLinkViewModel(w, host) { SelectedPort = PortChoice.Simulation };
+        await link.ConnectCommand.ExecuteAsync(null);
+        await link.CompareCommand.ExecuteAsync(null);
+
+        // İptal: bağlantı açık kalır, sürücü yeniden okununca farklar aynen durur
+        link.IsSafe = true;
+        host.PendingAnswer = new();
+        var write = link.WriteCommand.ExecuteAsync(null);
+        link.CancelCommand.Execute(null);
+        host.PendingAnswer.SetResult(true);
+        await write;
+        await link.CompareCommand.ExecuteAsync(null);
+        Assert.Contains(w.Rows, r => r.LinkState == "yazılacak");
+        Assert.False(link.UndoCommand.CanExecute(null));
+
+        // Kopma: onay sonradan gelse de yazma denenmez
+        link.IsSafe = true;
+        host.PendingAnswer = new();
+        write = link.WriteCommand.ExecuteAsync(null);
+        await link.DisconnectCommand.ExecuteAsync(null);
+        host.PendingAnswer.SetResult(true);
+        await write;
+        Assert.Equal("Bağlantı kesildi.", link.Status);
+
+        // Dosya seçilirken kopma: onay bile sorulmaz
+        await link.ConnectCommand.ExecuteAsync(null);
+        await link.CompareCommand.ExecuteAsync(null);
+        link.IsSafe = true;
+        host.PendingAnswer = null;
+        host.PendingBackup = new();
+        var asked = host.Asked;
+        var restore = link.RestoreCommand.ExecuteAsync(null);
+        await link.DisconnectCommand.ExecuteAsync(null);
+        host.PendingBackup.SetResult(host.Backups[0].ToJson());
+        await restore;
+        Assert.Equal(asked, host.Asked);
+        Assert.Equal("Bağlantı kesildi.", link.Status);
     }
 }
