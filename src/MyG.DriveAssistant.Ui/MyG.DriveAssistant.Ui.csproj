@@ -14,6 +14,7 @@
     <!-- Sihirbaz mantığı WPF türü kullanmaz; masaüstüyle aynı kaynak -->
     <Compile Include="..\MyG.DriveAssistant\ViewModels\WizardViewModel.cs" Link="ViewModels\WizardViewModel.cs" />
     <Compile Include="..\MyG.DriveAssistant\ViewModels\ManualViewModel.cs" Link="ViewModels\ManualViewModel.cs" />
+    <Compile Include="..\MyG.DriveAssistant\ViewModels\DriveLinkViewModel.cs" Link="ViewModels\DriveLinkViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MyG.DriveAssistant.Core\MyG.DriveAssistant.Core.csproj" />
