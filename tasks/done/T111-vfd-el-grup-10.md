@@ -29,3 +29,22 @@ Amaç: bu gruptaki BÜTÜN parametreleri kılavuzdan veri dosyasına geçirmek.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-30 13:48, haiku)
+Local build: dotnet ok
+
+Grup 10'un 44 parametresi `logs/kilavuz/parca/vfd-el-10.json` dosyasına yazıldı. Kılavuz sayfa 48-50 özet tablosu ve sayfa 114-121 ayrıntı bölümü kullanıldı.
+Kılavuzdaki çelişkiler `notes` alanında belirtildi:
+- **10.23**: özet tablo 0-9999, ayrıntı 1-9999 diyor. Ayrıntı esas alındı.
+- **10.44**: özet tablo fabrika değerini 0, ayrıntı 1 diyor. Ayrıntı esas alındı.
+- **10.36**: "her pompada aynı olmalı" cümlesi kimliklerle çeliştiği için şüpheli bırakıldı.
+- **10.41**: metinde "Pr01.41" yazıyor, Pr.10.41 olarak okundu.
+Seçim kararları:
+- Ayrılmış kodlar yalnız kontrol listesindeki 10.27, 10.34, 10.46 ve 10.48 olarak girildi. 10.28-10.33 ve 10.47 kılavuzda yalnız aralık olarak geçtiği için eklenmedi.
+- Metin, grup üretici betiği `logs/kilavuz/parca/_gen_vfd_el_10.py` ile yazıldı. Betik de aynı klasörde duruyor.
+- Çalışırken değişen parametreler (10.02, 10.03, 10.04) `runChange: true` olarak işaretlendi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/parca/vfd-el-10.json, logs/kilavuz/parca/_gen_vfd_el_10.py
+Build/Test: `python logs/kilavuz/kapsam.py denetle vfd-el 10 10` → beklenen 44, girilen 44, eksik 0. `python logs/kilavuz/kapsam.py deger vfd-el 10 10` → şüpheli 0. `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 uyarı, 0 hata.
+Remaining: 10.28-10.33 ve 10.47 ayrılmış kodları ayrı girilmedi (kılavuz yalnız aralık veriyor). Kılavuz doğrulaması yalnız PDF metni üzerinden yapıldı; donanımda doğrulanmadı.
