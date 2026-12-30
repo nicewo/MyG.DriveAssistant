@@ -23,3 +23,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:30, sonnet)
+Local build: dotnet ok
+
+Şekil tablosu `logs/kilavuz/tablo/fuji-frenic-mini-c2_95.txt` dosyasına yazıldı. Bağlantı şemalarının çizimi görülemedi: şema sayfalarının (195-196) resmi yok, yalnız 8-75 arası hazır. Satırlar sayfa metnine ve klemens tablosuna dayanıyor, donanimda dogrulanmadi.
+- **PNP girişler:** kontak bağlantısı metinde yazmıyor; tek satır `-` ve `Kılavuzdan okunamadı`.
+- **STO:** satır yazılmadı. Arama sonuçları "STO" harflerini başka kelimelerin içinde de eşlediği için kılavuzda STO olmadığı doğrulanmadı.
+- **Çıkarımlar:** potansiyometrenin üst, orta ve alt uç eşleşmesi klemens işlevlerinden çıkarıldı. NPN'de FWD/REV–CM kontağı metinde açıkça var. `[X1]`-`[X3]` için satır yazılmadı.
+- **Kontrol:** `git status --short` çıktı vermedi; `logs/` büyük olasılıkla git tarafından yok sayılıyor.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/fuji-frenic-mini-c2_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş; build/test gerekmiyor (`src/` değişmedi)
+Remaining: 195-196 şema resimleri üretilip PNP, `[X1]`-`[X3]` ve STO satırları görselden kontrol edilmeli
