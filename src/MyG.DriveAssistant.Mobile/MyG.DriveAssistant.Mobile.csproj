@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!-- Android uygulaması. CI'da Android iş yükü olmadığı için çözüme eklenmez. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ApplicationTitle>MyG Drive Assistant</ApplicationTitle>
+    <ApplicationId>com.mygtech.driveassistant</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Debug APK de adb ile tek başına kurulabilsin -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Android kaynak adında tire olamaz; Link ile yeniden adlandırılır -->
+    <MauiIcon Include="..\..\assets\app-256.png" Link="Resources\AppIcon\appicon.png" Color="#16191D" />
+    <MauiSplashScreen Include="..\..\assets\app-256.png" Link="Resources\Splash\splash.png" Color="#16191D" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MyG.DriveAssistant.Ui\MyG.DriveAssistant.Ui.csproj" />
+    <!-- Gömülü JSON yansımayla okunuyor; Core kırpılmasın -->
+    <TrimmerRootAssembly Include="MyG.DriveAssistant.Core" />
+  </ItemGroup>
+</Project>
