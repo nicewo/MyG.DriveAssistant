@@ -28,3 +28,16 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:22, haiku)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/fuji-frenic-mini-c2_102.txt (yeni; 22 satır: E30–E32, E34, E35, E37, E38, E39, E40, E41, E42, E43, E45, E48, E50, E51, E52, E60, E61, E62, E98, E99)
+Build/Test: `python logs/kilavuz/tablo.py kontrol fuji-frenic-mini-c2 209 210` → "beklenen 22, eksik 0" (ilk çalıştırmada E45 eksikti, eklendi, ikinci çalıştırmada temiz). `git status --short` çıktısı boş; logs/ dizini muhtemelen gitignore'da, dosya diskte mevcut.
+Remaining:
+- E34, E37 satırlarında Fabrika değeri "See Table A" (inverter kapasitesine göre) olduğu için `-` ve Not "Kılavuzdan okunamadı" yazıldı.
+- E45 "kullanılamaz" olarak eklendi (kılavuzda değeri yok). E46, E47 ayrı satır olarak yazılmadı; kontrol bunları beklemiyor, dipnot olarak E45 Not'unda belirtildi.
+- E31 için Fabrika 50.0 (E) alındı, ACU değeri 60.0 Not'a yazıldı (önceki dosyalardaki F03 ile aynı kural).
+- Donanımda doğrulanmadı: yok (dosya yalnızca kılavuz metninden üretildi).
