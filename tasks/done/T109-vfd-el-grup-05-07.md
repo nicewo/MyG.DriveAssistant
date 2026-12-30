@@ -29,3 +29,23 @@ Amaç: bu gruptaki BÜTÜN parametreleri kılavuzdan veri dosyasına geçirmek.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-30 13:44, haiku)
+Local build: dotnet ok
+
+Kararlar:
+- Çalışırken değiştirilebilirlik bu sayfalarda okunamadı. Grup 04 ile aynı kalıpla `runChange: false` yazıldı ve her satıra "Çalışırken değiştirilebilirlik: Kılavuzdan okunamadı, sayfa N" notu eklendi. Bu yüzden `notes` çoğu satırda dolu.
+- Sadece okunabilen değerler yazıldı. Yazılmayan değer yok.
+- 06.08-06.12 hata kayıtları (`readOnly: true`) için 0-40 hata listesi tek listeden üretildi. Kılavuzdaki ayrılmış kodlar `Ayrılmış` seçeneği olarak girildi.
+- Birimler kılavuzdaki gibi bırakıldı (`sec`, `Min.`, `Day`, `2 msec`). Açıklamalar kendi Türkçe cümlelerimiz.
+Üretici betik: `logs/kilavuz/parca/_gen_vfd_el_05_07.py`
+Dosyalar:
+- `logs/kilavuz/parca/vfd-el-05.json`
+- `logs/kilavuz/parca/vfd-el-06.json`
+- `logs/kilavuz/parca/vfd-el-07.json`
+- `logs/kilavuz/parca/_gen_vfd_el_05_07.py`
+STATUS: SUCCESS
+Files changed: logs/kilavuz/parca/vfd-el-05.json, logs/kilavuz/parca/vfd-el-06.json, logs/kilavuz/parca/vfd-el-07.json, logs/kilavuz/parca/_gen_vfd_el_05_07.py
+Build/Test: `python logs/kilavuz/kapsam.py denetle vfd-el 05 07` → eksik 0; `python logs/kilavuz/kapsam.py deger vfd-el 05 07` → 2 şüpheli, ikisi notes'ta açıklı; `dotnet build MyG.DriveAssistant.slnx -v q -nologo` → 0 uyarı, 0 hata.
+Remaining: Çalışırken değiştirilebilirlik (`runChange`) bilgisi kılavuzun bu bölümünde yok; tüm satırlar `false` ve not ile işaretli. Kılavuz sayfalarında doğrulanmadı, gerekirse ilgili PDF sayfasından kontrol edilmeli. Donanımda doğrulanmadı.
