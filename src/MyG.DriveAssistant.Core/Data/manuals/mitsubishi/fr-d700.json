@@ -1,0 +1,6239 @@
+{
+ "schema": 1,
+ "driveId": "mitsubishi-fr-d700",
+ "source": {
+  "title": "FR-D700 Instruction Manual, Applied (EN)",
+  "revision": "belirtilmemiş",
+  "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/inv/ib0600366eng/ib0600366engh.pdf"
+ },
+ "complete": true,
+ "missing": [],
+ "groups": [
+  {
+   "code": "Pr.0-99",
+   "name": "Temel parametreler",
+   "parameters": [
+    {
+     "code": "Pr.0",
+     "name": "Tork artırma",
+     "range": "0-30",
+     "default": "6/4/3/2",
+     "unit": "%",
+     "description": "Düşük frekanslarda çıkış gerilimini artırarak başlangıç torkunu yükseltir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03E7",
+     "page": 71
+    },
+    {
+     "code": "Pr.1",
+     "name": "Maksimum frekans",
+     "range": "0-120",
+     "default": "120",
+     "unit": "Hz",
+     "description": "Çıkış frekansının üst sınırını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03E8",
+     "page": 71
+    },
+    {
+     "code": "Pr.2",
+     "name": "Minimum frekans",
+     "range": "0-120",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Çıkış frekansının alt sınırını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03E9",
+     "page": 71
+    },
+    {
+     "code": "Pr.3",
+     "name": "Temel frekans",
+     "range": "0-400",
+     "default": "60",
+     "unit": "Hz",
+     "description": "V/F eğrisinde çıkış geriliminin maksimum olduğu frekansı belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03EA",
+     "page": 71
+    },
+    {
+     "code": "Pr.4",
+     "name": "Çoklu hız ayarı (yüksek hız)",
+     "range": "0-400",
+     "default": "60",
+     "unit": "Hz",
+     "description": "Yüksek hız çoklu hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03EB",
+     "page": 71
+    },
+    {
+     "code": "Pr.5",
+     "name": "Çoklu hız ayarı (orta hız)",
+     "range": "0-400",
+     "default": "30",
+     "unit": "Hz",
+     "description": "Orta hız çoklu hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03EC",
+     "page": 71
+    },
+    {
+     "code": "Pr.6",
+     "name": "Çoklu hız ayarı (düşük hız)",
+     "range": "0-400",
+     "default": "10",
+     "unit": "Hz",
+     "description": "Düşük hız çoklu hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03ED",
+     "page": 71
+    },
+    {
+     "code": "Pr.7",
+     "name": "Hızlanma süresi",
+     "range": "0-3600",
+     "default": "5/10/15",
+     "unit": "s",
+     "description": "0'dan Pr.20 referans frekansına çıkış süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03EE",
+     "page": 71
+    },
+    {
+     "code": "Pr.8",
+     "name": "Yavaşlama süresi",
+     "range": "0-3600",
+     "default": "5/10/15",
+     "unit": "s",
+     "description": "Pr.20 referans frekansından 0'a yavaşlama süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03EF",
+     "page": 71
+    },
+    {
+     "code": "Pr.9",
+     "name": "Elektronik termal aşırı akım rölesi",
+     "range": "0-500",
+     "default": "rated",
+     "unit": "A",
+     "description": "Motor aşırı yük koruması için elektronik termal akım değerini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F0",
+     "page": 71
+    },
+    {
+     "code": "Pr.10",
+     "name": "DC enjeksiyon frenleme işletim frekansı",
+     "range": "0-120",
+     "default": "3",
+     "unit": "Hz",
+     "description": "DC enjeksiyon frenlemesinin uygulandığı frekansı belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F1",
+     "page": 71
+    },
+    {
+     "code": "Pr.11",
+     "name": "DC enjeksiyon frenleme işletim süresi",
+     "range": "0-10",
+     "default": "0.5",
+     "unit": "s",
+     "description": "DC enjeksiyon frenleme süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F2",
+     "page": 71
+    },
+    {
+     "code": "Pr.12",
+     "name": "DC enjeksiyon frenleme işletim gerilimi",
+     "range": "0-30",
+     "default": "6/4/2",
+     "unit": "%",
+     "description": "DC enjeksiyon frenleme gerilimini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F3",
+     "page": 71
+    },
+    {
+     "code": "Pr.13",
+     "name": "Başlangıç frekansı",
+     "range": "0-60",
+     "default": "0.5",
+     "unit": "Hz",
+     "description": "Çıkışın başlayacağı başlangıç frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F4",
+     "page": 71
+    },
+    {
+     "code": "Pr.14",
+     "name": "Yük deseni seçimi",
+     "range": "0-3",
+     "default": "0",
+     "description": "Yük karakteristiğine uygun V/F eğrisini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F5",
+     "page": 71
+    },
+    {
+     "code": "Pr.15",
+     "name": "JOG frekansı",
+     "range": "0-400",
+     "default": "5",
+     "unit": "Hz",
+     "description": "JOG çalışmasında kullanılan frekansı belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F6",
+     "page": 71
+    },
+    {
+     "code": "Pr.16",
+     "name": "JOG hızlanma/yavaşlama süresi",
+     "range": "0-3600",
+     "default": "0.5",
+     "unit": "s",
+     "description": "JOG çalışmasında hızlanma ve yavaşlama süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F7",
+     "page": 71
+    },
+    {
+     "code": "Pr.17",
+     "name": "MRS giriş seçimi",
+     "range": "0, 2, 4",
+     "default": "0",
+     "description": "MRS giriş mantığını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F8",
+     "page": 71
+    },
+    {
+     "code": "Pr.18",
+     "name": "Yüksek hız maksimum frekansı",
+     "range": "120-400",
+     "default": "120",
+     "unit": "Hz",
+     "description": "120Hz üzerinde çalışmada çıkış frekansının üst sınırını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03F9",
+     "page": 71
+    },
+    {
+     "code": "Pr.19",
+     "name": "Temel frekans gerilimi",
+     "range": "0-1000, 8888, 9999",
+     "default": "9999",
+     "unit": "V",
+     "description": "Temel frekanstaki çıkış gerilimini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03FA",
+     "page": 71
+    },
+    {
+     "code": "Pr.20",
+     "name": "Hızlanma/yavaşlama referans frekansı",
+     "range": "1-400",
+     "default": "60",
+     "unit": "Hz",
+     "description": "Hızlanma ve yavaşlama sürelerinin referans frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03FB",
+     "page": 71
+    },
+    {
+     "code": "Pr.22",
+     "name": "Stall önleme işletim seviyesi",
+     "range": "0-200",
+     "default": "150",
+     "unit": "%",
+     "description": "Stall önleme işletim seviyesini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03FD",
+     "page": 71
+    },
+    {
+     "code": "Pr.23",
+     "name": "Çift hızda stall önleme seviye düzeltme katsayısı",
+     "range": "0-200, 9999",
+     "default": "9999",
+     "unit": "%",
+     "description": "Çift hızda stall önleme seviyesi düzeltme katsayısını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03FE",
+     "page": 71
+    },
+    {
+     "code": "Pr.24",
+     "name": "Çoklu hız ayarı (hız 4)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "description": "Çoklu hız 4. hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x03FF",
+     "page": 71
+    },
+    {
+     "code": "Pr.25",
+     "name": "Çoklu hız ayarı (hız 5)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "description": "Çoklu hız 5. hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0400",
+     "page": 71
+    },
+    {
+     "code": "Pr.26",
+     "name": "Çoklu hız ayarı (hız 6)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "description": "Çoklu hız 6. hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0401",
+     "page": 71
+    },
+    {
+     "code": "Pr.27",
+     "name": "Çoklu hız ayarı (hız 7)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "description": "Çoklu hız 7. hız frekansını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0402",
+     "page": 71
+    },
+    {
+     "code": "Pr.29",
+     "name": "Hızlanma/yavaşlama eğrisi seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "description": "Hızlanma ve yavaşlama eğrisi desenini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0404",
+     "page": 71
+    }
+   ]
+  },
+  {
+   "code": "01",
+   "name": "Analog giriş ayarları",
+   "parameters": [
+    {
+     "code": "Pr.30",
+     "name": "Rejeneratif fonksiyon seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Fren direnci (MRS, MYS), FR-BU2, FR-CV veya FR-HC2 ile"
+      },
+      {
+       "value": "1",
+       "text": "MYS fren direnci (%100 tork, %6 ED) veya FR-ABR ile"
+      },
+      {
+       "value": "2",
+       "text": "FR-HC2 ve anlık kesintiden sonra otomatik yeniden başlatma seçiliyken"
+      }
+     ],
+     "description": "Rejeneratif enerji için kullanılan fren donanımını seçer.",
+     "address": "0x0405",
+     "page": 72
+    },
+    {
+     "code": "Pr.31",
+     "name": "Frekans atlama 1A",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans bölgesinden kaçınmak için 1A atlama frekansı.",
+     "address": "0x0406",
+     "page": 72
+    },
+    {
+     "code": "Pr.32",
+     "name": "Frekans atlama 1B",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans bölgesinden kaçınmak için 1B atlama frekansı.",
+     "address": "0x0407",
+     "page": 72
+    },
+    {
+     "code": "Pr.33",
+     "name": "Frekans atlama 2A",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans bölgesinden kaçınmak için 2A atlama frekansı.",
+     "address": "0x0408",
+     "page": 72
+    },
+    {
+     "code": "Pr.34",
+     "name": "Frekans atlama 2B",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans bölgesinden kaçınmak için 2B atlama frekansı.",
+     "address": "0x0409",
+     "page": 72
+    },
+    {
+     "code": "Pr.35",
+     "name": "Frekans atlama 3A",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans bölgesinden kaçınmak için 3A atlama frekansı.",
+     "address": "0x040A",
+     "page": 72
+    },
+    {
+     "code": "Pr.36",
+     "name": "Frekans atlama 3B",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans bölgesinden kaçınmak için 3B atlama frekansı.",
+     "address": "0x040B",
+     "page": 72
+    },
+    {
+     "code": "Pr.37",
+     "name": "Hız gösterimi",
+     "range": "0, 0.01-9998",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Frekans gösterimi ve ayarı"
+      },
+      {
+       "value": "0.01-9998",
+       "text": "60Hz'deki makine hızı"
+      }
+     ],
+     "description": "PU ekranında frekans yerine makine hızını gösterir.",
+     "address": "0x040C",
+     "page": 72
+    },
+    {
+     "code": "Pr.40",
+     "name": "RUN tuşu dönüş yönü seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "İleri dönüş"
+      },
+      {
+       "value": "1",
+       "text": "Geri dönüş"
+      }
+     ],
+     "description": "Operasyon panelindeki RUN tuşunun dönüş yönünü seçer.",
+     "address": "0x040F",
+     "page": 72
+    },
+    {
+     "code": "Pr.41",
+     "name": "Üst frekansa ulaşma hassasiyeti",
+     "range": "0-100%",
+     "default": "10%",
+     "unit": "%",
+     "runChange": true,
+     "description": "Ayar frekansının yüzdesi olarak SU sinyalinin açılma seviyesi.",
+     "address": "0x0410",
+     "page": 72
+    },
+    {
+     "code": "Pr.42",
+     "name": "Çıkış frekansı algılama",
+     "range": "0-400Hz",
+     "default": "6Hz",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "FU sinyalinin açılacağı çıkış frekansı.",
+     "address": "0x0411",
+     "page": 72
+    },
+    {
+     "code": "Pr.43",
+     "name": "Geri dönüşte çıkış frekansı algılama",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Geri dönüşte FU sinyali frekansı; 9999 ise Pr.42 değeri kullanılır.",
+     "address": "0x0412",
+     "page": 72
+    },
+    {
+     "code": "Pr.44",
+     "name": "İkinci hızlanma süresi",
+     "range": "0-3600s",
+     "default": "5/10/15s",
+     "unit": "s",
+     "runChange": true,
+     "description": "RT sinyali açıkken kullanılan ikinci hızlanma süresi.",
+     "address": "0x0413",
+     "page": 72
+    },
+    {
+     "code": "Pr.45",
+     "name": "İkinci yavaşlama süresi",
+     "range": "0-3600s, 9999",
+     "default": "9999",
+     "unit": "s",
+     "runChange": true,
+     "description": "RT sinyali açıkken kullanılan ikinci yavaşlama süresi.",
+     "address": "0x0414",
+     "page": 72
+    },
+    {
+     "code": "Pr.46",
+     "name": "İkinci tork artırma",
+     "range": "0-30%, 9999",
+     "default": "9999",
+     "unit": "%",
+     "runChange": true,
+     "description": "İkinci motor için tork artırma değeri.",
+     "address": "0x0415",
+     "page": 72
+    },
+    {
+     "code": "Pr.47",
+     "name": "İkinci V/F (temel frekans)",
+     "range": "0-400Hz, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "İkinci motor için V/F temel frekansı.",
+     "address": "0x0416",
+     "page": 72
+    },
+    {
+     "code": "Pr.48",
+     "name": "İkinci stall önleme akımı",
+     "range": "0-200%, 9999",
+     "default": "9999",
+     "unit": "%",
+     "runChange": false,
+     "description": "İkinci motor için stall önleme akım seviyesi.",
+     "address": "0x0417",
+     "page": 72
+    },
+    {
+     "code": "Pr.51",
+     "name": "İkinci elektronik termik rölesi",
+     "range": "0-500A, 9999",
+     "default": "9999",
+     "unit": "A",
+     "runChange": true,
+     "description": "İkinci motor için elektronik termik rölesi akımı.",
+     "address": "0x041A",
+     "page": 72
+    },
+    {
+     "code": "Pr.52",
+     "name": "DU/PU ana ekran verisi seçimi",
+     "range": "0, 5, 8-12, 14, 20, 23-25, 52-55, 61, 62, 100",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çıkış frekansı"
+      },
+      {
+       "value": "5",
+       "text": "Ayar frekansı"
+      },
+      {
+       "value": "8",
+       "text": "Konvertör çıkış gerilimi"
+      },
+      {
+       "value": "9",
+       "text": "Rejeneratif fren görev oranı"
+      },
+      {
+       "value": "10",
+       "text": "Elektronik termik yük oranı"
+      },
+      {
+       "value": "11",
+       "text": "Çıkış akımı tepe değeri"
+      },
+      {
+       "value": "12",
+       "text": "Konvertör gerilim tepe değeri"
+      },
+      {
+       "value": "14",
+       "text": "Çıkış gücü"
+      },
+      {
+       "value": "20",
+       "text": "Kümülatif enerjilenme süresi"
+      },
+      {
+       "value": "23",
+       "text": "Gerçek çalışma süresi"
+      },
+      {
+       "value": "24",
+       "text": "Motor yük oranı"
+      },
+      {
+       "value": "25",
+       "text": "Kümülatif güç"
+      },
+      {
+       "value": "52",
+       "text": "PID ayar noktası"
+      },
+      {
+       "value": "53",
+       "text": "PID ölçülen değer"
+      },
+      {
+       "value": "54",
+       "text": "PID sapması"
+      },
+      {
+       "value": "55",
+       "text": "Giriş ve çıkış terminal durumu"
+      },
+      {
+       "value": "61",
+       "text": "Motor termik yük oranı"
+      },
+      {
+       "value": "62",
+       "text": "İnverter termik yük oranı"
+      }
+     ],
+     "description": "Panelin ana ekranında gösterilecek veriyi seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x041B",
+     "page": 72
+    },
+    {
+     "code": "Pr.54",
+     "name": "FM terminal fonksiyon seçimi",
+     "range": "1-3, 5, 8-12, 14, 21, 24, 52, 53, 61, 62",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "1",
+       "text": "Çıkış frekansı"
+      },
+      {
+       "value": "2",
+       "text": "Çıkış akımı"
+      },
+      {
+       "value": "3",
+       "text": "Çıkış gerilimi"
+      },
+      {
+       "value": "5",
+       "text": "Ayar frekansı"
+      },
+      {
+       "value": "8",
+       "text": "Konvertör çıkış gerilimi"
+      },
+      {
+       "value": "9",
+       "text": "Rejeneratif fren görev oranı"
+      },
+      {
+       "value": "10",
+       "text": "Elektronik termik yük oranı"
+      },
+      {
+       "value": "11",
+       "text": "Çıkış akımı tepe değeri"
+      },
+      {
+       "value": "12",
+       "text": "Konvertör gerilim tepe değeri"
+      },
+      {
+       "value": "14",
+       "text": "Çıkış gücü"
+      },
+      {
+       "value": "21",
+       "text": "Referans gerilim çıkışı"
+      },
+      {
+       "value": "24",
+       "text": "Motor yük oranı"
+      },
+      {
+       "value": "52",
+       "text": "PID ayar noktası"
+      },
+      {
+       "value": "53",
+       "text": "PID ölçülen değer"
+      },
+      {
+       "value": "61",
+       "text": "Motor termik yük oranı"
+      },
+      {
+       "value": "62",
+       "text": "İnverter termik yük oranı"
+      }
+     ],
+     "description": "FM terminalinden çıkacak monitör sinyalini seçer.",
+     "address": "0x041D",
+     "page": 72
+    },
+    {
+     "code": "Pr.55",
+     "name": "Frekans izleme referansı",
+     "range": "0-400Hz",
+     "default": "60Hz",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "FM çıkışının tam ölçek frekansı.",
+     "address": "0x041E",
+     "page": 72
+    },
+    {
+     "code": "Pr.56",
+     "name": "Akım izleme referansı",
+     "range": "0-500A",
+     "default": "anma",
+     "unit": "A",
+     "runChange": true,
+     "description": "FM çıkışının tam ölçek akımı.",
+     "address": "0x041F",
+     "page": 72
+    },
+    {
+     "code": "Pr.57",
+     "name": "Yeniden başlatma serbest kalma süresi",
+     "range": "0, 0.1-5s, 9999",
+     "default": "9999",
+     "unit": "s",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Kapasiteye göre otomatik (1.5K ve altı 1s, 2.2K-7.5K 2s, 11K-15K 3s)"
+      },
+      {
+       "value": "0.1-5",
+       "text": "Anlık kesintiden sonra yeniden başlatma bekleme süresi"
+      },
+      {
+       "value": "9999",
+       "text": "Yeniden başlatma yok"
+      }
+     ],
+     "description": "Anlık kesintiden sonra motorun yeniden başlatılmasını ayarlar.",
+     "address": "0x0420",
+     "page": 72
+    },
+    {
+     "code": "Pr.58",
+     "name": "Yeniden başlatma yastık süresi",
+     "range": "0-60s",
+     "default": "1s",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yeniden başlatmada başlangıç gerilimi uygulama süresi.",
+     "address": "0x0421",
+     "page": 72
+    },
+    {
+     "code": "Pr.59",
+     "name": "Uzaktan fonksiyon seçimi",
+     "range": "0, 1, 2, 3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Çoklu hız ayarı"
+      },
+      {
+       "value": "1",
+       "text": "Uzaktan ayar, frekans saklama açık"
+      },
+      {
+       "value": "2",
+       "text": "Uzaktan ayar, frekans saklama kapalı"
+      },
+      {
+       "value": "3",
+       "text": "Uzaktan ayar, STF/STR kapatılınca uzaktan frekans sıfırlanır"
+      }
+     ],
+     "description": "RH, RM ve RL sinyallerini hız artırma, azaltma ve silme olarak kullanır.",
+     "address": "0x0422",
+     "page": 72
+    },
+    {
+     "code": "Pr.60",
+     "name": "Enerji tasarrufu kontrol seçimi",
+     "range": "0, 9",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal çalışma modu"
+      },
+      {
+       "value": "9",
+       "text": "Optimum uyarma kontrol modu"
+      }
+     ],
+     "description": "V/F kontrolde motor verimini artırmak için enerji tasarrufu yapar.",
+     "address": "0x0423",
+     "page": 72
+    },
+    {
+     "code": "Pr.65",
+     "name": "Yeniden deneme seçimi",
+     "range": "0-5",
+     "default": "0",
+     "runChange": true,
+     "description": "Yeniden denemeyi tetikleyecek arıza türünü seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0428",
+     "page": 72
+    },
+    {
+     "code": "Pr.66",
+     "name": "Stall önleme azaltma başlangıç frekansı",
+     "range": "0-400Hz",
+     "default": "60Hz",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Bu frekansın üstünde stall önleme seviyesini azaltmaya başlar.",
+     "address": "0x0429",
+     "page": 72
+    },
+    {
+     "code": "Pr.67",
+     "name": "Arızada yeniden deneme sayısı",
+     "range": "0-10, 101-110",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Yeniden deneme yok"
+      },
+      {
+       "value": "1-10",
+       "text": "Deneme sayısı, deneme sırasında arıza çıkışı yok"
+      },
+      {
+       "value": "101-110",
+       "text": "Deneme sayısı (değer eksi 100), deneme sırasında arıza çıkışı var"
+      }
+     ],
+     "description": "Arıza anında otomatik yeniden deneme sayısını belirler.",
+     "address": "0x042A",
+     "page": 72
+    },
+    {
+     "code": "Pr.68",
+     "name": "Yeniden deneme bekleme süresi",
+     "range": "0.1-600s",
+     "default": "1s",
+     "unit": "s",
+     "runChange": true,
+     "description": "Arızadan yeniden denemeye kadar geçen bekleme süresi.",
+     "address": "0x042B",
+     "page": 72
+    },
+    {
+     "code": "Pr.69",
+     "name": "Yeniden deneme sayacı silme",
+     "range": "0",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Başarılı yeniden deneme sayacını siler"
+      }
+     ],
+     "description": "Yazılan 0 ile başarılı yeniden deneme sayısını sıfırlar.",
+     "address": "0x042C",
+     "page": 72
+    },
+    {
+     "code": "Pr.70",
+     "name": "Özel rejeneratif fren görev oranı",
+     "range": "0-30%",
+     "default": "0%",
+     "unit": "%",
+     "runChange": true,
+     "description": "FR-ABR fren direncinin görev oranı.",
+     "address": "0x042D",
+     "page": 72
+    },
+    {
+     "code": "Pr.71",
+     "name": "Uygulanan motor",
+     "range": "0, 1, 3, 13, 23, 40, 43, 50, 53",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Standart motor (SF-JR)"
+      },
+      {
+       "value": "1",
+       "text": "Mitsubishi sabit tork motor (SF-JRCA)"
+      },
+      {
+       "value": "3",
+       "text": "Genel standart motor (otomatik ayar)"
+      },
+      {
+       "value": "13",
+       "text": "Genel sabit tork motor (otomatik ayar)"
+      },
+      {
+       "value": "23",
+       "text": "SF-JR 4P 1.5kW ve altı (otomatik ayar)"
+      },
+      {
+       "value": "40",
+       "text": "Mitsubishi yüksek verimli motor (SF-HR)"
+      },
+      {
+       "value": "43",
+       "text": "SF-HR (otomatik ayar)"
+      },
+      {
+       "value": "50",
+       "text": "Mitsubishi sabit tork motor (SF-HRCA)"
+      },
+      {
+       "value": "53",
+       "text": "SF-HRCA (otomatik ayar)"
+      }
+     ],
+     "description": "Motor tipine göre termik karakteristiği ve motor sabitlerini seçer.",
+     "address": "0x042E",
+     "page": 72,
+     "notes": [
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 72'den doğrula."
+     ]
+    },
+    {
+     "code": "Pr.72",
+     "name": "PWM frekansı seçimi",
+     "range": "0-15",
+     "default": "1",
+     "unit": "kHz",
+     "runChange": true,
+     "description": "PWM taşıyıcı frekansı; 0 değeri 0.7kHz, 15 değeri 14.5kHz.",
+     "address": "0x042F",
+     "page": 72
+    },
+    {
+     "code": "Pr.73",
+     "name": "Analog giriş seçimi",
+     "range": "0, 1, 10, 11",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Terminal 2, 0-10V, ters yön yok"
+      },
+      {
+       "value": "1",
+       "text": "Terminal 2, 0-5V, ters yön yok"
+      },
+      {
+       "value": "10",
+       "text": "Terminal 2, 0-10V, ters yön var"
+      },
+      {
+       "value": "11",
+       "text": "Terminal 2, 0-5V, ters yön var"
+      }
+     ],
+     "description": "Birler basamağı gerilim aralığını, onlar basamağı ters yön özelliğini seçer.",
+     "address": "0x0430",
+     "page": 72
+    },
+    {
+     "code": "Pr.74",
+     "name": "Giriş filtre zaman sabiti",
+     "range": "0-8",
+     "default": "1",
+     "runChange": true,
+     "description": "Analog giriş (terminal 2, 4) için birincil gecikme filtresi; büyük değer daha çok filtreler.",
+     "address": "0x0431",
+     "page": 72
+    },
+    {
+     "code": "Pr.75",
+     "name": "Reset seçimi/PU bağlantı kopma/PU durdurma seçimi",
+     "range": "0-3, 14-17",
+     "default": "14",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Reset her zaman açık, PU kopunca devam, durdurma yalnız PU modunda"
+      },
+      {
+       "value": "1",
+       "text": "Reset yalnız arızada, PU kopunca devam, durdurma yalnız PU modunda"
+      },
+      {
+       "value": "2",
+       "text": "Reset her zaman açık, PU kopunca çıkış kapanır, durdurma yalnız PU modunda"
+      },
+      {
+       "value": "3",
+       "text": "Reset yalnız arızada, PU kopunca çıkış kapanır, durdurma yalnız PU modunda"
+      },
+      {
+       "value": "14",
+       "text": "0 ile aynı, durdurma tüm modlarda"
+      },
+      {
+       "value": "15",
+       "text": "1 ile aynı, durdurma tüm modlarda"
+      },
+      {
+       "value": "16",
+       "text": "2 ile aynı, durdurma tüm modlarda"
+      },
+      {
+       "value": "17",
+       "text": "3 ile aynı, durdurma tüm modlarda"
+      }
+     ],
+     "description": "Birler basamağı reset ve PU kopma davranışını, onlar basamağı PU durdurma kapsamını (1 ise tüm modlar) belirler.",
+     "address": "0x0432",
+     "page": 72
+    },
+    {
+     "code": "Pr.77",
+     "name": "Parametre yazma seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Yalnız durduğunda yazılabilir"
+      },
+      {
+       "value": "1",
+       "text": "Parametre yazılamaz"
+      },
+      {
+       "value": "2",
+       "text": "Çalışırken de yazılabilir"
+      }
+     ],
+     "description": "Yanlışlıkla parametre değişikliğini önler.",
+     "address": "0x0434",
+     "page": 72
+    },
+    {
+     "code": "Pr.78",
+     "name": "Ters dönüş önleme seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "İleri ve geri dönüşe izin verilir"
+      },
+      {
+       "value": "1",
+       "text": "Geri dönüş kapalı"
+      },
+      {
+       "value": "2",
+       "text": "İleri dönüş kapalı"
+      }
+     ],
+     "description": "Yanlış başlatma sinyalinden kaynaklanan ters dönüşü önler.",
+     "address": "0x0435",
+     "page": 72
+    },
+    {
+     "code": "Pr.79",
+     "name": "Çalışma modu seçimi",
+     "range": "0, 1, 2, 3, 4, 6, 7",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "PU/harici geçişli mod (açılışta harici)"
+      },
+      {
+       "value": "1",
+       "text": "Sabit PU modu"
+      },
+      {
+       "value": "2",
+       "text": "Sabit harici mod, harici ve NET arasında geçiş"
+      },
+      {
+       "value": "3",
+       "text": "Harici/PU birleşik mod 1 (frekans PU veya sinyal, başlatma harici)"
+      },
+      {
+       "value": "4",
+       "text": "Harici/PU birleşik mod 2 (frekans harici, başlatma PU)"
+      },
+      {
+       "value": "6",
+       "text": "PU, harici ve NET arasında geçiş, çalışma durumu korunur"
+      },
+      {
+       "value": "7",
+       "text": "Harici mod, X12 açıkken PU moduna geçilebilir"
+      }
+     ],
+     "description": "Çalışma modunu ve komut kaynağını seçer.",
+     "address": "0x0436",
+     "page": 72
+    },
+    {
+     "code": "Pr.117",
+     "name": "PU haberleşme istasyon numarası",
+     "range": "0-31 (0-247)",
+     "default": "0",
+     "description": "Birden fazla invertör tek bilgisayara bağlandığında her birinin istasyon numarası.",
+     "notes": [
+      "Parantez içindeki aralık Pr.549=1 (MODBUS RTU) iken geçerli. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x045C",
+     "page": 73
+    },
+    {
+     "code": "Pr.118",
+     "name": "PU haberleşme hızı",
+     "range": "48, 96, 192, 384",
+     "default": "192",
+     "unit": "x100bps",
+     "options": [
+      {
+       "value": "48",
+       "text": "4800 bps"
+      },
+      {
+       "value": "96",
+       "text": "9600 bps"
+      },
+      {
+       "value": "192",
+       "text": "19200 bps"
+      },
+      {
+       "value": "384",
+       "text": "38400 bps"
+      }
+     ],
+     "description": "PU konektöründen haberleşme hızı.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x045D",
+     "page": 73
+    },
+    {
+     "code": "Pr.119",
+     "name": "PU haberleşme durdurma biti uzunluğu",
+     "range": "0, 1, 10, 11",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "8 veri biti, 1 durdurma biti"
+      },
+      {
+       "value": "1",
+       "text": "8 veri biti, 2 durdurma biti"
+      },
+      {
+       "value": "10",
+       "text": "7 veri biti, 1 durdurma biti"
+      },
+      {
+       "value": "11",
+       "text": "7 veri biti, 2 durdurma biti"
+      }
+     ],
+     "description": "Veri uzunluğu ve durdurma bit sayısı.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x045E",
+     "page": 73
+    },
+    {
+     "code": "Pr.120",
+     "name": "PU haberleşme parite denetimi",
+     "range": "0, 1, 2",
+     "default": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "Parite denetimi yok"
+      },
+      {
+       "value": "1",
+       "text": "Tek parite"
+      },
+      {
+       "value": "2",
+       "text": "Çift parite"
+      }
+     ],
+     "description": "Parite denetim yöntemini seçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x045F",
+     "page": 73
+    },
+    {
+     "code": "Pr.121",
+     "name": "PU haberleşme yeniden deneme sayısı",
+     "range": "0-10, 9999",
+     "default": "1",
+     "options": [
+      {
+       "value": "9999",
+       "text": "Veri alma hatasında arıza üretilmez, yalnız LF sinyali çıkar"
+      }
+     ],
+     "description": "Veri alma hatalarında yeniden deneme sayısı; aşılırsa E.PUE arızası oluşur (Pr.502'ye göre durur).",
+     "notes": [
+      "Yalnız Mitsubishi protokolünde geçerli. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0460",
+     "page": 73
+    },
+    {
+     "code": "Pr.122",
+     "name": "PU haberleşme kontrol zaman aralığı",
+     "range": "0, 0.1-999.8, 9999",
+     "default": "0",
+     "unit": "s",
+     "options": [
+      {
+       "value": "9999",
+       "text": "Haberleşme kontrolü (sinyal kaybı algılama) yapılmaz"
+      }
+     ],
+     "description": "Haberleşme kesintisi bu süreyi aşarsa invertör trip olur (Pr.502'ye göre).",
+     "notes": [
+      "0 değerinin ayrıntısı Kılavuzdan okunamadı."
+     ],
+     "address": "0x0461",
+     "page": 73
+    },
+    {
+     "code": "Pr.123",
+     "name": "PU haberleşme bekleme süresi",
+     "range": "0-150, 9999",
+     "default": "9999",
+     "unit": "ms",
+     "options": [
+      {
+       "value": "9999",
+       "text": "İletişim verisiyle ayarlanır"
+      }
+     ],
+     "description": "Veri gönderimi ile invertör yanıtı arasındaki bekleme süresi.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0462",
+     "page": 73
+    },
+    {
+     "code": "Pr.124",
+     "name": "PU haberleşme CR/LF seçimi",
+     "range": "0, 1, 2",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "CR/LF yok"
+      },
+      {
+       "value": "1",
+       "text": "Yalnız CR"
+      },
+      {
+       "value": "2",
+       "text": "CR/LF"
+      }
+     ],
+     "description": "Yanıt sonuna eklenecek satır sonu karakterini seçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0463",
+     "page": 73
+    },
+    {
+     "code": "Pr.125",
+     "name": "Terminal 2 frekans ayar kazanç frekansı",
+     "range": "0-400",
+     "default": "60",
+     "unit": "Hz",
+     "description": "Terminal 2 analog girişinin kazanç (tam ölçek) frekansı.",
+     "address": "0x0464",
+     "page": 73
+    },
+    {
+     "code": "Pr.126",
+     "name": "Terminal 4 frekans ayar kazanç frekansı",
+     "range": "0-400",
+     "default": "60",
+     "unit": "Hz",
+     "description": "Terminal 4 analog girişinin kazanç (tam ölçek) frekansı.",
+     "address": "0x0465",
+     "page": 73
+    },
+    {
+     "code": "Pr.127",
+     "name": "PID otomatik geçiş frekansı",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "PID otomatik geçiş fonksiyonu yok"
+      }
+     ],
+     "description": "Bu frekansta kontrol otomatik olarak PID kontrolüne geçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0466",
+     "page": 73
+    },
+    {
+     "code": "Pr.128",
+     "name": "PID işlem seçimi",
+     "range": "0, 20, 21, 40-43",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "PID yapılmaz"
+      },
+      {
+       "value": "20",
+       "text": "PID ters işlem, ölçülen değer (terminal 4)"
+      },
+      {
+       "value": "21",
+       "text": "PID ileri işlem, ayar değeri (terminal 2 veya Pr.133)"
+      },
+      {
+       "value": "40",
+       "text": "Dansör kontrolü, toplama, ters işlem"
+      },
+      {
+       "value": "41",
+       "text": "PID ileri işlem, sabit ayar değeri (Pr.133) ve ölçülen değer (terminal 4)"
+      },
+      {
+       "value": "42",
+       "text": "Toplama, ana hız, ters işlem"
+      },
+      {
+       "value": "43",
+       "text": "PID ileri işlem, oran yöntemi"
+      }
+     ],
+     "description": "Onlar basamağı 2 normal PID, 4 dansör kontrolü; birler basamağı çift ters, tek ileri işlem.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0467",
+     "page": 73
+    },
+    {
+     "code": "Pr.129",
+     "name": "PID oransal bant",
+     "range": "0.1-1000, 9999",
+     "default": "100",
+     "unit": "%",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Oransal kontrol yok"
+      }
+     ],
+     "description": "Oransal bant küçüldükçe tepki artar ama kararsızlık riski de artar; kazanç Kp = 1/oransal bant.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0468",
+     "page": 73
+    },
+    {
+     "code": "Pr.130",
+     "name": "PID integral süresi",
+     "range": "0.1-3600, 9999",
+     "default": "1",
+     "unit": "s",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "İntegral kontrol yok"
+      }
+     ],
+     "description": "Sapma adımında integral etkinin oransal etki kadar çıkış vermesi için geçen süre.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0469",
+     "page": 73
+    },
+    {
+     "code": "Pr.131",
+     "name": "PID üst sınırı",
+     "range": "0-100, 9999",
+     "default": "9999",
+     "unit": "%",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "Ölçülen değer bu değeri aşarsa FUP sinyali çıkar.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x046A",
+     "page": 73
+    },
+    {
+     "code": "Pr.132",
+     "name": "PID alt sınırı",
+     "range": "0-100, 9999",
+     "default": "9999",
+     "unit": "%",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "Ölçülen değer bu değerin altına düşerse FDN sinyali çıkar.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x046B",
+     "page": 73
+    },
+    {
+     "code": "Pr.133",
+     "name": "PID işlem ayar değeri",
+     "range": "0-100, 9999",
+     "default": "9999",
+     "unit": "%",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Terminal 2 girişi ayar değeri olur"
+      }
+     ],
+     "description": "PID kontrolünde kullanılan sabit ayar değeri.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x046C",
+     "page": 73
+    },
+    {
+     "code": "Pr.134",
+     "name": "PID türev süresi",
+     "range": "0.01-10, 9999",
+     "default": "9999",
+     "unit": "s",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Türev kontrol yok"
+      }
+     ],
+     "description": "Sapma rampası girişinde türev etkisinin süresi; artınca sapma değişimine tepki büyür.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x046D",
+     "page": 73
+    },
+    {
+     "code": "Pr.145",
+     "name": "PU ekran dili seçimi",
+     "range": "0-7",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Japonca"
+      },
+      {
+       "value": "1",
+       "text": "İngilizce"
+      },
+      {
+       "value": "2",
+       "text": "Almanca"
+      },
+      {
+       "value": "3",
+       "text": "Fransızca"
+      },
+      {
+       "value": "4",
+       "text": "İspanyolca"
+      },
+      {
+       "value": "5",
+       "text": "İtalyanca"
+      },
+      {
+       "value": "6",
+       "text": "İsveççe"
+      },
+      {
+       "value": "7",
+       "text": "Fince"
+      }
+     ],
+     "description": "PU (FR-PU04/FR-PU07) ekran dilini değiştirir.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0478",
+     "page": 73
+    },
+    {
+     "code": "Pr.146",
+     "name": "Dahili potansiyometre değiştirme",
+     "range": "0, 1",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "PA02 dahili potansiyometreyle frekans ayarı"
+      },
+      {
+       "value": "1",
+       "text": "Tuşla dijital frekans ayarı"
+      }
+     ],
+     "description": "PA02 dahili frekans potansiyometresinin kullanımını seçer.",
+     "notes": [
+      "Yalnız FR-E500 serisi PA02 paneli kullanılırken ayarlanır. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0479",
+     "page": 73
+    },
+    {
+     "code": "Pr.150",
+     "name": "Çıkış akımı algılama seviyesi",
+     "range": "0-200",
+     "default": "150",
+     "unit": "%",
+     "description": "Çıkış akımı bu seviyenin üzerinde Pr.151 süresince kalırsa Y12 sinyali çıkar.",
+     "notes": [
+      "Invertör anma akımı %100 kabul edilir. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x047D",
+     "page": 73
+    },
+    {
+     "code": "Pr.151",
+     "name": "Çıkış akımı algılama sinyali gecikme süresi",
+     "range": "0-10",
+     "default": "0",
+     "unit": "s",
+     "description": "Çıkış akımı seviyeye çıktıktan sonra Y12 sinyalinin çıkışına kadar geçen süre.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x047E",
+     "page": 73
+    },
+    {
+     "code": "Pr.152",
+     "name": "Sıfır akım algılama seviyesi",
+     "range": "0-200",
+     "default": "5",
+     "unit": "%",
+     "description": "Akımın sıfır kabul edileceği seviye.",
+     "notes": [
+      "Invertör anma akımı %100 kabul edilir. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x047F",
+     "page": 73
+    },
+    {
+     "code": "Pr.153",
+     "name": "Sıfır akım algılama süresi",
+     "range": "0-1",
+     "default": "0.5",
+     "unit": "s",
+     "description": "Akım Pr.152 değerinin altına düştükten sonra Y13 sinyalinin çıkışına kadar geçen süre.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0480",
+     "page": 73
+    },
+    {
+     "code": "Pr.154",
+     "name": "Akım sınırlama sırasında gerilim düşürme seçimi",
+     "range": "1, 11",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "text": "Aşırı gerilim koruma fonksiyonu bastırılmaz"
+      },
+      {
+       "value": "11",
+       "text": "Aşırı gerilim koruma fonksiyonu bastırılır"
+      }
+     ],
+     "description": "Akım sınırlama sırasında aşırı gerilim trip'ini önlemek için kullanılır; büyük atalet yükünde 11 seçilir.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0481",
+     "page": 73
+    },
+    {
+     "code": "Pr.156",
+     "name": "Akım sınırlama işlem seçimi",
+     "range": "0-31, 100, 101",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Başlangıç değeri"
+      },
+      {
+       "value": "100",
+       "text": "Sürüş modunda işlemlere izin verilir"
+      },
+      {
+       "value": "101",
+       "text": "Rejenerasyon modunda işlemlere izin verilir, sürüşte hızlı akım sınırlama kapalıdır"
+      }
+     ],
+     "description": "Akım sınırlama, hızlı akım sınırlama ve OL sinyali çıkışının çalışma koşullarını seçer.",
+     "notes": [
+      "1-31 bit kombinasyonlarının ayrıntısı Kılavuzdan okunamadı. Pr.77 ayarından bağımsız değiştirilebilir. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0483",
+     "page": 73
+    },
+    {
+     "code": "Pr.157",
+     "name": "OL sinyal çıkış zamanlayıcısı",
+     "range": "0-25, 9999",
+     "default": "0",
+     "unit": "s",
+     "options": [
+      {
+       "value": "0",
+       "text": "Aşırı yük durumunda hemen çıkar"
+      },
+      {
+       "value": "9999",
+       "text": "OL sinyali çıkmaz"
+      }
+     ],
+     "description": "Akım sınırlama başladıktan sonra OL sinyalinin çıkışını bu süre sonrasına erteler.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0484",
+     "page": 73
+    },
+    {
+     "code": "Pr.160",
+     "name": "Genişletilmiş fonksiyon görüntüleme seçimi",
+     "range": "0, 9999",
+     "default": "9999",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Yalnız basit mod parametreleri gösterilir"
+      },
+      {
+       "value": "0",
+       "text": "Basit mod ve genişletilmiş parametreler gösterilir"
+      }
+     ],
+     "description": "Panelde görünecek parametre kümesini seçer.",
+     "notes": [
+      "Pr.77 ayarından bağımsız değiştirilebilir."
+     ],
+     "address": "0x0487",
+     "page": 73
+    },
+    {
+     "code": "Pr.161",
+     "name": "Panel frekans ayarı/tuş kilidi işlem seçimi",
+     "range": "0, 1, 10, 11",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Ayar kadranı frekans ayar modu, tuş kilidi geçersiz"
+      },
+      {
+       "value": "1",
+       "text": "Ayar kadranı potansiyometre modu, tuş kilidi geçersiz"
+      },
+      {
+       "value": "10",
+       "text": "Ayar kadranı frekans ayar modu, tuş kilidi geçerli"
+      },
+      {
+       "value": "11",
+       "text": "Ayar kadranı potansiyometre modu, tuş kilidi geçerli"
+      }
+     ],
+     "description": "Birler basamağı mod (0 frekans ayar, 1 potansiyometre), onlar basamağı tuş kilidi (0 geçersiz, 1 geçerli) değerini belirler.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0488",
+     "page": 73
+    },
+    {
+     "code": "Pr.162",
+     "name": "Anlık güç kesintisi sonrası otomatik yeniden başlatma seçimi",
+     "range": "0, 1, 10, 11",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Yalnız ilk başlatmada frekans arama"
+      },
+      {
+       "value": "1",
+       "text": "Yalnız ilk başlatmada gerilim düşürmeli başlatma (frekans arama yok)"
+      },
+      {
+       "value": "10",
+       "text": "Her başlatmada frekans arama"
+      },
+      {
+       "value": "11",
+       "text": "Her başlatmada gerilim düşürmeli başlatma (frekans arama yok)"
+      }
+     ],
+     "description": "Güç geri geldiğinde yeniden başlatma yöntemini seçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0489",
+     "page": 73
+    },
+    {
+     "code": "Pr.165",
+     "name": "Yeniden başlatma için akım sınırlama seviyesi",
+     "range": "0-200",
+     "default": "150",
+     "unit": "%",
+     "description": "Yeniden başlatma sırasında akım sınırlama seviyesi; invertör anma akımı %100 kabul edilir.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x048C",
+     "page": 73
+    },
+    {
+     "code": "Pr.166",
+     "name": "Çıkış akımı algılama sinyali tutma süresi",
+     "range": "0-10, 9999",
+     "default": "0.1",
+     "unit": "s",
+     "options": [
+      {
+       "value": "9999",
+       "text": "Sinyal açık kalır, sonraki startta kapanır"
+      }
+     ],
+     "description": "Çıkış akımı algılama sinyalinin tutulma süresini ayarlar.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x048D",
+     "page": 74
+    },
+    {
+     "code": "Pr.167",
+     "name": "Çıkış akımı algılama işlem seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Y12 sinyali açıkken çalışma sürer"
+      },
+      {
+       "value": "1",
+       "text": "Y12 sinyali açılınca sürücü arızaya geçer (E.CDO)"
+      }
+     ],
+     "description": "Çıkış akımı algılama işleminin çalışma biçimini seçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x048E",
+     "page": 74
+    },
+    {
+     "code": "Pr.168",
+     "name": "Üretici ayarı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Üretici ayarı için ayrılmıştır, değiştirmeyin.",
+     "notes": [
+      "Kılavuzdan okunamadı",
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 74'den doğrula."
+     ],
+     "address": "0x048F",
+     "page": 74
+    },
+    {
+     "code": "Pr.169",
+     "name": "Üretici ayarı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Üretici ayarı için ayrılmıştır, değiştirmeyin.",
+     "notes": [
+      "Kılavuzdan okunamadı",
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 74'den doğrula."
+     ],
+     "address": "0x0490",
+     "page": 74
+    },
+    {
+     "code": "Pr.170",
+     "name": "Watt-saat ölçer temizleme",
+     "range": "0, 10, 9999",
+     "default": "9999",
+     "options": [
+      {
+       "value": "0",
+       "text": "Sayaç silinir"
+      },
+      {
+       "value": "10",
+       "text": "Haberleşmeden izleme üst sınırı 9999 kWh"
+      },
+      {
+       "value": "9999",
+       "text": "Haberleşmeden izleme üst sınırı 65535 kWh"
+      }
+     ],
+     "description": "Watt-saat ölçeri siler veya haberleşme üst sınırını seçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0491",
+     "page": 74
+    },
+    {
+     "code": "Pr.171",
+     "name": "Çalışma saati ölçer temizleme",
+     "range": "0, 9999",
+     "default": "9999",
+     "options": [
+      {
+       "value": "0",
+       "text": "Sayaç silinir"
+      },
+      {
+       "value": "9999",
+       "text": "Silinmez"
+      }
+     ],
+     "description": "Çalışma saati ölçer değerini temizler.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0492",
+     "page": 74
+    },
+    {
+     "code": "Pr.178",
+     "name": "STF terminal fonksiyon seçimi",
+     "range": "0-5, 7, 8, 10, 12, 14, 16, 18, 24, 25, 60, 62, 65-67, 9999",
+     "default": "60",
+     "options": [
+      {
+       "value": "0",
+       "text": "RL (düşük hız, Pr.59 sıfır değilse ayar silme)"
+      },
+      {
+       "value": "1",
+       "text": "RM (orta hız, Pr.59 sıfır değilse yavaşlama)"
+      },
+      {
+       "value": "2",
+       "text": "RH (yüksek hız, Pr.59 sıfır değilse hızlanma)"
+      },
+      {
+       "value": "3",
+       "text": "RT (ikinci fonksiyon)"
+      },
+      {
+       "value": "4",
+       "text": "AU (terminal 4 girişi)"
+      },
+      {
+       "value": "5",
+       "text": "JOG"
+      },
+      {
+       "value": "7",
+       "text": "OH (harici termik röle)"
+      },
+      {
+       "value": "8",
+       "text": "REX (15 hız seçimi)"
+      },
+      {
+       "value": "10",
+       "text": "X10 (sürücü çalışma izni)"
+      },
+      {
+       "value": "12",
+       "text": "X12 (PU harici kilitleme)"
+      },
+      {
+       "value": "14",
+       "text": "X14 (PID etkin)"
+      },
+      {
+       "value": "16",
+       "text": "X16 (PU/External geçişi)"
+      },
+      {
+       "value": "18",
+       "text": "X18 (V/F geçişi)"
+      },
+      {
+       "value": "24",
+       "text": "MRS (çıkış kesme)"
+      },
+      {
+       "value": "25",
+       "text": "STOP (start kendinden tutma)"
+      },
+      {
+       "value": "60",
+       "text": "STF (ileri komutu)"
+      },
+      {
+       "value": "62",
+       "text": "RES (sürücü reset)"
+      },
+      {
+       "value": "65",
+       "text": "X65 (PU/NET geçişi)"
+      },
+      {
+       "value": "66",
+       "text": "X66 (External/NET geçişi)"
+      },
+      {
+       "value": "67",
+       "text": "X67 (komut kaynağı geçişi)"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "STF girişinin fonksiyonunu seçer.",
+     "address": "0x0499",
+     "page": 74,
+     "notes": [
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 74'den doğrula."
+     ]
+    },
+    {
+     "code": "Pr.179",
+     "name": "STR terminal fonksiyon seçimi",
+     "range": "0-5, 7, 8, 10, 12, 14, 16, 18, 24, 25, 61, 62, 65-67, 9999",
+     "default": "61",
+     "options": [
+      {
+       "value": "0",
+       "text": "RL (düşük hız, Pr.59 sıfır değilse ayar silme)"
+      },
+      {
+       "value": "1",
+       "text": "RM (orta hız, Pr.59 sıfır değilse yavaşlama)"
+      },
+      {
+       "value": "2",
+       "text": "RH (yüksek hız, Pr.59 sıfır değilse hızlanma)"
+      },
+      {
+       "value": "3",
+       "text": "RT (ikinci fonksiyon)"
+      },
+      {
+       "value": "4",
+       "text": "AU (terminal 4 girişi)"
+      },
+      {
+       "value": "5",
+       "text": "JOG"
+      },
+      {
+       "value": "7",
+       "text": "OH (harici termik röle)"
+      },
+      {
+       "value": "8",
+       "text": "REX (15 hız seçimi)"
+      },
+      {
+       "value": "10",
+       "text": "X10 (sürücü çalışma izni)"
+      },
+      {
+       "value": "12",
+       "text": "X12 (PU harici kilitleme)"
+      },
+      {
+       "value": "14",
+       "text": "X14 (PID etkin)"
+      },
+      {
+       "value": "16",
+       "text": "X16 (PU/External geçişi)"
+      },
+      {
+       "value": "18",
+       "text": "X18 (V/F geçişi)"
+      },
+      {
+       "value": "24",
+       "text": "MRS (çıkış kesme)"
+      },
+      {
+       "value": "25",
+       "text": "STOP (start kendinden tutma)"
+      },
+      {
+       "value": "61",
+       "text": "STR (geri komutu)"
+      },
+      {
+       "value": "62",
+       "text": "RES (sürücü reset)"
+      },
+      {
+       "value": "65",
+       "text": "X65 (PU/NET geçişi)"
+      },
+      {
+       "value": "66",
+       "text": "X66 (External/NET geçişi)"
+      },
+      {
+       "value": "67",
+       "text": "X67 (komut kaynağı geçişi)"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "STR girişinin fonksiyonunu seçer.",
+     "address": "0x049A",
+     "page": 74,
+     "notes": [
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 74'den doğrula."
+     ]
+    },
+    {
+     "code": "Pr.180",
+     "name": "RL terminal fonksiyon seçimi",
+     "range": "0-5, 7, 8, 10, 12, 14, 16, 18, 24, 25, 62, 65-67, 9999",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "RL (düşük hız, Pr.59 sıfır değilse ayar silme)"
+      },
+      {
+       "value": "1",
+       "text": "RM (orta hız, Pr.59 sıfır değilse yavaşlama)"
+      },
+      {
+       "value": "2",
+       "text": "RH (yüksek hız, Pr.59 sıfır değilse hızlanma)"
+      },
+      {
+       "value": "3",
+       "text": "RT (ikinci fonksiyon)"
+      },
+      {
+       "value": "4",
+       "text": "AU (terminal 4 girişi)"
+      },
+      {
+       "value": "5",
+       "text": "JOG"
+      },
+      {
+       "value": "7",
+       "text": "OH (harici termik röle)"
+      },
+      {
+       "value": "8",
+       "text": "REX (15 hız seçimi)"
+      },
+      {
+       "value": "10",
+       "text": "X10 (sürücü çalışma izni)"
+      },
+      {
+       "value": "12",
+       "text": "X12 (PU harici kilitleme)"
+      },
+      {
+       "value": "14",
+       "text": "X14 (PID etkin)"
+      },
+      {
+       "value": "16",
+       "text": "X16 (PU/External geçişi)"
+      },
+      {
+       "value": "18",
+       "text": "X18 (V/F geçişi)"
+      },
+      {
+       "value": "24",
+       "text": "MRS (çıkış kesme)"
+      },
+      {
+       "value": "25",
+       "text": "STOP (start kendinden tutma)"
+      },
+      {
+       "value": "62",
+       "text": "RES (sürücü reset)"
+      },
+      {
+       "value": "65",
+       "text": "X65 (PU/NET geçişi)"
+      },
+      {
+       "value": "66",
+       "text": "X66 (External/NET geçişi)"
+      },
+      {
+       "value": "67",
+       "text": "X67 (komut kaynağı geçişi)"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "RL girişinin fonksiyonunu seçer.",
+     "address": "0x049B",
+     "page": 74,
+     "notes": [
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 74'den doğrula."
+     ]
+    },
+    {
+     "code": "Pr.181",
+     "name": "RM terminal fonksiyon seçimi",
+     "range": "0-5, 7, 8, 10, 12, 14, 16, 18, 24, 25, 62, 65-67, 9999",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "RL (düşük hız, Pr.59 sıfır değilse ayar silme)"
+      },
+      {
+       "value": "1",
+       "text": "RM (orta hız, Pr.59 sıfır değilse yavaşlama)"
+      },
+      {
+       "value": "2",
+       "text": "RH (yüksek hız, Pr.59 sıfır değilse hızlanma)"
+      },
+      {
+       "value": "3",
+       "text": "RT (ikinci fonksiyon)"
+      },
+      {
+       "value": "4",
+       "text": "AU (terminal 4 girişi)"
+      },
+      {
+       "value": "5",
+       "text": "JOG"
+      },
+      {
+       "value": "7",
+       "text": "OH (harici termik röle)"
+      },
+      {
+       "value": "8",
+       "text": "REX (15 hız seçimi)"
+      },
+      {
+       "value": "10",
+       "text": "X10 (sürücü çalışma izni)"
+      },
+      {
+       "value": "12",
+       "text": "X12 (PU harici kilitleme)"
+      },
+      {
+       "value": "14",
+       "text": "X14 (PID etkin)"
+      },
+      {
+       "value": "16",
+       "text": "X16 (PU/External geçişi)"
+      },
+      {
+       "value": "18",
+       "text": "X18 (V/F geçişi)"
+      },
+      {
+       "value": "24",
+       "text": "MRS (çıkış kesme)"
+      },
+      {
+       "value": "25",
+       "text": "STOP (start kendinden tutma)"
+      },
+      {
+       "value": "62",
+       "text": "RES (sürücü reset)"
+      },
+      {
+       "value": "65",
+       "text": "X65 (PU/NET geçişi)"
+      },
+      {
+       "value": "66",
+       "text": "X66 (External/NET geçişi)"
+      },
+      {
+       "value": "67",
+       "text": "X67 (komut kaynağı geçişi)"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "RM girişinin fonksiyonunu seçer.",
+     "address": "0x049C",
+     "page": 74,
+     "notes": [
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 74'den doğrula."
+     ]
+    },
+    {
+     "code": "Pr.182",
+     "name": "RH terminal fonksiyon seçimi",
+     "range": "0-5, 7, 8, 10, 12, 14, 16, 18, 24, 25, 62, 65-67, 9999",
+     "default": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "RL (düşük hız, Pr.59 sıfır değilse ayar silme)"
+      },
+      {
+       "value": "1",
+       "text": "RM (orta hız, Pr.59 sıfır değilse yavaşlama)"
+      },
+      {
+       "value": "2",
+       "text": "RH (yüksek hız, Pr.59 sıfır değilse hızlanma)"
+      },
+      {
+       "value": "3",
+       "text": "RT (ikinci fonksiyon)"
+      },
+      {
+       "value": "4",
+       "text": "AU (terminal 4 girişi)"
+      },
+      {
+       "value": "5",
+       "text": "JOG"
+      },
+      {
+       "value": "7",
+       "text": "OH (harici termik röle)"
+      },
+      {
+       "value": "8",
+       "text": "REX (15 hız seçimi)"
+      },
+      {
+       "value": "10",
+       "text": "X10 (sürücü çalışma izni)"
+      },
+      {
+       "value": "12",
+       "text": "X12 (PU harici kilitleme)"
+      },
+      {
+       "value": "14",
+       "text": "X14 (PID etkin)"
+      },
+      {
+       "value": "16",
+       "text": "X16 (PU/External geçişi)"
+      },
+      {
+       "value": "18",
+       "text": "X18 (V/F geçişi)"
+      },
+      {
+       "value": "24",
+       "text": "MRS (çıkış kesme)"
+      },
+      {
+       "value": "25",
+       "text": "STOP (start kendinden tutma)"
+      },
+      {
+       "value": "62",
+       "text": "RES (sürücü reset)"
+      },
+      {
+       "value": "65",
+       "text": "X65 (PU/NET geçişi)"
+      },
+      {
+       "value": "66",
+       "text": "X66 (External/NET geçişi)"
+      },
+      {
+       "value": "67",
+       "text": "X67 (komut kaynağı geçişi)"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "RH girişinin fonksiyonunu seçer.",
+     "address": "0x049D",
+     "page": 74
+    },
+    {
+     "code": "Pr.190",
+     "name": "RUN terminal fonksiyon seçimi",
+     "range": "0, 1, 3, 4, 7, 8, 11-16, 25, 26, 46, 47, 64, 70, 80, 81, 90, 91, 93, 95, 96, 98, 99, 100, 101, 103, 104, 107, 108, 111-116, 125, 126, 146, 147, 164, 170, 180, 181, 190, 191, 193, 195, 196, 198, 199, 9999",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "RUN (çalışıyor)"
+      },
+      {
+       "value": "1",
+       "text": "SU (frekansa ulaşıldı)"
+      },
+      {
+       "value": "3",
+       "text": "OL (aşırı yük uyarısı)"
+      },
+      {
+       "value": "4",
+       "text": "FU (frekans algılama)"
+      },
+      {
+       "value": "7",
+       "text": "RBP (rejeneratif fren ön alarmı)"
+      },
+      {
+       "value": "8",
+       "text": "THP (elektronik termik ön alarmı)"
+      },
+      {
+       "value": "11",
+       "text": "RY (sürücü hazır)"
+      },
+      {
+       "value": "12",
+       "text": "Y12 (çıkış akımı algılama)"
+      },
+      {
+       "value": "13",
+       "text": "Y13 (sıfır akım algılama)"
+      },
+      {
+       "value": "14",
+       "text": "FDN (PID alt sınır)"
+      },
+      {
+       "value": "15",
+       "text": "FUP (PID üst sınır)"
+      },
+      {
+       "value": "16",
+       "text": "RL (PID ileri/geri dönüş)"
+      },
+      {
+       "value": "25",
+       "text": "FAN (fan arızası)"
+      },
+      {
+       "value": "26",
+       "text": "FIN (soğutucu aşırı ısınma ön alarmı)"
+      },
+      {
+       "value": "46",
+       "text": "Y46 (güç kesintisinde yavaşlama)"
+      },
+      {
+       "value": "47",
+       "text": "PID (PID etkin)"
+      },
+      {
+       "value": "64",
+       "text": "Y64 (yeniden deneme)"
+      },
+      {
+       "value": "70",
+       "text": "SLEEP (PID çıkış kesme)"
+      },
+      {
+       "value": "80",
+       "text": "SAFE (güvenlik izleme)"
+      },
+      {
+       "value": "81",
+       "text": "SAFE2 (güvenlik izleme 2)"
+      },
+      {
+       "value": "90",
+       "text": "Y90 (ömür alarmı)"
+      },
+      {
+       "value": "91",
+       "text": "Y91 (arıza çıkışı 3)"
+      },
+      {
+       "value": "93",
+       "text": "Y93 (ortalama akım izleme)"
+      },
+      {
+       "value": "95",
+       "text": "Y95 (bakım zamanlayıcı)"
+      },
+      {
+       "value": "96",
+       "text": "REM (uzak çıkış)"
+      },
+      {
+       "value": "98",
+       "text": "LF (hafif arıza)"
+      },
+      {
+       "value": "99",
+       "text": "ALM (arıza çıkışı)"
+      },
+      {
+       "value": "100",
+       "text": "RUN (çalışıyor) ters mantık"
+      },
+      {
+       "value": "101",
+       "text": "SU (frekansa ulaşıldı) ters mantık"
+      },
+      {
+       "value": "103",
+       "text": "OL (aşırı yük uyarısı) ters mantık"
+      },
+      {
+       "value": "104",
+       "text": "FU (frekans algılama) ters mantık"
+      },
+      {
+       "value": "107",
+       "text": "RBP (rejeneratif fren ön alarmı) ters mantık"
+      },
+      {
+       "value": "108",
+       "text": "THP (elektronik termik ön alarmı) ters mantık"
+      },
+      {
+       "value": "111",
+       "text": "RY (sürücü hazır) ters mantık"
+      },
+      {
+       "value": "112",
+       "text": "Y12 (çıkış akımı algılama) ters mantık"
+      },
+      {
+       "value": "113",
+       "text": "Y13 (sıfır akım algılama) ters mantık"
+      },
+      {
+       "value": "114",
+       "text": "FDN (PID alt sınır) ters mantık"
+      },
+      {
+       "value": "115",
+       "text": "FUP (PID üst sınır) ters mantık"
+      },
+      {
+       "value": "116",
+       "text": "RL (PID ileri/geri dönüş) ters mantık"
+      },
+      {
+       "value": "125",
+       "text": "FAN (fan arızası) ters mantık"
+      },
+      {
+       "value": "126",
+       "text": "FIN (soğutucu aşırı ısınma ön alarmı) ters mantık"
+      },
+      {
+       "value": "146",
+       "text": "Y46 (güç kesintisinde yavaşlama) ters mantık"
+      },
+      {
+       "value": "147",
+       "text": "PID (PID etkin) ters mantık"
+      },
+      {
+       "value": "164",
+       "text": "Y64 (yeniden deneme) ters mantık"
+      },
+      {
+       "value": "170",
+       "text": "SLEEP (PID çıkış kesme) ters mantık"
+      },
+      {
+       "value": "180",
+       "text": "SAFE (güvenlik izleme) ters mantık"
+      },
+      {
+       "value": "181",
+       "text": "SAFE2 (güvenlik izleme 2) ters mantık"
+      },
+      {
+       "value": "190",
+       "text": "Y90 (ömür alarmı) ters mantık"
+      },
+      {
+       "value": "191",
+       "text": "Y91 (arıza çıkışı 3) ters mantık"
+      },
+      {
+       "value": "193",
+       "text": "Y93 (ortalama akım izleme) ters mantık"
+      },
+      {
+       "value": "195",
+       "text": "Y95 (bakım zamanlayıcı) ters mantık"
+      },
+      {
+       "value": "196",
+       "text": "REM (uzak çıkış) ters mantık"
+      },
+      {
+       "value": "198",
+       "text": "LF (hafif arıza) ters mantık"
+      },
+      {
+       "value": "199",
+       "text": "ALM (arıza çıkışı) ters mantık"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "RUN çıkış terminalinin fonksiyonunu seçer.",
+     "notes": [
+      "0-99 pozitif, 100-199 negatif mantıktır."
+     ],
+     "address": "0x04A5",
+     "page": 74
+    },
+    {
+     "code": "Pr.192",
+     "name": "A,B,C terminal fonksiyon seçimi",
+     "range": "0, 1, 3, 4, 7, 8, 11-16, 25, 26, 46, 47, 64, 70, 80, 81, 90, 91, 95, 96, 98, 99, 100, 101, 103, 104, 107, 108, 111-116, 125, 126, 146, 147, 164, 170, 180, 181, 190, 191, 195, 196, 198, 199, 9999",
+     "default": "99",
+     "options": [
+      {
+       "value": "0",
+       "text": "RUN (çalışıyor)"
+      },
+      {
+       "value": "1",
+       "text": "SU (frekansa ulaşıldı)"
+      },
+      {
+       "value": "3",
+       "text": "OL (aşırı yük uyarısı)"
+      },
+      {
+       "value": "4",
+       "text": "FU (frekans algılama)"
+      },
+      {
+       "value": "7",
+       "text": "RBP (rejeneratif fren ön alarmı)"
+      },
+      {
+       "value": "8",
+       "text": "THP (elektronik termik ön alarmı)"
+      },
+      {
+       "value": "11",
+       "text": "RY (sürücü hazır)"
+      },
+      {
+       "value": "12",
+       "text": "Y12 (çıkış akımı algılama)"
+      },
+      {
+       "value": "13",
+       "text": "Y13 (sıfır akım algılama)"
+      },
+      {
+       "value": "14",
+       "text": "FDN (PID alt sınır)"
+      },
+      {
+       "value": "15",
+       "text": "FUP (PID üst sınır)"
+      },
+      {
+       "value": "16",
+       "text": "RL (PID ileri/geri dönüş)"
+      },
+      {
+       "value": "25",
+       "text": "FAN (fan arızası)"
+      },
+      {
+       "value": "26",
+       "text": "FIN (soğutucu aşırı ısınma ön alarmı)"
+      },
+      {
+       "value": "46",
+       "text": "Y46 (güç kesintisinde yavaşlama)"
+      },
+      {
+       "value": "47",
+       "text": "PID (PID etkin)"
+      },
+      {
+       "value": "64",
+       "text": "Y64 (yeniden deneme)"
+      },
+      {
+       "value": "70",
+       "text": "SLEEP (PID çıkış kesme)"
+      },
+      {
+       "value": "80",
+       "text": "SAFE (güvenlik izleme)"
+      },
+      {
+       "value": "81",
+       "text": "SAFE2 (güvenlik izleme 2)"
+      },
+      {
+       "value": "90",
+       "text": "Y90 (ömür alarmı)"
+      },
+      {
+       "value": "91",
+       "text": "Y91 (arıza çıkışı 3)"
+      },
+      {
+       "value": "95",
+       "text": "Y95 (bakım zamanlayıcı)"
+      },
+      {
+       "value": "96",
+       "text": "REM (uzak çıkış)"
+      },
+      {
+       "value": "98",
+       "text": "LF (hafif arıza)"
+      },
+      {
+       "value": "99",
+       "text": "ALM (arıza çıkışı)"
+      },
+      {
+       "value": "100",
+       "text": "RUN (çalışıyor) ters mantık"
+      },
+      {
+       "value": "101",
+       "text": "SU (frekansa ulaşıldı) ters mantık"
+      },
+      {
+       "value": "103",
+       "text": "OL (aşırı yük uyarısı) ters mantık"
+      },
+      {
+       "value": "104",
+       "text": "FU (frekans algılama) ters mantık"
+      },
+      {
+       "value": "107",
+       "text": "RBP (rejeneratif fren ön alarmı) ters mantık"
+      },
+      {
+       "value": "108",
+       "text": "THP (elektronik termik ön alarmı) ters mantık"
+      },
+      {
+       "value": "111",
+       "text": "RY (sürücü hazır) ters mantık"
+      },
+      {
+       "value": "112",
+       "text": "Y12 (çıkış akımı algılama) ters mantık"
+      },
+      {
+       "value": "113",
+       "text": "Y13 (sıfır akım algılama) ters mantık"
+      },
+      {
+       "value": "114",
+       "text": "FDN (PID alt sınır) ters mantık"
+      },
+      {
+       "value": "115",
+       "text": "FUP (PID üst sınır) ters mantık"
+      },
+      {
+       "value": "116",
+       "text": "RL (PID ileri/geri dönüş) ters mantık"
+      },
+      {
+       "value": "125",
+       "text": "FAN (fan arızası) ters mantık"
+      },
+      {
+       "value": "126",
+       "text": "FIN (soğutucu aşırı ısınma ön alarmı) ters mantık"
+      },
+      {
+       "value": "146",
+       "text": "Y46 (güç kesintisinde yavaşlama) ters mantık"
+      },
+      {
+       "value": "147",
+       "text": "PID (PID etkin) ters mantık"
+      },
+      {
+       "value": "164",
+       "text": "Y64 (yeniden deneme) ters mantık"
+      },
+      {
+       "value": "170",
+       "text": "SLEEP (PID çıkış kesme) ters mantık"
+      },
+      {
+       "value": "180",
+       "text": "SAFE (güvenlik izleme) ters mantık"
+      },
+      {
+       "value": "181",
+       "text": "SAFE2 (güvenlik izleme 2) ters mantık"
+      },
+      {
+       "value": "190",
+       "text": "Y90 (ömür alarmı) ters mantık"
+      },
+      {
+       "value": "191",
+       "text": "Y91 (arıza çıkışı 3) ters mantık"
+      },
+      {
+       "value": "195",
+       "text": "Y95 (bakım zamanlayıcı) ters mantık"
+      },
+      {
+       "value": "196",
+       "text": "REM (uzak çıkış) ters mantık"
+      },
+      {
+       "value": "198",
+       "text": "LF (hafif arıza) ters mantık"
+      },
+      {
+       "value": "199",
+       "text": "ALM (arıza çıkışı) ters mantık"
+      },
+      {
+       "value": "9999",
+       "text": "Fonksiyon yok"
+      }
+     ],
+     "description": "A,B,C çıkış terminalinin fonksiyonunu seçer.",
+     "notes": [
+      "0-99 pozitif, 100-199 negatif mantıktır."
+     ],
+     "address": "0x04A7",
+     "page": 74
+    },
+    {
+     "code": "Pr.197",
+     "name": "SO terminal fonksiyon seçimi",
+     "range": "0, 1, 3, 4, 7, 8, 11-16, 25, 26, 46, 47, 64, 70, 80, 81, 90, 91, 93, 95, 96, 98, 99, 100, 101, 103, 104, 107, 108, 111-116, 125, 126, 146, 147, 164, 170, 180, 181, 190, 191, 193, 195, 196, 198, 199",
+     "default": "80",
+     "options": [
+      {
+       "value": "0",
+       "text": "RUN (çalışıyor)"
+      },
+      {
+       "value": "1",
+       "text": "SU (frekansa ulaşıldı)"
+      },
+      {
+       "value": "3",
+       "text": "OL (aşırı yük uyarısı)"
+      },
+      {
+       "value": "4",
+       "text": "FU (frekans algılama)"
+      },
+      {
+       "value": "7",
+       "text": "RBP (rejeneratif fren ön alarmı)"
+      },
+      {
+       "value": "8",
+       "text": "THP (elektronik termik ön alarmı)"
+      },
+      {
+       "value": "11",
+       "text": "RY (sürücü hazır)"
+      },
+      {
+       "value": "12",
+       "text": "Y12 (çıkış akımı algılama)"
+      },
+      {
+       "value": "13",
+       "text": "Y13 (sıfır akım algılama)"
+      },
+      {
+       "value": "14",
+       "text": "FDN (PID alt sınır)"
+      },
+      {
+       "value": "15",
+       "text": "FUP (PID üst sınır)"
+      },
+      {
+       "value": "16",
+       "text": "RL (PID ileri/geri dönüş)"
+      },
+      {
+       "value": "25",
+       "text": "FAN (fan arızası)"
+      },
+      {
+       "value": "26",
+       "text": "FIN (soğutucu aşırı ısınma ön alarmı)"
+      },
+      {
+       "value": "46",
+       "text": "Y46 (güç kesintisinde yavaşlama)"
+      },
+      {
+       "value": "47",
+       "text": "PID (PID etkin)"
+      },
+      {
+       "value": "64",
+       "text": "Y64 (yeniden deneme)"
+      },
+      {
+       "value": "70",
+       "text": "SLEEP (PID çıkış kesme)"
+      },
+      {
+       "value": "80",
+       "text": "SAFE (güvenlik izleme)"
+      },
+      {
+       "value": "81",
+       "text": "SAFE2 (güvenlik izleme 2)"
+      },
+      {
+       "value": "90",
+       "text": "Y90 (ömür alarmı)"
+      },
+      {
+       "value": "91",
+       "text": "Y91 (arıza çıkışı 3)"
+      },
+      {
+       "value": "93",
+       "text": "Y93 (ortalama akım izleme)"
+      },
+      {
+       "value": "95",
+       "text": "Y95 (bakım zamanlayıcı)"
+      },
+      {
+       "value": "96",
+       "text": "REM (uzak çıkış)"
+      },
+      {
+       "value": "98",
+       "text": "LF (hafif arıza)"
+      },
+      {
+       "value": "99",
+       "text": "ALM (arıza çıkışı)"
+      },
+      {
+       "value": "100",
+       "text": "RUN (çalışıyor) ters mantık"
+      },
+      {
+       "value": "101",
+       "text": "SU (frekansa ulaşıldı) ters mantık"
+      },
+      {
+       "value": "103",
+       "text": "OL (aşırı yük uyarısı) ters mantık"
+      },
+      {
+       "value": "104",
+       "text": "FU (frekans algılama) ters mantık"
+      },
+      {
+       "value": "107",
+       "text": "RBP (rejeneratif fren ön alarmı) ters mantık"
+      },
+      {
+       "value": "108",
+       "text": "THP (elektronik termik ön alarmı) ters mantık"
+      },
+      {
+       "value": "111",
+       "text": "RY (sürücü hazır) ters mantık"
+      },
+      {
+       "value": "112",
+       "text": "Y12 (çıkış akımı algılama) ters mantık"
+      },
+      {
+       "value": "113",
+       "text": "Y13 (sıfır akım algılama) ters mantık"
+      },
+      {
+       "value": "114",
+       "text": "FDN (PID alt sınır) ters mantık"
+      },
+      {
+       "value": "115",
+       "text": "FUP (PID üst sınır) ters mantık"
+      },
+      {
+       "value": "116",
+       "text": "RL (PID ileri/geri dönüş) ters mantık"
+      },
+      {
+       "value": "125",
+       "text": "FAN (fan arızası) ters mantık"
+      },
+      {
+       "value": "126",
+       "text": "FIN (soğutucu aşırı ısınma ön alarmı) ters mantık"
+      },
+      {
+       "value": "146",
+       "text": "Y46 (güç kesintisinde yavaşlama) ters mantık"
+      },
+      {
+       "value": "147",
+       "text": "PID (PID etkin) ters mantık"
+      },
+      {
+       "value": "164",
+       "text": "Y64 (yeniden deneme) ters mantık"
+      },
+      {
+       "value": "170",
+       "text": "SLEEP (PID çıkış kesme) ters mantık"
+      },
+      {
+       "value": "180",
+       "text": "SAFE (güvenlik izleme) ters mantık"
+      },
+      {
+       "value": "181",
+       "text": "SAFE2 (güvenlik izleme 2) ters mantık"
+      },
+      {
+       "value": "190",
+       "text": "Y90 (ömür alarmı) ters mantık"
+      },
+      {
+       "value": "191",
+       "text": "Y91 (arıza çıkışı 3) ters mantık"
+      },
+      {
+       "value": "193",
+       "text": "Y93 (ortalama akım izleme) ters mantık"
+      },
+      {
+       "value": "195",
+       "text": "Y95 (bakım zamanlayıcı) ters mantık"
+      },
+      {
+       "value": "196",
+       "text": "REM (uzak çıkış) ters mantık"
+      },
+      {
+       "value": "198",
+       "text": "LF (hafif arıza) ters mantık"
+      },
+      {
+       "value": "199",
+       "text": "ALM (arıza çıkışı) ters mantık"
+      }
+     ],
+     "description": "SO çıkış terminalinin fonksiyonunu seçer.",
+     "notes": [
+      "0-99 pozitif, 100-199 negatif mantıktır."
+     ],
+     "address": "0x04AC",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "code": "00",
+   "name": "Temel ve motor parametreleri",
+   "parameters": [
+    {
+     "code": "Pr.80",
+     "name": "Motor kapasitesi",
+     "range": "0.1-15, 9999",
+     "default": "9999",
+     "unit": "kW",
+     "options": [
+      {
+       "value": "9999",
+       "text": "V/F kontrolü"
+      }
+     ],
+     "description": "Genel amaçlı manyetik akı vektör kontrolünde kullanılan motor kapasitesi.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0437",
+     "page": 73
+    },
+    {
+     "code": "Pr.82",
+     "name": "Motor uyarma akımı",
+     "range": "0-500, 9999",
+     "default": "9999",
+     "unit": "A",
+     "options": [
+      {
+       "value": "9999",
+       "text": "Mitsubishi motor sabitleri kullanılır (SF-PR, SF-JR, SF-HR, SF-JRCA, SF-HRCA)"
+      }
+     ],
+     "description": "Motorun boşta çalışma (uyarma) akımı.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0439",
+     "page": 73
+    },
+    {
+     "code": "Pr.83",
+     "name": "Anma motor gerilimi",
+     "range": "0-1000",
+     "default": "200/400",
+     "unit": "V",
+     "description": "Motorun anma gerilimi.",
+     "notes": [
+      "Fabrika değeri invertör sınıfına göre 200V veya 400V. Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x043A",
+     "page": 73
+    },
+    {
+     "code": "Pr.84",
+     "name": "Anma motor frekansı",
+     "range": "10-120",
+     "default": "60",
+     "unit": "Hz",
+     "description": "Motorun anma frekansı.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x043B",
+     "page": 73
+    },
+    {
+     "code": "Pr.90",
+     "name": "Motor sabiti (R1)",
+     "range": "0-50, 9999",
+     "default": "9999",
+     "options": [
+      {
+       "value": "9999",
+       "text": "Mitsubishi motor sabitleri kullanılır (SF-PR, SF-JR, SF-HR, SF-JRCA, SF-HRCA)"
+      }
+     ],
+     "description": "Otomatik ayarla ölçülen birincil direnç (R1) değeri.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0441",
+     "page": 73
+    },
+    {
+     "code": "Pr.96",
+     "name": "Otomatik ayar ayarı/durumu",
+     "range": "0, 11, 21",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Otomatik ayar yapılmaz"
+      },
+      {
+       "value": "11",
+       "text": "Motor çalışmadan ayar yapılır (yalnız R1, genel amaçlı manyetik akı vektör kontrolü için)"
+      },
+      {
+       "value": "21",
+       "text": "Motor çalışmadan ayar yapılır (V/F kontrolü ve anlık güç kesintisinden sonra frekans aramalı yeniden başlatma için)"
+      }
+     ],
+     "description": "Çevrimdışı otomatik ayarın ayar ve durum değeri.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x0447",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "code": "02",
+   "name": "Çok kademeli hız ve yardımcı parametreler",
+   "parameters": [
+    {
+     "code": "Pr.232",
+     "name": "Çok kademeli hız ayarı (hız 8)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "8. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04CF",
+     "page": 74
+    },
+    {
+     "code": "Pr.233",
+     "name": "Çok kademeli hız ayarı (hız 9)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "9. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D0",
+     "page": 74
+    },
+    {
+     "code": "Pr.234",
+     "name": "Çok kademeli hız ayarı (hız 10)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "10. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D1",
+     "page": 74
+    },
+    {
+     "code": "Pr.235",
+     "name": "Çok kademeli hız ayarı (hız 11)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "11. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D2",
+     "page": 74
+    },
+    {
+     "code": "Pr.236",
+     "name": "Çok kademeli hız ayarı (hız 12)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "12. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D3",
+     "page": 74
+    },
+    {
+     "code": "Pr.237",
+     "name": "Çok kademeli hız ayarı (hız 13)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "13. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D4",
+     "page": 74
+    },
+    {
+     "code": "Pr.238",
+     "name": "Çok kademeli hız ayarı (hız 14)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "14. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D5",
+     "page": 74
+    },
+    {
+     "code": "Pr.239",
+     "name": "Çok kademeli hız ayarı (hız 15)",
+     "range": "0-400, 9999",
+     "default": "9999",
+     "unit": "Hz",
+     "runChange": true,
+     "options": [
+      {
+       "value": "9999",
+       "text": "Seçilmemiş"
+      }
+     ],
+     "description": "15. çok kademeli hız frekansını ayarlar.",
+     "address": "0x04D6",
+     "page": 74
+    },
+    {
+     "code": "Pr.240",
+     "name": "Soft-PWM işlem seçimi",
+     "range": "0, 1",
+     "default": "1",
+     "description": "Soft-PWM işlemini seçer.",
+     "notes": [
+      "Seçenek anlamları tabloya alınmadı, kılavuz sayfa 155."
+     ],
+     "address": "0x04D7",
+     "page": 74
+    },
+    {
+     "code": "Pr.241",
+     "name": "Analog giriş gösterim birimi değiştirme",
+     "range": "0, 1",
+     "default": "0",
+     "description": "Analog giriş gösterim birimini değiştirir.",
+     "notes": [
+      "Seçenek anlamları tabloya alınmadı, kılavuz sayfa 160."
+     ],
+     "address": "0x04D8",
+     "page": 74
+    },
+    {
+     "code": "Pr.244",
+     "name": "Soğutma fanı işlem seçimi",
+     "range": "0, 1",
+     "default": "1",
+     "description": "Soğutma fanının çalışma biçimini seçer.",
+     "notes": [
+      "Seçenek anlamları tabloya alınmadı, kılavuz sayfa 233."
+     ],
+     "address": "0x04DB",
+     "page": 74
+    },
+    {
+     "code": "Pr.245",
+     "name": "Anma kayma kompanzasyonu",
+     "range": "0-50, 9999",
+     "default": "9999",
+     "unit": "%",
+     "options": [
+      {
+       "value": "0",
+       "text": "Kayma kompanzasyonu yok"
+      },
+      {
+       "value": "9999",
+       "text": "Kayma kompanzasyonu yok"
+      }
+     ],
+     "description": "Motorun anma kaymasını ayarlar.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x04DC",
+     "page": 74
+    },
+    {
+     "code": "Pr.246",
+     "name": "Kayma kompanzasyonu zaman sabiti",
+     "range": "0.01-10",
+     "default": "0.5",
+     "unit": "s",
+     "description": "Kayma kompanzasyonunun zaman sabitini ayarlar.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x04DD",
+     "page": 74
+    },
+    {
+     "code": "Pr.247",
+     "name": "Sabit güç aralığında kayma kompanzasyonu seçimi",
+     "range": "0, 9999",
+     "default": "9999",
+     "options": [
+      {
+       "value": "0",
+       "text": "Sabit güç aralığında (Pr.3 üstü) kompanzasyon yapılmaz"
+      },
+      {
+       "value": "9999",
+       "text": "Sabit güç aralığında kompanzasyon yapılır"
+      }
+     ],
+     "description": "Sabit güç aralığında kayma kompanzasyonunu seçer.",
+     "notes": [
+      "Pr.160=0 iken ayarlanabilir."
+     ],
+     "address": "0x04DE",
+     "page": 74
+    },
+    {
+     "code": "Pr.249",
+     "name": "Başlangıçta toprak hatası algılama",
+     "range": "0, 1",
+     "default": "0",
+     "description": "Çalıştırma öncesi toprak (ground) hatası algılamasını seçer.",
+     "notes": [
+      "Seçenek anlamları tabloya alınmadı, kılavuz sayfa 153."
+     ],
+     "address": "0x04E0",
+     "page": 74
+    },
+    {
+     "code": "Pr.250",
+     "name": "Durdurma seçimi",
+     "range": "0-100, 1000-1100, 8888, 9999",
+     "default": "9999",
+     "unit": "s",
+     "description": "Durdurma yöntemini seçer.",
+     "notes": [
+      "Seçenek anlamları tabloya alınmadı, kılavuz sayfa 119."
+     ],
+     "address": "0x04E1",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "code": "Pr.200-299",
+   "name": "Özel işlemler ve frekans kontrolü",
+   "parameters": [
+    {
+     "code": "Pr.251",
+     "name": "Çıkış fazı kaybı koruma seçimi",
+     "range": "0, 1",
+     "default": "1",
+     "description": "Çıkış fazı kaybı korumasını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04E2",
+     "page": 75
+    },
+    {
+     "code": "Pr.255",
+     "name": "Ömür alarm durumu gösterimi",
+     "range": "0 to 15",
+     "default": "0",
+     "runChange": false,
+     "readOnly": true,
+     "description": "Bit0 kontrol devresi kondansatörü, bit1 ana devre kondansatörü, bit2 soğutma fanı, bit3 inrush akım sınırlama devresi ömür alarmını gösterir.",
+     "address": "0x04E6",
+     "page": 75
+    },
+    {
+     "code": "Pr.256",
+     "name": "Inrush akım sınırlama devresi ömür gösterimi",
+     "range": "0 to 100",
+     "default": "100",
+     "unit": "%",
+     "description": "Inrush akım sınırlama devresinin kalan ömrünü gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04E7",
+     "page": 75
+    },
+    {
+     "code": "Pr.257",
+     "name": "Kontrol devresi kondansatörü ömür gösterimi",
+     "range": "0 to 100",
+     "default": "100",
+     "unit": "%",
+     "description": "Kontrol devresi kondansatörünün kalan ömrünü gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04E8",
+     "page": 75
+    },
+    {
+     "code": "Pr.258",
+     "name": "Ana devre kondansatörü ömür gösterimi",
+     "range": "0 to 100",
+     "default": "100",
+     "unit": "%",
+     "description": "Ana devre kondansatörünün kalan ömrünü gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04E9",
+     "page": 75
+    },
+    {
+     "code": "Pr.259",
+     "name": "Ana devre kondansatörü ömür ölçümü",
+     "range": "0, 1 (2, 3, 8, 9)",
+     "default": "0",
+     "description": "Ana devre kondansatörü ömrünü ölçer ve sonucu Pr.258'e yazar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04EA",
+     "page": 75
+    },
+    {
+     "code": "Pr.260",
+     "name": "PWM frekansı otomatik geçişi",
+     "range": "0, 1",
+     "default": "0",
+     "description": "PWM taşıyıcı frekansının otomatik geçişini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04EB",
+     "page": 75
+    },
+    {
+     "code": "Pr.261",
+     "name": "Güç kesintisinde durdurma seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "description": "Güç kesintisinde durdurma davranışını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04EC",
+     "page": 75
+    },
+    {
+     "code": "Pr.267",
+     "name": "Terminal 4 giriş seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "description": "Terminal 4 giriş tipini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04F2",
+     "page": 75
+    },
+    {
+     "code": "Pr.268",
+     "name": "İzleme ondalık basamak seçimi",
+     "range": "0, 1, 9999",
+     "default": "9999",
+     "description": "İzleme değerlerinin ondalık basamak sayısını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x04F3",
+     "page": 75
+    },
+    {
+     "code": "Pr.295",
+     "name": "Frekans değişim miktarı ayarı",
+     "range": "0, 0.01, 0.10, 1.00, 10.00",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Potansiyometre ile frekans değişim miktarını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x050E",
+     "page": 75
+    },
+    {
+     "code": "Pr.296",
+     "name": "Şifre kilit seviyesi",
+     "range": "1 to 6, 101 to 106, 9999",
+     "default": "9999",
+     "description": "Şifre kilidinin seviyesini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x050F",
+     "page": 75
+    },
+    {
+     "code": "Pr.297",
+     "name": "Şifre kilit açma/kilitleme",
+     "range": "1000 to 9998 (0 to 5, 9999)",
+     "default": "9999",
+     "description": "Şifre ile kilidin açılmasını veya kilitlenmesini sağlar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0510",
+     "page": 75
+    },
+    {
+     "code": "Pr.298",
+     "name": "Frekans arama kazancı",
+     "range": "0 to 32767, 9999",
+     "default": "9999",
+     "description": "Hız arama işleminin kazancını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0511",
+     "page": 75
+    },
+    {
+     "code": "Pr.299",
+     "name": "Yeniden başlatmada dönüş yönü algılama seçimi",
+     "range": "0, 1, 9999",
+     "default": "0",
+     "description": "Yeniden başlatmada dönüş yönünün algılanmasını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0512",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "code": "Pr.300-399",
+   "name": "İletişim",
+   "parameters": [
+    {
+     "code": "Pr.338",
+     "name": "RS-485 iletişim işletme komut kaynağı",
+     "range": "0, 1",
+     "default": "0",
+     "description": "İşletme komutunun RS-485 üzerinden verilip verilmeyeceğini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0539",
+     "page": 75
+    },
+    {
+     "code": "Pr.339",
+     "name": "İletişim hız komut kaynağı",
+     "range": "0, 1, 2",
+     "default": "0",
+     "description": "İletişim hızı komutunun kaynağını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x053A",
+     "page": 75
+    },
+    {
+     "code": "Pr.340",
+     "name": "İletişim başlatma modu seçimi",
+     "range": "0, 1, 10",
+     "default": "0",
+     "description": "İletişim başlatma modunu seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x053B",
+     "page": 75
+    },
+    {
+     "code": "Pr.342",
+     "name": "İletişim EEPROM yazma seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "description": "İletişim parametrelerinin EEPROM'a yazılıp yazılmayacağını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x053D",
+     "page": 75
+    },
+    {
+     "code": "Pr.343",
+     "name": "İletişim hata sayısı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "description": "İletişim hata sayısını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x053E",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "code": "Pr.400-499",
+   "name": "İkinci motor ve uzak çıkış",
+   "parameters": [
+    {
+     "code": "Pr.450",
+     "name": "İkinci uygulanan motor",
+     "range": "0, 1, 9999",
+     "default": "9999",
+     "description": "İkinci motor seçimini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x05A9",
+     "page": 75
+    },
+    {
+     "code": "Pr.495",
+     "name": "Uzak çıkış seçimi",
+     "range": "0, 1, 10, 11",
+     "default": "0",
+     "description": "Uzak çıkış sinyal seçimini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x05D6",
+     "page": 75
+    },
+    {
+     "code": "Pr.496",
+     "name": "Uzak çıkış verisi 1",
+     "range": "0 to 4095",
+     "default": "0",
+     "description": "Uzak çıkış verisi 1 değerini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x05D7",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "code": "Pr.500-599",
+   "name": "Bakım ve iletişim",
+   "parameters": [
+    {
+     "code": "Pr.502",
+     "name": "İletişim hatasında durdurma modu seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "description": "İletişim hatasında durdurma modunu seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x05DD",
+     "page": 75
+    },
+    {
+     "code": "Pr.503",
+     "name": "Bakım zamanlayıcısı",
+     "range": "0 (1 to 9998)",
+     "default": "0",
+     "description": "Bakım zamanlayıcısının süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x05DE",
+     "page": 75
+    },
+    {
+     "code": "Pr.504",
+     "name": "Bakım zamanlayıcısı alarm çıkış süresi",
+     "range": "0 to 9998, 9999",
+     "default": "9999",
+     "description": "Bakım zamanlayıcısı alarm çıkış süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x05DF",
+     "page": 75
+    },
+    {
+     "code": "Pr.549",
+     "name": "Protokol seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "description": "İletişim protokolünü seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x060C",
+     "page": 75
+    },
+    {
+     "code": "Pr.551",
+     "name": "PU modu işletme komut kaynağı seçimi",
+     "range": "2, 4, 9999",
+     "default": "9999",
+     "description": "PU modunda işletme komut kaynağını seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x060E",
+     "page": 75
+    },
+    {
+     "code": "Pr.552",
+     "name": "Frekans atlama aralığı",
+     "range": "0 to 30 Hz, 9999",
+     "default": "9999",
+     "unit": "0.01 Hz",
+     "description": "Frekans atlama aralığını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x060F",
+     "page": 75
+    },
+    {
+     "code": "Pr.555",
+     "name": "Akım ortalama süresi",
+     "range": "0.1 to 1",
+     "default": "1",
+     "unit": "s",
+     "description": "Akım ortalama süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0612",
+     "page": 75
+    },
+    {
+     "code": "Pr.556",
+     "name": "Veri çıkış maskeleme süresi",
+     "range": "0 to 20",
+     "default": "0",
+     "unit": "s",
+     "description": "Akım ortalama değeri izleme sinyalinin veri çıkış maskeleme süresini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0613",
+     "page": 75
+    },
+    {
+     "code": "Pr.557",
+     "name": "Akım ortalama değeri izleme sinyali referans akımı",
+     "range": "0 to 500",
+     "default": "rated",
+     "unit": "A",
+     "description": "Akım ortalama değeri izleme sinyali için referans akımını belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0614",
+     "page": 75
+    },
+    {
+     "code": "Pr.561",
+     "name": "PTC termistör koruma seviyesi",
+     "range": "0.5 to 30k, 9999",
+     "default": "9999",
+     "unit": "k",
+     "description": "PTC termistör koruma seviyesini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0618",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "code": "05",
+   "name": "Zaman ve çıkış kesintisi ayarları",
+   "parameters": [
+    {
+     "code": "Pr.563",
+     "name": "Enerji verilme süresi taşıma sayısı",
+     "range": "0-65535",
+     "default": "0",
+     "unit": "kez",
+     "description": "Enerji verilme süresinin taşınan kez sayısı.",
+     "address": "0x061A",
+     "page": 76
+    },
+    {
+     "code": "Pr.564",
+     "name": "Çalışma süresi taşıma sayısı",
+     "range": "0-65535",
+     "default": "0",
+     "unit": "kez",
+     "description": "Çalışma süresinin taşınan kez sayısı.",
+     "address": "0x061B",
+     "page": 76
+    },
+    {
+     "code": "Pr.571",
+     "name": "Başlangıçta tutma süresi",
+     "range": "0-10, 9999",
+     "default": "9999",
+     "unit": "s",
+     "description": "Başlangıçta çıkış tutma süresi.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0622",
+     "page": 76
+    },
+    {
+     "code": "Pr.575",
+     "name": "Çıkış kesintisi algılama süresi",
+     "range": "0-3600, 9999",
+     "default": "1",
+     "unit": "s",
+     "description": "Çıkış kesintisi algılama süresi.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0626",
+     "page": 76
+    },
+    {
+     "code": "Pr.576",
+     "name": "Çıkış kesintisi algılama seviyesi",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Çıkış kesintisi algılama frekansı.",
+     "address": "0x0627",
+     "page": 76
+    },
+    {
+     "code": "Pr.577",
+     "name": "Çıkış kesintisi iptal seviyesi",
+     "range": "900-1100",
+     "default": "1000",
+     "unit": "%",
+     "description": "Çıkış kesintisi iptal seviyesi.",
+     "address": "0x0628",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "code": "06",
+   "name": "Hız ve hızlanma ayarları",
+   "parameters": [
+    {
+     "code": "Pr.611",
+     "name": "Yeniden başlatmada hızlanma süresi",
+     "range": "0-3600, 9999",
+     "default": "9999",
+     "unit": "s",
+     "description": "Yeniden başlatmada hızlanma süresi.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x064A",
+     "page": 76
+    },
+    {
+     "code": "Pr.653",
+     "name": "Hız düzgünleştirme kontrolü",
+     "range": "0-200",
+     "default": "0",
+     "unit": "%",
+     "description": "Hız düzgünleştirme kontrol oranı.",
+     "address": "0x0674",
+     "page": 76
+    },
+    {
+     "code": "Pr.665",
+     "name": "Rejenerasyon önleme frekans kazancı",
+     "range": "0-200",
+     "default": "100",
+     "unit": "%",
+     "description": "Rejenerasyon önleme frekans kazancı.",
+     "address": "0x0680",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "code": "08",
+   "name": "Koruma ve rejenerasyon",
+   "parameters": [
+    {
+     "code": "Pr.872",
+     "name": "Giriş fazı kaybı koruma seçimi",
+     "range": "0, 1",
+     "default": "0",
+     "description": "Giriş fazı kaybı koruma seçimi.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x074F",
+     "page": 76
+    },
+    {
+     "code": "Pr.882",
+     "name": "Rejenerasyon önleme işletme seçimi",
+     "range": "0, 1, 2",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Geçersiz"
+      },
+      {
+       "value": "1",
+       "text": "Her zaman geçerli"
+      },
+      {
+       "value": "2",
+       "text": "Yalnızca sabit hız işletiminde geçerli"
+      }
+     ],
+     "description": "Rejenerasyon önleme işlevini seçer.",
+     "address": "0x0759",
+     "page": 76
+    },
+    {
+     "code": "Pr.883",
+     "name": "Rejenerasyon önleme işletme seviyesi",
+     "range": "300-800",
+     "default": "400 (200V sınıfı), 780 (400V sınıfı)",
+     "unit": "VDC",
+     "description": "Bus voltajı bu seviyeye ulaşınca rejenerasyon önleme çalışır.",
+     "address": "0x075A",
+     "page": 76
+    },
+    {
+     "code": "Pr.885",
+     "name": "Rejenerasyon önleme frekans sınırlama değeri",
+     "range": "0-10, 9999",
+     "default": "6",
+     "unit": "Hz",
+     "description": "Rejenerasyon önleme sırasında frekans yükselme sınırı.",
+     "notes": [
+      "9999 sınırı geçersiz kılar"
+     ],
+     "address": "0x075C",
+     "page": 76
+    },
+    {
+     "code": "Pr.886",
+     "name": "Rejenerasyon önleme voltaj kazancı",
+     "range": "0-200",
+     "default": "100",
+     "unit": "%",
+     "description": "Rejenerasyon önleme tepki hızı.",
+     "address": "0x075D",
+     "page": 76
+    },
+    {
+     "code": "Pr.888",
+     "name": "Serbest parametre 1",
+     "range": "0-9999",
+     "default": "9999",
+     "description": "Kullanıcıya serbest kullanım için ayrılmış parametre.",
+     "address": "0x075F",
+     "page": 76
+    },
+    {
+     "code": "Pr.889",
+     "name": "Serbest parametre 2",
+     "range": "0-9999",
+     "default": "9999",
+     "description": "Kullanıcıya serbest kullanım için ayrılmış parametre.",
+     "address": "0x0760",
+     "page": 76
+    },
+    {
+     "code": "Pr.891",
+     "name": "Kümülatif güç izleme basamak kaydırma sayısı",
+     "range": "0-4, 9999",
+     "default": "9999",
+     "description": "Kümülatif güç izleme değerinin basamak kaydırma sayısı.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0762",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "code": "09",
+   "name": "Kalibrasyon ve PU ayarları",
+   "parameters": [
+    {
+     "code": "Pr.900",
+     "name": "FM terminal kalibrasyonu (C0)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "FM terminal çıkışının kalibrasyonu.",
+     "address": "0x076B",
+     "page": 76
+    },
+    {
+     "code": "Pr.902",
+     "name": "Terminal 2 frekans ayar kayması (C2 / C3)",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Terminal 2 kayma noktası: C2 kayma frekansı (0-400 Hz, fabrika 0 Hz), C3 kayma yüzdesi (0-300 %, fabrika 0 %).",
+     "address": "0x076D",
+     "page": 76
+    },
+    {
+     "code": "Pr.903",
+     "name": "Terminal 2 yüzde ayar kazancı (C4)",
+     "range": "0-300",
+     "default": "100",
+     "unit": "%",
+     "description": "Terminal 2 kazanç yüzdesi.",
+     "address": "0x076E",
+     "page": 76
+    },
+    {
+     "code": "Pr.904",
+     "name": "Terminal 4 frekans ayar kayması (C5 / C6)",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Terminal 4 kayma noktası: C5 kayma frekansı (0-400 Hz, fabrika 0 Hz), C6 kayma yüzdesi (0-300 %, fabrika 20 %).",
+     "address": "0x076F",
+     "page": 76
+    },
+    {
+     "code": "Pr.905",
+     "name": "Terminal 4 yüzde ayar kazancı (C7)",
+     "range": "0-300",
+     "default": "100",
+     "unit": "%",
+     "description": "Terminal 4 kazanç yüzdesi.",
+     "address": "0x0770",
+     "page": 76
+    },
+    {
+     "code": "Pr.922",
+     "name": "Gerilim ayar kayması (C22 / C23)",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Dahili potansiyometre kayma noktası: C22 kayma frekansı (0-400 Hz, fabrika 0 Hz), C23 kayma yüzdesi (0-300 %, fabrika 0 %).",
+     "address": "0x0781",
+     "page": 76
+    },
+    {
+     "code": "Pr.923",
+     "name": "Gerilim ayar kazancı (C24 / C25)",
+     "range": "0-400",
+     "default": "60",
+     "unit": "Hz",
+     "description": "Dahili potansiyometre kazanç noktası: C24 kazanç frekansı (0-400 Hz, fabrika 60 Hz), C25 kazanç yüzdesi (0-300 %, fabrika 100 %).",
+     "address": "0x0782",
+     "page": 76
+    },
+    {
+     "code": "Pr.990",
+     "name": "PU buzzer kontrolü",
+     "range": "0, 1",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Buzzer yok"
+      },
+      {
+       "value": "1",
+       "text": "Buzzer var"
+      }
+     ],
+     "description": "PU tuşlarına basınca buzzer öter.",
+     "address": "0x07C5",
+     "page": 76
+    },
+    {
+     "code": "Pr.991",
+     "name": "PU kontrast ayarı",
+     "range": "0-63",
+     "default": "58",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Açık"
+      },
+      {
+       "value": "63",
+       "text": "Koyu"
+      }
+     ],
+     "description": "PU LCD kontrastını ayarlar.",
+     "address": "0x07C6",
+     "page": 76
+    }
+   ]
+  }
+ ],
+ "terminals": [
+  {
+   "name": "R/L1",
+   "section": "power",
+   "description": "Şebeke girişi, 1. faz; tek fazlı modelde R/L1 ve S/L2 kullanılır; FR-HC2 veya FR-CV kullanılırken açık bırakılır",
+   "page": 26
+  },
+  {
+   "name": "S/L2",
+   "section": "power",
+   "description": "Şebeke girişi, 2. faz; tek fazlı modelde R/L1 ile birlikte kullanılır; FR-HC2 veya FR-CV kullanılırken açık bırakılır",
+   "page": 26
+  },
+  {
+   "name": "T/L3",
+   "section": "power",
+   "description": "Şebeke girişi, 3. faz; tek fazlı modelde kullanılmaz; FR-HC2 veya FR-CV kullanılırken açık bırakılır",
+   "page": 26
+  },
+  {
+   "name": "U",
+   "section": "power",
+   "description": "Motor çıkışı, U fazı; üç fazlı sincap kafesli motor bağlanır",
+   "page": 26
+  },
+  {
+   "name": "V",
+   "section": "power",
+   "description": "Motor çıkışı, V fazı; üç fazlı sincap kafesli motor bağlanır",
+   "page": 26
+  },
+  {
+   "name": "W",
+   "section": "power",
+   "description": "Motor çıkışı, W fazı; üç fazlı sincap kafesli motor bağlanır",
+   "page": 26
+  },
+  {
+   "name": "P/+",
+   "section": "power",
+   "description": "DC bara artı ucu; PR ile arasına fren direnci, N/- ile arasına fren ünitesi (FR-BU2), FR-CV veya FR-HC2, P1 ile arasına DC reaktör bağlanır",
+   "page": 26
+  },
+  {
+   "name": "PR",
+   "section": "power",
+   "description": "Fren direnci ucu; P/+ ile PR arasına FR-ABR, MRS veya MYS tipi direnç bağlanır; 0.1K ve 0.2K modellere fren direnci bağlanamaz",
+   "page": 26
+  },
+  {
+   "name": "N/-",
+   "section": "power",
+   "description": "DC bara eksi ucu; P/+ ile N/- arasına fren ünitesi (FR-BU2), FR-CV veya FR-HC2 bağlanır",
+   "page": 26
+  },
+  {
+   "name": "P1",
+   "section": "power",
+   "description": "DC reaktör ucu; reaktör bağlanırken P/+ ile P1 arasındaki köprü çıkarılır; tek fazlı 100 V modelde P1 yoktur",
+   "page": 26
+  },
+  {
+   "name": "Earth (Ground)",
+   "section": "power",
+   "description": "Topraklama ucu; sürücü gövdesi mutlaka topraklanır",
+   "page": 26
+  },
+  {
+   "name": "STF",
+   "section": "control",
+   "description": "İleri yönde başlatma; ON iken ileri döner, OFF iken durur; STF ve STR birlikte ON olursa durdurma komutu verilir",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 31
+  },
+  {
+   "name": "STR",
+   "section": "control",
+   "description": "Geri yönde başlatma; ON iken geri döner, OFF iken durur; STF ve STR birlikte ON olursa durdurma komutu verilir",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 31
+  },
+  {
+   "name": "RH",
+   "section": "control",
+   "description": "Çok kademeli hız seçimi, yüksek hız; RH, RM ve RL birleşimiyle hız seçilir; işlevi Pr.178-Pr.182 ile değişir",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 31
+  },
+  {
+   "name": "RM",
+   "section": "control",
+   "description": "Çok kademeli hız seçimi, orta hız; RH, RM ve RL birleşimiyle hız seçilir; işlevi Pr.178-Pr.182 ile değişir",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 31
+  },
+  {
+   "name": "RL",
+   "section": "control",
+   "description": "Çok kademeli hız seçimi, düşük hız; RH, RM ve RL birleşimiyle hız seçilir; işlevi Pr.178-Pr.182 ile değişir",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 31
+  },
+  {
+   "name": "SD",
+   "section": "control",
+   "description": "Kontak girişi ortak ucu (sink, fabrika ayarı) ve FM ortak ucu; source bağlantıda harici transistör ortağı; PC 24 V DC beslemesinin ortak ucu; 5 ve SE uçlarından yalıtılmıştır",
+   "page": 31
+  },
+  {
+   "name": "PC",
+   "section": "control",
+   "description": "Harici transistör ortağı (sink, fabrika ayarı); kontak girişi ortak ucu (source); 24 V DC 0.1 A besleme çıkışı; PC ile SD kısa devre edilmez",
+   "rating": "22-26.5 V DC; en çok 100 mA",
+   "page": 31
+  },
+  {
+   "name": "10",
+   "section": "control",
+   "description": "Frekans ayar potansiyometresi için 5 V DC besleme; Pr.561 etkinken 2 ucuyla birlikte PTC termistör girişi",
+   "rating": "5.0 V ±0.2 V DC; en çok 10 mA; PTC algılama direnci 500 Ω - 30 kΩ",
+   "page": 31
+  },
+  {
+   "name": "2",
+   "section": "control",
+   "description": "Frekans ayarı gerilim girişi, 0-5 V DC (fabrika ayarı) veya 0-10 V DC, Pr.73 ile seçilir; Pr.561 etkinken PTC girişi olur ve frekans ayarında kullanılamaz",
+   "rating": "Giriş direnci 10 kΩ ±1 kΩ; en çok 20 V DC; PTC algılama direnci 500 Ω - 30 kΩ",
+   "page": 31
+  },
+  {
+   "name": "4",
+   "section": "control",
+   "description": "Frekans ayarı akım girişi, 4-20 mA DC (fabrika ayarı); yalnız AU sinyali ON iken geçerlidir; 0-5 V veya 0-10 V için Pr.267 ayarlanır ve gerilim/akım anahtarı \"V\" konumuna alınır",
+   "rating": "Akım girişi: 249 Ω ±5 Ω, en çok 30 mA; gerilim girişi: 10 kΩ ±1 kΩ, en çok 20 V DC",
+   "page": 31
+  },
+  {
+   "name": "5",
+   "section": "control",
+   "description": "Frekans ayar sinyallerinin (2 ve 4 uçları) ortak ucu; topraklanmaz",
+   "page": 31
+  },
+  {
+   "name": "A",
+   "section": "control",
+   "description": "Röle çıkışı (arıza çıkışı); arızada A-C kapalı, normalde A-C açık; işlevi Pr.192 ile seçilir",
+   "rating": "230 V AC 0.3 A (güç faktörü 0.4); 30 V DC 0.3 A",
+   "page": 32
+  },
+  {
+   "name": "B",
+   "section": "control",
+   "description": "Röle çıkışı (arıza çıkışı); arızada B-C açık, normalde B-C kapalı; işlevi Pr.192 ile seçilir",
+   "rating": "230 V AC 0.3 A (güç faktörü 0.4); 30 V DC 0.3 A",
+   "page": 32
+  },
+  {
+   "name": "C",
+   "section": "control",
+   "description": "A ve B röle kontaklarının ortak ucu",
+   "rating": "230 V AC 0.3 A (güç faktörü 0.4); 30 V DC 0.3 A",
+   "page": 32
+  },
+  {
+   "name": "RUN",
+   "section": "control",
+   "description": "Sürücü çalışıyor çıkışı (açık kolektör); çıkış frekansı başlangıç frekansına (fabrika ayarı 0.5 Hz) ulaşınca Low, duruşta ve DC frenlemede High; işlevi Pr.190 ile seçilir",
+   "rating": "24 V DC (en çok 27 V DC) 0.1 A; ON iken gerilim düşümü en çok 3.4 V",
+   "page": 32
+  },
+  {
+   "name": "SE",
+   "section": "control",
+   "description": "RUN açık kolektör çıkışının ortak ucu",
+   "page": 32
+  },
+  {
+   "name": "FM",
+   "section": "control",
+   "description": "Gösterge için darbe çıkışı; izleme değerlerinden biri seçilir, fabrika ayarı çıkış frekansı; sürücü reset sırasında çıkış vermez",
+   "rating": "En çok 1 mA; 60 Hz'de 1440 darbe/s",
+   "page": 32
+  },
+  {
+   "name": "S1",
+   "section": "control",
+   "description": "Güvenli durdurma girişi (kanal 1); S2 ile birlikte güvenlik rölesine bağlanır; kullanılmıyorsa SC'ye köprülü kalır",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 32
+  },
+  {
+   "name": "S2",
+   "section": "control",
+   "description": "Güvenli durdurma girişi (kanal 2); S1 ile birlikte güvenlik rölesine bağlanır; kullanılmıyorsa SC'ye köprülü kalır",
+   "rating": "Giriş direnci 4.7 kΩ; kontak açıkken 21-26 V DC; kısa devrede 4-6 mA DC",
+   "page": 32
+  },
+  {
+   "name": "SO",
+   "section": "control",
+   "description": "Güvenlik izleme çıkışı (açık kolektör); Low güvenli durum, High sürüş etkin veya arıza algılandı; işlevi Pr.197 ile seçilir",
+   "rating": "24 V DC (en çok 27 V DC) 0.1 A; ON iken gerilim düşümü en çok 3.4 V",
+   "page": 32
+  },
+  {
+   "name": "SC",
+   "section": "control",
+   "description": "S1, S2 ve SO uçlarının ortak ucu; sürücü içinde SD ucuna bağlıdır",
+   "page": 32
+  },
+  {
+   "name": "PU",
+   "section": "communication",
+   "description": "PU konnektörü; RS-485 (EIA-485) haberleşme, çok noktalı bağlantı",
+   "rating": "4800-38400 bps; toplam uzunluk 500 m",
+   "page": 32
+  }
+ ],
+ "registers": [
+  {
+   "section": "command",
+   "address": "0x0001",
+   "name": "Sürücü reset",
+   "access": "w",
+   "description": "Herhangi bir değer yazılabilir",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x0002",
+   "name": "Parametre silme",
+   "access": "w",
+   "description": "H965A yazılır",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x0003",
+   "name": "Tüm parametreleri silme",
+   "access": "w",
+   "description": "H99AA yazılır",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x0005",
+   "name": "Parametre silme (haberleşme parametreleri korunur)",
+   "access": "w",
+   "description": "H5A96 yazılır; haberleşme parametrelerinin değerleri silinmez",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x0006",
+   "name": "Tüm parametreleri silme (haberleşme parametreleri korunur)",
+   "access": "w",
+   "description": "HAA99 yazılır; haberleşme parametrelerinin değerleri silinmez",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x0008",
+   "name": "Kontrol giriş komutu",
+   "access": "w",
+   "description": "Yazmada kontrol giriş komutu; bit 3, 4 ve 5 işlevi Pr.180-Pr.182 ayarına göre değişir",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "Durdurma komutu"
+    },
+    {
+     "bit": "1",
+     "text": "İleri dönüş komutu"
+    },
+    {
+     "bit": "2",
+     "text": "Geri dönüş komutu"
+    },
+    {
+     "bit": "3",
+     "text": "RH (yüksek hız komutu)"
+    },
+    {
+     "bit": "4",
+     "text": "RM (orta hız komutu)"
+    },
+    {
+     "bit": "5",
+     "text": "RL (düşük hız komutu)"
+    },
+    {
+     "bit": "6",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "7",
+     "text": "İkinci fonksiyon seçimi"
+    },
+    {
+     "bit": "8",
+     "text": "Terminal 4 giriş seçimi"
+    },
+    {
+     "bit": "9",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "10",
+     "text": "Çıkış kesme"
+    },
+    {
+     "bit": "11",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "12",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "13",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "14",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "15",
+     "text": "Kullanılmaz (0)"
+    }
+   ],
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x0009",
+   "name": "Çalışma modu ayarı",
+   "access": "w",
+   "description": "Yazmada çalışma modu ayarı; yazma Pr.79 ve Pr.340 ayarına bağlıdır; EXT JOG, PU JOG ve PU+EXT yazılamaz",
+   "bits": [
+    {
+     "bit": "H0010",
+     "text": "EXT (harici)"
+    },
+    {
+     "bit": "H0011",
+     "text": "PU"
+    },
+    {
+     "bit": "H0014",
+     "text": "NET (ağ)"
+    }
+   ],
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x000D",
+   "name": "Çalışma frekansı (RAM)",
+   "access": "rw",
+   "description": "Ayar frekansı, RAM değeri; Pr.37 ayarına göre frekans veya 1 r/min adımlı hız",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x000E",
+   "name": "Çalışma frekansı (EEPROM)",
+   "access": "w",
+   "description": "Ayar frekansı, EEPROM değeri; Pr.37 ayarına göre frekans veya 1 r/min adımlı hız",
+   "page": 214
+  },
+  {
+   "section": "command",
+   "address": "0x082B",
+   "name": "Terminal 2 frekans ayarı bias (analog değer)",
+   "access": "rw",
+   "unit": "%",
+   "description": "C3 (902) ayarındaki analog değer",
+   "page": 215
+  },
+  {
+   "section": "command",
+   "address": "0x082C",
+   "name": "Terminal 2 frekans ayarı kazanç (analog değer)",
+   "access": "rw",
+   "unit": "%",
+   "description": "C4 (903) ayarındaki analog değer",
+   "page": 215
+  },
+  {
+   "section": "command",
+   "address": "0x082D",
+   "name": "Terminal 4 frekans ayarı bias (analog değer)",
+   "access": "rw",
+   "unit": "%",
+   "description": "C6 (904) ayarındaki analog değer",
+   "page": 215
+  },
+  {
+   "section": "command",
+   "address": "0x082E",
+   "name": "Terminal 4 frekans ayarı kazanç (analog değer)",
+   "access": "rw",
+   "unit": "%",
+   "description": "C7 (905) ayarındaki analog değer",
+   "page": 215
+  },
+  {
+   "section": "command",
+   "address": "0x083F",
+   "name": "Dahili potansiyometre frekans ayarı bias (analog değer)",
+   "access": "rw",
+   "unit": "%",
+   "description": "C23 (922) ayarındaki analog değer",
+   "page": 215
+  },
+  {
+   "section": "command",
+   "address": "0x0840",
+   "name": "Dahili potansiyometre frekans ayarı kazanç (analog değer)",
+   "access": "rw",
+   "unit": "%",
+   "description": "C25 (923) ayarındaki analog değer",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0008",
+   "name": "Sürücü durumu",
+   "access": "r",
+   "description": "Okumada sürücü çalışma durumu; bit 0, 7 ve 9 işlevi Pr.190, Pr.192 ve Pr.197 ayarına göre değişir; bit 9 üretim tarihine bağlıdır",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "RUN (sürücü çalışıyor)"
+    },
+    {
+     "bit": "1",
+     "text": "İleri dönüyor"
+    },
+    {
+     "bit": "2",
+     "text": "Geri dönüyor"
+    },
+    {
+     "bit": "3",
+     "text": "Ayar frekansına ulaştı"
+    },
+    {
+     "bit": "4",
+     "text": "Aşırı yük"
+    },
+    {
+     "bit": "5",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "6",
+     "text": "Frekans algılama"
+    },
+    {
+     "bit": "7",
+     "text": "ABC (arıza)"
+    },
+    {
+     "bit": "8",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "9",
+     "text": "SO (güvenlik izleme çıkışı)"
+    },
+    {
+     "bit": "10",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "11",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "12",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "13",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "14",
+     "text": "Kullanılmaz (0)"
+    },
+    {
+     "bit": "15",
+     "text": "Arıza oluştu"
+    }
+   ],
+   "page": 214
+  },
+  {
+   "section": "monitor",
+   "address": "0x0009",
+   "name": "Çalışma modu durumu",
+   "access": "r",
+   "description": "Okumada geçerli çalışma modu",
+   "bits": [
+    {
+     "bit": "H0000",
+     "text": "EXT (harici)"
+    },
+    {
+     "bit": "H0001",
+     "text": "PU"
+    },
+    {
+     "bit": "H0002",
+     "text": "EXT JOG"
+    },
+    {
+     "bit": "H0003",
+     "text": "PU JOG"
+    },
+    {
+     "bit": "H0004",
+     "text": "NET (ağ)"
+    },
+    {
+     "bit": "H0005",
+     "text": "PU+EXT"
+    }
+   ],
+   "page": 214
+  },
+  {
+   "section": "monitor",
+   "address": "0x00C8",
+   "name": "Çıkış frekansı / hız",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "Pr.37 = 0.01-9998 iken tam sayı olarak hız (birim 1)",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00C9",
+   "name": "Çıkış akımı",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "A",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00CA",
+   "name": "Çıkış gerilimi",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00CC",
+   "name": "Ayar frekansı / ayar hızı",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "Pr.37 = 0.01-9998 iken tam sayı olarak hız (birim 1)",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00CF",
+   "name": "DC bara gerilimi",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "description": "Doğrultucu çıkış gerilimi",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D0",
+   "name": "Rejeneratif fren çevrim oranı",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D1",
+   "name": "Elektronik termik röle yük oranı",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D2",
+   "name": "Çıkış akımı tepe değeri",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "A",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D3",
+   "name": "DC bara gerilimi tepe değeri",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "description": "Doğrultucu çıkış geriliminin tepe değeri",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D5",
+   "name": "Çıkış gücü",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "kW",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D6",
+   "name": "Giriş uçlarının durumu",
+   "access": "r",
+   "description": "Uç ON iken 1, OFF iken 0; yazılmayan bitler belirsizdir",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "STF"
+    },
+    {
+     "bit": "1",
+     "text": "STR"
+    },
+    {
+     "bit": "4",
+     "text": "RL"
+    },
+    {
+     "bit": "5",
+     "text": "RM"
+    },
+    {
+     "bit": "6",
+     "text": "RH"
+    }
+   ],
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00D7",
+   "name": "Çıkış uçlarının durumu",
+   "access": "r",
+   "description": "Uç ON iken 1, OFF iken 0; yazılmayan bitler belirsizdir; SO biti üretim tarihine bağlıdır",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "RUN"
+    },
+    {
+     "bit": "5",
+     "text": "ABC"
+    },
+    {
+     "bit": "7",
+     "text": "SO"
+    }
+   ],
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00DB",
+   "name": "Toplam enerjili kalma süresi",
+   "access": "r",
+   "scale": "1",
+   "unit": "h",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00DE",
+   "name": "Gerçek çalışma süresi",
+   "access": "r",
+   "scale": "1",
+   "unit": "h",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00DF",
+   "name": "Motor yük oranı",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00E0",
+   "name": "Toplam enerji",
+   "access": "r",
+   "scale": "1",
+   "unit": "kWh",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00FB",
+   "name": "PID ayar değeri",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00FC",
+   "name": "PID ölçülen değer",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x00FD",
+   "name": "PID sapması",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0104",
+   "name": "Motor termik yük oranı",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0105",
+   "name": "Sürücü termik yük oranı",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "%",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0106",
+   "name": "Toplam enerji 2",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "kWh",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0107",
+   "name": "PTC termistör direnci",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "kΩ",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F3D",
+   "name": "Terminal 2 bias (uçtaki analog değer)",
+   "access": "r",
+   "unit": "%",
+   "description": "Terminal 2'ye uygulanan gerilimin analog değeri; C3 (902)",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F3E",
+   "name": "Terminal 2 kazanç (uçtaki analog değer)",
+   "access": "r",
+   "unit": "%",
+   "description": "Terminal 2'ye uygulanan gerilimin analog değeri; C4 (903)",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F3F",
+   "name": "Terminal 4 bias (uçtaki analog değer)",
+   "access": "r",
+   "unit": "%",
+   "description": "Terminal 4'e uygulanan akım veya gerilimin analog değeri; C6 (904)",
+   "page": 215
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F40",
+   "name": "Terminal 4 kazanç (uçtaki analog değer)",
+   "access": "r",
+   "unit": "%",
+   "description": "Terminal 4'e uygulanan akım veya gerilimin analog değeri; C7 (905)",
+   "page": 215
+  },
+  {
+   "section": "fault",
+   "address": "0x01F4",
+   "name": "Arıza kaydı 1",
+   "access": "rw",
+   "description": "Arıza kodu düşük bayttadır; herhangi bir değer yazmak arıza geçmişini topluca siler",
+   "bits": [
+    {
+     "bit": "H00",
+     "text": "Arıza yok"
+    },
+    {
+     "bit": "H10",
+     "text": "E.OC1"
+    },
+    {
+     "bit": "H11",
+     "text": "E.OC2"
+    },
+    {
+     "bit": "H12",
+     "text": "E.OC3"
+    },
+    {
+     "bit": "H20",
+     "text": "E.OV1"
+    },
+    {
+     "bit": "H21",
+     "text": "E.OV2"
+    },
+    {
+     "bit": "H22",
+     "text": "E.OV3"
+    },
+    {
+     "bit": "H30",
+     "text": "E.THT"
+    },
+    {
+     "bit": "H31",
+     "text": "E.THM"
+    },
+    {
+     "bit": "H40",
+     "text": "E.FIN"
+    },
+    {
+     "bit": "H52",
+     "text": "E.ILF"
+    },
+    {
+     "bit": "H60",
+     "text": "E.OLT"
+    },
+    {
+     "bit": "H70",
+     "text": "E.BE"
+    },
+    {
+     "bit": "H80",
+     "text": "E.GF"
+    },
+    {
+     "bit": "H81",
+     "text": "E.LF"
+    },
+    {
+     "bit": "H90",
+     "text": "E.OHT"
+    },
+    {
+     "bit": "H91",
+     "text": "E.PTC"
+    },
+    {
+     "bit": "HB0",
+     "text": "E.PE"
+    },
+    {
+     "bit": "HB1",
+     "text": "E.PUE"
+    },
+    {
+     "bit": "HB2",
+     "text": "E.RET"
+    },
+    {
+     "bit": "HC0",
+     "text": "E.CPU"
+    },
+    {
+     "bit": "HC4",
+     "text": "E.CDO"
+    },
+    {
+     "bit": "HC5",
+     "text": "E.IOH"
+    },
+    {
+     "bit": "HC7",
+     "text": "E.AIE"
+    },
+    {
+     "bit": "HC9",
+     "text": "E.SAF"
+    },
+    {
+     "bit": "HF5",
+     "text": "E.5"
+    }
+   ],
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01F5",
+   "name": "Arıza kaydı 2",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01F6",
+   "name": "Arıza kaydı 3",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01F7",
+   "name": "Arıza kaydı 4",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01F8",
+   "name": "Arıza kaydı 5",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01F9",
+   "name": "Arıza kaydı 6",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01FA",
+   "name": "Arıza kaydı 7",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  },
+  {
+   "section": "fault",
+   "address": "0x01FB",
+   "name": "Arıza kaydı 8",
+   "access": "r",
+   "description": "Arıza kodu düşük bayttadır; kodlar 40501 ile aynıdır",
+   "page": 216
+  }
+ ],
+ "faults": [
+  {
+   "code": "E---",
+   "name": "Arıza geçmişi",
+   "causes": [],
+   "remedies": [],
+   "page": 261
+  },
+  {
+   "code": "HOLD",
+   "name": "Operasyon paneli kilidi",
+   "causes": [
+    "Tuş kilidi modu ayarlı"
+   ],
+   "remedies": [
+    "Kilidi açmak için tuşa 2 s basın"
+   ],
+   "page": 262
+  },
+  {
+   "code": "LOCD",
+   "name": "Şifre kilidi",
+   "causes": [
+    "Şifre fonksiyonu etkin, parametre görüntüleme ve ayarı kısıtlı"
+   ],
+   "remedies": [
+    "Pr.297'ye şifreyi girerek kilidi açın"
+   ],
+   "page": 262
+  },
+  {
+   "code": "Er1",
+   "name": "Yazma devre dışı hatası",
+   "causes": [
+    "Pr.77 parametre yazmayı engelliyor",
+    "Frekans atlama aralıkları çakışıyor",
+    "PU ile sürücü haberleşemiyor"
+   ],
+   "remedies": [
+    "Pr.77 ayarını kontrol edin",
+    "Pr.31-Pr.36 ayarlarını kontrol edin",
+    "PU bağlantısını kontrol edin"
+   ],
+   "page": 262
+  },
+  {
+   "code": "Er2",
+   "name": "Çalışırken yazma hatası",
+   "causes": [
+    "Pr.77 değeri 2 değilken STF veya STR ON durumunda parametre yazıldı"
+   ],
+   "remedies": [
+    "Pr.77 değerini 2 yapın",
+    "Çalışmayı durdurup parametreyi ayarlayın"
+   ],
+   "page": 262
+  },
+  {
+   "code": "Er3",
+   "name": "Kalibrasyon hatası",
+   "causes": [
+    "Analog giriş bias ve kazanç kalibrasyon değerleri birbirine çok yakın"
+   ],
+   "remedies": [
+    "C3, C4, C6 ve C7 ayarlarını kontrol edin"
+   ],
+   "page": 262
+  },
+  {
+   "code": "Er4",
+   "name": "Mod belirleme hatası",
+   "causes": [
+    "Pr.77 değeri 2 değilken harici veya NET modunda parametre ayarlanmak istendi",
+    "Komut kaynağı operasyon paneli değilken parametre ayarlanmak istendi"
+   ],
+   "remedies": [
+    "PU çalışma moduna geçip ayarlayın",
+    "Pr.77 değerini 2 yapın",
+    "FR-PU04/FR-PU07 ünitesini çıkarın",
+    "Pr.551 değerini 4 yapın"
+   ],
+   "page": 262
+  },
+  {
+   "code": "Err.",
+   "name": "Sürücü reset",
+   "causes": [
+    "RES sinyali ya da haberleşme veya PU üzerinden reset komutu var",
+    "Enerji kesilirken de görünür"
+   ],
+   "remedies": [
+    "Reset komutunu kapatın"
+   ],
+   "page": 263
+  },
+  {
+   "code": "OL",
+   "name": "Devrilme önleme (aşırı akım)",
+   "causes": [
+    "Çıkış akımı Pr.22 devrilme önleme seviyesini aştı",
+    "Pr.0 veya Pr.13 çok büyük",
+    "Pr.7 veya Pr.8 çok kısa",
+    "Yük ağır"
+   ],
+   "remedies": [
+    "Pr.0 değerini %1 adımlarla değiştirip motoru gözleyin",
+    "Pr.7 ve Pr.8 sürelerini uzatın",
+    "Yükü azaltın",
+    "Genel amaçlı manyetik akı vektör kontrolünü deneyin",
+    "Pr.14 yük tipini değiştirin",
+    "Pr.22 seviyesini ayarlayın veya Pr.156 ile devrilme önlemeyi kapatın"
+   ],
+   "page": 263
+  },
+  {
+   "code": "oL",
+   "name": "Devrilme önleme (aşırı gerilim)",
+   "causes": [
+    "Motorun rejeneratif enerjisi tüketim kapasitesini aştı",
+    "Ani yavaşlama",
+    "Rejenerasyon önleme (Pr.882, Pr.883, Pr.885, Pr.886) devrede"
+   ],
+   "remedies": [
+    "Pr.8 yavaşlama süresini uzatın"
+   ],
+   "page": 263
+  },
+  {
+   "code": "PS",
+   "name": "PU ile durdurma",
+   "causes": [
+    "Pr.75 ile etkinleştirilen panel durdurma tuşuna basıldı"
+   ],
+   "remedies": [
+    "Başlatma sinyalini kapatın ve panel tuşuyla durumu kaldırın"
+   ],
+   "page": 264
+  },
+  {
+   "code": "RB",
+   "name": "Rejeneratif fren ön alarmı",
+   "causes": [
+    "Fren çevrim oranı Pr.70 değerinin %85'ine ulaştı (%100'de aşırı gerilim arızası oluşur)"
+   ],
+   "remedies": [
+    "Yavaşlama süresini uzatın",
+    "Pr.30 ve Pr.70 ayarlarını kontrol edin"
+   ],
+   "page": 264
+  },
+  {
+   "code": "TH",
+   "name": "Elektronik termik röle ön alarmı",
+   "causes": [
+    "Birikmiş termik değer Pr.9 ayarının %85'ine ulaştı",
+    "Ağır yük veya ani hızlanma"
+   ],
+   "remedies": [
+    "Yükü ve çalışma sıklığını azaltın",
+    "Pr.9 değerini uygun ayarlayın"
+   ],
+   "page": 264
+  },
+  {
+   "code": "MT",
+   "name": "Bakım sinyali çıkışı",
+   "causes": [
+    "Pr.503 bakım sayacı Pr.504 süresini aştı"
+   ],
+   "remedies": [
+    "Pr.503'e 0 yazarak sinyali silin"
+   ],
+   "page": 264
+  },
+  {
+   "code": "UV",
+   "name": "Düşük gerilim",
+   "causes": [
+    "Besleme gerilimi yaklaşık 115 V AC altına düştü (400 V sınıfı 230 V AC, 100 V sınıfı 58 V AC)"
+   ],
+   "remedies": [
+    "Besleme hattını ve donanımını kontrol edin"
+   ],
+   "page": 264
+  },
+  {
+   "code": "SA",
+   "name": "Güvenli durdurma",
+   "causes": [
+    "Güvenli durdurma devrede, çıkış kesik",
+    "S1-SC veya S2-SC köprüsü çıkmış"
+   ],
+   "remedies": [
+    "İşlev kullanılmıyorsa S1-SC ve S2-SC uçlarını köprüleyin",
+    "Kullanılıyorsa S1, S2 ve SC kablolarını kontrol edin",
+    "Kablolar sağlamsa satıcıya başvurun"
+   ],
+   "page": 265
+  },
+  {
+   "code": "FN",
+   "name": "Fan alarmı",
+   "causes": [
+    "Soğutma fanı arıza nedeniyle durdu",
+    "Fan Pr.244 ayarından farklı çalışıyor"
+   ],
+   "remedies": [
+    "Fanı kontrol edin",
+    "Satıcıya başvurun"
+   ],
+   "page": 265
+  },
+  {
+   "code": "E.OC1",
+   "name": "Hızlanmada aşırı akım",
+   "number": 16,
+   "causes": [
+    "Ani hızlanma",
+    "Asansör yükünde aşağı yönde hızlanma süresi uzun",
+    "Çıkışta kısa devre veya toprak kaçağı",
+    "Motor 50 Hz iken Pr.3 60 Hz ayarlı",
+    "Devrilme önleme seviyesi çok yüksek",
+    "Hızlı akım sınırlama kapalı",
+    "Sık rejenerasyon"
+   ],
+   "remedies": [
+    "Hızlanma süresini uzatın (asansörde aşağı yön süresini kısaltın)",
+    "Başlangıçta sürekli çıkıyorsa motoru ayırıp deneyin, sürerse satıcıya başvurun",
+    "Çıkış kablolarını kontrol edin",
+    "Pr.3 değerini 50 Hz yapın",
+    "Devrilme önleme seviyesini düşürün",
+    "Hızlı akım sınırlamayı açın",
+    "Pr.19'a motor anma gerilimini girin"
+   ],
+   "page": 265
+  },
+  {
+   "code": "E.OC2",
+   "name": "Sabit hızda aşırı akım",
+   "number": 17,
+   "causes": [
+    "Ani yük değişimi",
+    "Çıkışta kısa devre veya toprak kaçağı",
+    "Devrilme önleme seviyesi çok yüksek",
+    "Hızlı akım sınırlama kapalı"
+   ],
+   "remedies": [
+    "Yükü sabit tutun",
+    "Çıkış kablolarını kontrol edin",
+    "Devrilme önleme seviyesini düşürün",
+    "Hızlı akım sınırlamayı açın"
+   ],
+   "page": 265
+  },
+  {
+   "code": "E.OC3",
+   "name": "Yavaşlamada veya duruşta aşırı akım",
+   "number": 18,
+   "causes": [
+    "Ani yavaşlama",
+    "Çıkışta kısa devre veya toprak kaçağı",
+    "Motorun mekanik freni çok hızlı çalışıyor",
+    "Devrilme önleme seviyesi çok yüksek",
+    "Hızlı akım sınırlama kapalı"
+   ],
+   "remedies": [
+    "Yavaşlama süresini uzatın",
+    "Çıkış kablolarını kontrol edin",
+    "Mekanik frenin çalışmasını kontrol edin",
+    "Devrilme önleme seviyesini düşürün",
+    "Hızlı akım sınırlamayı açın"
+   ],
+   "page": 266
+  },
+  {
+   "code": "E.OV1",
+   "name": "Hızlanmada rejeneratif aşırı gerilim",
+   "number": 32,
+   "causes": [
+    "Hızlanma çok yavaş (asansörde aşağı yön gibi)",
+    "Pr.22 çok küçük",
+    "Yüksek ataletli yükte devrilme önleme sık devreye giriyor"
+   ],
+   "remedies": [
+    "Hızlanma süresini kısaltın",
+    "Rejenerasyon önlemeyi kullanın (Pr.882, Pr.883, Pr.885, Pr.886)",
+    "Pr.22 değerini doğru ayarlayın",
+    "Pr.154 değerini 11 yapın"
+   ],
+   "page": 266
+  },
+  {
+   "code": "E.OV2",
+   "name": "Sabit hızda rejeneratif aşırı gerilim",
+   "number": 33,
+   "causes": [
+    "Ani yük değişimi",
+    "Pr.22 çok küçük",
+    "Yüksek ataletli yükte devrilme önleme sık devreye giriyor"
+   ],
+   "remedies": [
+    "Yükü sabit tutun",
+    "Rejenerasyon önlemeyi kullanın (Pr.882, Pr.883, Pr.885, Pr.886)",
+    "Fren direnci, fren ünitesi veya FR-CV kullanın",
+    "Pr.22 değerini doğru ayarlayın",
+    "Pr.154 değerini 11 yapın"
+   ],
+   "page": 266
+  },
+  {
+   "code": "E.OV3",
+   "name": "Yavaşlamada veya duruşta rejeneratif aşırı gerilim",
+   "number": 34,
+   "causes": [
+    "Ani yavaşlama",
+    "Yüksek ataletli yükte devrilme önleme sık devreye giriyor"
+   ],
+   "remedies": [
+    "Yavaşlama süresini yük ataletine göre uzatın",
+    "Fren çevrim süresini uzatın",
+    "Rejenerasyon önlemeyi kullanın (Pr.882, Pr.883, Pr.885, Pr.886)",
+    "Fren direnci, fren ünitesi veya FR-CV kullanın",
+    "Pr.154 değerini 11 yapın"
+   ],
+   "page": 266
+  },
+  {
+   "code": "E.THT",
+   "name": "Sürücü aşırı yük (elektronik termik röle)",
+   "number": 48,
+   "causes": [
+    "Hızlanma veya yavaşlama süresi çok kısa",
+    "Tork artırma ayarı uygun değil",
+    "Yük tipi seçimi makineye uygun değil",
+    "Motor aşırı yükte",
+    "Ortam sıcaklığı çok yüksek"
+   ],
+   "remedies": [
+    "Hızlanma ve yavaşlama sürelerini uzatın",
+    "Tork artırma ayarını düzeltin",
+    "Yük tipini makineye göre seçin",
+    "Yükü azaltın",
+    "Ortam sıcaklığını sınırlar içine getirin"
+   ],
+   "page": 267
+  },
+  {
+   "code": "E.THM",
+   "name": "Motor aşırı yük (elektronik termik röle)",
+   "number": 49,
+   "causes": [
+    "Motor aşırı yükte",
+    "Düşük hızda soğutma yetersiz",
+    "Pr.71 motor seçimi yanlış",
+    "Devrilme önleme ayarı yanlış"
+   ],
+   "remedies": [
+    "Yükü azaltın",
+    "Sabit torklu motorda Pr.71'i sabit torklu motora ayarlayın",
+    "Devrilme önleme ayarını kontrol edin"
+   ],
+   "page": 267
+  },
+  {
+   "code": "E.FIN",
+   "name": "Soğutucu aşırı ısınması",
+   "number": 64,
+   "causes": [
+    "Ortam sıcaklığı çok yüksek",
+    "Soğutucu tıkalı",
+    "Soğutma fanı durmuş"
+   ],
+   "remedies": [
+    "Ortam sıcaklığını sınırlar içine getirin",
+    "Soğutucuyu temizleyin",
+    "Soğutma fanını değiştirin"
+   ],
+   "page": 267
+  },
+  {
+   "code": "E.ILF",
+   "name": "Giriş faz kaybı",
+   "number": 82,
+   "causes": [
+    "Üç fazlı besleme kablosunda kopukluk",
+    "Fazlar arası gerilim çok dengesiz"
+   ],
+   "remedies": [
+    "Kabloları doğru bağlayın",
+    "Kopuk kabloyu onarın",
+    "Pr.872 ayarını kontrol edin",
+    "Gerilim çok dengesizse Pr.872 değerini 0 yapın"
+   ],
+   "page": 268
+  },
+  {
+   "code": "E.OLT",
+   "name": "Devrilme önleme ile durma",
+   "number": 96,
+   "causes": [
+    "Motor aşırı yükte",
+    "Devrilme önleme çıkış frekansını 1 Hz'e düşürdü ve 3 s sürdü"
+   ],
+   "remedies": [
+    "Yükü azaltın",
+    "Pr.22 ayarını kontrol edin"
+   ],
+   "page": 268
+  },
+  {
+   "code": "E.BE",
+   "name": "Fren transistörü arızası",
+   "number": 112,
+   "causes": [
+    "Yük ataleti çok büyük",
+    "Fren kullanım sıklığı uygun değil",
+    "Fren direnci yanlış seçilmiş"
+   ],
+   "remedies": [
+    "Sürücünün enerjisini hemen kesin",
+    "Sürücüyü değiştirin"
+   ],
+   "page": 268
+  },
+  {
+   "code": "E.GF",
+   "name": "Başlangıçta çıkış tarafı toprak kaçağı aşırı akımı",
+   "number": 128,
+   "causes": [
+    "Motorda veya bağlantı kablosunda toprak kaçağı"
+   ],
+   "remedies": [
+    "Toprak kaçağını giderin"
+   ],
+   "page": 268
+  },
+  {
+   "code": "E.LF",
+   "name": "Çıkış faz kaybı",
+   "number": 129,
+   "causes": [
+    "U, V, W fazlarından biri kopuk",
+    "Motor arızalı",
+    "Motor gücü sürücü gücünden küçük"
+   ],
+   "remedies": [
+    "Kabloları doğru bağlayın",
+    "Pr.251 ayarını kontrol edin"
+   ],
+   "page": 268
+  },
+  {
+   "code": "E.OHT",
+   "name": "Harici termik röle çalışması",
+   "number": 144,
+   "causes": [
+    "Motor aşırı ısındı",
+    "Pr.178-Pr.182 içinde 7 (OH sinyali) ayarı yanlış"
+   ],
+   "remedies": [
+    "Yükü ve çalışma sıklığını azaltın",
+    "Röle kontağı kendiliğinden dönse de sürücüyü resetleyin"
+   ],
+   "page": 269
+  },
+  {
+   "code": "E.PTC",
+   "name": "PTC termistör çalışması",
+   "number": 145,
+   "causes": [
+    "Termistör direnci Pr.561 seviyesini aştı",
+    "PTC bağlantısı hatalı",
+    "Pr.561 ayarı yanlış",
+    "Motor aşırı yükte"
+   ],
+   "remedies": [
+    "Yükü azaltın"
+   ],
+   "page": 269
+  },
+  {
+   "code": "E.PE",
+   "name": "Parametre saklama arızası (kontrol kartı)",
+   "number": 176,
+   "causes": [
+    "EEPROM arızası",
+    "Parametre yazma sayısı çok fazla"
+   ],
+   "remedies": [
+    "Satıcıya başvurun",
+    "Haberleşmeyle sık parametre yazılıyorsa Pr.342 değerini 1 yapın (RAM'e yazma)"
+   ],
+   "page": 269
+  },
+  {
+   "code": "E.PUE",
+   "name": "PU bağlantısı koptu",
+   "number": 177,
+   "causes": [
+    "Parametre ünitesi kablosu gevşek",
+    "Pr.75 ayarı 2, 3, 16 veya 17 iken PU çıkarıldı",
+    "RS-485 haberleşme hatası Pr.121 deneme sayısını aştı",
+    "Pr.122 süresi içinde veri gelmedi"
+   ],
+   "remedies": [
+    "Parametre ünitesi kablosunu sıkıca takın",
+    "Haberleşme verisini ve ayarlarını kontrol edin",
+    "Pr.122 süresini uzatın veya 9999 yapın"
+   ],
+   "page": 269
+  },
+  {
+   "code": "E.RET",
+   "name": "Yeniden deneme sayısı aşıldı",
+   "number": 178,
+   "causes": [
+    "Pr.67 ile ayarlanan deneme sayısı içinde çalışma düzelmedi"
+   ],
+   "remedies": [
+    "Bu arızadan önceki arızanın nedenini giderin"
+   ],
+   "page": 269
+  },
+  {
+   "code": "E.5",
+   "name": "CPU arızası",
+   "number": 245,
+   "causes": [
+    "Dahili CPU haberleşme hatası",
+    "Sürücü çevresinde aşırı elektriksel gürültü"
+   ],
+   "remedies": [
+    "Gürültü kaynaklarına karşı önlem alın",
+    "Satıcıya başvurun"
+   ],
+   "page": 270
+  },
+  {
+   "code": "E.CPU",
+   "name": "CPU arızası",
+   "number": 192,
+   "causes": [
+    "Dahili CPU haberleşme hatası",
+    "Sürücü çevresinde aşırı elektriksel gürültü"
+   ],
+   "remedies": [
+    "Gürültü kaynaklarına karşı önlem alın",
+    "Satıcıya başvurun"
+   ],
+   "page": 270
+  },
+  {
+   "code": "E.CDO",
+   "name": "Çıkış akımı algılama değeri aşıldı",
+   "number": 196,
+   "causes": [
+    "Çıkış akımı Pr.150 seviyesini aştı"
+   ],
+   "remedies": [
+    "Pr.150, Pr.151, Pr.166 ve Pr.167 ayarlarını kontrol edin"
+   ],
+   "page": 270
+  },
+  {
+   "code": "E.IOH",
+   "name": "Kalkış akımı sınırlama devresi arızası",
+   "number": 197,
+   "causes": [
+    "Sınırlama devresinin direnci aşırı ısındı",
+    "Enerji sık açılıp kapatılıyor"
+   ],
+   "remedies": [
+    "Enerjinin sık açılıp kapatılmadığı bir devre kurun",
+    "Sorun sürerse satıcıya başvurun"
+   ],
+   "page": 270
+  },
+  {
+   "code": "E.AIE",
+   "name": "Analog giriş arızası",
+   "number": 199,
+   "causes": [
+    "Pr.267 ayarı ile gerilim/akım anahtarı uyumsuzken terminal 4'e sinyal verildi"
+   ],
+   "remedies": [
+    "Frekans komutunu akım girişiyle verin",
+    "Pr.267'yi ve gerilim/akım anahtarını gerilim girişine alın"
+   ],
+   "page": 270
+  },
+  {
+   "code": "E.SAF",
+   "name": "Güvenlik devresi arızası",
+   "number": 201,
+   "causes": [
+    "Güvenlik devresi arızalı",
+    "S1-SC veya S2-SC hatlarından biri açık",
+    "Güvenlik rölesi veya bağlantısı hatalı"
+   ],
+   "remedies": [
+    "İşlev kullanılmıyorsa S1-SC ve S2-SC uçlarını köprüleyin",
+    "Kullanılıyorsa S1, S2 ve SC kablolarını ve güvenlik rölesi sinyalini kontrol edin"
+   ],
+   "page": 270
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "R/L1",
+     "to": "Şebeke L1",
+     "via": "breaker",
+     "label": "MCCB, ardından MC"
+    },
+    {
+     "from": "S/L2",
+     "to": "Şebeke L2",
+     "via": "breaker",
+     "label": "MCCB, ardından MC"
+    },
+    {
+     "from": "T/L3",
+     "to": "Şebeke L3",
+     "via": "breaker",
+     "label": "MCCB, ardından MC"
+    },
+    {
+     "from": "R/L1",
+     "to": "Tek fazlı şebeke 1. ucu",
+     "via": "breaker",
+     "label": "MCCB, ardından MC"
+    },
+    {
+     "from": "S/L2",
+     "to": "Tek fazlı şebeke 2. ucu",
+     "via": "breaker",
+     "label": "MCCB, ardından MC"
+    },
+    {
+     "from": "U",
+     "to": "Motor U",
+     "via": "wire"
+    },
+    {
+     "from": "V",
+     "to": "Motor V",
+     "via": "wire"
+    },
+    {
+     "from": "W",
+     "to": "Motor W",
+     "via": "wire"
+    },
+    {
+     "from": "Earth (Ground)",
+     "to": "Toprak",
+     "via": "wire",
+     "label": "PE"
+    },
+    {
+     "from": "P1",
+     "to": "P/+",
+     "via": "bridge",
+     "label": "Jumper"
+    }
+   ],
+   "notes": [
+    "Üç fazlı giriş",
+    "Yalnız tek fazlı giriş modeli",
+    "Motor ayrıca topraklanır",
+    "DC reaktör bağlanırken köprü çıkarılır",
+    "tek fazlı 100 V modelde P1 yoktur",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-2",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "STF",
+     "to": "SD",
+     "via": "contact",
+     "label": "İleri başlatma"
+    },
+    {
+     "from": "STR",
+     "to": "SD",
+     "via": "contact",
+     "label": "Geri başlatma"
+    },
+    {
+     "from": "RH",
+     "to": "SD",
+     "via": "contact",
+     "label": "Yüksek hız"
+    },
+    {
+     "from": "RM",
+     "to": "SD",
+     "via": "contact",
+     "label": "Orta hız"
+    },
+    {
+     "from": "RL",
+     "to": "SD",
+     "via": "contact",
+     "label": "Düşük hız"
+    },
+    {
+     "from": "PC",
+     "to": "Harici 24 V DC besleme artı ucu",
+     "via": "wire",
+     "label": "+24V"
+    }
+   ],
+   "notes": [
+    "Sink mantığı, fabrika ayarı",
+    "Sink mantığı",
+    "Yalnız harici beslemeli transistör çıkışında",
+    "harici beslemenin 0V ucu SD ucuna bağlanmaz",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-3",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "STF",
+     "to": "PC",
+     "via": "contact",
+     "label": "İleri başlatma"
+    },
+    {
+     "from": "STR",
+     "to": "PC",
+     "via": "contact",
+     "label": "Geri başlatma"
+    },
+    {
+     "from": "RH",
+     "to": "PC",
+     "via": "contact",
+     "label": "Yüksek hız"
+    },
+    {
+     "from": "RM",
+     "to": "PC",
+     "via": "contact",
+     "label": "Orta hız"
+    },
+    {
+     "from": "RL",
+     "to": "PC",
+     "via": "contact",
+     "label": "Düşük hız"
+    },
+    {
+     "from": "SD",
+     "to": "Harici 24 V DC besleme 0V ucu",
+     "via": "wire",
+     "label": "0V"
+    }
+   ],
+   "notes": [
+    "Source mantığı",
+    "SINK/SOURCE köprü konnektörü SOURCE konumuna enerji yokken alınır (sayfa 33)",
+    "PC kontak girişlerinin ortak ucudur",
+    "Yalnız harici beslemeli transistör çıkışında",
+    "harici beslemenin +24V ucu PC ucuna bağlanmaz",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 34'deki şekille karşılaştır."
+   ],
+   "page": 34
+  },
+  {
+   "id": "sekil-4",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "10",
+     "to": "Potansiyometre 3 nolu uç",
+     "via": "pot",
+     "label": "1/2W 1kΩ"
+    },
+    {
+     "from": "2",
+     "to": "Potansiyometre 2 nolu uç (sürgü)",
+     "via": "pot",
+     "label": "0-5 V DC"
+    },
+    {
+     "from": "5",
+     "to": "Potansiyometre 1 nolu uç",
+     "via": "pot",
+     "label": "Analog ortak"
+    },
+    {
+     "from": "5",
+     "to": "Kablo ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "Ayar sık değişiyorsa 2W 1kΩ önerilir",
+    "Pr.73 ile 0-10 V DC seçilebilir",
+    "Topraklanmaz",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-5",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "FM",
+     "to": "Gösterge artı ucu",
+     "via": "resistor",
+     "label": "Kalibrasyon direnci"
+    },
+    {
+     "from": "SD",
+     "to": "Gösterge eksi ucu",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Darbe çıkışı",
+    "döner bobinli 1 mA gösterge",
+    "panelden kalibre edilirse direnç gerekmez",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-6",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "A",
+     "to": "Arıza sinyali devresi",
+     "via": "relay",
+     "label": "NO"
+    },
+    {
+     "from": "B",
+     "to": "Arıza sinyali devresi",
+     "via": "relay",
+     "label": "NC"
+    },
+    {
+     "from": "C",
+     "to": "Arıza sinyali devresi",
+     "via": "relay",
+     "label": "COM"
+    }
+   ],
+   "notes": [
+    "Arızada A-C kapanır",
+    "kılavuz şeklinde harici yük çizilmemiş",
+    "Arızada B-C açılır",
+    "A ve B kontaklarının ortak ucu",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-7",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "PU",
+     "to": "Ana cihaz gönderme artı ucu",
+     "via": "wire",
+     "label": "Pin 3 RDA"
+    },
+    {
+     "from": "PU",
+     "to": "Ana cihaz gönderme eksi ucu",
+     "via": "wire",
+     "label": "Pin 6 RDB"
+    },
+    {
+     "from": "PU",
+     "to": "Ana cihaz alma artı ucu",
+     "via": "wire",
+     "label": "Pin 5 SDA"
+    },
+    {
+     "from": "PU",
+     "to": "Ana cihaz alma eksi ucu",
+     "via": "wire",
+     "label": "Pin 4 SDB"
+    },
+    {
+     "from": "PU",
+     "to": "Ana cihaz sinyal toprağı",
+     "via": "wire",
+     "label": "Pin 1 ve 7 SG"
+    }
+   ],
+   "notes": [
+    "Sürücü alma artı ucu",
+    "Sürücü alma eksi ucu",
+    "Sürücü gönderme artı ucu",
+    "Sürücü gönderme eksi ucu",
+    "5 ucuna bağlıdır",
+    "pin 2 ve 8 parametre ünitesi beslemesidir, kullanılmaz",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 41'deki şekille karşılaştır."
+   ],
+   "page": 41
+  },
+  {
+   "id": "sekil-8",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "P/+",
+     "to": "Fren direnci 1. ucu",
+     "via": "resistor",
+     "label": "FR-ABR, MRS veya MYS"
+    },
+    {
+     "from": "PR",
+     "to": "Fren direnci 2. ucu",
+     "via": "resistor",
+     "label": "FR-ABR, MRS veya MYS"
+    }
+   ],
+   "notes": [
+    "0.1K ve 0.2K modellere bağlanamaz",
+    "aşırı ısınmaya karşı termik röle takılır",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-9",
+   "title": "Emniyet (STO)",
+   "rows": [
+    {
+     "from": "S1",
+     "to": "SC",
+     "via": "bridge",
+     "label": "Shorting wire"
+    },
+    {
+     "from": "S2",
+     "to": "SC",
+     "via": "bridge",
+     "label": "Shorting wire"
+    }
+   ],
+   "notes": [
+    "Fabrikada takılı",
+    "güvenli durdurma kullanılmıyorsa yerinde kalır (sayfa 32)",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  }
+ ]
+}
