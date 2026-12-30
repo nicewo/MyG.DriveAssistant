@@ -25,3 +25,17 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-f`: bu tablolarla ilgili HA
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 19:43, sonnet)
+Local build: dotnet ok
+
+Üç tablo (klemens, register, arıza kodları) `logs/kilavuz/tablo/delta-vfd-f_90.txt` dosyasında. Önceki denemeden kalan dosyayı korudum, yalnız arıza tablosundaki eksikleri tamamladım.
+- 108-113. sayfalardaki açıklamalardan 13 kodun neden ve çözüm hücrelerini doldurdum (09, 17, 20, 24, 26-34). Hata adları metne çıkmadığı için eşleştirmeyi açıklama metnine göre yaptım ve bunu dosyaya not düştüm.
+- 13 (GFF) satırını düzelttim: donanım hatası metni yerine 112. sayfadaki toprak hatası açıklaması yazıldı.
+- 06, 07, 08, 22 ve 23 kodlarının neden ve çözüm hücreleri `-` kaldı (`Kılavuzdan okunamadı`). 00, 19 ve 25'te de açıklama yok.
+`ozet` çıktısı 0 hata veriyor. Kalan "şüpheli" (00-09 parametresi) ve eksik "Bağlantı şekilleri" bölümü bu üç tabloyla ilgili değil. `git status --short` boş döndü, `src/` değişmedi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-f_90.txt
+Build/Test: `git status --short` (boş); `python logs/kilavuz/tablo.py ozet delta-vfd-f` (0 hata, 1 şüpheli); derleme çalıştırılmadı (kod değişmedi)
+Remaining: 06, 07, 08, 22, 23 kodlarının neden/çözüm hücreleri okunamadı; açıklamayla yapılan eşleştirme kılavuzun görsel sayfalarından (108-113) kontrol edilmeli
