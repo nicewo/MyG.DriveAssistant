@@ -24,6 +24,8 @@ public static class MauiProgram
         builder.Services.AddSingleton(sp => new ManualViewModel(
             sp.GetRequiredService<WizardViewModel>(), sp.GetRequiredService<ManualCatalog>()));
 
+        builder.Services.AddSingleton<MyG.DriveAssistant.Ui.Services.IFileActions, Services.AndroidFileActions>();
+
         return builder.Build();
     }
 }

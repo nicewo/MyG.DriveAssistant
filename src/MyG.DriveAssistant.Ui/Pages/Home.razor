@@ -2,6 +2,9 @@
 @using System.ComponentModel
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.JSInterop
+@using Microsoft.Extensions.DependencyInjection
+@using MyG.DriveAssistant.Ui.Services
+@inject IServiceProvider Services
 @implements IDisposable
 @inject WizardViewModel Wizard
 @inject NavigationManager Nav
@@ -16,7 +19,7 @@
 <div class="actions">
     <label class="button">
         Ayar dosyası aç
-        <InputFile @key="picker" class="sr-only" accept=".mygdrive,application/json,application/octet-stream" OnChange="OpenSetup" />
+        <InputFile @key="picker" class="sr-only" accept="@Accept" OnChange="OpenSetup" />
     </label>
 </div>
 @if (error.Length > 0)
@@ -71,6 +74,11 @@
     private string? brand;
     private string error = "";
     private int picker; // aynı dosya yeniden seçilebilsin
+
+    // Android seçicisi ilk türü MIME sayar; uzantı verilirse dosyalar seçilemez
+    private string Accept => Services.GetService<IFileActions>() is null
+        ? ".mygdrive,application/json,application/octet-stream"
+        : "*/*";
 
     private async Task OpenSetup(InputFileChangeEventArgs e)
     {

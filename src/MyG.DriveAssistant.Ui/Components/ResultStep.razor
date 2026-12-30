@@ -1,7 +1,10 @@
 @implements IAsyncDisposable
 @using System.Reflection
 @using Microsoft.JSInterop
+@using Microsoft.Extensions.DependencyInjection
+@using MyG.DriveAssistant.Ui.Services
 @inject IJSRuntime Js
+@inject IServiceProvider Services
 
 <div class="result">
     @if (!Wizard.IsReady || Wizard.Plan is not { } plan)
@@ -126,6 +129,9 @@
     private Task<IJSObjectReference>? module;
     private string status = "";
 
+    // Yalnız mobil kabukta kayıtlı; web'de null
+    private IFileActions? FileActions => Services.GetService<IFileActions>();
+
     private Task<IJSObjectReference> Module =>
         module ??= Js.InvokeAsync<IJSObjectReference>("import", "./_content/MyG.DriveAssistant.Ui/app.js").AsTask();
 
@@ -192,7 +198,9 @@
         try
         {
             var name = $"devreye-alma-{DateTime.Now:yyyyMMdd-HHmm}.html";
-            var result = await (await Module).InvokeAsync<string>("shareFile", name, Html());
+            var result = FileActions is { } files
+                ? await files.ShareAsync(name, Html(), "text/html")
+                : await (await Module).InvokeAsync<string>("shareFile", name, Html());
             status = result switch
             {
                 "shared" => "Rapor paylaşıldı.",
@@ -200,7 +208,7 @@
                 _ => "",
             };
         }
-        catch (JSException)
+        catch (Exception e) when (e is JSException || FileActions is not null)
         {
             status = "Rapor paylaşılamadı.";
         }
@@ -211,7 +219,10 @@
         try
         {
             var name = $"ayar-{DateTime.Now:yyyyMMdd-HHmm}{SetupFile.Extension}";
-            var result = await (await Module).InvokeAsync<string>("shareFile", name, Wizard.ToSetupFile().ToJson(), "application/json");
+            var json = Wizard.ToSetupFile().ToJson();
+            var result = FileActions is { } files
+                ? await files.ShareAsync(name, json, "application/json")
+                : await (await Module).InvokeAsync<string>("shareFile", name, json, "application/json");
             status = result switch
             {
                 "shared" => "Ayar paylaşıldı.",
@@ -219,7 +230,7 @@
                 _ => "",
             };
         }
-        catch (JSException)
+        catch (Exception e) when (e is JSException || FileActions is not null)
         {
             status = "Ayar kaydedilemedi.";
         }
@@ -229,10 +240,13 @@
     {
         try
         {
-            var opened = await (await Module).InvokeAsync<bool>("printHtml", Html());
-            status = opened ? "" : "Yeni pencere engellendi; açılır pencereye izin ver.";
+            var files = FileActions;
+            var opened = files is not null
+                ? await files.PrintAsync(Html())
+                : await (await Module).InvokeAsync<bool>("printHtml", Html());
+            status = opened ? "" : files is not null ? "Rapor yazdırılamadı." : "Yeni pencere engellendi; açılır pencereye izin ver.";
         }
-        catch (JSException)
+        catch (Exception e) when (e is JSException || FileActions is not null)
         {
             status = "Rapor yazdırılamadı.";
         }
