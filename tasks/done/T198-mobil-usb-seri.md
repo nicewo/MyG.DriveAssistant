@@ -24,3 +24,28 @@ Amaç: USB seri çeviriciyi açıp bayt gönderip alan katman.
 
 ## Verify
 `dotnet build src/MyG.DriveAssistant.Mobile/MyG.DriveAssistant.Mobile.csproj -v q -nologo`
+
+## Result
+- `UsbSerialForAndroid` 2.0.1 seçildi: paketin `net10.0-android36.0` derlemesi `net11.0-android` ile 0 uyarı / 0 hata derleniyor; `UsbSerialForAndroid.Net` denenmedi.
+- Pakette CH340, FTDI, CP210x, PL2303, CDC sürücü sınıfları ve parite (None/Odd/Even) ile stop biti (1/1.5/2) parametreleri var. Sürücülerin bu parametreleri yongaya gerçekten uyguladığı (özellikle CH340 parite) kaynaktan incelenemedi; donanımda doğrulanmadı.
+- FTDI latency timer pakette yok; kontrol transferiyle 2 ms yazılıyor (donanımda doğrulanmadı).
+- USB takılma filtresi `MainActivity` öznitelikleriyle tanımlandı (manifestteki etkinliği MAUI üretiyor).
+- İzin, açma, okuma/yazma, çıkarma ve hızlı yeniden açma: donanımda doğrulanmadı.
+
+
+## Result (2026-12-30 21:01, sonnet)
+Local build: dotnet ok
+
+Android tarafında USB-OTG RS485 katmanı yazıldı ve derlendi (0 uyarı, 0 hata). Telefonla ve çeviriciyle donanımda doğrulanmadı; CH340 gibi yongalarda paritenin gerçekten uygulandığı da incelenemedi.
+STATUS: SUCCESS
+Files changed:
+- `Directory.Packages.props`
+- `src/MyG.DriveAssistant.Mobile/MyG.DriveAssistant.Mobile.csproj`
+- `src/MyG.DriveAssistant.Mobile/Services/UsbPortCatalog.cs` (yeni)
+- `src/MyG.DriveAssistant.Mobile/Services/UsbSerialSession.cs` (yeni)
+- `src/MyG.DriveAssistant.Mobile/Platforms/Android/AndroidManifest.xml`
+- `src/MyG.DriveAssistant.Mobile/Platforms/Android/MainActivity.cs`
+- `src/MyG.DriveAssistant.Mobile/Platforms/Android/Resources/xml/device_filter.xml` (yeni)
+- `tasks/T198-mobil-usb-seri.md` (Result bölümü)
+Build/Test: `dotnet build src/MyG.DriveAssistant.Mobile/MyG.DriveAssistant.Mobile.csproj -v q -nologo`: başarılı, 0 uyarı, 0 hata. Test çalıştırılmadı.
+Remaining: İzin, açma, okuma/yazma, çıkarma, hızlı yeniden açma, parite/stop biti ve FTDI latency ayarı donanımda doğrulanmadı.

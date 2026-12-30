@@ -13,6 +13,8 @@
     <!-- COM portların cihaz adı / VID-PID bilgisi (WMI) -->
     <PackageVersion Include="System.Management" Version="11.0.1" />
     <!-- vpk sürümü .github/workflows/build.yml içindeki VPK_VERSION ile aynı olmalı -->
+    <!-- Android USB-OTG seri çeviriciler (mik3y usb-serial-for-android uyarlaması) -->
+    <PackageVersion Include="UsbSerialForAndroid" Version="2.0.1" />
     <PackageVersion Include="Velopack" Version="1.2.161" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>

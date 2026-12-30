@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VID onluk tabanda yazılır -->
+    <usb-device vendor-id="6790" />  <!-- 1A86 CH340/CH341 -->
+    <usb-device vendor-id="1027" />  <!-- 0403 FTDI -->
+    <usb-device vendor-id="4292" />  <!-- 10C4 CP210x -->
+    <usb-device vendor-id="1659" />  <!-- 067B PL2303 -->
+    <usb-device class="2" />         <!-- CDC ACM -->
+</resources>

@@ -26,6 +26,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+    <PackageReference Include="UsbSerialForAndroid" />
   </ItemGroup>
 
   <ItemGroup>
