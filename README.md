@@ -23,16 +23,24 @@
 
 ---
 
-> **Durum:** Erken geliştirme (0.1.x). Profiller, tarifler, sihirbaz ekranları ve Modbus akışı (bul, yedekle, karşılaştır, yaz, doğrula, geri al) hazır. **Hiçbir sürücü serisi gerçek sürücüde denenmedi; bu sürüm donanımda doğrulanmadı.** Profil verisi üretici kılavuzlarından çıkarıldı. Her profilin `source` alanı, ilk gerçek kullanımda neyin ayrıca kontrol edileceğini yazar. Yol haritası: [docs/CLAUDE_DEVELOPMENT_PLAN.md](docs/CLAUDE_DEVELOPMENT_PLAN.md).
+> **Durum:** Erken geliştirme (0.1.x). Profiller, tarifler, sihirbaz ekranları ve Modbus akışı (bul, yedekle, karşılaştır, yaz, doğrula, geri al) hazır. **Program gerçek sürücüde denendi; hangi serinin sahada doğrulandığını sürücü seçiminde rozet gösterir. İlk yazmadan önce yedek alın.** Profil verisi üretici kılavuzlarından çıkarıldı. Her profilin `source` alanı, ilk gerçek kullanımda neyin ayrıca kontrol edileceğini yazar. Yol haritası: [docs/CLAUDE_DEVELOPMENT_PLAN.md](docs/CLAUDE_DEVELOPMENT_PLAN.md).
 
 ## Web sürümü (telefon / tarayıcı)
 **https://nicewo.github.io/MyG.DriveAssistant/**
 
 Kurulum gerektirmez: sürücü serisini seç, parametre kılavuzunda ara, sihirbazda tarifi ve motor etiketini gir; parametre listesi ve bağlantı şeması hazırlanır, rapor indirilir, paylaşılır ya da yazdırılır. İlk açılıştan sonra internetsiz de açılır.
 
-- **Sürücüye bağlanmaz:** okuma, yazma, start komutu yoktur; parametreler panelden elle girilir. Modbus ile yazma yalnız Windows programındadır.
+- **Sürücüye bağlanmaz:** okuma, yazma, start komutu yoktur; parametreler panelden elle girilir. Modbus ile yazma yalnız Windows programında ve Android uygulamasında (USB-OTG) vardır.
 - **Telefona kurma:** Android (Chrome): sağ üstteki ☰ menüsünde **Ana ekrana ekle**, ya da tarayıcı menüsünden aynı adlı seçenek. iPhone (Safari): **Paylaş → Ana Ekrana Ekle**.
 - **Güncelleme:** yeni sürüm inince altta **Yeni sürüm hazır · Yenile** şeridi çıkar. Sayfa kendiliğinden yenilenmez; **Yenile** sayfayı baştan açtığı için girişleri bitirince bas.
+
+## Android uygulaması
+`src/MyG.DriveAssistant.Mobile` (.NET MAUI Blazor Hybrid, Android 8.0 ve üzeri). Web sürümündeki ekranların aynısı var (sürücü, sihirbaz, tüm parametreler, bağlantı şeması, rapor). Buna ek olarak telefona USB-OTG ile bağlanan RS485 çeviriciyle Modbus üzerinden **bul, yedekle, karşılaştır, yaz, doğrula, geri al** yapılır. Aynı kurallar geçerlidir: start komutu yazılmaz, STO parametresine dokunulmaz.
+
+- **Telefon:** USB host (OTG) desteklemelidir. Bu telefon modeline göre değişir; desteklemeyen telefonda çevirici görünmez.
+- **Desteklenen yongalar:** CH340, FTDI, CP210x, PL2303 ve CDC-ACM (`UsbSerialForAndroid` kütüphanesi).
+- **Donanımda doğrulanmadı:** USB bağlantısı ve yazma gerçek telefon ile çeviricide henüz denenmedi.
+- **APK:** `powershell -ExecutionPolicy Bypass -File araclar/apk.ps1` Release APK'yı `yayin/MyG.DriveAssistant.apk` olarak üretir. İmza şu an yerel debug anahtarıyla yapılır; kalıcı imza anahtarı yok. Farklı bilgisayarda üretilen APK farklı anahtarla imzalandığından mevcut kurulumun üzerine yazamayabilir. Anahtar ya da parola repoya yazılmaz.
 
 ## Desteklenen markalar ve seriler
 Seri adları, profil dosyalarındaki `brand` ve `series` alanlarından alınmıştır (`src/MyG.DriveAssistant.Core/Data/profiles/<marka>/<seri>.json`).
@@ -69,7 +77,7 @@ Ortak parçalar: motor ve rampa (`_motor`), haberleşme (`_modbus`). PID basın�
 5. **Parametreler:** panelden girilecek liste ya da Modbus ile **yedekle → farkı gör → onayla → yaz → geri oku, doğrula**. Yedekten yükleme ve aynı seri/güçteki sürücüye kopyalama da var.
 6. **Devreye alma raporu:** yapılan ayarlar, şema ve yedek bilgisi varsayılan olarak PDF üretilir (Microsoft Edge ile); Edge yoksa ya da PDF oluşmazsa HTML kaydedilir.
 
-Her adımda **Tüm parametreler** (F1): seçili sürücünün parametreleri, bağlantı şekilleri, register adresleri ve arıza kodları aranabilir, salt okunur bir ekranda açılır. Tam kılavuz verisi henüz hiçbir seriye girilmedi; şimdilik kurulumda kullanılan parametreler görünür ve ekran bunu yazar.
+Her adımda **Tüm parametreler** (F1): seçili sürücünün parametreleri, bağlantı şekilleri, register adresleri ve arıza kodları aranabilir, salt okunur bir ekranda açılır. Tam kılavuz verisi şu serilerde var (`src/MyG.DriveAssistant.Core/Data/manuals`): Delta C200, C2000, CH2000, ME300, MH300, MS300, VFD-E, VFD-EL, VFD-F; INVT GD20, GD200A. Diğer serilerde yalnız kurulumda kullanılan parametreler görünür ve ekran bunu yazar.
 
 ## Modbus ile yedekle / karşılaştır / yaz / doğrula
 - **Yedekle:** yazmadan önce ilgili parametreler CSV/JSON olarak kaydedilir.
@@ -81,7 +89,7 @@ Her adımda **Tüm parametreler** (F1): seçili sürücünün parametreleri, ba�
 - **Doğrulama rozeti:** sürücü seçiminde her seri "Sahada doğrulandı" (yeşil) ya da "Kılavuzdan, denenmedi" (turuncu) görünür; rapora da yazılır. Hatasız yazımdan sonra **Bu seri çalıştı** denirse o bilgisayarda rozet "Bu PC'de doğrulandı" olur. Şu an hiçbir seri sahada doğrulanmış değil.
 - **Hat ayarı** (format, hız, adres) sırayla yazılır; her yazmadan sonra sürücü eski ve yeni ayarda aranır. Hedef adres doluysa hiçbir şey yazılmaz.
 
-> **Donanımda doğrulanmadı:** Yukarıdaki akış simülasyonla test edildi. Gerçek sürücüde denenmedi. İlk kullanımda yedek alıp kontrol etmeden yazma yapılmamalı.
+> **Donanımda doğrulanmadı:** Yazma akışı (yedekle, karşılaştır, yaz, doğrula, geri al) gerçek sürücüde denendi; ancak sürücü serisi başına ayrı doğrulama yapılmadı. İlk yazmadan önce yedek alınmalı; yedek alınmadan yazma yapılmamalı.
 
 ## Güvenlik ilkeleri
 - Yazmadan önce mevcut parametreler otomatik yedeklenir; fark gösterilip onay alınır; yazılanlar geri okunup doğrulanır.
@@ -114,6 +122,8 @@ dotnet test --solution MyG.DriveAssistant.slnx
 | `src/MyG.DriveAssistant` | WPF uygulaması, oto güncelleme |
 | `src/MyG.DriveAssistant.Ui` | Paylaşılan Blazor ekranları (sürücü, kılavuz, sihirbaz) |
 | `src/MyG.DriveAssistant.Web` | Blazor WebAssembly uygulaması (PWA), GitHub Pages'e yayınlanır |
+| `src/MyG.DriveAssistant.Mobile` | Android uygulaması (.NET MAUI, USB-OTG RS485 ile Modbus); CI'da çözüme eklenmez |
+| `araclar/apk.ps1` | Release APK üretir, `yayin/MyG.DriveAssistant.apk` olarak kopyalar |
 | `tests/MyG.DriveAssistant.Core.Tests` | xUnit v3 (Linux'ta da koşar) |
 
 `main`'e her push'ta `src/` değiştiyse GitHub Actions `0.1.<çalıştırma no>` sürümünü yayınlar; kurulu programlar otomatik alır. Elle yayın: *Actions → build → Run workflow*.

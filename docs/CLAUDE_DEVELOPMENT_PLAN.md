@@ -84,4 +84,4 @@ Dosyalar Core'a gömülü: `src/MyG.DriveAssistant.Core/Data`. Kod: `Core/Drives
 - [x] Yedek dosyasından yükleme / aynı seri ve güçteki sürücüye kopyalama (reset, hat ayarı ve `panelOnly` hariç)
 - [ ] Model kimliğinden seriyi tanıma (bulma yalnız hat ayarı ve adresi bulur)
 - [x] Web sürümü (https://nicewo.github.io/MyG.DriveAssistant/, sürücüye bağlanmaz). Yapı: `Core` (mantık) / `Ui` (paylaşılan Blazor ekranları; görünüm modelleri `src/MyG.DriveAssistant/ViewModels`) / `Web` (WebAssembly PWA). Telefonda denenmedi
-- [ ] Sıradaki iş: MAUI Blazor Hybrid Android uygulaması (aynı `Ui`) + USB-OTG RS485 dönüştürücü ile Modbus
+- [x] MAUI Blazor Hybrid Android uygulaması (aynı `Ui`) + USB-OTG RS485 dönüştürücü ile Modbus; APK: `araclar/apk.ps1`. Kalan: USB'nin gerçek sürücüde denenmesi (donanımda doğrulanmadı), kalıcı imza anahtarı

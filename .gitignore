@@ -25,3 +25,6 @@ release-notes.md
 smoke/
 
 logs/
+
+# Android APK çıktısı (araclar/apk.ps1)
+yayin/

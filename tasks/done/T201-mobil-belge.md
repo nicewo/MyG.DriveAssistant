@@ -24,3 +24,23 @@ Amaç: README ve planı bugünkü duruma getirmek, APK'yı tek komutla üretmek.
 
 ## Verify
 `dotnet build src/MyG.DriveAssistant.Mobile/MyG.DriveAssistant.Mobile.csproj -v q -nologo`
+
+
+## Result (2026-12-30 21:05, haiku)
+Local build: dotnet ok
+
+- `docs/CLAUDE_DEVELOPMENT_PLAN.md`: MAUI/Android maddesi `[x]` yapıldı; kalan işler (USB'nin gerçek sürücüde denenmesi, kalıcı imza anahtarı) yazıldı.
+- `araclar/apk.ps1` (yeni): Mobile projesini Release publish eder, `*-Signed.apk` dosyasını `yayin/MyG.DriveAssistant.apk` olarak kopyalar. Anahtar/parola yazılmaz, yerel debug imzası kullanılır.
+- `.gitignore`: `yayin/` eklendi.
+Kararlar:
+- Profillerin `fieldVerified` alanına ve rozet metnine dokunulmadı. Hiçbir profilde `fieldVerified: true` olmadığı için "Şu an hiçbir seri sahada doğrulanmış değil" cümlesi korundu.
+- "Tam kılavuz" listesi için `Data/manuals` klasöründeki dosya adları esas alındı.
+- Durum notundaki "programın gerçek sürücüde denendi" ifadesi task dosyasındaki talimata göre yazıldı.
+- Plandaki son madde (MAUI) `[x]` yapıldı; "Web sürümü" maddesi zaten işaretliydi.
+Build/Test:
+- `dotnet build src/MyG.DriveAssistant.Mobile/MyG.DriveAssistant.Mobile.csproj -v q -nologo`: başarılı, 0 uyarı, 0 hata.
+- `apk.ps1` çalıştırılmadı (publish ve imza gerektirir). APK üretimi doğrulanmadı.
+Remaining:
+- USB-OTG bağlantısı ve yazma gerçek telefon + RS485 çeviricide donanımda doğrulanmadı.
+- Kalıcı imza anahtarı yok; farklı makinede üretilen APK mevcut kurulumun üzerine yazamayabilir.
+- `apk.ps1` ilk kez çalıştırılıp APK üretiminin doğrulanması gerekiyor.
