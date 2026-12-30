@@ -23,3 +23,16 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:09, sonnet)
+Local build: dotnet ok
+
+Bağlantı şekilleri tablosunu `logs/kilavuz/tablo/mitsubishi-fr-d700_95.txt` dosyasına yazdım. Ana devre, NPN ve PNP girişleri, analog giriş ve çıkış, röle, RS-485, fren direnci ve STO şekillerini kapsıyor.
+- **STO köprüsü:** Not'a "Fabrikada takılı" yazdım. Bu bir çıkarım: klemens tablosu "köprülü kalır" diyor, şekilde de köprü teli çizili. Fabrikada takıldığını açıkça söyleyen cümleyi görmedim.
+- **RS-485:** 41. sayfada yalnız PU konnektörünün pin tablosu var. Ana cihaz tarafındaki adları (gönderme/alma) bu tablodaki sürücü yönlerinden türettim. Ayrıntılı bağlantı şekli 181. kılavuz sayfasında anılıyor; o sayfanın resmi hazır olmadığı için bakılmadı, sonlandırma direnci de tabloda yok.
+- **Röle çıkışı:** Kılavuz harici yük çizmemiş, bu yüzden hedefe "Arıza sinyali devresi" yazdım.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/mitsubishi-fr-d700_95.txt
+Build/Test: `git status --short` çıktısı boş (`src/` değişmedi; yeni dosya listede görünmüyor, `logs/` git dışında olmalı). Derleme gerekmiyor.
+Remaining: STO köprüsünün fabrikada takılı olduğu teyit edilmeli; RS-485 çok noktalı bağlantı ve sonlandırma şekline bakılmadı; bağlantılar donanimda dogrulanmadi.
