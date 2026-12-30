@@ -1,6 +1,6 @@
 ---
 model: haiku
-max_turns: 18
+max_turns: 28
 ---
 # LS S100 klemens, register, arıza
 

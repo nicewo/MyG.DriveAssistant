@@ -1,6 +1,6 @@
 ---
 model: haiku
-max_turns: 18
+max_turns: 28
 ---
 # Fuji FRENIC-Mini C2 verisini programa yaz
 

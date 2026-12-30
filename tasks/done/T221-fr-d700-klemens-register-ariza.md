@@ -1,6 +1,6 @@
 ---
 model: haiku
-max_turns: 18
+max_turns: 28
 ---
 # Mitsubishi FR-D700 klemens, register, arıza
 
@@ -25,3 +25,21 @@ Bitince `python logs/kilavuz/tablo.py ozet mitsubishi-fr-d700`: bu tablolarla il
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:08, opus)
+Local build: dotnet ok
+
+Önceki denemeden kalan tabloyu baştan yazdım, çünkü üç sorun vardı:
+- **Sayfa numaraları:** çoğu yanlış sayfayı gösteriyordu.
+- **Adresler:** Modbus register'ları yerine Mitsubishi bilgisayar bağlantısı komut kodları (HED, H6F gibi) yazılmıştı.
+- **Eksikler:** S1, S2, SO ve SC klemensleri yoktu; 19 arızanın neden ve çözümü boştu.
+`tablo.py ozet` artık klemens, register ve arıza tablolarında hata vermiyor.
+Kararlar:
+- Arıza `No` sütununda kayıttaki kodun ondalık karşılığı var (H10 = 16), çünkü aktarma betiği `HC0` gibi kodları 0 okuyor.
+- 40009 ve 40010, okuma ve yazma anlamları farklı olduğu için ikişer satır.
+- Parametrelerin kendi adresleri (41000 + Pr) register tablosunda yok; bunlar parametre tablolarının konusu.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/mitsubishi-fr-d700_90.txt (git status'ta görünmüyor)
+Build/Test: `python logs/kilavuz/tablo.py ozet mitsubishi-fr-d700` → bu üç tabloda HATA yok; `git status --short` → yalnız önceden değişmiş `tasks/` dosyaları, `src/` değişmedi
+Remaining: Parametre tablolarında 4 HATA var (Pr.902, 904, 922, 923 iki kez ve farklı yazılmış), bu görevin dışında ama `yaz` komutunu engeller. 40014/40015 ölçeği okunan sayfada yazmadığı için `-` bırakıldı. Register'lar donanimda dogrulanmadi.
