@@ -8,7 +8,7 @@ Amaç: şekil tablosunu `logs/kilavuz/tablo/ls-s100_95.txt` dosyasına yazmak.
 
 1. Yer bul: `python logs/kilavuz/tablo.py ara ls-s100 wiring` (ya da `terminal`, `sink`, `RS-485`).
 2. Şekli gör: `python logs/kilavuz/tablo.py resim ls-s100 <sayfa>` PNG yolunu verir; Read ile aç. 8-75 arası sayfaların resmi hazır; en çok 6 sayfa.
-3. Klemens adları: `python -c "print(open('logs/kilavuz/tablo/ls-s100_90.txt',encoding='utf-8').read()[:5000])"`
+3. Klemens adları: `logs/kilavuz/tablo/ls-s100_90.txt` dosyasını dosya okuma aracıyla aç (ilk 60 satır)
 ```
 | Şekil | Nereden | Nereye | Bağlantı | Etiket | Not | Sayfa |
 | Ana devre | R/L1 | Şebeke L1 | şalter | NFB, ardından MC | - | 43 |
