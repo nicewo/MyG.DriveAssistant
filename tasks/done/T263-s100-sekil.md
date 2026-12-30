@@ -23,3 +23,16 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 02:42, sonnet)
+Local build: dotnet ok
+
+S100 bağlantı şekil tablosunu `logs/kilavuz/tablo/ls-s100_95.txt` dosyasına yazdım. Ana devre, fren direnci, NPN ve PNP dijital girişler, potansiyometre, analog çıkış, röle, RS-485 ve STO şekilleri var.
+- **Çizilmemiş bağlantılar:** Fren direnci ve analog çıkışın `CM` satırı klemens tablosundan alındı. RS-485, analog çıkış ve rölenin karşı uçları genel adlarla yazıldı. RS-485 ve fren direncinde eksik çizim Not sütununda belirtildi.
+- **STO köprüsü:** Fabrikada takılı olup olmadığı baktığım sayfalardan anlaşılmadı; Not'a böyle yazdım.
+- **Güç kademesi:** Kumanda şeması 30–75 kW'a ait. 0.4–22 kW'ta analog çıkış klemensi `AO` adını taşıyor.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/ls-s100_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş (dosya git'te görünmüyor); build/test gerekmiyor, `src/` değişmedi
+Remaining: STO fabrika köprüsü doğrulanmadı; donanimda dogrulanmadi
