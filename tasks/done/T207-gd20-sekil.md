@@ -24,3 +24,18 @@ Son: `python logs/kilavuz/tablo.py ozet invt-gd20`, HATA kalmayınca `python log
 
 ## Verify
 `dotnet test --solution MyG.DriveAssistant.slnx`
+
+
+## Result (2026-12-30 21:14, sonnet)
+Local build: dotnet ok
+
+`logs/kilavuz/tablo/invt-gd20_95.txt` dosyasını 8 şekil ve 49 kablo satırıyla yazdım. `yaz invt-gd20` komutu 0 hatayla `gd20.json` dosyasını üretti.
+- **Şekiller:** Ana devre, Fren direnci, NPN, PNP, Analog giriş, Analog çıkış, Röle çıkışı ve RS-485. GD20 sayfalarında STO görmediğim için emniyet şekli yazmadım.
+- **Klemens tablosu:** `L, N`, `PB`, `(+)` ve `(-)` tabloda eksikti. Şekil satırları eşleşsin diye kılavuzun 22. sayfasından `invt-gd20_90.txt` dosyasına ekledim.
+- **PNP girişleri:** Kılavuzun PNP şekli yalnız S1 ve S2'yi gösteriyor. S3, S4 ve HDI aynı giriş devresinde olduğu için onları da yazdım ve satır notunda belirttim.
+- **Şüpheli parametreler:** `ozet`, P02.05–P02.10 ve P05.01–P05.03 için 9 sınır değerini sayfada bulamadı. Bu görevle ilgili değil ve yazmayı engellemedi.
+- **Doğrulama:** Şekiller sayfa resimlerinden okundu, donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: src/MyG.DriveAssistant.Core/Data/manuals/invt/gd20.json (araçla üretildi), logs/kilavuz/tablo/invt-gd20_95.txt, logs/kilavuz/tablo/invt-gd20_90.txt (`logs/` git durumunda görünmüyor)
+Build/Test: `python logs/kilavuz/tablo.py ozet invt-gd20` 0 hata, 9 şüpheli; `yaz invt-gd20` YAZILDI; `dotnet test --solution MyG.DriveAssistant.slnx -v q` 640/640 başarılı
+Remaining: 9 şüpheli parametre sınırı (P02.05–P02.10, P05.01–P05.03); donanimda dogrulanmadi

@@ -6,10 +6,8 @@
   "revision": "belirtilmemiş",
   "url": "https://www.invt.com/uploads/file1/20230629/GD20%20Series%20VFD%20Manual_V1.9.pdf"
  },
- "complete": false,
- "missing": [
-  "Bağlantı şekilleri"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",
@@ -9947,6 +9945,30 @@
    "page": 23
   },
   {
+   "name": "L, N",
+   "section": "power",
+   "description": "1 faz AC giriş; şebeke bağlanır",
+   "page": 22
+  },
+  {
+   "name": "PB",
+   "section": "power",
+   "description": "Harici dinamik fren direnci terminali",
+   "page": 22
+  },
+  {
+   "name": "(+)",
+   "section": "power",
+   "description": "Fren direnci terminali; fren ünitesi (DBU) veya DC bara girişi",
+   "page": 22
+  },
+  {
+   "name": "(-)",
+   "section": "power",
+   "description": "Fren ünitesi (DBU) veya DC bara girişi",
+   "page": 22
+  },
+  {
    "name": "+24V",
    "section": "power",
    "description": "Harici 24V güç çıkışı; dijital giriş/çıkış işletim gücü veya harici sensör gücü",
@@ -11059,5 +11081,379 @@
    "page": 122
   }
  ],
- "diagrams": []
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "L, N",
+     "to": "Şebeke L",
+     "via": "breaker",
+     "label": "Sigorta; ops. giriş reaktörü/filtresi"
+    },
+    {
+     "from": "L, N",
+     "to": "Şebeke N",
+     "via": "breaker",
+     "label": "Sigorta; ops. giriş reaktörü/filtresi"
+    },
+    {
+     "from": "R, S, T",
+     "to": "Şebeke L1",
+     "via": "breaker",
+     "label": "Sigorta; ops. giriş reaktörü/filtresi"
+    },
+    {
+     "from": "R, S, T",
+     "to": "Şebeke L2",
+     "via": "breaker",
+     "label": "Sigorta; ops. giriş reaktörü/filtresi"
+    },
+    {
+     "from": "R, S, T",
+     "to": "Şebeke L3",
+     "via": "breaker",
+     "label": "Sigorta; ops. giriş reaktörü/filtresi"
+    },
+    {
+     "from": "U, V, W",
+     "to": "Motor U",
+     "via": "wire",
+     "label": "ops. çıkış reaktörü/filtresi"
+    },
+    {
+     "from": "U, V, W",
+     "to": "Motor V",
+     "via": "wire",
+     "label": "ops. çıkış reaktörü/filtresi"
+    },
+    {
+     "from": "U, V, W",
+     "to": "Motor W",
+     "via": "wire",
+     "label": "ops. çıkış reaktörü/filtresi"
+    },
+    {
+     "from": "PE",
+     "to": "Besleme toprağı",
+     "via": "wire"
+    },
+    {
+     "from": "PE",
+     "to": "Motor gövdesi ve toprak",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "1 fazlı modeller",
+    "3 fazlı modeller",
+    "R ucu",
+    "S ucu",
+    "T ucu",
+    "U ucu",
+    "V ucu",
+    "W ucu",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 21'deki şekille karşılaştır."
+   ],
+   "page": 21
+  },
+  {
+   "id": "sekil-2",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "(+)",
+     "to": "Fren direnci 1. uç",
+     "via": "resistor"
+    },
+    {
+     "from": "PB",
+     "to": "Fren direnci 2. uç",
+     "via": "resistor"
+    },
+    {
+     "from": "(+)",
+     "to": "Fren ünitesi DC+",
+     "via": "wire"
+    },
+    {
+     "from": "(-)",
+     "to": "Fren ünitesi DC-",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Opsiyonel",
+    "PB ve (+) sarı uyarı etiketleri sökülür",
+    "Harici fren ünitesi kullanılan modeller",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 21'deki şekille karşılaştır."
+   ],
+   "page": 21
+  },
+  {
+   "id": "sekil-3",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "+24V",
+     "to": "PW",
+     "via": "bridge",
+     "label": "U köprü"
+    },
+    {
+     "from": "S1",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S2",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S3",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S4",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "HDI",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "PE",
+     "to": "Kablo ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "Dahili 24 V",
+    "fabrikada NPN dahili mod seçili",
+    "Ekran PE klemensine",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 27'deki şekille karşılaştır."
+   ],
+   "page": 27
+  },
+  {
+   "id": "sekil-4",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "PW",
+     "to": "COM",
+     "via": "bridge",
+     "label": "U köprü"
+    },
+    {
+     "from": "S1",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S2",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S3",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S4",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "HDI",
+     "to": "+24V",
+     "via": "contact"
+    }
+   ],
+   "notes": [
+    "Dahili 24 V",
+    "+24V-PW köprüsü yerine takılır",
+    "PNP şeklinde S1 ve S2 gösterilir",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 27'deki şekille karşılaştır."
+   ],
+   "page": 27
+  },
+  {
+   "id": "sekil-5",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "+10V",
+     "to": "Pot 1 üst uç",
+     "via": "pot"
+    },
+    {
+     "from": "AI2",
+     "to": "Pot 1 orta uç",
+     "via": "pot",
+     "label": "Frekans ayarı"
+    },
+    {
+     "from": "GND",
+     "to": "Pot 1 alt uç",
+     "via": "pot"
+    },
+    {
+     "from": "+10V",
+     "to": "Pot 2 üst uç",
+     "via": "pot"
+    },
+    {
+     "from": "AI3",
+     "to": "Pot 2 orta uç",
+     "via": "pot",
+     "label": "Çok fonksiyonlu analog giriş"
+    },
+    {
+     "from": "GND",
+     "to": "Pot 2 alt uç",
+     "via": "pot"
+    },
+    {
+     "from": "PE",
+     "to": "Kablo ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "AI2 DIP anahtarı V konumunda",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 24'deki şekille karşılaştır."
+   ],
+   "page": 24
+  },
+  {
+   "id": "sekil-6",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "AO1",
+     "to": "Gösterge 1 +",
+     "via": "wire",
+     "label": "0–10V / 0–20mA"
+    },
+    {
+     "from": "GND",
+     "to": "Gösterge 1 -",
+     "via": "wire"
+    },
+    {
+     "from": "AO2",
+     "to": "Gösterge 2 +",
+     "via": "wire",
+     "label": "0–10V / 0–20mA"
+    },
+    {
+     "from": "GND",
+     "to": "Gösterge 2 -",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "AO1 DIP anahtarı ile V/I seçilir",
+    "AO2 DIP anahtarı ile V/I seçilir",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 24'deki şekille karşılaştır."
+   ],
+   "page": 24
+  },
+  {
+   "id": "sekil-7",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "RO1A",
+     "to": "Harici devre (NO)",
+     "via": "relay",
+     "label": "Röle 1"
+    },
+    {
+     "from": "RO1B",
+     "to": "Harici devre (NC)",
+     "via": "relay",
+     "label": "Röle 1"
+    },
+    {
+     "from": "RO1C",
+     "to": "Harici devre (ortak)",
+     "via": "relay",
+     "label": "Röle 1"
+    },
+    {
+     "from": "RO2A",
+     "to": "Harici devre (NO)",
+     "via": "relay",
+     "label": "Röle 2"
+    },
+    {
+     "from": "RO2B",
+     "to": "Harici devre (NC)",
+     "via": "relay",
+     "label": "Röle 2"
+    },
+    {
+     "from": "RO2C",
+     "to": "Harici devre (ortak)",
+     "via": "relay",
+     "label": "Röle 2"
+    }
+   ],
+   "notes": [
+    "NO kontak",
+    "3A/AC250V, 1A/DC30V",
+    "NC kontak",
+    "ortak kontak",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 26'deki şekille karşılaştır."
+   ],
+   "page": 26
+  },
+  {
+   "id": "sekil-8",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "485+",
+     "to": "RS-485 hattı +",
+     "via": "wire",
+     "label": "Bükümlü çift"
+    },
+    {
+     "from": "485-",
+     "to": "RS-485 hattı -",
+     "via": "wire",
+     "label": "Bükümlü çift"
+    },
+    {
+     "from": "GND",
+     "to": "RS-485 hattı GND",
+     "via": "wire"
+    },
+    {
+     "from": "PE",
+     "to": "Kablo ekranı",
+     "via": "shield"
+    },
+    {
+     "from": "485+",
+     "to": "485-",
+     "via": "resistor",
+     "label": "Sonlandırma direnci"
+    }
+   ],
+   "notes": [
+    "485 DIP anahtarı ON ile devreye girer",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 24'deki şekille karşılaştır."
+   ],
+   "page": 24
+  }
+ ]
 }
