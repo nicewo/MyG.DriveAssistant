@@ -28,3 +28,15 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:23, haiku)
+Local build: dotnet ok
+
+Sayfa 211'deki 36 parametrenin tamamı tabloya yazıldı. Kontrol komutu "beklenen 36, eksik 0" döndü, yani eksik ya da HATA satırı kalmadı. Düzeltme turuna gerek olmadı.
+`git status --short` boş çıktı. Dosya muhtemelen `logs/` altında git'e alınmadığı için görünmüyor; bunu doğrulamadım.
+Tablo, kılavuzda okunan değerlerle dolduruldu. Sadece ortada bir kayıt kaldı: C95 ve C96'nın Sınır değeri (0.0-400.0) ve *2 notu, C94 satırındaki aralığın ortak kullanıldığı varsayımıyla C01-C03 düzenine göre yazıldı. Kılavuz metninde bu iki satır için ayrıca sınır yazmıyor.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/fuji-frenic-mini-c2_103.txt
+Build/Test: `python logs/kilavuz/tablo.py sayfa fuji-frenic-mini-c2 211 211` (okundu); `python logs/kilavuz/tablo.py kontrol fuji-frenic-mini-c2 211 211` → "beklenen 36, eksik 0"; `git status --short` → boş çıktı
+Remaining: C95/C96 aralık değerinin ortak kullanımı kılavuzda açıkça yazılı değil (varsayım, yukarıda belirtildi). docs/AUDIT.md mevcut değildi.
