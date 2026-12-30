@@ -25,3 +25,15 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-ch2000`: bu tablolarla ilgili H
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 19:12, sonnet)
+Local build: dotnet ok
+
+Üç tablo `logs/kilavuz/tablo/delta-ch2000_90.txt` dosyasında tamam. Önceki denemeden kalan tabloya güç klemensi satırlarını (sayfa 50) ekledim ve `2108H` satırının erişimini `R` yaptım; bu adres kılavuzun salt okunur durum bloğunda. `ozet` çıktısında 0 hata var.
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/delta-ch2000_90.txt` (`git status` çıktısında görünmüyor)
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-ch2000` → 600 parametre, 0 hata, 1 şüpheli. `git status --short` → boş. Build/Test: not run (`src/` değişmedi).
+Remaining:
+- Şüpheli `09-04` ve eksik bölüm "Bağlantı şekilleri" bu üç tablonun dışında.
+- Toprak klemensinin işareti kılavuz metninden okunamadı; `⏚` sembolünü ben koydum.
