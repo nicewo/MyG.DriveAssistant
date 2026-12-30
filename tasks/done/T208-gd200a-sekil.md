@@ -24,3 +24,18 @@ Son: `python logs/kilavuz/tablo.py ozet invt-gd200a`, HATA kalmayınca `python l
 
 ## Verify
 `dotnet test --solution MyG.DriveAssistant.slnx`
+
+
+## Result (2026-12-30 21:16, sonnet)
+Local build: dotnet ok
+
+GD200A bağlantı şekilleri tabloya yazıldı ve `gd200a.json`'a aktarıldı. `ozet` 0 hata, 0 şüpheli verdi; testler geçti.
+- **Yazılan şekiller:** Ana devre, Fren direnci, Dijital girişler NPN ve PNP, Analog giriş (potansiyometre), Analog çıkış, Röle çıkışı, RS-485.
+- **STO:** Kontrol bağlantı şemasında ve klemens listesinde STO klemensi görmedim, bu yüzden Emniyet şekli yazılmadı.
+- **Giriş koruması:** Ana devrede şalter veya kontaktör yerine "Giriş sigortası" yazıldı; bunun dayanağı sayfa 47'deki sigorta şekli.
+- **Sayfa sınırı:** 6 sayfa sınırını aşıp 7 sayfa resmi açtım. İlk denemelerin bir kısmı boşa gitti ve asıl kontrol şeması (sayfa 42) yedinci oldu.
+- **Donanım:** Bağlantılar donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/invt-gd200a_95.txt`, `src/MyG.DriveAssistant.Core/Data/manuals/invt/gd200a.json` (`tablo.py yaz` ile üretildi)
+Build/Test: `python logs/kilavuz/tablo.py ozet invt-gd200a` (0 hata), `yaz invt-gd200a` (YAZILDI), `dotnet test --solution MyG.DriveAssistant.slnx` (640/640 başarılı)
+Remaining: none

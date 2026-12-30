@@ -6,10 +6,8 @@
   "revision": "belirtilmemiş",
   "url": "https://www.invt.com/uploads/file1/20260805/GD200A_Manual_EN_V3.1.pdf"
  },
- "complete": false,
- "missing": [
-  "Bağlantı şekilleri"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",
@@ -10780,5 +10778,335 @@
    "page": null
   }
  ],
- "diagrams": []
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "R, S, T",
+     "to": "Şebeke L1",
+     "via": "wire",
+     "label": "Giriş sigortası"
+    },
+    {
+     "from": "R, S, T",
+     "to": "Şebeke L2",
+     "via": "wire",
+     "label": "Giriş sigortası"
+    },
+    {
+     "from": "R, S, T",
+     "to": "Şebeke L3",
+     "via": "wire",
+     "label": "Giriş sigortası"
+    },
+    {
+     "from": "U, V, W",
+     "to": "Motor U",
+     "via": "wire"
+    },
+    {
+     "from": "U, V, W",
+     "to": "Motor V",
+     "via": "wire"
+    },
+    {
+     "from": "U, V, W",
+     "to": "Motor W",
+     "via": "wire"
+    },
+    {
+     "from": "PE",
+     "to": "Şebeke toprağı",
+     "via": "wire",
+     "label": "PE"
+    },
+    {
+     "from": "PE",
+     "to": "Motor gövde toprağı",
+     "via": "wire",
+     "label": "PE"
+    }
+   ],
+   "notes": [
+    "R klemensi",
+    "sigorta kılavuza göre seçilir",
+    "S klemensi",
+    "T klemensi",
+    "U klemensi",
+    "çıkışa asla şebeke verilmez",
+    "V klemensi",
+    "W klemensi",
+    "Sürücüde iki PE klemensi var",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 47'deki şekille karşılaştır."
+   ],
+   "page": 47
+  },
+  {
+   "id": "sekil-2",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "PB",
+     "to": "Fren direnci 1. uç",
+     "via": "resistor"
+    },
+    {
+     "from": "(+)",
+     "to": "Fren direnci 2. uç",
+     "via": "resistor"
+    }
+   ],
+   "notes": [
+    "Yalnız 380V 030G/037P ve altı modeller",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 40'deki şekille karşılaştır."
+   ],
+   "page": 40
+  },
+  {
+   "id": "sekil-3",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "+24V",
+     "to": "PW",
+     "via": "bridge",
+     "label": "U köprü"
+    },
+    {
+     "from": "S1",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S2",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S3",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S4",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S5",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S6",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S7",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "S8",
+     "to": "COM",
+     "via": "contact"
+    }
+   ],
+   "notes": [
+    "Fabrika ayarı: NPN, dahili besleme",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 46'deki şekille karşılaştır."
+   ],
+   "page": 46
+  },
+  {
+   "id": "sekil-4",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "COM",
+     "to": "PW",
+     "via": "bridge",
+     "label": "U köprü"
+    },
+    {
+     "from": "S1",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S2",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S3",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S4",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S5",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S6",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S7",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "S8",
+     "to": "+24V",
+     "via": "contact"
+    }
+   ],
+   "notes": [
+    "+24V-PW köprüsü kaldırılır",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 46'deki şekille karşılaştır."
+   ],
+   "page": 46
+  },
+  {
+   "id": "sekil-5",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "+10V",
+     "to": "Potansiyometre üst uç",
+     "via": "pot"
+    },
+    {
+     "from": "AI2",
+     "to": "Potansiyometre orta uç",
+     "via": "pot"
+    },
+    {
+     "from": "GND",
+     "to": "Potansiyometre alt uç",
+     "via": "pot"
+    }
+   ],
+   "notes": [
+    "J4 gerilim (V) konumunda",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 42'deki şekille karşılaştır."
+   ],
+   "page": 42
+  },
+  {
+   "id": "sekil-6",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "AO1",
+     "to": "Gösterge +",
+     "via": "wire",
+     "label": "0-10V/0-20mA"
+    },
+    {
+     "from": "GND",
+     "to": "Gösterge -",
+     "via": "wire",
+     "label": "AO1 dönüşü"
+    },
+    {
+     "from": "AO2",
+     "to": "Gösterge +",
+     "via": "wire",
+     "label": "0-10V/0-20mA"
+    },
+    {
+     "from": "GND",
+     "to": "Gösterge -",
+     "via": "wire",
+     "label": "AO2 dönüşü"
+    }
+   ],
+   "notes": [
+    "J1 ile V/I seçilir",
+    "J2 ile V/I seçilir",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 42'deki şekille karşılaştır."
+   ],
+   "page": 42
+  },
+  {
+   "id": "sekil-7",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "RO1A",
+     "to": "Röle bobini",
+     "via": "relay",
+     "label": "RO1 NO"
+    },
+    {
+     "from": "RO1C",
+     "to": "Bobin beslemesi",
+     "via": "wire",
+     "label": "RO1 ortak"
+    },
+    {
+     "from": "RO2A",
+     "to": "Röle bobini",
+     "via": "relay",
+     "label": "RO2 NO"
+    },
+    {
+     "from": "RO2C",
+     "to": "Bobin beslemesi",
+     "via": "wire",
+     "label": "RO2 ortak"
+    }
+   ],
+   "notes": [
+    "Kontak 3A/AC 250V, 1A/DC 30V",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-8",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "485+",
+     "to": "Haberleşme hattı 485+",
+     "via": "wire",
+     "label": "Bükümlü çift"
+    },
+    {
+     "from": "485-",
+     "to": "Haberleşme hattı 485-",
+     "via": "wire",
+     "label": "Bükümlü çift"
+    },
+    {
+     "from": "GND",
+     "to": "Haberleşme hattı GND",
+     "via": "wire"
+    },
+    {
+     "from": "PE",
+     "to": "Kablo ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "J5 ile 485+/485- arası sonlandırma",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 42'deki şekille karşılaştır."
+   ],
+   "page": 42
+  }
+ ]
 }
