@@ -8,8 +8,7 @@
  },
  "complete": false,
  "missing": [
-  "2 parametre kılavuzda geçiyor, listede yok",
-  "Bağlantı şekilleri"
+  "1 parametre kılavuzda geçiyor, listede yok"
  ],
  "groups": [
   {
@@ -6507,6 +6506,18 @@
       "Kılavuzdan okunamadı"
      ],
      "address": "0x0432",
+     "page": 89
+    },
+    {
+     "code": "04-69",
+     "name": "PLC tampon belleği 0~19",
+     "range": "0~65535",
+     "default": "0",
+     "description": "PLC tampon bellek değerlerini ayarlar (04-50~04-69 aralığının son parametresi).",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "address": "0x0445",
      "page": 89
     }
    ]
@@ -14493,5 +14504,370 @@
    "page": 269
   }
  ],
- "diagrams": []
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "R/L1",
+     "to": "Şebeke L1",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "S/L2",
+     "to": "Şebeke L2",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "T/L3",
+     "to": "Şebeke L3",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "U/T1",
+     "to": "Motor U",
+     "via": "wire",
+     "label": "3 fazlı motor"
+    },
+    {
+     "from": "V/T2",
+     "to": "Motor V",
+     "via": "wire",
+     "label": "3 fazlı motor"
+    },
+    {
+     "from": "W/T3",
+     "to": "Motor W",
+     "via": "wire",
+     "label": "3 fazlı motor"
+    },
+    {
+     "from": "⏚",
+     "to": "Besleme toprağı",
+     "via": "wire"
+    },
+    {
+     "from": "⏚",
+     "to": "Motor gövdesi ve toprak",
+     "via": "wire"
+    },
+    {
+     "from": "+1",
+     "to": "+2",
+     "via": "bridge",
+     "label": "Jumper"
+    }
+   ],
+   "notes": [
+    "A0 gövdede 1 fazlı beslemede kullanılmaz",
+    "A gövde",
+    "DC reaktör takılacaksa köprü sökülür",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 29'deki şekille karşılaştır."
+   ],
+   "page": 29
+  },
+  {
+   "id": "sekil-2",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "+24V",
+     "to": "COM",
+     "via": "bridge"
+    },
+    {
+     "from": "FWD",
+     "to": "DCM",
+     "via": "contact",
+     "label": "FWD/STOP"
+    },
+    {
+     "from": "REV",
+     "to": "DCM",
+     "via": "contact",
+     "label": "REV/STOP"
+    },
+    {
+     "from": "MI1",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 1"
+    },
+    {
+     "from": "MI2",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 2"
+    },
+    {
+     "from": "MI3",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 3"
+    },
+    {
+     "from": "MI4",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 4"
+    },
+    {
+     "from": "MI5",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI6",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI7",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI8",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    }
+   ],
+   "notes": [
+    "Sink, dahili 24 V",
+    "fabrika ayarı",
+    "33 kHz darbe girişi olabilir",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 27'deki şekille karşılaştır."
+   ],
+   "page": 27
+  },
+  {
+   "id": "sekil-3",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "DCM",
+     "to": "COM",
+     "via": "bridge"
+    },
+    {
+     "from": "FWD",
+     "to": "+24V",
+     "via": "contact",
+     "label": "FWD/STOP"
+    },
+    {
+     "from": "REV",
+     "to": "+24V",
+     "via": "contact",
+     "label": "REV/STOP"
+    },
+    {
+     "from": "MI1",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 1"
+    },
+    {
+     "from": "MI2",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 2"
+    },
+    {
+     "from": "MI3",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 3"
+    },
+    {
+     "from": "MI4",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 4"
+    },
+    {
+     "from": "MI5",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI6",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI7",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI8",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    }
+   ],
+   "notes": [
+    "Source, dahili 24 V",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 27'deki şekille karşılaştır."
+   ],
+   "page": 27
+  },
+  {
+   "id": "sekil-4",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "+10V",
+     "to": "Potansiyometre uç 3",
+     "via": "pot",
+     "label": "5 kΩ"
+    },
+    {
+     "from": "AVI",
+     "to": "Potansiyometre uç 2 (orta)",
+     "via": "pot",
+     "label": "0~10 V"
+    },
+    {
+     "from": "ACM",
+     "to": "Potansiyometre uç 1",
+     "via": "pot",
+     "label": "Analog ortak"
+    },
+    {
+     "from": "⏚",
+     "to": "Analog giriş kablosu ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "+10 V / 20 mA",
+    "SW1 AVI anahtarı 0-10 V konumunda",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 26'deki şekille karşılaştır."
+   ],
+   "page": 26
+  },
+  {
+   "id": "sekil-5",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "AFM1",
+     "to": "Gösterge / analog giriş (+)",
+     "via": "wire",
+     "label": "0~10 V DC"
+    },
+    {
+     "from": "AFM2",
+     "to": "Gösterge / analog giriş (+)",
+     "via": "wire",
+     "label": "0~20 mA / 4-20 mA"
+    },
+    {
+     "from": "ACM",
+     "to": "Gösterge / analog giriş ortak (-)",
+     "via": "wire",
+     "label": "Analog ortak"
+    },
+    {
+     "from": "⏚",
+     "to": "Analog çıkış kablosu ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 26'deki şekille karşılaştır."
+   ],
+   "page": 26
+  },
+  {
+   "id": "sekil-6",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "RB1",
+     "to": "MC kontaktör bobini",
+     "via": "contactor",
+     "label": "SA paralel"
+    },
+    {
+     "from": "RC1",
+     "to": "ON butonu ve MC yardımcı kontağı",
+     "via": "contact",
+     "label": "ON / OFF"
+    }
+   ],
+   "notes": [
+    "Arıza koruma devresi: arızada ana beslemeyi keser",
+    "Kumanda beslemesi trafo üzerinden",
+    "OFF butonu seri",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 26'deki şekille karşılaştır."
+   ],
+   "page": 26
+  },
+  {
+   "id": "sekil-7",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "SG+",
+     "to": "Modbus RS-485 hattı SG+",
+     "via": "wire",
+     "label": "RJ45 PIN 5"
+    },
+    {
+     "from": "SG-",
+     "to": "Modbus RS-485 hattı SG-",
+     "via": "wire",
+     "label": "RJ45 PIN 4"
+    },
+    {
+     "from": "RJ45 PIN 3",
+     "to": "Modbus RS-485 hattı GND",
+     "via": "wire",
+     "label": "GND"
+    }
+   ],
+   "notes": [
+    "J5: 120 Ω sonlandırma / açık seçimi",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 26'deki şekille karşılaştır."
+   ],
+   "page": 26
+  },
+  {
+   "id": "sekil-8",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "B1",
+     "to": "Fren direnci",
+     "via": "resistor",
+     "label": "Opsiyonel"
+    },
+    {
+     "from": "B2",
+     "to": "Fren direnci",
+     "via": "resistor",
+     "label": "Opsiyonel"
+    }
+   ],
+   "notes": [
+    "Harici fren direnci B1-B2 arasına",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 31'deki şekille karşılaştır."
+   ],
+   "page": 31
+  }
+ ]
 }

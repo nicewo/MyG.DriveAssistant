@@ -25,3 +25,20 @@ Son: `python logs/kilavuz/tablo.py ozet delta-c200`, HATA kalmayınca `python lo
 
 ## Verify
 `dotnet test --solution MyG.DriveAssistant.slnx`
+
+
+## Result (2026-12-30 21:07, sonnet)
+Local build: dotnet ok
+
+Şekil tablosu `logs/kilavuz/tablo/delta-c200_95.txt` dosyasına yazıldı. Testler geçti (640/640).
+- **Yazılan şekiller:** Ana devre, Dijital girişler NPN ve PNP, Analog giriş, Analog çıkış, Röle çıkışı, RS-485 ve Fren direnci.
+- **STO yok:** Kılavuz metninde "Safe Torque" aramasından sonuç çıkmadı, bu yüzden Emniyet şekli ve köprü notu yazılmadı.
+- **Röle çıkışı:** Kılavuzdaki tek örnek RB1/RC1 ile kurulan arıza koruma devresi olduğu için o yazıldı.
+- **04-69:** `delta-c200_105.txt` dosyasına, 04-50~04-69 PLC tampon belleği aralığının son satırı olarak eklendi.
+- **02-37:** Eklenmedi. Parametre tablosu 02-36~02-46 aralığını "Reserved" gösteriyor. 02-37 yalnız 150-151. sayfalardaki açıklama metninde çıkış klemensi parametresi olarak anılıyor.
+- **JSON:** `tablo.py yaz` komutu `c200.json` dosyasını yeniden üretti (534 parametre). Elle düzenleme yapılmadı.
+Bağlantılar `donanimda dogrulanmadi`.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-c200_95.txt (yeni), logs/kilavuz/tablo/delta-c200_105.txt, src/MyG.DriveAssistant.Core/Data/manuals/delta/c200.json
+Build/Test: `python -X utf8 logs/kilavuz/tablo.py yaz delta-c200` → YAZILDI (0 hata, 1 şüpheli); `dotnet test --solution MyG.DriveAssistant.slnx -v q` → 640/640 başarılı
+Remaining: 02-37 listede yok (kılavuz tablosunda ayrılmış aralıkta); 00-21 şüpheli uyarısı duruyor ("programda kullanılan bir seçenek tabloda yok")
