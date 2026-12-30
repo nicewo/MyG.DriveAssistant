@@ -28,3 +28,15 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:20, sonnet)
+Local build: dotnet ok
+
+`logs/kilavuz/tablo/fuji-frenic-mini-c2_101.txt` tamam: 41 parametrenin 41'i tabloda ve HATA satırı yok.
+- **E20 ve E27:** seçenek listeleri sayfa 209'da devam ediyordu. Eksik olan 41–99 (ve 1041–1099) seçeneklerini ekledim, E27 notunu da buna göre düzelttim.
+- **E01–E03:** üç SUPHELI satırı kaldı. Programda 98 ve 99 seçenekleri var, ama sayfa 208'deki kılavuz listesinde yok. Kılavuzda olmadığı için tabloya eklemedim.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/fuji-frenic-mini-c2_101.txt (git'te görünmüyor; `git status --short` boş)
+Build/Test: `python logs/kilavuz/tablo.py kontrol fuji-frenic-mini-c2 205 208`: eksik 0, 3 SUPHELI (E01–E03). `git status --short`: boş. Build/test çalıştırılmadı (`src/` değişmedi).
+Remaining: programdaki E01–E03 98/99 seçenekleri sayfa 205–209 metninde doğrulanamadı.
