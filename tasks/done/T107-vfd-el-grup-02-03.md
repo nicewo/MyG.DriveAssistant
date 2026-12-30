@@ -29,3 +29,18 @@ Amaç: bu gruptaki BÜTÜN parametreleri kılavuzdan veri dosyasına geçirmek.
 
 ## Verify
 `dotnet build MyG.DriveAssistant.slnx -v q -nologo`
+
+
+## Result (2026-12-30 13:40, sonnet)
+Local build: dotnet ok
+
+Grup 02 ve 03 verisi önceki denemede tamamlanmıştı; kontroller geçtiği için dosyalarda değişiklik yapmadım. Tek açık konu `runChange`: metin dökümünde "çalışırken ayarlanabilir" işareti görünmüyor ve depoda kılavuz PDF'ini bulamadım. Bu yüzden değer `false` bırakılmış ve ilgili parametrelerin `notes` alanına "Kılavuzdan okunamadı" yazılmış (ayrılmış kodlarda bu not yok).
+STATUS: SUCCESS
+Files changed: logs/kilavuz/parca/vfd-el-02.json, logs/kilavuz/parca/vfd-el-03.json (önceki denemede üretildi; bu oturumda değişiklik yok)
+Build/Test:
+- `kapsam.py denetle vfd-el 02 03`: beklenen 35, girilen 35, eksik 0
+- `kapsam.py deger vfd-el 02 03`: şüpheli 0
+- `dotnet build MyG.DriveAssistant.slnx -v q -nologo`: başarılı, 0 uyarı, 0 hata
+- Test çalıştırılmadı (görevde yalnız build istenmiş, `src/` değişmedi)
+Remaining:
+- Grup 02-03'te `runChange` değerleri doğrulanmadı. PDF'in 35-38. sayfalarındaki işaretlere gözle bakılıp düzeltilmeli. Grup 00-01 dosyalarında da hiçbir parametre `true` değil, aynı kontrol onlara da gerekli.
