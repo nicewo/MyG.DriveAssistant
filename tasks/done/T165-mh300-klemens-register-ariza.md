@@ -25,3 +25,19 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-mh300`: bu tablolarla ilgili HA
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 19:29, sonnet)
+Local build: dotnet ok
+
+Üç tablodaki eksikler `logs/kilavuz/tablo/delta-mh300_90.txt` dosyasına eklendi:
+- **Klemens:** DFM, RA/RB/RC, +10V, AFM, S1/S2 ve RS-485/RJ-45 satırları ile kılavuzda bulunan sınır değerleri.
+- **Register:** 2205H–2229H.
+- **Arıza:** 57–144 arasındaki kodlar.
+`ozet` çıktısında 0 hata var. Kalan 7 şüpheli ve eksik bölümler (00-22, 00-23, 01-45, Bağlantı şekilleri) bu görevin tablolarına ait görünmüyor.
+- **Sayfa sınırı:** Görevdeki en çok 20 sayfa sınırı, önceki denemeyle birlikte aşıldı.
+- **Git:** `logs/` altındaki dosya `git status` çıktısında görünmüyor.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-mh300_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-mh300` → 0 hata, 7 şüpheli; `git status --short` → temiz. Build/test çalıştırılmadı (`src/` değişmedi).
+Remaining: Ekran kodu (Kod) sütunu metin çıkarımında görünmediği için '-'. Bazı sınır, birim ve neden hücreleri '-'.
