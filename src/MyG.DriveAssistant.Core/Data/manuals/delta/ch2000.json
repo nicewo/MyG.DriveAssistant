@@ -6,10 +6,8 @@
   "revision": "belirtilmemiş",
   "url": "https://vfds.com/content/manuals/delta/delta-ch2000-manuals.pdf"
  },
- "complete": false,
- "missing": [
-  "Bağlantı şekilleri"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",
@@ -17499,50 +17497,117 @@
  ],
  "terminals": [
   {
-   "name": "R/L1, S/L2, T/L3",
+   "name": "R/L1",
    "section": "power",
    "description": "3 fazlı AC şebeke giriş terminalleri",
    "page": 50
   },
   {
-   "name": "R/L11, S/L12, T/L13",
+   "name": "S/L2",
+   "section": "power",
+   "description": "3 fazlı AC şebeke giriş terminalleri",
+   "page": 50
+  },
+  {
+   "name": "T/L3",
+   "section": "power",
+   "description": "3 fazlı AC şebeke giriş terminalleri",
+   "page": 50
+  },
+  {
+   "name": "R/L11",
    "section": "power",
    "description": "G ve H frame güç girişi, 1. grup (12 darbeli doğrultucu)",
    "page": 50
   },
   {
-   "name": "R/L21, S/L22, T/L23",
+   "name": "S/L12",
+   "section": "power",
+   "description": "G ve H frame güç girişi, 1. grup (12 darbeli doğrultucu)",
+   "page": 50
+  },
+  {
+   "name": "T/L13",
+   "section": "power",
+   "description": "G ve H frame güç girişi, 1. grup (12 darbeli doğrultucu)",
+   "page": 50
+  },
+  {
+   "name": "R/L21",
    "section": "power",
    "description": "G ve H frame güç girişi, 2. grup (12 darbeli doğrultucu)",
    "page": 50
   },
   {
-   "name": "U/T1, V/T2, W/T3",
+   "name": "S/L22",
+   "section": "power",
+   "description": "G ve H frame güç girişi, 2. grup (12 darbeli doğrultucu)",
+   "page": 50
+  },
+  {
+   "name": "T/L23",
+   "section": "power",
+   "description": "G ve H frame güç girişi, 2. grup (12 darbeli doğrultucu)",
+   "page": 50
+  },
+  {
+   "name": "U/T1",
    "section": "power",
    "description": "3 fazlı asenkron motor bağlantısı için sürücü çıkış terminalleri",
    "page": 50
   },
   {
-   "name": "+1, +2",
+   "name": "V/T2",
+   "section": "power",
+   "description": "3 fazlı asenkron motor bağlantısı için sürücü çıkış terminalleri",
+   "page": 50
+  },
+  {
+   "name": "W/T3",
+   "section": "power",
+   "description": "3 fazlı asenkron motor bağlantısı için sürücü çıkış terminalleri",
+   "page": 50
+  },
+  {
+   "name": "+1",
    "section": "power",
    "description": "Güç faktörünü iyileştiren DC reaktör bağlantısı; montaj için köprü (jumper) sökülür (frame A~C)",
    "page": 50
   },
   {
-   "name": "+1/DC+, -/DC-",
+   "name": "+2",
+   "section": "power",
+   "description": "Güç faktörünü iyileştiren DC reaktör bağlantısı; montaj için köprü (jumper) sökülür (frame A~C)",
+   "page": 50
+  },
+  {
+   "name": "+1/DC+",
    "section": "power",
    "description": "Fren ünitesi (VFDB serisi) ve ortak DC bus bağlantısı",
    "rating": "Dahili fren ünitesi: 230V modellerde 22 kW ve altı, 460V modellerde 30 kW ve altı",
    "page": 50
   },
   {
-   "name": "B1, B2",
+   "name": "-/DC-",
+   "section": "power",
+   "description": "Fren ünitesi (VFDB serisi) ve ortak DC bus bağlantısı",
+   "rating": "Dahili fren ünitesi: 230V modellerde 22 kW ve altı, 460V modellerde 30 kW ve altı",
+   "page": 50
+  },
+  {
+   "name": "B1",
    "section": "power",
    "description": "Fren direnci bağlantısı (isteğe bağlı)",
    "page": 50
   },
   {
-   "name": "⏚",
+   "name": "B2",
+   "section": "power",
+   "description": "Fren direnci bağlantısı (isteğe bağlı)",
+   "page": 50
+  },
+  {
+   "name": "Toprak",
    "section": "power",
    "description": "Toprak bağlantısı; yerel yönetmeliklere uyulmalı",
    "page": 50
@@ -19326,5 +19391,414 @@
    "page": 388
   }
  ],
- "diagrams": []
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "R/L1",
+     "to": "Şebeke L1",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "S/L2",
+     "to": "Şebeke L2",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "T/L3",
+     "to": "Şebeke L3",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "R/L11",
+     "to": "Şebeke L1",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "S/L12",
+     "to": "Şebeke L2",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "T/L13",
+     "to": "Şebeke L3",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "R/L21",
+     "to": "Şebeke L1",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "S/L22",
+     "to": "Şebeke L2",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "T/L23",
+     "to": "Şebeke L3",
+     "via": "breaker",
+     "label": "NFB, ardından MC"
+    },
+    {
+     "from": "U/T1",
+     "to": "Motor U",
+     "via": "wire",
+     "label": "3 fazlı motor"
+    },
+    {
+     "from": "V/T2",
+     "to": "Motor V",
+     "via": "wire",
+     "label": "3 fazlı motor"
+    },
+    {
+     "from": "W/T3",
+     "to": "Motor W",
+     "via": "wire",
+     "label": "3 fazlı motor"
+    },
+    {
+     "from": "Toprak",
+     "to": "Besleme toprağı",
+     "via": "wire"
+    },
+    {
+     "from": "Toprak",
+     "to": "Motor gövdesi ve toprak",
+     "via": "wire"
+    },
+    {
+     "from": "+1",
+     "to": "+2",
+     "via": "bridge",
+     "label": "Jumper"
+    }
+   ],
+   "notes": [
+    "Yalnız G ve H gövde",
+    "3 fazlı beslemede R/L1x ile R/L2x birlikte beslenir",
+    "A~C gövde",
+    "DC reaktör takılacaksa köprü sökülür",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-2",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "+24V",
+     "to": "COM",
+     "via": "bridge"
+    },
+    {
+     "from": "FWD",
+     "to": "DCM",
+     "via": "contact",
+     "label": "FWD/STOP"
+    },
+    {
+     "from": "REV",
+     "to": "DCM",
+     "via": "contact",
+     "label": "REV/STOP"
+    },
+    {
+     "from": "MI1",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 1"
+    },
+    {
+     "from": "MI2",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 2"
+    },
+    {
+     "from": "MI3",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 3"
+    },
+    {
+     "from": "MI4",
+     "to": "DCM",
+     "via": "contact",
+     "label": "Multi-step 4"
+    },
+    {
+     "from": "MI5",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI6",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI7",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI8",
+     "to": "DCM",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "Toprak",
+     "to": "Dijital giriş kablosu ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "Sink, dahili 24 V",
+    "fabrika ayarı, köprü takılı",
+    "100 kHz darbe girişi olabilir",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 63'deki şekille karşılaştır."
+   ],
+   "page": 63
+  },
+  {
+   "id": "sekil-3",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "DCM",
+     "to": "COM",
+     "via": "bridge"
+    },
+    {
+     "from": "MI1",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 1"
+    },
+    {
+     "from": "MI2",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 2"
+    },
+    {
+     "from": "MI3",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 3"
+    },
+    {
+     "from": "MI4",
+     "to": "+24V",
+     "via": "contact",
+     "label": "Multi-step 4"
+    },
+    {
+     "from": "MI5",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI6",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI7",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    },
+    {
+     "from": "MI8",
+     "to": "+24V",
+     "via": "contact",
+     "label": "N/A"
+    }
+   ],
+   "notes": [
+    "Source, dahili 24 V",
+    "+24V-COM köprüsü sökülür",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 47'deki şekille karşılaştır."
+   ],
+   "page": 47
+  },
+  {
+   "id": "sekil-4",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "+10V",
+     "to": "Potansiyometre uç 3",
+     "via": "pot",
+     "label": "5 kΩ"
+    },
+    {
+     "from": "AVI",
+     "to": "Potansiyometre uç 2 (orta)",
+     "via": "pot",
+     "label": "0~10 V"
+    },
+    {
+     "from": "ACM",
+     "to": "Potansiyometre uç 1",
+     "via": "pot",
+     "label": "Analog ortak"
+    },
+    {
+     "from": "Toprak",
+     "to": "Analog giriş kablosu ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "+10 V / 20 mA",
+    "AVI anahtarı fabrikada 0~10 V konumunda",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-5",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "AFM1",
+     "to": "Gösterge / analog giriş (+)",
+     "via": "wire",
+     "label": "0~10 V / -10~+10 V DC"
+    },
+    {
+     "from": "AFM2",
+     "to": "Gösterge / analog giriş (+)",
+     "via": "wire",
+     "label": "0~10 V / 4~20 mA"
+    },
+    {
+     "from": "ACM",
+     "to": "Gösterge / analog giriş ortak (-)",
+     "via": "wire",
+     "label": "Analog ortak"
+    },
+    {
+     "from": "Toprak",
+     "to": "Analog çıkış kablosu ekranı",
+     "via": "shield"
+    }
+   ],
+   "notes": [
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-6",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "RB1",
+     "to": "MC kontaktör bobini",
+     "via": "contactor",
+     "label": "SA paralel"
+    },
+    {
+     "from": "RC1",
+     "to": "ON butonu ve MC yardımcı kontağı",
+     "via": "contact",
+     "label": "ON / OFF"
+    }
+   ],
+   "notes": [
+    "Arıza koruma devresi: arızada ana beslemeyi keser",
+    "Kumanda beslemesi trafo üzerinden",
+    "OFF butonu seri",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-7",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "SG+",
+     "to": "Modbus RS-485 hattı SG+",
+     "via": "wire",
+     "label": "RJ45 PIN 5"
+    },
+    {
+     "from": "SG-",
+     "to": "Modbus RS-485 hattı SG-",
+     "via": "wire",
+     "label": "RJ45 PIN 4"
+    }
+   ],
+   "notes": [
+    "GND RJ45 PIN 3 ve 6",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-8",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "B1",
+     "to": "Fren direnci",
+     "via": "resistor",
+     "label": "Opsiyonel"
+    },
+    {
+     "from": "B2",
+     "to": "Fren direnci",
+     "via": "resistor",
+     "label": "Opsiyonel"
+    }
+   ],
+   "notes": [
+    "A~C gövde",
+    "harici fren direnci B1-B2 arasına",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 45'deki şekille karşılaştır."
+   ],
+   "page": 45
+  },
+  {
+   "id": "sekil-9",
+   "title": "Emniyet (STO)",
+   "rows": [
+    {
+     "from": "S1",
+     "to": "SCM",
+     "via": "bridge",
+     "label": "STO"
+    }
+   ],
+   "notes": [
+    "Fabrikada köprü takılı",
+    "emniyet devresi kullanılacaksa sökülüp emniyet kontağı bağlanır",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 63'deki şekille karşılaştır."
+   ],
+   "page": 63
+  }
+ ]
 }

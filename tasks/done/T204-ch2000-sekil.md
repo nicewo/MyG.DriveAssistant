@@ -24,3 +24,18 @@ Son: `python logs/kilavuz/tablo.py ozet delta-ch2000`, HATA kalmayınca `python 
 
 ## Verify
 `dotnet test --solution MyG.DriveAssistant.slnx`
+
+
+## Result (2026-12-30 21:10, sonnet)
+Local build: dotnet ok
+
+CH2000 şekil tablosu `logs/kilavuz/tablo/delta-ch2000_95.txt` dosyasına yazıldı ve `yaz` adımı `ch2000.json`'u üretti.
+- **Şekiller:** Ana devre, dijital girişler NPN ve PNP, analog giriş, analog çıkış, röle çıkışı, RS-485, fren direnci, emniyet (STO).
+- **STO:** Kılavuza göre S1-SCM köprüsü fabrikada takılı; Not alanına yazıldı.
+- **Klemens tablosunda ek değişiklik:** `delta-ch2000_90.txt` dosyasındaki gruplu adlar tek tek satırlara ayrıldı ve `⏚` adı `Toprak` oldu. Böylece şekillerdeki adlar tabloyla birebir eşleşiyor. Bu, `ch2000.json`'daki klemens listesini de değiştirdi.
+- **Sayfa sınırı:** 6 sayfanın resmine baktım; ayrıca 63-64. sayfaların metnini okudum.
+Bağlantılar kılavuzdan alındı, donanımda doğrulanmadı.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-ch2000_95.txt, logs/kilavuz/tablo/delta-ch2000_90.txt, src/MyG.DriveAssistant.Core/Data/manuals/delta/ch2000.json (araçla üretildi)
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-ch2000` → 0 hata, 1 şüpheli; `yaz` → YAZILDI (600 parametre); `dotnet test --solution MyG.DriveAssistant.slnx -v q` → 640/640 başarılı
+Remaining: 09-04 şüphelisi duruyor ("programda kullanılan bir seçenek tabloda yok"); arayüzde şekil görünümü denetlenmedi; donanimda dogrulanmadi
