@@ -23,3 +23,18 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 21:26, sonnet)
+Local build: dotnet ok
+
+Delta VFD-S bağlantı şekilleri tablosunu `logs/kilavuz/tablo/delta-vfd-s_95.txt` dosyasına yazdım. Şekiller: ana devre, fren direnci, NPN, PNP, analog giriş (potansiyometre ve akım), analog çıkış, röle çıkışı ve RS-485. Kaynak sayfalar 34, 35 ve 41. Incelediğim sayfalarda emniyet (STO) şekli görmediğim için yazmadım; kılavuzun tamamını bunun için taramadım.
+- **Akım girişi:** 4~20mA de `AVI` klemensine bağlanıyor, seçim J1 jumperı ile yapılıyor.
+- **Toprak:** şemadaki `E` klemensini, klemens tablosundaki adla `Toprak` olarak yazdım.
+- **Toprak direnci:** kılavuz kendi içinde çelişiyor. Şemada 100 ohm altı, klemens tablosunda en çok 0.1 ohm yazıyor; ikisini de Not'a koydum.
+- **RS-485:** şemada yalnız RJ-11 pin ataması var, dış hattın çizimi yok. Satırlar bu atamaya dayanıyor.
+- **`+1` – `+2/B1` köprüsü:** şemada `Jumper` olarak çizili. Fabrikada takılı olduğu açıkça yazmadığı için Not'a bunu eklemedim.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-s_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş (yeni dosya git durumunda görünmüyor); `src/` değişmediği için derleme yapılmadı
+Remaining: tablo donanimda dogrulanmadi
