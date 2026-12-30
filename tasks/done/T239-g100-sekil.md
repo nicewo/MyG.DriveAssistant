@@ -23,3 +23,18 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-30 23:57, opus)
+Local build: dotnet ok
+
+Eksik dört şekil (analog giriş, analog çıkış, röle çıkışı, RS-485) tabloya eklendi. Ana devreye şalter, NPN girişlerine de P3–P5 satırları eklendi. Kılavuz metninde "safe torque" geçmediği için STO satırı yazılmadı.
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/ls-g100_95.txt` (`git status` bu dosyayı göstermiyor)
+Build/Test: `git status --short` çalıştırıldı, çıktı boş; `src/` değişmedi, derleme gerekmedi
+Remaining:
+- Bu denemede 6 sayfa resmi açıldı (25, 33, 35, 37, 39, 74). Önceki denemeyle toplam 12 oldu, yani görevdeki 6 sayfa sınırı iki denemenin toplamında aşıldı.
+- Toprak, fren direnci, analog çıkışın CM ucu ve RJ-45 pinleri çizimden değil, kılavuz metninden alındı (Not sütununda yazılı).
+- Sayfa 205'teki RS-485 hat çiziminin resmi hazır olmadığı için görülemedi. S+/S- satırları sayfa 37'deki şemadan yazıldı.
+- Röle 2 (A2/C2) için kılavuz çelişkili: şekilde fabrika ayarı RUN, sayfa 38 metninde arıza çıkışı. Tabloda not edildi; donanimda dogrulanmadi.
+- Güç klemensi çizimleri yalnız 0.4–7.5 kW modelleri kapsıyor.
