@@ -42,6 +42,8 @@
             <p><b>Fabrika ayarı:</b> @plan.Drive.FactoryReset</p>
         </details>
 
+        <LinkPanel Wizard="Wizard" Changed="StateHasChanged" />
+
         <h2>Parametreler</h2>
         <p class="progress" role="status">@Wizard.ProgressText</p>
         <div class="cards">
@@ -60,6 +62,11 @@
                         <span>@item.Meaning</span>
                     }
                     <span class="muted small">Fabrika: @item.DefaultText</span>
+                    @if (row.CurrentText.Length > 0 || row.LinkState.Length > 0)
+                    {
+                        <span>Sürücüde: @row.CurrentText</span>
+                        <span class="row-state @(row.IsFailed ? "failed" : row.IsVerified ? "verified" : row.LinkState == "yazılacak" ? "pending" : "")">@row.LinkState</span>
+                    }
                     @if (item.Parameter.EnterFirst)
                     {
                         <span class="row-flag">Önce bunu gir</span>

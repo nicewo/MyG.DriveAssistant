@@ -626,3 +626,83 @@ body:has(.result) .top {
 .can-install .button.install {
     display: block;
 }
+
+/* Sürücüye bağlantı paneli (yalnız mobil) */
+.link {
+    margin-top: 12px;
+}
+
+.link h2 {
+    margin-top: 0;
+}
+
+.link-port,
+.link-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.link-port select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.link .button {
+    min-height: 44px;
+}
+
+.link .button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.link-status {
+    font-weight: 600;
+}
+
+.link-warning {
+    color: var(--orange);
+}
+
+.link-sim {
+    display: inline-block;
+    padding: 4px 12px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--orange);
+    border-radius: 8px;
+}
+
+.link-safe {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+}
+
+.link-safe input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.row-state.pending {
+    color: #F5C542;
+}
+
+.row-state.verified {
+    color: #3DD68C;
+}
+
+.row-state.failed {
+    color: #FF5D5D;
+}

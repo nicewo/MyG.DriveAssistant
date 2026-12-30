@@ -1,0 +1,153 @@
+@implements IDisposable
+@using System.ComponentModel
+@using CommunityToolkit.Mvvm.Input
+@using Microsoft.Extensions.DependencyInjection
+@inject IServiceProvider Services
+
+@* DriveLinkViewModel yalnız mobil kabukta kayıtlı; web'de hiçbir şey çizilmez *@
+@if (link is not null)
+{
+    <section class="card param link">
+        <h2>RS-485 ile yaz (isteğe bağlı)</h2>
+        @if (Wizard.SelectedDrive is { SupportsLink: false })
+        {
+            <p class="muted">Bu seride parametreler haberleşmeden yazılmıyor; listeyi panelden gir.</p>
+        }
+        else
+        {
+            @if (link.IsSimulated && link.IsConnected)
+            {
+                <p class="link-sim">Simülasyon</p>
+            }
+
+            <div class="link-port">
+                <select aria-label="Çevirici" disabled="@(link.IsBusy || link.IsConnected)" @onchange="SelectPort">
+                    @if (link.SelectedPort is null)
+                    {
+                        <option value="-1" selected>Çevirici seç</option>
+                    }
+                    @for (var i = 0; i < link.Ports.Count; i++)
+                    {
+                        <option value="@i" selected="@(link.Ports[i] == link.SelectedPort)">@link.Ports[i].Display</option>
+                    }
+                </select>
+                @Command("Yenile", link.RefreshPortsCommand, disabled: link.IsBusy || link.IsConnected)
+            </div>
+
+            <div class="link-actions">
+                @if (!link.IsConnected)
+                {
+                    @Command("Bul ve bağlan", link.ConnectCommand)
+                }
+                @if (link.IsBusy)
+                {
+                    @Command("Vazgeç", link.CancelCommand)
+                }
+                @if (link.IsConnected)
+                {
+                    @Command("Bağlantıyı kes", link.DisconnectCommand)
+                }
+            </div>
+
+            <p class="link-status" role="status">@link.Status</p>
+
+            <div class="link-actions">
+                @Command("Yedekle ve karşılaştır", link.CompareCommand)
+            </div>
+            @if (link.BackupText.Length > 0)
+            {
+                <p class="muted small">@link.BackupText</p>
+            }
+            @if (link.Messages.Count > 0)
+            {
+                <ul class="messages">
+                    @foreach (var m in link.Messages)
+                    {
+                        <li class="@(m.Level switch { MessageLevel.Error => "error", MessageLevel.Warning => "warn", _ => "muted" })">@m.Text</li>
+                    }
+                </ul>
+            }
+
+            @if (link.IsConnected)
+            {
+                @if (link.UnverifiedWarning.Length > 0)
+                {
+                    <p class="link-warning">@link.UnverifiedWarning</p>
+                }
+                <label class="link-safe">
+                    <input type="checkbox" checked="@link.IsSafe" @onchange="e => link.IsSafe = e.Value is true" />
+                    Start girişleri açık, motor duruyor, makinenin çevresi boş
+                </label>
+                <div class="link-actions">
+                    @Command(link.WriteText, link.WriteCommand, primary: true)
+                    @if (link.HasLineChange)
+                    {
+                        @Command("Haberleşmeyi değiştir ve yeniden bağlan", link.ChangeLineCommand, primary: true)
+                    }
+                    @Command("Yazılanları geri al", link.UndoCommand)
+                    @Command("Yedekten yükle / kopyala…", link.RestoreCommand)
+                </div>
+                <p class="muted small">@link.LineText</p>
+                <p class="muted small">@link.PanelText</p>
+                @if (link.CanMarkWorked)
+                {
+                    <div class="link-actions">
+                        @Command("Bu seri çalıştı", link.MarkWorkedCommand)
+                    </div>
+                    <p class="muted small">Yazılan değerler sürücüden geri okunup doğrulandı; bu cihazda seri doğrulanmış sayılır.</p>
+                }
+            }
+        }
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public WizardViewModel Wizard { get; set; } = default!;
+
+    /// <summary>Bağlantı durumu değişince; parametre satırları yeniden çizilsin.</summary>
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private DriveLinkViewModel? link;
+    private IRelayCommand[] commands = [];
+
+    protected override void OnInitialized()
+    {
+        link = Services.GetService<DriveLinkViewModel>();
+        if (link is null) return;
+        commands =
+        [
+            link.RefreshPortsCommand, link.ConnectCommand, link.CancelCommand, link.DisconnectCommand, link.CompareCommand,
+            link.WriteCommand, link.ChangeLineCommand, link.UndoCommand, link.RestoreCommand, link.MarkWorkedCommand,
+        ];
+        link.PropertyChanged += OnPropertyChanged;
+        foreach (var command in commands) command.CanExecuteChanged += OnCanExecuteChanged;
+        if (!link.IsConnected && !link.IsBusy) link.RefreshPortsCommand.Execute(null);
+    }
+
+    private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e) => Refresh();
+
+    private void OnCanExecuteChanged(object? sender, EventArgs e) => Refresh();
+
+    private void Refresh() => _ = InvokeAsync(async () =>
+    {
+        StateHasChanged();
+        await Changed.InvokeAsync();
+    });
+
+    private void SelectPort(ChangeEventArgs e)
+    {
+        if (link is not null && int.TryParse(e.Value?.ToString(), out var i) && i >= 0 && i < link.Ports.Count)
+            link.SelectedPort = link.Ports[i];
+    }
+
+    private RenderFragment Command(string text, IRelayCommand command, bool primary = false, bool disabled = false) =>
+        @<button type="button" class="button @(primary ? "primary" : "")" disabled="@(disabled || !command.CanExecute(null))"
+                 @onclick="() => command.Execute(null)">@text</button>;
+
+    public void Dispose()
+    {
+        if (link is null) return;
+        link.PropertyChanged -= OnPropertyChanged;
+        foreach (var command in commands) command.CanExecuteChanged -= OnCanExecuteChanged;
+    }
+}
