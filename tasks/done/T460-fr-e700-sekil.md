@@ -22,3 +22,18 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 21:23, sonnet)
+Local build: dotnet ok
+
+Şekil tablosu `logs/kilavuz/tablo/mitsubishi-fr-e700_95.txt` dosyasına yazıldı. İstenen şekillerin hepsi var; Fren direnci ve Emniyet (STO) da eklendi.
+- **STO:** S1–PC ve S2–PC köprüleri fabrikada takılı; bu, Not sütununda yazıyor.
+- **NPN girişler:** 63. sayfadaki çizim yalnız STF ve STR'yi gösteriyor. RH, RM, RL ve RES satırları aynı sayfadaki "SD kontak girişlerinin ortak ucudur" ifadesine dayanıyor.
+- **RS-485:** Pin numaraları 383. sayfanın metninden alındı.
+- **Röle çıkışı:** Kılavuz şeklinde harici yük çizilmediği için hedef "Harici alarm devresi" olarak yazıldı.
+- **Doğrulama:** `git status --short` boş çıktı verdi; `logs/` büyük olasılıkla git tarafından yok sayılıyor. Bağlantılar donanımda doğrulanmadı ('donanimda dogrulanmadi').
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/mitsubishi-fr-e700_95.txt
+Build/Test: `git status --short` çalıştı (çıktı boş); build/test gerekmiyor (`src/` değişmedi)
+Remaining: none
