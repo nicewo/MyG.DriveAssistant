@@ -25,3 +25,17 @@ Bitince `python logs/kilavuz/tablo.py ozet siemens-v20`: bu tablolarla ilgili HA
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 03:27, sonnet)
+Local build: dotnet ok
+
+Üç tablo da `logs/kilavuz/tablo/siemens-v20_90.txt` dosyasında tamam. Register tablosu için önceki denemede bulunamayan adresler kılavuzun 142–144. sayfalarında (40001–40522).
+- **Klemens:** önceki denemedeki satırlar korundu.
+- **Register:** kılavuzdaki MODBUS register numaralarıyla yazıldı. Ölçek, kılavuzdaki "scaling factor" değerinin tersidir (100 → 0.01). donanimda dogrulanmadi.
+- **Arıza:** F1–F452 ve A501–A952, arıza bölümündeki sayfalardan (282–291) yazıldı.
+- **Kontrol edilmesi gereken:** 40035 `STOP RUN` bitleri kılavuzdaki On/Off sırasıyla `1=STOP; 0=RUN` yazıldı. ZSW bit 2'nin "çalışıyor" anlamıyla ters görünüyor; cihazda bakılmalı.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/siemens-v20_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet siemens-v20` → 0 hata, 41 şüpheli (hepsi P parametreleri, bu görevin dışında); `git status --short` → boş çıktı (dosya git'te görünmüyor)
+Remaining: `ozet` görev dışı eksikleri hâlâ listeliyor (P0949, P2174, P2273 ve "Bağlantı şekilleri"). 40035 bit sırası donanimda dogrulanmadi.
