@@ -21,3 +21,12 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-ve`: arıza tablosuyla ilgi
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 18:10, opus)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/delta-vfd-ve_91.txt`. Önceki denemenin tablosu yeniden yazıldı: 62 arıza, panel kodu ve numarasıyla (s. 168-169), neden ve çözümler s. 205-206 ve 250-255'ten.
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-vfd-ve` → 0 hata, 0 şüpheli (önce 35 hata vardı). `git status --short` → boş; değişen dosya git'te görünmüyor, `logs/` büyük olasılıkla yok sayılıyor. `src/` değişmedi.
+Remaining: 20 numaralı fan arızasının panel kodu kılavuz metninde yok, `-` yazıldı ve Not eklendi. Özetteki eksik "Bağlantı şekilleri" bölümü bu görevin kapsamı dışında.
