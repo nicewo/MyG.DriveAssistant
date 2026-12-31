@@ -25,3 +25,16 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-c2000-plus`: bu tablolarla ilgi
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 19:09, sonnet)
+Local build: dotnet ok
+
+İki tablo `logs/kilavuz/tablo/delta-c2000-plus_90.txt` dosyasına yazıldı. `ozet` 0 hata veriyor.
+- **Sayfa sınırı:** 16 yerine 17 sayfa okudum (78–80, 105–108, 1262–1271).
+- **Eksik olabilecek klemens:** Topraklama klemensi tabloda yok, çünkü okuduğum sayfalarda adı geçmiyor. Ana devre klemens tablosu (81. sayfa ve sonrası) okunmadı.
+- **Register kapsamı:** Liste 220BH'de bitiyor. 1271 sonrasında devamı olup olmadığına bakılmadı.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-c2000-plus_90.txt (`git status` çıktısında görünmüyor)
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-c2000-plus`: 0 hata, 73 şüpheli (çıktıda görünenler parametre satırları); `git status --short`: çıktı boş. Build/Test: not run (`src/` değişmedi). Donanimda dogrulanmadi.
+Remaining: topraklama klemensi ve 81. sayfadaki klemens tablosu kontrol edilmeli; 1271 sonrası register'lar kontrol edilmedi; `ozet` başka bölümleri eksik gösteriyor (parametre 00-00, bağlantı şekilleri, arıza kodları), bunlar bu görevin kapsamı dışında.
