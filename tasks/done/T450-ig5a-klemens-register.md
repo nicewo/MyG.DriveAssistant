@@ -25,3 +25,18 @@ Bitince `python logs/kilavuz/tablo.py ozet ls-ig5a`: bu tablolarla ilgili HATA k
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 20:51, sonnet)
+Local build: dotnet ok
+
+`logs/kilavuz/tablo/ls-ig5a_90.txt` dosyasına klemens ve register tablolarını yazdım. `ozet` artık 0 hata veriyor.
+- **Klemensler:** güç, kumanda ve haberleşme klemensleri (S+, S-).
+- **Register'lar:** 0x0000–0x001F ortak alanı ile 0x0100–0x010F. Aralık yazımı araçta hata verdiği için bu 16 adresi tek tek satır yaptım; sayfa 162 her birini ayrı gösteriyor.
+- **`0x000E Inverter Status`:** Kılavuzda erişim hücresi tire. Araç R, W veya RW istediği için R kabul ettim ve satıra not düştüm.
+- **`VR` gerilimi:** Sayfa 26'da 12 V, sayfa 21'de 10 V yazıyor. İkisini de Sınır hücresinde belirttim; gerçek değer donanimda dogrulanmadi.
+- **7 şüpheli uyarı (I62, I82–I87):** Bu tablolarla ilgili değil, dokunmadım.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/ls-ig5a_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet ls-ig5a`: 0 hata; `git status --short`: çıktı boş (yeni dosya git'te görünmüyor). Build/Test: not run (`src/` değişmedi)
+Remaining: `0x000E` erişimi ve `VR` gerilimi kılavuzda belirsiz; "Bağlantı şekilleri" ve "Arıza kodları" bölümleri hâlâ eksik (bu görevin dışında)
