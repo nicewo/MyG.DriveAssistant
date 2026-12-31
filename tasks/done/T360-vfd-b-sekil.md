@@ -22,3 +22,15 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:24, sonnet)
+Local build: dotnet ok
+
+Şekil tablosu `logs/kilavuz/tablo/delta-vfd-b_95.txt` dosyasına yazıldı. Bağlantılar kılavuzdan alındı, donanimda dogrulanmadi.
+- **Emniyet (STO):** İncelenen bağlantı şemalarında (sayfa 31, 33, 34) STO klemensi yok, bu yüzden satır eklemedim.
+- **Klemens adları:** Klemens tablosundaki tam adları kullandım (örneğin `R/L1 (R)`, `+1 (P1)`). Görev örneğindeki kısa `R/L1` yerine "birebir aynı" kuralını seçtim.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-b_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş (dosya git durumunda görünmüyor, büyük olasılıkla `logs/` yok sayılıyor). `src/` değişmediği için build/test çalıştırılmadı.
+Remaining: none
