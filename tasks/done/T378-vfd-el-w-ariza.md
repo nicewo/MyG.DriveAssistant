@@ -21,3 +21,12 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-el-w`: arıza tablosuyla il
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:53, haiku)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-el-w_91.txt (yeni; 32 satır, sayfa 188-192)
+Build/Test: `python logs/kilavuz/tablo.py ara delta-vfd-el-w ocA`, `sayfa` ile 13, 26, 122, 144-145, 184, 187-192 okundu; `python logs/kilavuz/tablo.py ozet delta-vfd-el-w` sonrası 0 HATA, "Arıza kodları" eksik bölüm listesinden çıktı; `git status --short` çıktısı boş (dosya gitignore kapsamında olabilir, doğrulanmadı).
+Remaining: ID 0 ("No fault record") bir arıza kodu olmadığı için yazılmadı. Görev örneğindeki ocA satırı (No 1, "Süreyi uzat") kılavuzla uyuşmuyor; kılavuzda ocA No 9, çözümler kılavuzdaki gibi yazıldı. codE satırında kılavuzda çözüm yok, Çözümler `-` bırakıldı. Sayfa sütununa aracın sayfa numarası yazıldı (basılı kılavuz numarası değil). Hiçbir hücre okunamadığı için `Kılavuzdan okunamadı` notu kullanılmadı.
