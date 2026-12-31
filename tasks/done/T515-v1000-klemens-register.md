@@ -25,3 +25,17 @@ Bitince `python logs/kilavuz/tablo.py ozet yaskawa-v1000`: bu tablolarla ilgili 
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 23:43, sonnet)
+Local build: dotnet ok
+
+İki tablo `logs/kilavuz/tablo/yaskawa-v1000_90.txt` dosyasına yazıldı: güç, kumanda ve haberleşme klemensleri ile komut, izleme ve arıza register'ları. Özet komutu 0 hata veriyor.
+- **Arıza kodu:** Okunan sayfalarda güncel arıza kodu için tek bir register adresi basılı değil. 0080H–0097H yalnız U2/U3 monitör aralığı olarak geçiyor. Bu yüzden arıza için bit bazlı arıza içeriği register'ları ve 007FH alarm kodu yazıldı.
+- **Yazılmayanlar:** Broadcast register'ları (0001H, 0002H) komut adresleriyle çakıştığı için alınmadı. U monitör aralıklarında (0040H–004AH, 004CH–007EH, 0080H–0097H) tek tek adres verilmediği için onlar da yok.
+- **Özetteki diğer uyarılar:** Eksik parametreler (A1-00, A2-16 vb.) ve 9 şüpheli satır parametre tablolarıyla ilgili, bu iki tabloyla değil.
+- **Doğrulama:** Değerler kılavuz metninden alındı, donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/yaskawa-v1000_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet yaskawa-v1000` (581 parametre, 0 hata, 9 şüpheli); `git status --short` (çıktı boş); derleme/test çalıştırılmadı (`src/` değişmedi)
+Remaining: güncel arıza kodu register adresi okunan sayfalarda yok; parametre tablolarındaki eksik ve şüpheli satırlar bu görevin dışında
