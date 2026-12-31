@@ -22,3 +22,18 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 21:41, sonnet)
+Local build: dotnet ok
+
+Şekil tablosunu `schneider-atv12_95.txt` dosyasına yazdım ve `git status --short` çalıştırdım; çıktı boş, şimdi sonucu bildiriyorum.
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/schneider-atv12_95.txt` (yeni; `git status` çıktısında görünmüyor)
+Build/Test: `git status --short`, çıktı boş; derleme ve test çalıştırılmadı (`src/` değişmedi)
+Remaining:
+- Sayfa 18'deki genel bağlantı şemasının resmi alınamadı, bu yüzden Ana devreye şalter ve kontaktör yazılmadı. Sayfa 18'in yalnız metni kullanıldı.
+- RS-485 pin dizilişi bakılan sayfalarda yoktu; yalnız RJ45 → Modbus ağı yazıldı.
+- ATV12 için Emniyet (STO) şekline bakılan sayfalarda rastlanmadı, yazılmadı.
+- Fren direnci şeklinde yalnız sürücüden frenleme modülüne giden kablolar var; direncin modül klemensleri görülmedi.
+- Bağlantılar donanimda dogrulanmadi.
