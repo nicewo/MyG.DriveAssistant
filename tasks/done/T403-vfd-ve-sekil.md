@@ -22,3 +22,16 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 18:11, sonnet)
+Local build: dotnet ok
+
+Şekil tablosunu `logs/kilavuz/tablo/delta-vfd-ve_95.txt` dosyasına yazdım. İçinde Ana devre, NPN ve PNP dijital girişler, potansiyometreli analog giriş, analog çıkış, röle çıkışı, RS-485 ve fren direnci şekilleri var. Bağlantılar donanımda doğrulanmadı.
+- **STO:** Aramada bu modele ait STO ya da emniyet klemensi çıkmadı, o şekli yazmadım. Bu yüzden köprü notu da yok.
+- **Kaynak sayfalar:** Listedeki 168 ve 171. sayfalar arıza kodu parametreleri, bağlantı şekli içermiyor. Pot, röle ve RS-485 satırlarını 25. sayfanın metninden aldım; bu sayfanın resmi yok. Pot uç numaraları (3 = `+10V`, 2 = `AVI`, 1 = `ACM`) metin yerleşiminden okundu, PDF'ten bir kez bakmanız iyi olur.
+- **Röle devresi:** Kılavuzdaki önerilen kontaktör devresinin kablolaması metinden net okunamadı, onu yazmadım. Röle uçlarını genel "yük / besleme" olarak gösterdim.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-ve_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş (dosya git'te görünmüyor); `src/` değişmedi, derleme gerekmiyor
+Remaining: pot uç numaraları PDF'ten gözle kontrol edilmeli; donanimda dogrulanmadi
