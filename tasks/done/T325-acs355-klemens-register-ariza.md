@@ -25,3 +25,20 @@ Bitince `python logs/kilavuz/tablo.py ozet abb-acs355`: bu tablolarla ilgili HAT
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 04:49, sonnet)
+Local build: dotnet ok
+
+Üç tablo `logs/kilavuz/tablo/abb-acs355_90.txt` dosyasında tamamlandı. `ozet abb-acs355` 0 hata veriyor; donanımda doğrulanmadı.
+- **Klemens:** Güç klemensleri eklendi, DI, röle, analog ve dijital çıkış sınırları s.389'dan dolduruldu.
+- **Register:** 40001–40012, 40031–40034, grup 01 izleme değerleri (40101–40181) ve 40305–40308 arıza/alarm kelimeleri yazıldı. Adres kuralı (40000 + parametre numarası) s.325'te doğrulandı.
+- **Arıza:** s.359–368'deki arıza kodları 0001'den 1017'ye kadar yazıldı. Alarm kodları tabloya alınmadı.
+**Açık noktalar**
+- STO klemensleri tabloda `X1C-1…4` olarak duruyor, ama s.389 `X1C: 23…26` diyor. Bu satırları değiştirmedim; kontrol edilmeli.
+- Kılavuz AI2 arıza satırında `3021` yazıyor, tabloda `3022` kullanıldı ve not düşüldü.
+- `ozet` 20 "şüpheli" satır ve "Bağlantı şekilleri" eksik bölümünü bildiriyor; ikisi de bu görevin dışında.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/abb-acs355_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet abb-acs355` → 536 parametre, 0 hata, 20 şüpheli; `git status --short` → çıktı yok
+Remaining: STO klemens numaraları (X1C-1…4 / 23…26) teyit edilmeli
