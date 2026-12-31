@@ -82,7 +82,8 @@ public static class ManualValidator
         Unique(m.Faults.Select(f => $"{f.Code} {f.Number}".TrimEnd()), "arıza kodu");
         foreach (var f in m.Faults)
         {
-            Required(f.Code, "arıza kodu");
+            // Kılavuz bazı arızalara panel kodu vermez (VFD-VE fan arızası); register numarası yeterli.
+            if (f.Number is null) Required(f.Code, "arıza kodu");
             Required(f.Name, $"arıza {f.Code} adı");
             Page(f.Page, f.Code);
         }
