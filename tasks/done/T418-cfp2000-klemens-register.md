@@ -25,3 +25,19 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-cfp2000`: bu tablolarla ilgili 
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 18:33, sonnet)
+Local build: dotnet ok
+
+Klemens ve register tablolarını `logs/kilavuz/tablo/delta-cfp2000_90.txt` dosyasına yazdım. `tablo.py ozet` 0 hata veriyor. Kalan 3 şüpheli kayıt ve eksik bölümler parametre ve arıza tablolarıyla ilgili, bu görevin tablolarıyla değil.
+Bilmen gerekenler (16 sayfalık okuma sınırı doldu):
+- **Adı okunamayan iki klemens:** toprak klemensi (sembol olarak basılı) ve darbe çıkışı. İkisinin ad hücresi `-`.
+- **RA3:** kılavuzda "relay output 2" olarak basılı. Olduğu gibi yazdım ve not düştüm.
+- **Arıza kodu:** yalnız `2100H` register'ı var. Kod listesi ayrı bir tablo ve bu görevin dışında.
+- **Alınmayan registerlar:** "Reserved" olanlar ve 368. sayfadaki Block Transfer adresleri tabloda yok. O sayfanın yalnız başlık satırlarını gördüm.
+- **Değerler:** `donanimda dogrulanmadi`.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-cfp2000_90.txt (yeni)
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-cfp2000`: 0 hata, 3 şüpheli (bu tablolarla ilgisiz). `git status --short`: çıktı boş.
+Remaining: iki klemens adı okunamadı; Block Transfer adresleri alınmadı; donanimda dogrulanmadi.
