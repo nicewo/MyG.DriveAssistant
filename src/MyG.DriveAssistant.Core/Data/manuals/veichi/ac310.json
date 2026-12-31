@@ -6,10 +6,8 @@
   "revision": "belirtilmemiş",
   "url": "https://pivexin-tech.com/wp-content/uploads/2026/01/Falowniki-AC310-instrukcja-obslugi-V1.6-EN.pdf"
  },
- "complete": false,
- "missing": [
-  "16 parametre kılavuzda geçiyor, listede yok"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",
@@ -1492,12 +1490,32 @@
      "description": "Manyetik kutup arama akımının ayar değerini belirler.",
      "address": "0x023D",
      "page": 128
+    },
+    {
+     "code": "F02.47",
+     "name": "Z darbesi izin verilen sapması",
+     "range": "0-65535",
+     "default": "0",
+     "runChange": true,
+     "description": "Z darbesinin izin verilen sapmasını ayarlar.",
+     "address": "0x022F",
+     "page": 241
+    },
+    {
+     "code": "F02.48",
+     "name": "Z darbesi ayar akımı değeri",
+     "range": "0-65535",
+     "default": "0",
+     "runChange": true,
+     "description": "Z darbesi için ayar akımı değerini belirler.",
+     "address": "0x0230",
+     "page": 241
     }
    ]
   },
   {
    "code": "03",
-   "name": "Genişletme kontrolü",
+   "name": "Vektör kontrol",
    "parameters": [
     {
      "code": "F03.00",
@@ -2246,6 +2264,42 @@
      "description": "Senkron motorun MTPA filtre süresini ayarlar.",
      "address": "0x0351",
      "page": 134
+    },
+    {
+     "code": "F03.14",
+     "name": "Rezerve",
+     "range": "0-0",
+     "default": "Modele bağlı",
+     "runChange": true,
+     "description": "Rezerve parametre.",
+     "notes": [
+      "Rezerve"
+     ],
+     "address": "0x030E",
+     "page": 247
+    },
+    {
+     "code": "F03.48",
+     "name": "Hız limiti seçimi",
+     "range": "0-1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Frekans komutu"
+      },
+      {
+       "value": "1",
+       "text": "Hız limiti numarası ayarı"
+      }
+     ],
+     "description": "Hız limitini ayarlar.",
+     "notes": [
+      "Kılavuz metninde \"Not included in the instruction manual\" işareti var."
+     ],
+     "address": "0x0330",
+     "page": 255
     }
    ]
   },
