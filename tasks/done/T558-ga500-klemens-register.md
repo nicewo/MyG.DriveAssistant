@@ -25,3 +25,18 @@ Bitince `python logs/kilavuz/tablo.py ozet yaskawa-ga500`: bu tablolarla ilgili 
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 01:13, sonnet)
+Local build: dotnet ok
+
+İki tablo `logs/kilavuz/tablo/yaskawa-ga500_90.txt` dosyasına yazıldı. `tablo.py ozet` son durumda 0 hata veriyor. Değerler donanimda dogrulanmadi.
+- **Register listesi:** Kılavuzun okuduğum sayfalarında tam bir MEMOBUS register tablosu görmedim. Satırları monitör parametrelerinden (U1, U2), 0001H komut bitlerinden ve 211. sayfadaki mesaj örneğinden derledim.
+- **Adres yazımı:** Harfli dört adrese (004BH, 004AH, 004EH, 004FH) `H` ekledim, çünkü araç bunları eksiz okuyamadı. Kılavuzda `(004B)` biçiminde basılı.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/yaskawa-ga500_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet yaskawa-ga500`: 0 hata, 63 şüpheli. `git status --short`: çıktı boş.
+Remaining:
+- `−` klemensi 63. sayfanın metninde net okunmuyor; kılavuz görselinden kontrol edilmeli.
+- Ayrı bir arıza kodu register'ı için U2-01 (0080) kullanıldı. Arıza kodlarının sayısal karşılıkları tabloda yok.
+- 63 şüpheli satır ve "6 parametre listede yok", "Bağlantı şekilleri", "Arıza kodları" eksikleri bu görevin kapsamı dışında.
