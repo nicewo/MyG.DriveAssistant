@@ -6,10 +6,8 @@
   "revision": "belirtilmemiş",
   "url": "https://www.e-motionsupply.com/v/C2000-UserManual.pdf"
  },
- "complete": false,
- "missing": [
-  "2 parametre kılavuzda geçiyor, listede yok"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",

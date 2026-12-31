@@ -6,10 +6,8 @@
   "revision": "Control BD V1.05",
   "url": "https://files.deltaacdrives.com/Delta-C200-Series-Users-Manual.pdf"
  },
- "complete": false,
- "missing": [
-  "1 parametre kılavuzda geçiyor, listede yok"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "00",
