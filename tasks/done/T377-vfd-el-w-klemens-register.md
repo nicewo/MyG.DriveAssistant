@@ -25,3 +25,18 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-el-w`: bu tablolarla ilgili
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:52, sonnet)
+Local build: dotnet ok
+
+İki tablo `logs/kilavuz/tablo/delta-vfd-el-w_90.txt` dosyasına yazıldı: 22 klemens satırı ve 12 register satırı. `ozet` 0 hata veriyor. 6 şüpheli satır parametre tablolarıyla ilgili, bu iki tabloyla değil.
+- **Devir register'ı yok:** kılavuzun adres listesinde (s. 138-140) motor devri geçmiyor, bu yüzden eklemedim.
+- **Ölçek:** frekans register'ları (2001H, 2102H, 2103H) için ölçek yazılmadığından `-` bıraktım. Akım ve gerilim ölçeği, kılavuzdaki `XX.XA` / `XXX.X V` biçiminden alındı.
+- **2002H Fire Mode (bit 5):** kılavuz metninde bu satırın yerleşimi karışık çıkıyor; PDF'ten gözle kontrol edilmeli.
+- **Parametre adresleri:** `GGnnH` satırını erişim türü belirtilmediği için tabloya koymadım.
+- **Donanım:** register'lar donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-el-w_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-vfd-el-w` (0 hata, 6 parametre şüphelisi; eksik bölüm: Bağlantı şekilleri, Arıza kodları, bu görevin dışında); `git status --short` (çıktı boş)
+Remaining: devir register'ı kılavuzda yok; 2002H bit 5 PDF'ten kontrol edilmeli
