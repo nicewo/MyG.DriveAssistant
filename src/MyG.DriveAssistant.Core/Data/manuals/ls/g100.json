@@ -4236,7 +4236,11 @@
      "unit": "%",
      "runChange": true,
      "description": "Analog çıkış 1 için sabit değeri yüzde olarak ayarlar.",
-     "address": "0x1606",
+     "notes": [
+      "Kılavuzda adres 0h1606 basılı (OU-06 ile aynı, basım hatası)",
+      "grup kuralına göre 0x1605 yazıldı, sahada okuyarak doğrula."
+     ],
+     "address": "0x1605",
      "page": 258
     },
     {
@@ -4248,9 +4252,6 @@
      "runChange": false,
      "readOnly": true,
      "description": "Analog çıkış 1 değerini yüzde olarak gösterir.",
-     "notes": [
-      "Kılavuzda adres OU-05 ile aynı yazılı"
-     ],
      "address": "0x1606",
      "page": 258
     },
