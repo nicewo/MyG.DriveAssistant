@@ -22,3 +22,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 18:38, sonnet)
+Local build: dotnet ok
+
+Tabloyu `logs/kilavuz/tablo/delta-cfp2000_95.txt` dosyasına yazdım; dokuz şeklin hepsi içinde.
+- **Şema görülmedi:** 4. bölümün bağlantı şemaları (s. 51-53) hazır resimler arasında yok. Analog giriş, analog çıkış ve röle satırları klemens tanımlarından çıkarıldı ve Not sütununda bu belirtildi.
+- **PNP için +24V çelişkisi:** s. 74 `MI` ile `+24V` bağlantısını Source modu olarak veriyor. s. 77 ise "+24V yalnız STO içindir" diyor. PNP kullanmadan önce s. 53 şemasından kontrol edilmeli.
+- **Eksik satırlar:** İç beslemeli PNP'de `COM` bağlantısı ve PNP'de `FWD`/`REV` kablolaması okunan sayfalarda yazmıyor, bu yüzden eklemedim. Toprak klemensi de adı okunamadığı için yok.
+- **Donanım:** Bağlantılar donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-cfp2000_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş (`logs/` altındaki yeni dosya listede görünmüyor); `src/` değişmediği için derleme yapılmadı
+Remaining: s. 51-53 şemaları görülmedi; PNP `+24V` çelişkisi ve eksik PNP satırları kontrol edilmeli; donanimda dogrulanmadi
