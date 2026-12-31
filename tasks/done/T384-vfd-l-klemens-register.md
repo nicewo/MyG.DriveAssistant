@@ -25,3 +25,20 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-l`: bu tablolarla ilgili HA
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 17:03, sonnet)
+Local build: dotnet ok
+
+Klemens ve register tablolarını `logs/kilavuz/tablo/delta-vfd-l_90.txt` dosyasına yazdım. `ozet` sonucu 0 hata, 0 şüpheli.
+Kontrol etmeniz gerekenler (donanimda dogrulanmadi):
+- **Devir register'ı yok:** kılavuzun adres listesi `210AH`'da bitiyor ve devir (rpm) adresi içermiyor. Başka kaynaktan doldurmadım.
+- **Frekans yazma:** `2001H` için kılavuzda ölçek yazmadığından hücre `-` kaldı.
+- **`+10V` sınırı çelişkili:** klemens tablosunda 20 mA, bağlantı şemasında en çok 10 mA yazıyor. İkisini de belirttim.
+- **Röle gerilimi:** klemens tablosunda 24 V DC, bağlantı şemasında 28 V DC geçiyor. Tablodaki 24 V DC değerini kullandım.
+- **Giriş adları:** klemens tablosu `MI0–MI3`, şema ve parametre bölümü `M0–M3` diyor. Ad olarak `M0–M3` kullandım, `MI` karşılığını açıklamaya ekledim.
+- **Parametre adresleri:** genel `ggnnH` parametre adresi satırını tabloya almadım.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-l_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-vfd-l` → 0 hata, 0 şüpheli; `git status --short` → çıktı boş; build çalıştırılmadı (`src/` değişmedi)
+Remaining: `ozet` hâlâ eksik bölümler bildiriyor (bağlantı şekilleri, arıza kodları ve 8 parametre: 5-10, 5-13, 5-16, 5-27, 5-32, 5-35, 5-36, 5-40); bunlar bu görevin kapsamı dışında.
