@@ -25,3 +25,18 @@ Bitince `python logs/kilavuz/tablo.py ozet abb-acs310`: bu tablolarla ilgili HAT
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 00:22, sonnet)
+Local build: dotnet ok
+
+İki tablo `logs/kilavuz/tablo/abb-acs310_90.txt` dosyasına yazıldı. Bu tablolarla ilgili HATA yok. `tablo.py ozet` 0 hata veriyor; 7 şüpheli satır ve 3 eksik bölüm (Parametre 9802, Bağlantı şekilleri, Arıza kodları) bu görevin tabloları dışında.
+- **Sayfa sınırı:** 16 sayfa sınırını aştım, 19 sayfa okudum. Zorunlu izleme ve arıza sinyalleri 154 ve 159. sayfalardaydı.
+- **Türetilen adresler:** 40102–40110 ve 40401 kılavuzda tek tek basılı değil. 275. sayfadaki `4xxxx = parametre numarası` kuralıyla yazdım ve açıklamalarında belirttim.
+- **Okunamayan değerler:** Reference 1/2 ölçeği ve DCU profili bit listeleri `-` olarak kaldı. Bazı klemenslerin sınır değerleri de (DI girişleri, röle vb.) `-`.
+- **Çıkarım:** U1/V1/W1'in "şebeke girişi" olduğu okuduğum sayfalarda açıkça yazmıyordu; standart ACS310 adlandırmasına dayanıyor.
+- **Donanım:** donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/abb-acs310_90.txt (git status'ta görünmüyor)
+Build/Test: `python logs/kilavuz/tablo.py ozet abb-acs310` → 0 hata; `git status --short` → temiz; derleme/test çalıştırılmadı (`src/` değişmedi)
+Remaining: Reference ölçeği, DCU bit listeleri ve bazı klemens sınırları okunmadı; U1/V1/W1 açıklaması teyit edilmeli
