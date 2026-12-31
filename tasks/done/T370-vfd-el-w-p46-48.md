@@ -28,3 +28,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:40, haiku)
+Local build: dotnet ok
+
+Sayfa 46-48 için 35 parametre (00.00-00.16 ve 01.00-01.17) `logs/kilavuz/tablo/delta-vfd-el-w_101.txt` dosyasına yazıldı. Kontrol komutu "beklenen 35, eksik 0" dönüyor, HATA veya SUPHELI satır yok.
+Dikkat edilmesi gereken iki nokta:
+- **Çalışırken sütunu:** Grup 00 ve 01 başlıklarındaki "You can set this parameter during operation" notunu grup geneline uyguladım ve parametrelerin çoğunu `evet` yazdım. Kılavuz metninde parametre başına işaretler (ok/üçgen) çıkarılmamış. Bu yüzden 00.02, 00.10 gibi bazı satırlarda `evet` değeri kılavuzun parametre bazındaki gerçek işaretiyle uyuşmayabilir. Kesin değer için sayfa 46-48'in görsel işaretlerine bakılmalı.
+- **Birim:** Akım (A) ve 00.00-00.16 arasındaki birimsiz parametreler için birim kılavuz metninde yazmadığından `-` bırakıldı.
+Adres sütunu tüm satırlarda `-`. `git status --short` çıktısı boş; dosya `logs/` altında olduğu için git tarafından izlenmiyor görünüyor. Commit yapılmadı.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-el-w_101.txt
+Build/Test: `python logs/kilavuz/tablo.py sayfa delta-vfd-el-w 46 48` (okuma), `python logs/kilavuz/tablo.py kontrol delta-vfd-el-w 46 48` → "beklenen 35, eksik 0"; `git status --short` → çıktı yok.
+Remaining: Çalışırken sütunu grup notundan türetildi, parametre başına doğrulanmadı (yukarıda). Birim ve Adres sütunları kılavuz metninde olmadığı için `-`.
