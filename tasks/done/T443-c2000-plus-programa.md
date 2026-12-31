@@ -15,3 +15,15 @@ Kurallar
 
 ## Verify
 `dotnet test --solution MyG.DriveAssistant.slnx`
+
+
+## Result (2026-12-31 20:34, opus)
+Local build: dotnet ok
+
+C2000 Plus verisi yazıldı: 700 parametre, 0 hata, eksik bölüm yok. İki şüpheli satır kaldı, sınırın altında olduğu için yazmayı engellemedi. İkisinin tablosu da kılavuzla uyuşuyor, bu yüzden değer değiştirmedim:
+- **00-04:** 70 değeri 401. sayfada var. Araç yalnız 399. sayfaya baktığı için şüpheli saydı.
+- **09-04:** Kılavuzda (s. 439) yalnız 1-17 seçenekleri var. Program profili bunların dışında bir seçenek kullanıyor. Hangisi olduğunu göremedim, profil dosyasında ayrıca bakılmalı.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Core/Data/manuals/delta/c2000-plus.json` (`tablo.py yaz` ile)
+Build/Test: `dotnet test --solution MyG.DriveAssistant.slnx -v q`: 641/641 başarılı
+Remaining: 09-04 için program profilindeki seçenek kılavuzla uyuşmuyor. 09-04 kaydında "sayfa 439'den doğrula" notu duruyor. Veriler donanimda dogrulanmadi.
