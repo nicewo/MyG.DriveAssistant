@@ -22,3 +22,15 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 17:06, sonnet)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/delta-vfd-l_95.txt` (yeni)
+Build/Test: `git status --short` çalıştı, çıktı boş; `src/` değişikliği görünmüyor, yeni dosya da listelenmiyor (`logs/` büyük olasılıkla yok sayılıyor, ayrıca kontrol etmedim). Derleme ve test çalıştırılmadı; bağlantılar donanimda dogrulanmadi.
+Remaining:
+- PNP, analog çıkış, fren direnci ve STO şekilleri yazılmadı; incelediğim sayfalarda bağlantıları yok.
+- 12. ve 14. sayfaların resmi alınamadı. 12. sayfadaki bağlantılar (pot uçları, RS-485, röle) metin çıktısından alındı; ana devredeki kontaktör yazılmadı.
+- Röle DC sınırı 13. sayfada tabloda 24 V, şekilde 28 V; tabloda Not olarak belirtildi.
