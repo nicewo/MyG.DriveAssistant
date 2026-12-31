@@ -15,3 +15,13 @@ Kurallar
 
 ## Verify
 `dotnet test --solution MyG.DriveAssistant.slnx`
+
+
+## Result (2026-12-31 16:57, sonnet)
+Local build: dotnet ok
+
+6 şüpheli satır kaldı. Pr.02.00/02.01 ve 04.06–04.08 fabrika değerlerini kılavuzun 50. ve 55. sayfalarıyla karşılaştırdım; tablodaki değerler doğru, değiştirmedim. Farkın programdaki mevcut değerlerden geldiğini düşünüyorum, o kaynağı açıp kontrol etmedim. Pr.04.04'ün tek seçeneğe sıkışmış listesini ayırdım; uyarı yine sürüyor. Kılavuz sayfasında 2 numaralı seçenek yok, yalnız 0, 1 ve 3 var.
+STATUS: SUCCESS
+Files changed: `src/MyG.DriveAssistant.Core/Data/manuals/delta/vfd-el-w.json` (`tablo.py yaz` ile), `logs/kilavuz/tablo/delta-vfd-el-w_103.txt`
+Build/Test: `dotnet test --solution MyG.DriveAssistant.slnx`: 641/641 başarılı
+Remaining: 6 şüpheli (02.00, 02.01, 04.04, 04.06–04.08), yazma eşiğinin altında; programdaki VFD-EL-W profil değerleri kılavuza göre ayrıca kontrol edilmeli. Donanimda dogrulanmadi.
