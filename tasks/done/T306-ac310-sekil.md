@@ -23,3 +23,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 04:08, sonnet)
+Local build: dotnet ok
+
+Şekil tablosunu `logs/kilavuz/tablo/veichi-ac310_95.txt` dosyasına yazdım. Ana devre, NPN, PNP, potansiyometre, analog çıkış, röle, RS-485 ve fren direncini kapsıyor.
+- **STO:** Baktığım bağlantı şemasında ve klemens listesinde emniyet (STO) klemensi yok, bu yüzden o şekli yazmadım. Metin araması "stop" kelimesiyle karıştığı için bunu aramayla doğrulayamadım.
+- **Potansiyometre:** Kılavuzda pot çizimi yok. `+10V`/`GND` beslemesi metinde açık (1–5 kΩ, sayfa 34). Orta ucun `AI1`'e bağlanması ise analog giriş tanımından çıkarım; satırın Not alanında belirttim.
+- **Röle:** `TB` çıkışının yük bağlantısı şemada net olmadığı için satır açmadım; `TB-TC`'nin normalde kapalı olduğu Not'ta yazıyor.
+- **Kapsam dışı:** Harici 24 V bağlantısı, harici fren ünitesi ve `Y` çıkışı için ayrı satır açmadım.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/veichi-ac310_95.txt
+Build/Test: `git status --short` çalıştırıldı, çıktı boş; `src/` değişmedi, derleme gerekmiyor
+Remaining: Potansiyometre orta ucu `AI1` satırı şemada çizili değil, istenirse silinebilir; bağlantılar donanimda dogrulanmadi
