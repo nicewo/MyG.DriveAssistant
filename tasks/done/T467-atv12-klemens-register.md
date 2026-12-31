@@ -25,3 +25,18 @@ Bitince `python logs/kilavuz/tablo.py ozet schneider-atv12`: bu tablolarla ilgil
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 21:39, sonnet)
+Local build: dotnet ok
+
+Klemens tablosunu yazdım: `logs/kilavuz/tablo/schneider-atv12_90.txt`, 22 satır (güç, kumanda, haberleşme).
+**Register tablosunu yazmadım.** İncelediğim sayfalarda ve yaptığım aramalarda kılavuzda register listesine rastlamadım. `register`, `2103`, `8501` ve `3202` aramaları sonuç vermedi. Sayfa 97'de yalnız haberleşme tarayıcısının varsayılan hex adresleri var: `0C81`, `219C`, `2135`, `219A`. Bunların adı, erişimi ve ölçeği yazmadığı için tablo oluşturmadım. Komut, frekans, durum ve arıza register'ları için Schneider'in ayrı Modbus / communication variables belgesi gerekir.
+`ozet` çıktısı:
+- **Eksik bölümler:** "Register adresleri" bu yüzden eksik kalıyor. "Bağlantı şekilleri" ve "Arıza kodları" bu görevin dışında.
+- **Hatalar:** 2 hata (`FrH`, `rPC` iki kez ve farklı yazılmış) ve 3 şüpheli satır (`tCC`, `tbr`, `Fr1`) parametre tablolarından geliyor. Klemens tablosuyla ilgili hata yok; bunlara dokunmadım.
+`git status --short` boş döndü, `src/` değişmedi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/schneider-atv12_90.txt
+Build/Test: `git status --short` (boş çıktı); `tablo.py ozet schneider-atv12` (klemens tablosunda hata yok); build/test çalıştırılmadı
+Remaining: register tablosu yok (kılavuzda register listesine rastlanmadı); `FrH` ve `rPC` parametre hataları ile eksik "Bağlantı şekilleri" ve "Arıza kodları" bölümleri duruyor
