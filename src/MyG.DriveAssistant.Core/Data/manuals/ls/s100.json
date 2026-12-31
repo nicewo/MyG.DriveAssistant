@@ -3226,58 +3226,55 @@
      "page": 131
     },
     {
-     "code": "Cn-13",
+     "code": "Cn-12",
      "name": "PM hız ASR P kazancı 1",
      "range": "0-5000",
      "default": "100",
      "runChange": false,
      "description": "PM sensörsüz hız denetleyicisinin orantısal kazancını girer.",
      "notes": [
-      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuzda kod kutusu 12/13 net okunmadı",
-      "adres 0h140D esas alındı."
+      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuz s.131 kod ile adresi çelişkili basmış",
+      "adres boş bırakıldı, sürücüden doğrulanmadan yazma."
      ],
-     "address": "0x140D",
      "page": 131
     },
     {
-     "code": "Cn-15",
+     "code": "Cn-13",
      "name": "PM hız ASR I kazancı 1",
      "range": "0-5000",
      "default": "150",
      "runChange": false,
      "description": "PM sensörsüz hız denetleyicisinin integral kazancını girer.",
      "notes": [
-      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuzda adres 0h140F."
+      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuz s.131 kod ile adresi çelişkili basmış",
+      "adres boş bırakıldı, sürücüden doğrulanmadan yazma."
      ],
-     "address": "0x140F",
      "page": 131
     },
     {
-     "code": "Cn-16",
+     "code": "Cn-15",
      "name": "PM hız ASR P kazancı 2",
      "range": "0-5000",
      "default": "100",
      "runChange": false,
      "description": "PM sensörsüz hız denetleyicisinin ikinci orantısal kazancını girer.",
      "notes": [
-      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuzda adres 0h1410."
+      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuz s.131 kod ile adresi çelişkili basmış",
+      "adres boş bırakıldı, sürücüden doğrulanmadan yazma."
      ],
-     "address": "0x1410",
      "page": 131
     },
     {
-     "code": "Cn-17",
+     "code": "Cn-16",
      "name": "PM hız ASR I kazancı 2",
      "range": "0-9999",
      "default": "150",
      "runChange": false,
      "description": "PM sensörsüz hız denetleyicisinin ikinci integral kazancını girer.",
      "notes": [
-      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuzda kod 16 ve adres 0h1410 yazılı",
-      "kod ve adres P gain2 satırıyla aynı, kılavuzda doğrulanmalı.",
-      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 131'den doğrula."
+      "dr-09 değeri 6 (PM sensörsüz) iken görüntülenir. Kılavuz s.131 kod ile adresi çelişkili basmış",
+      "adres boş bırakıldı, sürücüden doğrulanmadan yazma."
      ],
-     "address": "0x1410",
      "page": 131
     },
     {
@@ -5200,10 +5197,7 @@
      ],
      "description": "P3 terminalinin çok fonksiyonlu giriş işlevini seçer.",
      "address": "0x1543",
-     "page": 141,
-     "notes": [
-      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 141'den doğrula."
-     ]
+     "page": 141
     },
     {
      "code": "In-68",
@@ -5355,10 +5349,7 @@
      ],
      "description": "P4 terminalinin çok fonksiyonlu giriş işlevini seçer.",
      "address": "0x1544",
-     "page": 141,
-     "notes": [
-      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 141'den doğrula."
-     ]
+     "page": 141
     },
     {
      "code": "In-69",
@@ -6123,9 +6114,10 @@
      "runChange": true,
      "description": "AO1 sabit çıkış oranını ayarlar.",
      "notes": [
-      "Kılavuzda adres OU-06 ile aynı (0x1606) görünüyor."
+      "Kılavuzda adres 0h1606 basılı (OU-06 ile aynı, basım hatası)",
+      "grup kuralına göre 0x1605 yazıldı, sahada okuyarak doğrula."
      ],
-     "address": "0x1606",
+     "address": "0x1605",
      "page": 145
     },
     {

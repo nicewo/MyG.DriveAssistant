@@ -4851,7 +4851,7 @@
    "section": "command",
    "address": "0x0006",
    "name": "Çalıştırma komutu (Gelişmiş)",
-   "access": "r",
+   "access": "rw",
    "description": "Çalıştırma komutu ve frekans komut kaynağı bilgisi",
    "bits": [
     {

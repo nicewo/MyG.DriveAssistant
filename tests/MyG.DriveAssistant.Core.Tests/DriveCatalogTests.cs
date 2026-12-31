@@ -199,18 +199,23 @@ public class DriveCatalogTests
         Assert.Equal((3m, 6m), (Value(Plan("ls-s100", "terminal-run-modbus-speed"), "In-67"), Value(Plan("ls-s100", "terminal-run-modbus-speed"), "Frq")));
     }
 
-    /// <summary>Kılavuz adresleri: AC310 F16.01 = 0x5001 (F00.01'in 0x1001 kalıcı adresiyle karışmamalı), F14.44 = 0x0E2C, C02.14 = 0x230E; G100 OU-05 = 0x1605. Bu iki kılavuzda bir adres iki parametrede yok.</summary>
+    /// <summary>Kılavuz adresleri: AC310 F16.01 = 0x5001 (F00.01'in 0x1001 kalıcı adresiyle karışmamalı), F14.44 = 0x0E2C, C02.14 = 0x230E; G100 OU-05 = 0x1605; S100 OU-05 = 0x1605, Cn-12/13/15/16 adresi boş; M100 registers 0x0006 "rw". Kılavuzların hiçbirinde bir adres iki parametrede yok.</summary>
     [Fact]
-    public void Manual_addresses_match_and_are_unique_in_ac310_and_g100()
+    public void Manual_addresses_match_and_are_unique()
     {
         var manuals = ManualCatalog.LoadEmbedded(Catalog);
         var ac310 = manuals.For(Drive("veichi-ac310")).Manual;
         var g100 = manuals.For(Drive("ls-g100")).Manual;
+        var s100 = manuals.For(Drive("ls-s100")).Manual;
+        var m100 = manuals.For(Drive("ls-m100")).Manual;
         static IEnumerable<ManualParameter> Params(DriveManual m) => m.Groups.SelectMany(g => g.Parameters);
         static string? Addr(DriveManual m, string code) => Params(m).Single(p => p.Code == code).Address;
         Assert.Equal(("0x5001", "0x0E2C", "0x230E"), (Addr(ac310, "F16.01"), Addr(ac310, "F14.44"), Addr(ac310, "C02.14")));
         Assert.Equal("0x1605", Addr(g100, "OU-05"));
-        foreach (var m in new[] { ac310, g100 })
+        Assert.Equal("0x1605", Addr(s100, "OU-05"));
+        Assert.All(new[] { "Cn-12", "Cn-13", "Cn-15", "Cn-16" }, code => Assert.Null(Addr(s100, code)));
+        Assert.Contains(m100.Registers, r => r.Address == "0x0006" && r.Access == RegisterAccess.Rw);
+        foreach (var m in new[] { ac310, g100, s100, m100 })
         {
             var addresses = Params(m).Where(p => p.Address is not null).Select(p => p.Address!.ToUpperInvariant()).ToList();
             Assert.Equal(addresses.Count, addresses.Distinct().Count());
