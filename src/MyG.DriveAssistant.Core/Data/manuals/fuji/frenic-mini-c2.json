@@ -6,16 +6,8 @@
   "revision": "belirtilmemiş",
   "url": "https://americas.fujielectric.com/files/24A7-E-0023d.pdf"
  },
- "complete": false,
- "missing": [
-  "Parametre y10",
-  "Parametre y01",
-  "Parametre y04",
-  "Parametre y06",
-  "Parametre y08",
-  "Parametre y02",
-  "Register adresleri"
- ],
+ "complete": true,
+ "missing": [],
  "groups": [
   {
    "code": "F",
@@ -3943,6 +3935,284 @@
      "page": 219
     }
    ]
+  },
+  {
+   "code": "y",
+   "name": "Haberleşme",
+   "parameters": [
+    {
+     "code": "y01",
+     "name": "RS-485 istasyon adresi",
+     "range": "1-255",
+     "default": "1",
+     "runChange": false,
+     "description": "Sürücünün RS-485 istasyon adresi. Modbus RTU için 1-247 (0 yayın adresi).",
+     "notes": [
+      "Aralık dışı adreste yanıt gelmez."
+     ],
+     "address": "0x0E01",
+     "page": 220
+    },
+    {
+     "code": "y02",
+     "name": "Haberleşme hatasında davranış",
+     "range": "0-3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Hemen er8 ile dur"
+      },
+      {
+       "value": "1",
+       "text": "y03 süresi kadar çalış, sonra er8 ile dur"
+      },
+      {
+       "value": "2",
+       "text": "y03 süresince yeniden dene, olmazsa er8 ile dur"
+      },
+      {
+       "value": "3",
+       "text": "Çalışmaya devam et"
+      }
+     ],
+     "description": "RS-485 haberleşme hatasında yapılacak işlem.",
+     "address": "0x0E02",
+     "page": 220
+    },
+    {
+     "code": "y03",
+     "name": "Hata işleme zamanlayıcısı",
+     "range": "0.0-60.0",
+     "default": "2.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "y02 için bekleme süresi.",
+     "address": "0x0E03",
+     "page": 220
+    },
+    {
+     "code": "y04",
+     "name": "Haberleşme hızı",
+     "range": "0-4",
+     "default": "3",
+     "unit": "bps",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "2400"
+      },
+      {
+       "value": "1",
+       "text": "4800"
+      },
+      {
+       "value": "2",
+       "text": "9600"
+      },
+      {
+       "value": "3",
+       "text": "19200"
+      },
+      {
+       "value": "4",
+       "text": "38400"
+      }
+     ],
+     "description": "RS-485 iletim hızı.",
+     "address": "0x0E04",
+     "page": 220
+    },
+    {
+     "code": "y05",
+     "name": "Veri uzunluğu",
+     "range": "0-1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "8 bit"
+      },
+      {
+       "value": "1",
+       "text": "7 bit"
+      }
+     ],
+     "description": "RS-485 karakter uzunluğu.",
+     "notes": [
+      "Modbus RTU için ayar gerekmez (8 bit)."
+     ],
+     "address": "0x0E05",
+     "page": 220
+    },
+    {
+     "code": "y06",
+     "name": "Eşlik kontrolü",
+     "range": "0-3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Yok (Modbus RTU 2 stop bit)"
+      },
+      {
+       "value": "1",
+       "text": "Çift (1 stop bit)"
+      },
+      {
+       "value": "2",
+       "text": "Tek (1 stop bit)"
+      },
+      {
+       "value": "3",
+       "text": "Yok (1 stop bit)"
+      }
+     ],
+     "description": "RS-485 eşlik biti.",
+     "address": "0x0E06",
+     "page": 220
+    },
+    {
+     "code": "y07",
+     "name": "Stop bit sayısı",
+     "range": "0-1",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "2 bit"
+      },
+      {
+       "value": "1",
+       "text": "1 bit"
+      }
+     ],
+     "description": "Stop bit sayısı.",
+     "notes": [
+      "Modbus RTU'da eşlik ayarına göre otomatik belirlenir."
+     ],
+     "address": "0x0E07",
+     "page": 220
+    },
+    {
+     "code": "y08",
+     "name": "Yanıtsızlık hata algılama süresi",
+     "range": "0-60",
+     "default": "0",
+     "unit": "s",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Algılama yok"
+      }
+     ],
+     "description": "Ana cihazdan bu süre içinde sorgu gelmezse haberleşme hatası işlenir (1-60 s).",
+     "address": "0x0E08",
+     "page": 220
+    },
+    {
+     "code": "y09",
+     "name": "Yanıt gecikmesi",
+     "range": "0.00-1.00",
+     "default": "0.01",
+     "unit": "s",
+     "runChange": true,
+     "description": "Sorgu alındıktan sonra yanıt göndermeden önce bekleme süresi.",
+     "address": "0x0E09",
+     "page": 220
+    },
+    {
+     "code": "y10",
+     "name": "Protokol seçimi",
+     "range": "0-2",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Modbus RTU"
+      },
+      {
+       "value": "1",
+       "text": "FRENIC Loader (SX)"
+      },
+      {
+       "value": "2",
+       "text": "Fuji genel amaçlı invertör protokolü"
+      }
+     ],
+     "description": "Standart RS-485 portunun protokolü.",
+     "notes": [
+      "Modbus için 0 yapılmalı."
+     ],
+     "address": "0x0E0A",
+     "page": 220
+    },
+    {
+     "code": "y97",
+     "name": "Haberleşme verisi kayıt seçimi",
+     "range": "0-2",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Kalıcı belleğe yaz (yazma sayısı sınırlı)"
+      },
+      {
+       "value": "1",
+       "text": "Geçici belleğe yaz (sınırsız)"
+      },
+      {
+       "value": "2",
+       "text": "Geçiciden kalıcıya kaydet"
+      }
+     ],
+     "description": "Haberleşmeyle yazılan parametrelerin saklanma yeri. Kaydetmeden sonra değer 1 olur.",
+     "notes": [
+      "ROM sürümü 0500 ve üstü."
+     ],
+     "address": "0x0E61",
+     "page": 220
+    },
+    {
+     "code": "y99",
+     "name": "Loader bağlantı işlevi",
+     "range": "0-3",
+     "default": "0",
+     "runChange": true,
+     "options": [
+      {
+       "value": "0",
+       "text": "Frekans ve çalıştırma H30'a göre"
+      },
+      {
+       "value": "1",
+       "text": "Frekans RS-485 (Loader), çalıştırma H30"
+      },
+      {
+       "value": "2",
+       "text": "Frekans H30, çalıştırma RS-485 (Loader)"
+      },
+      {
+       "value": "3",
+       "text": "İkisi de RS-485 (Loader)"
+      }
+     ],
+     "description": "Frekans ve çalıştırma komutu kaynağı.",
+     "notes": [
+      "Kopyalanmaz."
+     ],
+     "address": "0x0E63",
+     "page": 220
+    }
+   ]
   }
  ],
  "terminals": [
@@ -4161,7 +4431,426 @@
    "page": 176
   }
  ],
- "registers": [],
+ "registers": [
+  {
+   "section": "command",
+   "address": "0x0706",
+   "name": "Çalıştırma komutu",
+   "access": "rw",
+   "description": "S06. Terminal işlevleri ve FWD/REV/RST. Etkin olması için H30, y98, y99 ve LE terminali ayarlarına bakın. Mini'de X4 ve X5 yoktur.",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "FWD"
+    },
+    {
+     "bit": "1",
+     "text": "REV"
+    },
+    {
+     "bit": "2",
+     "text": "X1"
+    },
+    {
+     "bit": "3",
+     "text": "X2"
+    },
+    {
+     "bit": "4",
+     "text": "X3"
+    },
+    {
+     "bit": "13",
+     "text": "XF (FWD)"
+    },
+    {
+     "bit": "14",
+     "text": "XR (REV)"
+    },
+    {
+     "bit": "15",
+     "text": "RST (alarm sıfırlama, 1 sonra 0)"
+    }
+   ],
+   "page": 139
+  },
+  {
+   "section": "command",
+   "address": "0x0705",
+   "name": "Frekans referansı",
+   "access": "rw",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "S05. 0.00-655.35 Hz. S01 sıfır değilse S01 önceliklidir.",
+   "page": 91
+  },
+  {
+   "section": "command",
+   "address": "0x0701",
+   "name": "Frekans referansı (p.u.)",
+   "access": "rw",
+   "description": "S01. -32768..32767; ±20000 = maksimum frekans.",
+   "page": 91
+  },
+  {
+   "section": "command",
+   "address": "0x070D",
+   "name": "PID komutu",
+   "access": "rw",
+   "description": "S13. ±20000 = ±%100; Mini negatif değeri 0 sayar.",
+   "page": 91
+  },
+  {
+   "section": "command",
+   "address": "0x070E",
+   "name": "Alarm sıfırlama",
+   "access": "rw",
+   "description": "S14. 1 yazılınca alarm sıfırlanır; okununca hep 0.",
+   "bits": [
+    {
+     "bit": "1",
+     "text": "Alarm sıfırla"
+    }
+   ],
+   "page": 92
+  },
+  {
+   "section": "monitor",
+   "address": "0x080E",
+   "name": "Çalışma durumu",
+   "access": "r",
+   "description": "M14. Durum bitleri.",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "İleri dönüyor"
+    },
+    {
+     "bit": "1",
+     "text": "Geri dönüyor"
+    },
+    {
+     "bit": "2",
+     "text": "DC frenleme"
+    },
+    {
+     "bit": "3",
+     "text": "Çıkış kapalı"
+    },
+    {
+     "bit": "5",
+     "text": "DC bara gerilimi hazır"
+    },
+    {
+     "bit": "8",
+     "text": "Akım sınırlama"
+    },
+    {
+     "bit": "9",
+     "text": "Hızlanıyor"
+    },
+    {
+     "bit": "10",
+     "text": "Yavaşlıyor"
+    },
+    {
+     "bit": "11",
+     "text": "Alarm"
+    },
+    {
+     "bit": "12",
+     "text": "Haberleşme etkin"
+    },
+    {
+     "bit": "15",
+     "text": "Parametre yazılıyor"
+    }
+   ],
+   "page": 139
+  },
+  {
+   "section": "monitor",
+   "address": "0x0801",
+   "name": "Frekans referansı (son komut, p.u.)",
+   "access": "r",
+   "description": "M01. ±20000 = maksimum frekans.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x0805",
+   "name": "Frekans referansı (son komut)",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "M05.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x0806",
+   "name": "Çıkış frekansı (p.u.)",
+   "access": "r",
+   "description": "M06. Kayma telafisi öncesi; ±20000 = maksimum frekans.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x0809",
+   "name": "Çıkış frekansı",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "M09.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x080A",
+   "name": "Giriş gücü",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "%",
+   "description": "M10. %100 = anma motor çıkışı.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x080B",
+   "name": "Çıkış akımı",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "%",
+   "description": "M11. %100 = sürücü anma akımı.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x080C",
+   "name": "Çıkış gerilimi",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "description": "M12. Çözünürlük 1.0 V.",
+   "page": 97
+  },
+  {
+   "section": "monitor",
+   "address": "0x0815",
+   "name": "DC bara gerilimi",
+   "access": "r",
+   "scale": "1",
+   "unit": "V",
+   "description": "M21.",
+   "page": 98
+  },
+  {
+   "section": "monitor",
+   "address": "0x0814",
+   "name": "Toplam çalışma süresi",
+   "access": "r",
+   "scale": "1",
+   "unit": "h",
+   "description": "M20.",
+   "page": 98
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F02",
+   "name": "Frekans referansı (ekran)",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "W02.",
+   "page": 104
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F03",
+   "name": "Çıkış frekansı (ekran)",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "W03. Kayma telafisi öncesi.",
+   "page": 104
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F05",
+   "name": "Çıkış akımı (amper)",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "A",
+   "description": "W05. Modbus RTU, 22 kW ve altı.",
+   "page": 104
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F06",
+   "name": "Çıkış gerilimi (ekran)",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "V",
+   "description": "W06.",
+   "page": 104
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F08",
+   "name": "Motor devri",
+   "access": "r",
+   "unit": "r/min",
+   "description": "W08. Ölçek değişkendir; Mini desteği donanimda dogrulanmadi.",
+   "page": 104
+  },
+  {
+   "section": "monitor",
+   "address": "0x0F09",
+   "name": "Yük devri",
+   "access": "r",
+   "unit": "r/min",
+   "description": "W09. Ölçek değişkendir.",
+   "page": 104
+  },
+  {
+   "section": "fault",
+   "address": "0x0810",
+   "name": "Son arıza kodu",
+   "access": "r",
+   "description": "M16. Güncel/en son alarm kodu.",
+   "bits": [
+    {
+     "bit": "0",
+     "text": "Alarm yok"
+    },
+    {
+     "bit": "1",
+     "text": "0c1 aşırı akım (hızlanma)"
+    },
+    {
+     "bit": "2",
+     "text": "0c2 aşırı akım (yavaşlama)"
+    },
+    {
+     "bit": "3",
+     "text": "0c3 aşırı akım (sabit hız)"
+    },
+    {
+     "bit": "5",
+     "text": "ef toprak hatası"
+    },
+    {
+     "bit": "6",
+     "text": "0u1 aşırı gerilim (hızlanma)"
+    },
+    {
+     "bit": "7",
+     "text": "0u2 aşırı gerilim (yavaşlama)"
+    },
+    {
+     "bit": "8",
+     "text": "0u3 aşırı gerilim (sabit hız/duruş)"
+    },
+    {
+     "bit": "10",
+     "text": "lu düşük gerilim"
+    },
+    {
+     "bit": "11",
+     "text": "lin giriş faz kaybı"
+    },
+    {
+     "bit": "17",
+     "text": "0h1 soğutucu aşırı ısınma"
+    },
+    {
+     "bit": "18",
+     "text": "0h2 harici alarm"
+    },
+    {
+     "bit": "19",
+     "text": "0h3 iç hava aşırı ısınma"
+    },
+    {
+     "bit": "20",
+     "text": "0h4 motor koruma (PTC)"
+    },
+    {
+     "bit": "22",
+     "text": "dbh frenleme direnci aşırı ısınma"
+    },
+    {
+     "bit": "23",
+     "text": "0l1 motor aşırı yük"
+    },
+    {
+     "bit": "25",
+     "text": "0lu sürücü aşırı yük"
+    },
+    {
+     "bit": "31",
+     "text": "er1 bellek hatası"
+    },
+    {
+     "bit": "32",
+     "text": "er2 tuş takımı haberleşme"
+    },
+    {
+     "bit": "33",
+     "text": "er3 CPU hatası"
+    },
+    {
+     "bit": "36",
+     "text": "er6 çalıştırma işlem hatası"
+    },
+    {
+     "bit": "37",
+     "text": "er7 ayar (tuning) hatası"
+    },
+    {
+     "bit": "38",
+     "text": "er8 RS-485 haberleşme (port 1)"
+    },
+    {
+     "bit": "46",
+     "text": "0pl çıkış faz kaybı"
+    },
+    {
+     "bit": "51",
+     "text": "erf düşük gerilimde veri kayıt hatası"
+    },
+    {
+     "bit": "58",
+     "text": "cof PID geri besleme kopması"
+    }
+   ],
+   "page": 136
+  },
+  {
+   "section": "fault",
+   "address": "0x0811",
+   "name": "Önceki arıza kodu 1",
+   "access": "r",
+   "description": "M17. Kodlar M16 ile aynıdır.",
+   "page": 98
+  },
+  {
+   "section": "fault",
+   "address": "0x0812",
+   "name": "Önceki arıza kodu 2",
+   "access": "r",
+   "description": "M18. Kodlar M16 ile aynıdır.",
+   "page": 98
+  },
+  {
+   "section": "fault",
+   "address": "0x0813",
+   "name": "Önceki arıza kodu 3",
+   "access": "r",
+   "description": "M19. Kodlar M16 ile aynıdır.",
+   "page": 98
+  }
+ ],
  "faults": [
   {
    "code": "0c1",
