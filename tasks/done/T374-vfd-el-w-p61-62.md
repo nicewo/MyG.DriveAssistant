@@ -28,3 +28,16 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:47, haiku)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-el-w_105.txt (yeni, 28 parametre: 06.42–06.51 ve 07.00–07.17)
+Build/Test: `python logs/kilavuz/tablo.py sayfa delta-vfd-el-w 61 62` çalıştırıldı; `python logs/kilavuz/tablo.py kontrol delta-vfd-el-w 61 62` → "beklenen 28, eksik 0:" (HATA/SUPHELI yok, düzeltme turu gerekmedi). `git status --short` çıktısı boş (logs/ muhtemelen git'ten hariç tutuluyor; dosya diskte var).
+Remaining:
+- Sayfa 62'deki "You can set this parameter during operation." notu grup başlığında geçtiği için 07 grubundaki tüm parametrelere `evet` yazıldı. Bu notun yalnızca belirli parametreler için mi yoksa grubun tamamı için mi geçerli olduğu metinden kesin çıkmıyor; görsel kontrol gerekir (donanımda doğrulanmadı değil, kılavuz kontrolü).
+- Çıkış metninde ok/üçgen işaretleri görünmüyor; 06 grubu parametrelerine `hayır` verildi. Sayfa görseliyle doğrulanmalı.
+- Adres sütunu bu sayfalarda yok; tüm satırlarda `-`.
+- 06.51 Sınır `0-1` seçeneklerden türetildi (sayfada açık aralık yok). Açıklamalar parametre adlarından yazıldı, kılavuzda birebir metin yok. Birim boş olan hata kayıtları ve sıcaklık için `-` bırakıldı.
