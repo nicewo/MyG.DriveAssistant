@@ -8,10 +8,7 @@
  },
  "complete": false,
  "missing": [
-  "Parametre OU-31",
-  "Klemens tablosu",
-  "Register adresleri",
-  "Arıza kodları"
+  "Parametre OU-31"
  ],
  "groups": [
   {
@@ -3751,11 +3748,11 @@
      "runChange": true,
      "description": "Draw yüzdesini ayarlar.",
      "notes": [
-      "Kılavuzda adres 0h1816 yazılı, AP-22 ile aynı",
-      "doğrulanmalı.",
+      "Kılavuzda adres 0h1816 basılı (AP-22 ile aynı, basım hatası)",
+      "grup kuralına göre 0x1847 yazıldı, sahada okuyarak doğrula.",
       "Bu satır kılavuzla otomatik eşleşmedi; sayfa 222'den doğrula."
      ],
-     "address": "0x1816",
+     "address": "0x1847",
      "page": 222
     }
    ]
@@ -4606,9 +4603,1031 @@
    ]
   }
  ],
- "terminals": [],
- "registers": [],
- "faults": [],
+ "terminals": [
+  {
+   "name": "R",
+   "section": "power",
+   "description": "Ana besleme AC güç girişi",
+   "page": 35
+  },
+  {
+   "name": "T",
+   "section": "power",
+   "description": "Ana besleme AC güç girişi",
+   "page": 35
+  },
+  {
+   "name": "B1",
+   "section": "power",
+   "description": "Fren direnci bağlantısı (1.5kW~2.2kW)",
+   "page": 35
+  },
+  {
+   "name": "B2",
+   "section": "power",
+   "description": "Fren direnci bağlantısı (1.5kW~2.2kW)",
+   "page": 35
+  },
+  {
+   "name": "U",
+   "section": "power",
+   "description": "Motor çıkışı",
+   "page": 35
+  },
+  {
+   "name": "V",
+   "section": "power",
+   "description": "Motor çıkışı",
+   "page": 35
+  },
+  {
+   "name": "W",
+   "section": "power",
+   "description": "Motor çıkışı",
+   "page": 35
+  },
+  {
+   "name": "P1",
+   "section": "control",
+   "description": "Çok fonksiyonlu giriş 1 (fabrika: Fx)",
+   "page": 39
+  },
+  {
+   "name": "P2",
+   "section": "control",
+   "description": "Çok fonksiyonlu giriş 2 (fabrika: Rx)",
+   "page": 39
+  },
+  {
+   "name": "P3",
+   "section": "control",
+   "description": "Çok fonksiyonlu giriş 3 (fabrika: acil durdurma trip)",
+   "page": 39
+  },
+  {
+   "name": "P4",
+   "section": "control",
+   "description": "Çok fonksiyonlu giriş 4 (fabrika: hata reset) (yalnız gelişmiş I/O)",
+   "page": 39
+  },
+  {
+   "name": "P5",
+   "section": "control",
+   "description": "Çok fonksiyonlu giriş 5 (fabrika: JOG) (yalnız gelişmiş I/O)",
+   "page": 39
+  },
+  {
+   "name": "CM",
+   "section": "control",
+   "description": "Analog girişler ve çıkışlar için ortak uç",
+   "page": 39
+  },
+  {
+   "name": "VR",
+   "section": "control",
+   "description": "Potansiyometre ile frekans referansı girişi",
+   "rating": "12V; 100mA; 1-5kΩ",
+   "page": 39
+  },
+  {
+   "name": "V1",
+   "section": "control",
+   "description": "Gerilim girişi ile frekans referansı",
+   "rating": "0-10V (maks. 12V)",
+   "page": 39
+  },
+  {
+   "name": "I2",
+   "section": "control",
+   "description": "Gerilim/akım girişi ile frekans referansı (gelişmiş I/O); SW2 ile V veya I modu",
+   "rating": "V: 0-10V (maks. 12V); I: 4-20mA",
+   "page": 39
+  },
+  {
+   "name": "AO",
+   "section": "control",
+   "description": "Analog çıkış: çıkış frekansı, akım, gerilim veya DC gerilim (fabrika: çıkış frekansı)",
+   "rating": "0-10V; maks. 10V, 10mA",
+   "page": 40
+  },
+  {
+   "name": "Q1",
+   "section": "control",
+   "description": "Çok fonksiyonlu açık kollektör çıkış (standart I/O)",
+   "rating": "DC 26V; 100mA veya altı",
+   "page": 40
+  },
+  {
+   "name": "EG",
+   "section": "control",
+   "description": "Açık kollektör çıkışı için ortak uç (harici güç kaynağıyla)",
+   "page": 40
+  },
+  {
+   "name": "P24",
+   "section": "control",
+   "description": "24 V güç kaynağı çıkışı",
+   "rating": "maks. 50mA",
+   "page": 40
+  },
+  {
+   "name": "A1",
+   "section": "control",
+   "description": "Arıza sinyal rölesi: arızada C1 ile bağlanır",
+   "rating": "AC 250V <1A; DC 30V <1A",
+   "page": 40
+  },
+  {
+   "name": "C1",
+   "section": "control",
+   "description": "Arıza sinyal rölesi ortak ucu",
+   "rating": "AC 250V <1A; DC 30V <1A",
+   "page": 40
+  },
+  {
+   "name": "B1",
+   "section": "control",
+   "description": "Arıza sinyal rölesi: normalde C1 ile bağlanır",
+   "rating": "AC 250V <1A; DC 30V <1A",
+   "page": 40
+  },
+  {
+   "name": "A2",
+   "section": "control",
+   "description": "Arıza sinyal rölesi 2 (gelişmiş I/O): arızada C2 ile bağlanır",
+   "rating": "AC 250V <1A; DC 30V <1A",
+   "page": 40
+  },
+  {
+   "name": "C2",
+   "section": "control",
+   "description": "Arıza sinyal rölesi 2 ortak ucu (gelişmiş I/O)",
+   "rating": "AC 250V <1A; DC 30V <1A",
+   "page": 40
+  },
+  {
+   "name": "RJ45",
+   "section": "communication",
+   "description": "Uzaktan klavye sinyal hattı (opsiyonel)",
+   "page": 40
+  },
+  {
+   "name": "RJ45",
+   "section": "communication",
+   "description": "RS-485 sinyal hattı (gelişmiş I/O)",
+   "page": 40
+  },
+  {
+   "name": "RJ45 pin 1",
+   "section": "communication",
+   "description": "RS-485 S+ (gelişmiş I/O)",
+   "page": 185
+  },
+  {
+   "name": "RJ45 pin 8",
+   "section": "communication",
+   "description": "RS-485 S- (gelişmiş I/O)",
+   "page": 185
+  },
+  {
+   "name": "⏚",
+   "section": "power",
+   "description": "Koruma toprağı",
+   "page": 34
+  }
+ ],
+ "registers": [
+  {
+   "section": "monitor",
+   "address": "0x0000",
+   "name": "İnvertör modeli",
+   "access": "r",
+   "description": "İnvertör modeli; E: LSLV-M100",
+   "page": 198
+  },
+  {
+   "section": "monitor",
+   "address": "0x0001",
+   "name": "İnvertör kapasitesi",
+   "access": "r",
+   "description": "Kapasite kodu: 0000: 0.1kW-1; 0001: 0.2kW-1; 0002: 0.4kW-1; 0003: 0.8kW-1; 0004: 1.5kW-1; 0005: 2.2kW-1; 000A: 1.5kW-2; 000B: 2.2kW-2; 000C: 3.7kW-2; 000F: 0.4kW-4; 0010: 0.8kW-4; 0011: 1.5kW-4; 0012: 2.2kW-4; 0013: 3.7kW-4",
+   "page": 198
+  },
+  {
+   "section": "monitor",
+   "address": "0x0002",
+   "name": "İnvertör giriş gerilimi",
+   "access": "r",
+   "description": "0: 220V-1 faz; 1: 220V-3 faz; 2: 440V-3 faz",
+   "page": 198
+  },
+  {
+   "section": "monitor",
+   "address": "0x0003",
+   "name": "Sürüm",
+   "access": "r",
+   "description": "Örnek: 0x0010 = Sürüm 1.01",
+   "page": 198
+  },
+  {
+   "section": "command",
+   "address": "0x0004",
+   "name": "Parametre ayarı haberleşme ayarları",
+   "access": "rw",
+   "description": "0: Haberleşme ayarlarına izin verilmez; 1: İzin verilir",
+   "page": 198
+  },
+  {
+   "section": "command",
+   "address": "0x0005",
+   "name": "Komut frekansı",
+   "access": "rw",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "Başlangıç frekansı ile maksimum frekans arasında frekans komutu",
+   "page": 198
+  },
+  {
+   "section": "command",
+   "address": "0x0006",
+   "name": "Çalıştırma komutu (Gelişmiş)",
+   "access": "r",
+   "description": "Çalıştırma komutu ve frekans komut kaynağı bilgisi",
+   "bits": [
+    {
+     "bit": "B0",
+     "text": "Durdurma"
+    },
+    {
+     "bit": "B1",
+     "text": "İleri yön çalıştırma"
+    },
+    {
+     "bit": "B2",
+     "text": "Ters yön çalıştırma"
+    },
+    {
+     "bit": "B3",
+     "text": "Hata reset"
+    },
+    {
+     "bit": "B4",
+     "text": "Acil durdurma"
+    },
+    {
+     "bit": "B5",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B7-B6",
+     "text": "Çalıştırma komut bilgisi (0: Terminal bloğu; 1: Klavye; 3: Haberleşme)"
+    },
+    {
+     "bit": "B12-B8",
+     "text": "Frekans komut bilgisi (0: Klavye-1/2; 2: Çok adımlı hız 1; 3: Çok adımlı hız 2; 4: Çok adımlı hız 3; 5: Çok adımlı hız 4; 6: Çok adımlı hız 5; 7: Çok adımlı hız 6; 8: Çok adımlı hız 7; 9: Yukarı; 10: Aşağı; 11: Yukarı/aşağı sıfır; 12: V0; 13: V1; 14: I2(I); 15: I2(V); 16: V0+I2(I); 17: V0+I2(V); 18: V0+I2(V); 19: Haberleşme işletimi)"
+    },
+    {
+     "bit": "B15-B13",
+     "text": "Reserved"
+    }
+   ],
+   "page": 198
+  },
+  {
+   "section": "command",
+   "address": "0x0007",
+   "name": "Hızlanma süresi",
+   "access": "rw",
+   "scale": "0.1",
+   "unit": "sn",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 198
+  },
+  {
+   "section": "command",
+   "address": "0x0008",
+   "name": "Yavaşlama süresi",
+   "access": "rw",
+   "scale": "0.1",
+   "unit": "sn",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 198
+  },
+  {
+   "section": "monitor",
+   "address": "0x0009",
+   "name": "Çıkış akımı",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "A",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 198
+  },
+  {
+   "section": "monitor",
+   "address": "0x000A",
+   "name": "Çıkış frekansı",
+   "access": "r",
+   "scale": "0.01",
+   "unit": "Hz",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x000B",
+   "name": "Çıkış gerilimi",
+   "access": "r",
+   "scale": "1",
+   "unit": "V",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x000C",
+   "name": "DC link gerilimi",
+   "access": "r",
+   "scale": "1",
+   "unit": "V",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x000D",
+   "name": "Çıkış gücü",
+   "access": "r",
+   "scale": "0.1",
+   "unit": "kW",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x000E",
+   "name": "Çalışma durumu",
+   "access": "r",
+   "description": "Çalışma durumu bit alanı",
+   "bits": [
+    {
+     "bit": "B0",
+     "text": "Durdu"
+    },
+    {
+     "bit": "B1",
+     "text": "İleri yönde çalışıyor"
+    },
+    {
+     "bit": "B2",
+     "text": "Ters yönde çalışıyor"
+    },
+    {
+     "bit": "B3",
+     "text": "Arıza trip"
+    },
+    {
+     "bit": "B4",
+     "text": "Hızlanıyor"
+    },
+    {
+     "bit": "B5",
+     "text": "Yavaşlıyor"
+    },
+    {
+     "bit": "B6",
+     "text": "Hız ulaşıldı"
+    },
+    {
+     "bit": "B7",
+     "text": "DC frenleme"
+    },
+    {
+     "bit": "B8",
+     "text": "Sürücü durduruluyor"
+    },
+    {
+     "bit": "B9",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B10",
+     "text": "İleri yön komutu"
+    },
+    {
+     "bit": "B11",
+     "text": "Fren açma sinyali"
+    },
+    {
+     "bit": "B12",
+     "text": "Ters yön komutu"
+    },
+    {
+     "bit": "B13",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B14",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B15",
+     "text": "Reserved"
+    }
+   ],
+   "page": 199
+  },
+  {
+   "section": "fault",
+   "address": "0x000F",
+   "name": "Arıza bilgisi-A",
+   "access": "r",
+   "description": "Arıza trip bilgisi (A); bit adları panel kısaltmalarıdır",
+   "bits": [
+    {
+     "bit": "B0",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B1",
+     "text": "OVT"
+    },
+    {
+     "bit": "B2",
+     "text": "EXT-A"
+    },
+    {
+     "bit": "B3",
+     "text": "EST"
+    },
+    {
+     "bit": "B4",
+     "text": "COL"
+    },
+    {
+     "bit": "B5",
+     "text": "GFT"
+    },
+    {
+     "bit": "B6",
+     "text": "OHT"
+    },
+    {
+     "bit": "B7",
+     "text": "ETH"
+    },
+    {
+     "bit": "B8",
+     "text": "OLT"
+    },
+    {
+     "bit": "B9",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B10",
+     "text": "EXT-B"
+    },
+    {
+     "bit": "B11",
+     "text": "EEP"
+    },
+    {
+     "bit": "B12",
+     "text": "FAN"
+    },
+    {
+     "bit": "B13",
+     "text": "POT"
+    },
+    {
+     "bit": "B14",
+     "text": "IOLT"
+    },
+    {
+     "bit": "B15",
+     "text": "LVT"
+    }
+   ],
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x0010",
+   "name": "Giriş terminal bilgisi",
+   "access": "r",
+   "description": "Çok fonksiyonlu giriş terminali durumu",
+   "bits": [
+    {
+     "bit": "B0",
+     "text": "P1"
+    },
+    {
+     "bit": "B1",
+     "text": "P2"
+    },
+    {
+     "bit": "B2",
+     "text": "P3"
+    },
+    {
+     "bit": "B3",
+     "text": "P4"
+    },
+    {
+     "bit": "B4",
+     "text": "P5"
+    },
+    {
+     "bit": "B5-B15",
+     "text": "Reserved"
+    }
+   ],
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x0011",
+   "name": "Çıkış terminal bilgisi",
+   "access": "r",
+   "description": "Çıkış terminali durumu",
+   "bits": [
+    {
+     "bit": "B4",
+     "text": "3ABC; diğer bitler=Reserved"
+    }
+   ],
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x0012",
+   "name": "V1 girişi",
+   "access": "r",
+   "description": "0–10 V girişe karşılık gelen değer (0x0000–0x03FF)",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x0013",
+   "name": "V0 girişi",
+   "access": "r",
+   "description": "0–5 V KPD potansiyometresi değeri (0x0000–0x03FF)",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x0014",
+   "name": "I girişi",
+   "access": "r",
+   "description": "0–20 mA girişe karşılık gelen değer (0x0000–0x03FF)",
+   "page": 199
+  },
+  {
+   "section": "monitor",
+   "address": "0x0015",
+   "name": "Motor devri (RPM)",
+   "access": "r",
+   "description": "Fonksiyon tablosuna bakın",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x001A",
+   "name": "Birim göstergesi",
+   "access": "r",
+   "description": "Kullanılmıyor",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x001B",
+   "name": "Kutup sayısı",
+   "access": "r",
+   "description": "Kullanılmıyor",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x001C",
+   "name": "Özel sürüm",
+   "access": "r",
+   "description": "Kullanılmıyor",
+   "page": 200
+  },
+  {
+   "section": "fault",
+   "address": "0x001D",
+   "name": "Arıza bilgisi-B",
+   "access": "r",
+   "description": "Arıza trip bilgisi (B); bit adları panel kısaltmalarıdır",
+   "bits": [
+    {
+     "bit": "B0",
+     "text": "COM"
+    },
+    {
+     "bit": "B1",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B2",
+     "text": "NTC"
+    },
+    {
+     "bit": "B3",
+     "text": "REEP-B"
+    },
+    {
+     "bit": "B4",
+     "text": "OCT"
+    },
+    {
+     "bit": "B5",
+     "text": "NBR"
+    },
+    {
+     "bit": "B6",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B7",
+     "text": "Reserved"
+    },
+    {
+     "bit": "B9",
+     "text": "ROT"
+    }
+   ],
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x001E",
+   "name": "PID geri beslemesi",
+   "access": "rw",
+   "scale": "0.1",
+   "unit": "%",
+   "description": "PID işletiminde geri besleme haberleşme ise yazılır ve okunur; 0.1% adımıyla",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0100",
+   "name": "Okuma adresi kaydı 1",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0100 = CM-31",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0101",
+   "name": "Okuma adresi kaydı 2",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0101 = CM-32",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0102",
+   "name": "Okuma adresi kaydı 3",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0102 = CM-33",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0103",
+   "name": "Okuma adresi kaydı 4",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0103 = CM-34",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0104",
+   "name": "Okuma adresi kaydı 5",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0104 = CM-35",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0105",
+   "name": "Okuma adresi kaydı 6",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0105 = CM-36",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0106",
+   "name": "Okuma adresi kaydı 7",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0106 = CM-37",
+   "page": 200
+  },
+  {
+   "section": "monitor",
+   "address": "0x0107",
+   "name": "Okuma adresi kaydı 8",
+   "access": "r",
+   "description": "Okuma adresi kaydı; değer 0h0107 = CM-38",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x0108",
+   "name": "Yazma adresi kaydı 1",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h0108 = CM-51",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x0109",
+   "name": "Yazma adresi kaydı 2",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h0109 = CM-52",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x010A",
+   "name": "Yazma adresi kaydı 3",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h010A = CM-53",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x010B",
+   "name": "Yazma adresi kaydı 4",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h010B = CM-54",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x010C",
+   "name": "Yazma adresi kaydı 5",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h010C = CM-55",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x010D",
+   "name": "Yazma adresi kaydı 6",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h010D = CM-56",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x010E",
+   "name": "Yazma adresi kaydı 7",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h010E = CM-57",
+   "page": 200
+  },
+  {
+   "section": "command",
+   "address": "0x010F",
+   "name": "Yazma adresi kaydı 8",
+   "access": "w",
+   "description": "Yazma adresi kaydı; değer 0h010F = CM-58",
+   "page": 200
+  }
+ ],
+ "faults": [
+  {
+   "code": "OLt",
+   "name": "Aşırı yük",
+   "causes": [
+    "Yük motor nominal kapasitesinden büyük",
+    "Aşırı yük seviyesi (Pr21) çok düşük",
+    "Hızlanma/yavaşlama süresi yük ataletine (bA16) göre çok kısa"
+   ],
+   "remedies": [
+    "Motor ve invertörün kapasite değerlerinin uygun olduğundan emin olun",
+    "Aşırı yük seviyesi (Pr21) değerini artırın",
+    "Hızlanma/yavaşlama süresini artırın"
+   ],
+   "page": 230
+  },
+  {
+   "code": "OCt",
+   "name": "Aşırı akım",
+   "causes": [
+    "İnvertör yükü nominal kapasiteyi aşıyor",
+    "Motor boşta dönerken invertör çıkış verdi",
+    "Motorun mekanik freni çok hızlı çalışıyor",
+    "Yavaşlama süresi yük ataletine (bA16) göre çok kısa"
+   ],
+   "remedies": [
+    "Daha yüksek kapasiteli invertörle değiştirin",
+    "Motor durduktan sonra çalıştırın veya hız arama fonksiyonunu (Cn71) kullanın",
+    "Mekanik freni kontrol edin",
+    "Hızlanma süresini artırın"
+   ],
+   "page": 230
+  },
+  {
+   "code": "Ovt",
+   "name": "Aşırı gerilim",
+   "causes": [
+    "İnvertör çıkışında genaratif yük oluşuyor",
+    "Giriş gerilimi çok yüksek"
+   ],
+   "remedies": [
+    "Frenleme ünitesi kullanın",
+    "Giriş geriliminin belirtilen değerin üzerinde olup olmadığını kontrol edin"
+   ],
+   "page": 230
+  },
+  {
+   "code": "Lvt",
+   "name": "Düşük gerilim",
+   "causes": [
+    "Giriş gerilimi çok düşük",
+    "Sisteme güç kapasitesinden büyük yük bağlı (kaynak makinesi, motorun doğrudan bağlanması vb.)",
+    "Güç kaynağına bağlı manyetik kontaktörün bağlantısı arızalı"
+   ],
+   "remedies": [
+    "Giriş geriliminin belirtilen değerin altında olup olmadığını kontrol edin",
+    "bA19 (invertör giriş gerilimi) değerini ayarlayın",
+    "Güç kapasitesini artırın",
+    "Manyetik kontaktörü değiştirin"
+   ],
+   "page": 230
+  },
+  {
+   "code": "GFt",
+   "name": "Topraklama",
+   "causes": [
+    "İnvertör çıkış kablolamasında topraklama arızası",
+    "Motor yalıtımı hasarlı"
+   ],
+   "remedies": [
+    "Çıkış kablolamasını kontrol edin",
+    "Motoru değiştirin"
+   ],
+   "page": 230
+  },
+  {
+   "code": "EtH",
+   "name": "Elektronik termik",
+   "causes": [
+    "Motor aşırı ısındı",
+    "İnvertör yükü nominal kapasiteyi aşıyor",
+    "İnvertör uzun süre düşük hızda çalıştırıldı"
+   ],
+   "remedies": [
+    "Yükü veya çalışma frekansını azaltın",
+    "Daha yüksek kapasiteli invertörle değiştirin",
+    "Soğutma fanına ekstra güç sağlayan bir motorla değiştirin"
+   ],
+   "page": 230
+  },
+  {
+   "code": "OPO",
+   "name": "Çıkış faz açık",
+   "causes": [
+    "Çıkış tarafındaki manyetik kontaktörde bağlantı hatası",
+    "Çıkış kablolaması arızalı"
+   ],
+   "remedies": [
+    "Çıkış tarafındaki manyetik kontaktörü kontrol edin",
+    "Çıkış kablolamasını kontrol edin"
+   ],
+   "page": 230
+  },
+  {
+   "code": "IOL",
+   "name": "İnvertör aşırı yük",
+   "causes": [
+    "Yük motorun nominal kapasitesinden büyük",
+    "Tork artırma (torque boost) seviyesi çok yüksek"
+   ],
+   "remedies": [
+    "Motor ve invertörü daha yüksek kapasiteli modellerle değiştirin",
+    "Tork artırma seviyesini azaltın"
+   ],
+   "page": 230
+  },
+  {
+   "code": "rOt",
+   "name": "Röle açık",
+   "causes": [
+    "Giriş gücü kararsız veya ilk şarj devresi arızası (yalnız 0.4–2.2 kW modeller)",
+    "LVT arızasından sonra 1 sn içinde yeniden açılırsa oluşabilir"
+   ],
+   "remedies": [
+    "Gücü kapatıp yeniden açın",
+    "Sorun sürerse invertörü kullanmayı bırakın ve bayi veya LS ELECTRIC müşteri hizmetleri ile iletişime geçin"
+   ],
+   "page": 230
+  },
+  {
+   "code": "OHt",
+   "name": "Aşırı ısınma",
+   "causes": [
+    "Soğutma sisteminde sorun var",
+    "İnvertör soğutma fanı uzun süre çalıştırıldı",
+    "Ortam sıcaklığı çok yüksek"
+   ],
+   "remedies": [
+    "Hava girişi, çıkışı veya havalandırmada yabancı cisim olup olmadığını kontrol edin",
+    "Soğutma fanını değiştirin",
+    "Ortam sıcaklığını 50℃'nin altında tutun"
+   ],
+   "page": 231
+  },
+  {
+   "code": "ntC",
+   "name": "NTC açık",
+   "causes": [
+    "Ortam sıcaklığı çok düşük",
+    "İnvertördeki iç sıcaklık sensörü arızalı"
+   ],
+   "remedies": [
+    "Ortam sıcaklığını -10℃'nin üzerinde tutun",
+    "Bayi veya LS ELECTRIC müşteri hizmetleri ile iletişime geçin"
+   ],
+   "page": 231
+  },
+  {
+   "code": "FAn",
+   "name": "Fan arızası",
+   "causes": [
+    "Soğutma fanının hava girişini yabancı cisim tıkıyor",
+    "Soğutma fanının değiştirilmesi gerekiyor",
+    "Fan aşırı yüklü, konnektörleri çıkmış veya parçaları kırık"
+   ],
+   "remedies": [
+    "Hava girişi veya çıkışındaki yabancı cismi çıkarın",
+    "Soğutma fanını değiştirin",
+    "Nedeni giderildiğinde fan arızası temizlenir ve fan normal çalışır"
+   ],
+   "page": 231
+  },
+  {
+   "code": "EtA",
+   "name": "Harici arıza A",
+   "causes": [
+    "Çok fonksiyonlu giriş EtA ise: NPN/P24'te CM ile kısa devre sinyali, PNP'de kısa devre sinyali oluştuğunda"
+   ],
+   "remedies": [],
+   "page": 231
+  },
+  {
+   "code": "EtB",
+   "name": "Harici arıza B",
+   "causes": [
+    "Çok fonksiyonlu giriş EtB ise: NPN/P24'te CM ile açık devre sinyali, PNP'de açık devre sinyali oluştuğunda"
+   ],
+   "remedies": [],
+   "page": 231
+  },
+  {
+   "code": "COM",
+   "name": "Haberleşme",
+   "causes": [
+    "Ana DSP ile IO CPU arasındaki haberleşme 500 ms'den uzun süre kesildiğinde"
+   ],
+   "remedies": [],
+   "page": 231
+  },
+  {
+   "code": "nbr",
+   "name": "Fren sinyali",
+   "causes": [
+    "Harici fren sinyali işletimi sırasında çıkış akımı Ad41 değerinin altında kaldığında (OU31 veya OU32 = 19 ayarlı olmalı)"
+   ],
+   "remedies": [],
+   "page": 231
+  },
+  {
+   "code": "hold",
+   "name": "IO kartı arızası",
+   "causes": [
+    "Güç verilirken IO kartı ile haberleşme yok",
+    "Güç verildikten sonra haberleşme kesilirse sürekli görüntülenir"
+   ],
+   "remedies": [],
+   "page": 231
+  },
+  {
+   "code": "errc",
+   "name": "IO kartı haberleşme",
+   "causes": [
+    "Normal bağlandıktan sonra haberleşme 2 sn'den uzun süre kesildiğinde"
+   ],
+   "remedies": [],
+   "page": 231
+  }
+ ],
  "diagrams": [
   {
    "id": "sekil-1",
