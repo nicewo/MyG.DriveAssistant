@@ -25,3 +25,18 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-cp2000`: bu tablolarla ilgili H
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:06, sonnet)
+Local build: dotnet ok
+
+Klemens ve register tabloları `logs/kilavuz/tablo/delta-cp2000_90.txt` dosyasına yazıldı. `ozet` çıktısında "Klemens tablosu" ve "Register adresleri" artık eksik görünmüyor, 0 hata var. Kalan eksikler ve tek şüpheli kayıt (06-00) bu iki tabloyla ilgili değil.
+Dikkat edilmesi gerekenler:
+- **Adresler:** Kılavuzun 332. sayfasında güç faktörü açısı, moment, devir gibi değerler `201AH`–`201FH` olarak basılı. BACnet tablosunda (sayfa 511) açı `210AH`, devir `210CH`. Muhtemelen baskı hatası. Adresleri basıldığı gibi bıraktım, açı ve devir satırlarına not düştüm. Sahada önce `210xH` adreslerini de dene (donanimda dogrulanmadi).
+- **2002H:** Bit anlamları metinden çıkmadı, `Kılavuzdan okunamadı` yazdım.
+- **Ölçek:** Frekans için kılavuzda ölçek yazmadığından `-` bıraktım (2001H, 2102H, 2103H).
+- **Klemensler:** Liste 53, 65 ve 66. sayfalardan çıkarıldı. D ve üstü kasaların güç klemensi farkları ile genişletme kartı klemensleri ayrıca kontrol edilmedi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-cp2000_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-cp2000` → 0 hata; `git status --short` → boş çıktı
+Remaining: 2002H bit anlamları okunamadı; 201AH–201FH / 210xH adres çelişkisi donanimda dogrulanmadi; D+ kasa klemens farkları kontrol edilmedi
