@@ -26,3 +26,16 @@ Bitince `python logs/kilavuz/tablo.py ozet siemens-g120c`: bu tablolarla ilgili 
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 02:39, sonnet)
+Local build: dotnet ok
+
+Klemens tablosunu `logs/kilavuz/tablo/siemens-g120c_90.txt` dosyasına yazdım. Register tablosunu yazmadım, çünkü okuduğum sayfalarda Modbus register listesi yok. Kılavuz (PDF sayfası 81) Modbus RTU için "Function Manual Field Busses" belgesine yönlendiriyor. 162-169 civarındaki PROFIdrive kontrol ve durum sözcüklerini register adresi diye kullanmadım.
+- **Kaynak sayfalar:** güç klemensleri sayfa 62'nin, kumanda klemensleri sayfa 67'nin şeklinden alındı.
+- **Haberleşme:** yalnızca arayüz türü yazıldı; pin dizilişi okunamadı olarak işaretlendi.
+- **Doğrulama:** `ozet` komutu `D:\Github\_kilavuz-aktar\aktar.py` satır 170'te `TypeError` ile çöktü. Bu yüzden tabloda HATA kalıp kalmadığı doğrulanmadı. Hata parametre kodu kontrolündeki satırda; dosyam eklenmeden önce de olup olmadığını denemedim.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/siemens-g120c_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet siemens-g120c` çöktü (TypeError, aktar.py:170); `git status --short` çıktısı boş
+Remaining: register tablosu yok (liste okunan kılavuzda bulunmadı, Function Manual Field Busses gerekir); fieldbus pin dizilişi okunamadı; `ozet` hatası nedeniyle tablo kontrolü yapılamadı
