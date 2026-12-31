@@ -1,0 +1,6250 @@
+{
+ "schema": 1,
+ "driveId": "danfoss-fc51",
+ "source": {
+  "title": "Danfoss FC 51",
+  "revision": "belirtilmemiş",
+  "url": "https://files.danfoss.com/test/Drives/MG02C702.pdf"
+ },
+ "complete": false,
+ "missing": [
+  "5 parametre kılavuzda geçiyor, listede yok",
+  "Register adresleri"
+ ],
+ "groups": [
+  {
+   "code": "0",
+   "name": "Çalıştırma/Gösterge",
+   "parameters": [
+    {
+     "code": "0-03",
+     "name": "Bölgesel ayarlar",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Uluslararası"
+      },
+      {
+       "value": "1",
+       "text": "ABD"
+      }
+     ],
+     "description": "Bölgeye göre motor nominal frekans ve güç varsayılanlarını belirler.",
+     "page": 13
+    },
+    {
+     "code": "0-04",
+     "name": "Elde modda açılışta çalışma durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Önceki duruma dön"
+      },
+      {
+       "value": "1",
+       "text": "Zorlanmış durdurma (referans eski)"
+      },
+      {
+       "value": "2",
+       "text": "Zorlanmış durdurma (referans 0)"
+      }
+     ],
+     "description": "Elde modda enerji geldiğinde motorun çalışıp çalışmayacağını belirler.",
+     "page": 13
+    },
+    {
+     "code": "0-10",
+     "name": "Aktif set-up",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "text": "Set-up 1"
+      },
+      {
+       "value": "2",
+       "text": "Set-up 2"
+      },
+      {
+       "value": "9",
+       "text": "Çoklu set-up"
+      }
+     ],
+     "description": "Motoru kontrol eden aktif set-up'ı seçer.",
+     "page": 13
+    },
+    {
+     "code": "0-11",
+     "name": "Düzenleme set-up'ı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "runChange": true,
+     "options": [
+      {
+       "value": "1",
+       "text": "Set-up 1"
+      },
+      {
+       "value": "2",
+       "text": "Set-up 2"
+      },
+      {
+       "value": "9",
+       "text": "Aktif set-up"
+      }
+     ],
+     "description": "LCP veya bus ile parametre düzenlenecek set-up'ı seçer.",
+     "page": 14
+    },
+    {
+     "code": "0-12",
+     "name": "Set-up bağlantısı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Bağlı değil"
+      },
+      {
+       "value": "1",
+       "text": "Bağlı"
+      }
+     ],
+     "description": "Set-up'lar arasında çalışırken geçiş için değiştirilemeyen değerleri eşitler.",
+     "page": 14
+    },
+    {
+     "code": "0-31",
+     "name": "Özel okuma minimum ölçeği",
+     "range": "0.00-9999.00",
+     "default": "0.00",
+     "description": "0 Hz'de gösterilecek özel okuma değerini belirler.",
+     "page": 14
+    },
+    {
+     "code": "0-32",
+     "name": "Özel okuma maksimum ölçeği",
+     "range": "0.00-9999.00",
+     "default": "100.0",
+     "description": "4-14 Motor Hız Üst Sınırındaki frekansta gösterilecek özel okuma değerini belirler.",
+     "page": 14
+    },
+    {
+     "code": "0-40",
+     "name": "LCP [Hand On] tuşu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "LCP'deki [Hand On] tuşunun işlevini etkinleştirir.",
+     "page": 14
+    },
+    {
+     "code": "0-41",
+     "name": "LCP [Off/Reset] tuşu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin (durdurma ve sıfırlama)"
+      },
+      {
+       "value": "2",
+       "text": "Yalnız sıfırlama"
+      }
+     ],
+     "description": "LCP'deki [Off/Reset] tuşunun durdurma ve arıza sıfırlama işlevini belirler.",
+     "page": 14
+    },
+    {
+     "code": "0-42",
+     "name": "LCP [Auto On] tuşu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "LCP'deki [Auto On] tuşunun işlevini etkinleştirir.",
+     "page": 14
+    },
+    {
+     "code": "0-50",
+     "name": "LCP kopyalama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "1",
+       "text": "Tümünü LCP'ye"
+      },
+      {
+       "value": "2",
+       "text": "Tümünü LCP'den"
+      },
+      {
+       "value": "3",
+       "text": "Motor boyutundan bağımsız LCP'den"
+      }
+     ],
+     "description": "LCP ile set-up verilerinin kopyalama yönünü belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 15
+    },
+    {
+     "code": "0-51",
+     "name": "Set-up kopyalama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Kopyalama yok"
+      },
+      {
+       "value": "1",
+       "text": "Set-up 1'den"
+      },
+      {
+       "value": "2",
+       "text": "Set-up 2'den"
+      },
+      {
+       "value": "9",
+       "text": "Fabrika ayarlarından"
+      }
+     ],
+     "description": "Seçilen set-up içeriğini düzenleme set-up'ına kopyalar.",
+     "page": 15
+    },
+    {
+     "code": "0-60",
+     "name": "Ana menü şifresi",
+     "range": "0-999",
+     "default": "0",
+     "description": "Ana menüye erişim şifresidir; 0 şifre olmadığı anlamına gelir.",
+     "page": 15
+    },
+    {
+     "code": "0-61",
+     "name": "Şifresiz ana/hızlı menü erişimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Tam erişim"
+      },
+      {
+       "value": "1",
+       "text": "Yalnız okuma"
+      },
+      {
+       "value": "2",
+       "text": "Erişim yok"
+      }
+     ],
+     "description": "Şifre tanımlı değilken ana ve hızlı menü erişim düzeyini belirler.",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "code": "1",
+   "name": "Yük/Motor",
+   "parameters": [
+    {
+     "code": "1-00",
+     "name": "Yapılandırma modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Hız açık döngü"
+      },
+      {
+       "value": "3",
+       "text": "Proses kapalı döngü"
+      }
+     ],
+     "description": "Uzak referans aktifken kullanılacak kontrol prensibini seçer.",
+     "page": 16
+    },
+    {
+     "code": "1-01",
+     "name": "Motor kontrol prensibi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "U/f"
+      },
+      {
+       "value": "1",
+       "text": "VVC+"
+      }
+     ],
+     "description": "Motor kontrol yöntemini seçer; U/f paralel bağlı motorlar için kullanılır.",
+     "page": 16
+    },
+    {
+     "code": "1-03",
+     "name": "Moment karakteristiği",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Sabit moment"
+      },
+      {
+       "value": "2",
+       "text": "Otomatik enerji optimizasyonu"
+      }
+     ],
+     "description": "Pompa ve fan uygulamalarında enerji tüketimini optimize eder.",
+     "page": 16
+    },
+    {
+     "code": "1-05",
+     "name": "El modu yapılandırması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "Hız açık döngü"
+      },
+      {
+       "value": "2",
+       "text": "1-00 ile aynı"
+      }
+     ],
+     "description": "Otomatik moddan el moduna geçişte referans işlemesini belirler.",
+     "page": 16
+    },
+    {
+     "code": "1-20",
+     "name": "Motor gücü [kW]/[HP]",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "kW/HP",
+     "runChange": false,
+     "options": [
+      {
+       "value": "1",
+       "text": "0.09 kW/0.12 HP"
+      },
+      {
+       "value": "2",
+       "text": "0.12 kW/0.16 HP"
+      },
+      {
+       "value": "3",
+       "text": "0.18 kW/0.25 HP"
+      },
+      {
+       "value": "4",
+       "text": "0.25 kW/0.33 HP"
+      },
+      {
+       "value": "5",
+       "text": "0.37 kW/0.50 HP"
+      },
+      {
+       "value": "6",
+       "text": "0.55 kW/0.75 HP"
+      },
+      {
+       "value": "7",
+       "text": "0.75 kW/1.00 HP"
+      },
+      {
+       "value": "8",
+       "text": "1.10 kW/1.50 HP"
+      },
+      {
+       "value": "9",
+       "text": "1.50 kW/2.00 HP"
+      },
+      {
+       "value": "10",
+       "text": "2.20 kW/3.00 HP"
+      },
+      {
+       "value": "11",
+       "text": "3.00 kW/4.00 HP"
+      },
+      {
+       "value": "12",
+       "text": "3.70 kW/5.00 HP"
+      },
+      {
+       "value": "13",
+       "text": "4.00 kW/5.40 HP"
+      },
+      {
+       "value": "14",
+       "text": "5.50 kW/7.50 HP"
+      },
+      {
+       "value": "15",
+       "text": "7.50 kW/10.0 HP"
+      },
+      {
+       "value": "16",
+       "text": "11.00 kW/15.00 HP"
+      },
+      {
+       "value": "17",
+       "text": "15.00 kW/20.00 HP"
+      },
+      {
+       "value": "18",
+       "text": "18.50 kW/25.00 HP"
+      },
+      {
+       "value": "19",
+       "text": "22.00 kW/29.50 HP"
+      },
+      {
+       "value": "20",
+       "text": "30.00 kW/40.00 HP"
+      }
+     ],
+     "description": "Plaka verisindeki motor gücünü seçer.",
+     "page": 16
+    },
+    {
+     "code": "1-22",
+     "name": "Motor gerilimi (U_m.n)",
+     "range": "50-999",
+     "default": "230/400",
+     "unit": "V",
+     "runChange": false,
+     "description": "Plaka verisindeki motor gerilimini girer.",
+     "page": 17
+    },
+    {
+     "code": "1-23",
+     "name": "Motor frekansı (f_m.n)",
+     "range": "20-400",
+     "default": "50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Plaka verisindeki motor frekansını girer.",
+     "page": 17
+    },
+    {
+     "code": "1-24",
+     "name": "Motor akımı (I_m.n)",
+     "range": "0.01-100.00",
+     "default": "M-tipine bağlı",
+     "unit": "A",
+     "runChange": false,
+     "description": "Plaka verisindeki motor akımını girer.",
+     "page": 17
+    },
+    {
+     "code": "1-25",
+     "name": "Motor nominal hızı (n_m.n)",
+     "range": "100-9999",
+     "default": "M-tipine bağlı",
+     "unit": "RPM",
+     "runChange": false,
+     "description": "Plaka verisindeki motor nominal hızını girer.",
+     "page": 17
+    },
+    {
+     "code": "1-29",
+     "name": "Otomatik motor ayarı (AMT)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Kapalı"
+      },
+      {
+       "value": "2",
+       "text": "AMT etkin"
+      }
+     ],
+     "description": "Motor performansını optimize etmek için otomatik motor ayarını yapar.",
+     "notes": [
+      "Soğuk motorda çalıştırın"
+     ],
+     "page": 17
+    },
+    {
+     "code": "1-30",
+     "name": "Stator direnci (Rs)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "Motor verisine bağlı",
+     "unit": "Ohm",
+     "runChange": false,
+     "description": "Stator direnç değerini ayarlar.",
+     "page": 17
+    },
+    {
+     "code": "1-33",
+     "name": "Stator kaçak reaktansı (X1)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "Motor verisine bağlı",
+     "unit": "Ohm",
+     "runChange": false,
+     "description": "Motorun stator kaçak reaktans değerini ayarlar.",
+     "page": 17
+    },
+    {
+     "code": "1-35",
+     "name": "Ana reaktans (X2)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "Motor verisine bağlı",
+     "unit": "Ohm",
+     "runChange": false,
+     "description": "Motorun ana reaktans değerini ayarlar.",
+     "page": 17
+    },
+    {
+     "code": "1-50",
+     "name": "Sıfır hızda mıknatıslanma",
+     "range": "0-300",
+     "default": "100",
+     "unit": "%",
+     "description": "Düşük hızda nominal mıknatıslanma akımının yüzdesini ayarlar.",
+     "page": 17
+    },
+    {
+     "code": "1-52",
+     "name": "Normal mıknatıslanma min. hızı",
+     "range": "0.0-10.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Normal mıknatıslanma akımı için gereken frekansı ayarlar.",
+     "page": 18
+    },
+    {
+     "code": "1-55",
+     "name": "U/f karakteristiği - U",
+     "range": "0.0-999.9",
+     "default": "0.0",
+     "unit": "V",
+     "description": "Her frekans noktasındaki gerilimi girerek U/f karakteristiğini oluşturur.",
+     "notes": [
+      "Dizi [0-5], yalnız U/f modunda geçerli"
+     ],
+     "page": 18
+    },
+    {
+     "code": "1-56",
+     "name": "U/f karakteristiği - F",
+     "range": "0.0-1000.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "1-55 gerilim noktalarına karşılık gelen frekans noktalarını girer.",
+     "notes": [
+      "Dizi [0-5], yalnız U/f modunda geçerli"
+     ],
+     "page": 18
+    },
+    {
+     "code": "1-60",
+     "name": "Düşük hız yük kompanzasyonu",
+     "range": "0-199",
+     "default": "100",
+     "unit": "%",
+     "description": "Düşük hızda çalışırken yüke göre kompanzasyon yüzdesini ayarlar.",
+     "page": 18
+    },
+    {
+     "code": "1-61",
+     "name": "Yüksek hız yük kompanzasyonu",
+     "range": "0-199",
+     "default": "100",
+     "unit": "%",
+     "description": "Yüksek hızda çalışırken yüke göre kompanzasyon yüzdesini ayarlar.",
+     "page": 19
+    },
+    {
+     "code": "1-62",
+     "name": "Kayma kompanzasyonu",
+     "range": "-400-399",
+     "default": "100",
+     "unit": "%",
+     "description": "Yüke bağlı motor kaymasını kompanse eder.",
+     "page": 19
+    },
+    {
+     "code": "1-63",
+     "name": "Kayma kompanzasyonu süresi",
+     "range": "0.05-5.00",
+     "default": "0.10",
+     "unit": "s",
+     "description": "Kayma kompanzasyonunun tepki süresini ayarlar.",
+     "notes": [
+      "Düşük değer hızlı, yüksek değer yavaş tepki verir"
+     ],
+     "page": 19
+    },
+    {
+     "code": "1-71",
+     "name": "Başlatma gecikmesi",
+     "range": "0.0-10.0",
+     "default": "0.0",
+     "unit": "s",
+     "description": "Başlatma komutu ile motorun hızlanması arasındaki süreyi belirler.",
+     "page": 19
+    },
+    {
+     "code": "1-72",
+     "name": "Başlatma fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "DC tutma/gecikme süresi"
+      },
+      {
+       "value": "1",
+       "text": "DC fren/gecikme süresi"
+      },
+      {
+       "value": "2",
+       "text": "Serbest bırakma/gecikme süresi"
+      }
+     ],
+     "description": "Başlatma gecikmesi sırasında motorun davranışını belirler.",
+     "page": 19
+    },
+    {
+     "code": "1-73",
+     "name": "Uçuş başlatma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "Dönen motoru yakalayarak yeniden başlatmayı etkinleştirir.",
+     "notes": [
+      "Asansör uygulamaları için uygun değildir"
+     ],
+     "page": 19
+    },
+    {
+     "code": "1-80",
+     "name": "Durmada fonksiyon",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Serbest bırakma"
+      },
+      {
+       "value": "1",
+       "text": "DC tutma"
+      }
+     ],
+     "description": "Durdurma komutunda ve minimum hızın altında uygulanacak fonksiyonu seçer.",
+     "page": 19
+    },
+    {
+     "code": "1-82",
+     "name": "Durmada fonksiyon için min. hız",
+     "range": "0.0-20.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "1-80 fonksiyonunun etkinleşeceği hızı belirler.",
+     "page": 19
+    },
+    {
+     "code": "1-90",
+     "name": "Motor termal koruma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Koruma yok"
+      },
+      {
+       "value": "1",
+       "text": "Termistör uyarısı"
+      },
+      {
+       "value": "2",
+       "text": "Termistör alarmı"
+      },
+      {
+       "value": "3",
+       "text": "ETR uyarısı"
+      },
+      {
+       "value": "4",
+       "text": "ETR alarmı"
+      }
+     ],
+     "description": "Motor sıcaklığını termistör ya da ETR ile izler.",
+     "page": 20
+    },
+    {
+     "code": "1-93",
+     "name": "Termistör kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Yok"
+      },
+      {
+       "value": "1",
+       "text": "Analog giriş 53"
+      },
+      {
+       "value": "6",
+       "text": "Dijital giriş 29"
+      }
+     ],
+     "description": "Termistörün bağlı olduğu giriş terminalini seçer.",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "code": "2",
+   "name": "Frenler",
+   "parameters": [
+    {
+     "code": "2-00",
+     "name": "DC tutma akımı",
+     "range": "0-100",
+     "default": "50",
+     "unit": "%",
+     "description": "Motoru tutmak ya da ön ısıtmak için DC akımını nominal akımın yüzdesi olarak ayarlar.",
+     "notes": [
+      "100 değeri uzun süre kullanılmamalı"
+     ],
+     "page": 21
+    },
+    {
+     "code": "2-01",
+     "name": "DC fren akımı",
+     "range": "0-150",
+     "default": "50",
+     "unit": "%",
+     "description": "Dönen motoru durdurmak için uygulanacak DC akımını ayarlar.",
+     "page": 21
+    },
+    {
+     "code": "2-02",
+     "name": "DC fren süresi",
+     "range": "0.0-60",
+     "default": "10.0",
+     "unit": "s",
+     "description": "DC fren akımının uygulanma süresini belirler.",
+     "notes": [
+      "Başlatmada DC fren seçiliyse başlatma gecikmesi süresi geçerlidir"
+     ],
+     "page": 21
+    },
+    {
+     "code": "2-04",
+     "name": "DC fren devreye girme hızı",
+     "range": "0.0-400.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Yavaşlarken DC fren akımını devreye sokan hızı belirler.",
+     "notes": [
+      "0 ise fonksiyon kapalıdır"
+     ],
+     "page": 21
+    },
+    {
+     "code": "2-10",
+     "name": "Fren fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Kapalı"
+      },
+      {
+       "value": "1",
+       "text": "Direnç freni"
+      },
+      {
+       "value": "2",
+       "text": "AC fren"
+      }
+     ],
+     "description": "Dinamik fren yöntemini seçer.",
+     "notes": [
+      "Direnç freni için harici direnç gerekir"
+     ],
+     "page": 21
+    },
+    {
+     "code": "2-11",
+     "name": "Fren direnci (Ohm)",
+     "range": "5-5000",
+     "default": "5",
+     "unit": "Ohm",
+     "description": "Fren direnci değerini ayarlar.",
+     "notes": [
+      "Yalnız dahili dinamik frenli modellerde geçerli"
+     ],
+     "page": 21
+    },
+    {
+     "code": "2-16",
+     "name": "AC fren maks. akımı",
+     "range": "0.0-150.0",
+     "default": "100.0",
+     "unit": "%",
+     "description": "AC frenlemede motorun aşırı ısınmasını önlemek için izin verilen akımı sınırlar.",
+     "page": 21
+    },
+    {
+     "code": "2-17",
+     "name": "Aşırı gerilim kontrolü (OVC)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin, durdurmada değil"
+      },
+      {
+       "value": "2",
+       "text": "Etkin"
+      }
+     ],
+     "description": "Yük kaynaklı DC link aşırı gerilimini azaltmak için OVC'yi etkinleştirir.",
+     "notes": [
+      "2-10 Fren fonksiyonu direnç frenine ayarlıysa OVC etkin olsa da devre dışı kalır."
+     ],
+     "page": 22
+    },
+    {
+     "code": "2-20",
+     "name": "Fren bırakma akımı",
+     "range": "0.00-100",
+     "default": "0.00",
+     "unit": "A",
+     "description": "Mekanik frenin açılacağı motor akımını belirler.",
+     "notes": [
+      "Başlangıç gecikmesi geçtikten sonra akım bu değerin altındaysa frekans çevirici trip verir."
+     ],
+     "page": 22
+    },
+    {
+     "code": "2-22",
+     "name": "Mekanik fren etkinleştirme hızı",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "description": "Rampa ile durduğunda motor bu hızın altına inince mekanik fren devreye girer.",
+     "notes": [
+      "Fren, trip veya alarmda otomatik devreye girer."
+     ],
+     "page": 22
+    }
+   ]
+  },
+  {
+   "code": "3",
+   "name": "Referanslar/Rampalar",
+   "parameters": [
+    {
+     "code": "3-00",
+     "name": "Referans aralığı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Min ile Max arası"
+      },
+      {
+       "value": "1",
+       "text": "-Max ile +Max arası"
+      }
+     ],
+     "description": "Referans ve geri besleme sinyallerinin aralığını seçer.",
+     "page": 23
+    },
+    {
+     "code": "3-02",
+     "name": "Minimum referans",
+     "range": "-4999-4999",
+     "default": "0.00",
+     "description": "Toplam referansın alt sınırını belirler.",
+     "page": 23
+    },
+    {
+     "code": "3-03",
+     "name": "Maksimum referans",
+     "range": "-4999-4999",
+     "default": "50.00",
+     "description": "Toplam referansın üst sınırını belirler.",
+     "page": 23
+    },
+    {
+     "code": "3-10",
+     "name": "Önayarlı referans",
+     "range": "-100.00-100.00",
+     "default": "0.00",
+     "unit": "%",
+     "description": "8 önayarlı referanstan her biri için değer tanımlar.",
+     "notes": [
+      "Dizi, dizin 0-7."
+     ],
+     "page": 23
+    },
+    {
+     "code": "3-11",
+     "name": "Jog hızı",
+     "range": "0.0-400.0",
+     "default": "5.0",
+     "unit": "Hz",
+     "description": "Jog sinyali aktifken sabit çıkış hızını belirler.",
+     "page": 23
+    },
+    {
+     "code": "3-12",
+     "name": "Yakalama/yavaşlatma değeri",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "description": "Yakalama/yavaşlatma komutu aktifken referansa bu yüzde değeri uygulanır.",
+     "page": 24
+    },
+    {
+     "code": "3-14",
+     "name": "Önayarlı bağıl referans",
+     "range": "-100.00-100.00",
+     "default": "0.00",
+     "unit": "%",
+     "description": "Değişken referansa eklenecek sabit yüzde değerini tanımlar.",
+     "page": 24
+    },
+    {
+     "code": "3-15",
+     "name": "Referans 1 kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Fonksiyon yok"
+      },
+      {
+       "value": "1",
+       "text": "Analog giriş 53"
+      },
+      {
+       "value": "2",
+       "text": "Analog giriş 60"
+      },
+      {
+       "value": "8",
+       "text": "Darbe girişi 33"
+      },
+      {
+       "value": "11",
+       "text": "Yerel bus referansı"
+      },
+      {
+       "value": "21",
+       "text": "LCP potansiyometresi"
+      }
+     ],
+     "description": "Birinci referans sinyalinin kaynağını seçer.",
+     "page": 24
+    },
+    {
+     "code": "3-16",
+     "name": "Referans 2 kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "2",
+     "options": [
+      {
+       "value": "0",
+       "text": "Fonksiyon yok"
+      },
+      {
+       "value": "1",
+       "text": "Analog giriş 53"
+      },
+      {
+       "value": "2",
+       "text": "Analog giriş 60"
+      },
+      {
+       "value": "8",
+       "text": "Darbe girişi 33"
+      },
+      {
+       "value": "11",
+       "text": "Yerel bus referansı"
+      },
+      {
+       "value": "21",
+       "text": "LCP potansiyometresi"
+      }
+     ],
+     "description": "İkinci referans sinyalinin kaynağını seçer.",
+     "page": 24
+    },
+    {
+     "code": "3-17",
+     "name": "Referans 3 kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "11",
+     "options": [
+      {
+       "value": "0",
+       "text": "Fonksiyon yok"
+      },
+      {
+       "value": "1",
+       "text": "Analog giriş 53"
+      },
+      {
+       "value": "2",
+       "text": "Analog giriş 60"
+      },
+      {
+       "value": "8",
+       "text": "Darbe girişi 33"
+      },
+      {
+       "value": "11",
+       "text": "Yerel bus referansı"
+      },
+      {
+       "value": "21",
+       "text": "LCP potansiyometresi"
+      }
+     ],
+     "description": "Üçüncü referans sinyalinin kaynağını seçer.",
+     "page": 24
+    },
+    {
+     "code": "3-18",
+     "name": "Bağıl ölçekleme referans kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Fonksiyon yok"
+      },
+      {
+       "value": "1",
+       "text": "Analog giriş 53"
+      },
+      {
+       "value": "2",
+       "text": "Analog giriş 60"
+      },
+      {
+       "value": "8",
+       "text": "Darbe girişi 33"
+      },
+      {
+       "value": "11",
+       "text": "Yerel bus referansı"
+      },
+      {
+       "value": "21",
+       "text": "LCP potansiyometresi"
+      }
+     ],
+     "description": "3-14 sabit değerine eklenecek değişken değerin kaynağını seçer.",
+     "page": 24
+    },
+    {
+     "code": "3-40",
+     "name": "Rampa 1 tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Lineer"
+      },
+      {
+       "value": "2",
+       "text": "S-rampa"
+      }
+     ],
+     "description": "Rampa 1 için hızlanma ve yavaşlama eğrisi tipini seçer.",
+     "page": 25
+    },
+    {
+     "code": "3-41",
+     "name": "Rampa 1 yükselme süresi",
+     "range": "0.05-3600.00",
+     "default": "Boyuta bağlı",
+     "unit": "s",
+     "description": "0 Hz'den motor nominal frekansına (1-23) çıkış süresini belirler.",
+     "notes": [
+      "Fabrika değeri motor boyutuna bağlıdır."
+     ],
+     "page": 25
+    },
+    {
+     "code": "3-42",
+     "name": "Rampa 1 azalma süresi",
+     "range": "0.05-3600.00",
+     "default": "Boyuta bağlı",
+     "unit": "s",
+     "description": "Motor nominal frekansından 0 Hz'e iniş süresini belirler.",
+     "notes": [
+      "Fabrika değeri motor boyutuna bağlıdır. Aşırı gerilimi önleyecek süre seçilmelidir."
+     ],
+     "page": 25
+    },
+    {
+     "code": "3-50",
+     "name": "Rampa 2 tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Lineer"
+      },
+      {
+       "value": "2",
+       "text": "S-rampa"
+      }
+     ],
+     "description": "Rampa 2 için hızlanma ve yavaşlama eğrisi tipini seçer.",
+     "page": 25
+    },
+    {
+     "code": "3-51",
+     "name": "Rampa 2 yükselme süresi",
+     "range": "0.05-3600.00",
+     "default": "Boyuta bağlı",
+     "unit": "s",
+     "description": "0 Hz'den motor nominal frekansına çıkış süresini belirler.",
+     "notes": [
+      "Fabrika değeri motor boyutuna bağlıdır."
+     ],
+     "page": 25
+    },
+    {
+     "code": "3-52",
+     "name": "Rampa 2 azalma süresi",
+     "range": "0.05-3600.00",
+     "default": "Boyuta bağlı",
+     "unit": "s",
+     "description": "Motor nominal frekansından 0 Hz'e iniş süresini belirler.",
+     "notes": [
+      "Fabrika değeri motor boyutuna bağlıdır."
+     ],
+     "page": 26
+    },
+    {
+     "code": "3-80",
+     "name": "Jog rampa süresi",
+     "range": "0.05-3600.00",
+     "default": "Boyuta bağlı",
+     "unit": "s",
+     "description": "Jog aktifken uygulanan lineer rampa süresini belirler.",
+     "notes": [
+      "Yükselme ve azalma süresi eşittir."
+     ],
+     "page": 26
+    },
+    {
+     "code": "3-81",
+     "name": "Hızlı durdurma rampa süresi",
+     "range": "0.05-3600.00",
+     "default": "Boyuta bağlı",
+     "unit": "s",
+     "description": "Hızlı durdurma (Q-stop) aktifken uygulanan lineer rampa süresini belirler.",
+     "notes": [
+      "Fabrika değeri motor boyutuna bağlıdır."
+     ],
+     "page": 26
+    }
+   ]
+  },
+  {
+   "code": "4",
+   "name": "Limitler/Uyarılar",
+   "parameters": [
+    {
+     "code": "4-10",
+     "name": "Motor hız yönü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0 veya 2",
+     "options": [
+      {
+       "value": "0",
+       "text": "Saat yönü"
+      },
+      {
+       "value": "1",
+       "text": "Saat yönünün tersi"
+      },
+      {
+       "value": "2",
+       "text": "Her iki yön"
+      }
+     ],
+     "description": "Motorun izin verilen dönüş yönünü belirler.",
+     "notes": [
+      "Kılavuzda [0] ve [2] iki seçenek de * işaretli. Motor çalışırken değiştirilemez."
+     ],
+     "page": 27
+    },
+    {
+     "code": "4-12",
+     "name": "Motor hız alt sınırı",
+     "range": "0.0-400.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Motorun minimum çıkış frekansını belirler.",
+     "notes": [
+      "Mutlak değerdir, bu sınırdan sapma olamaz."
+     ],
+     "page": 27
+    },
+    {
+     "code": "4-14",
+     "name": "Motor hız üst sınırı",
+     "range": "0.0-400.0",
+     "default": "65.0",
+     "unit": "Hz",
+     "description": "Motorun maksimum çıkış frekansını belirler.",
+     "notes": [
+      "Mutlak değerdir, bu sınırdan sapma olamaz."
+     ],
+     "page": 27
+    },
+    {
+     "code": "4-16",
+     "name": "Motor modu tork limiti",
+     "range": "0-400",
+     "default": "150",
+     "unit": "%",
+     "description": "Motor çalışma modu için tork limitini belirler.",
+     "notes": [
+      "Ayar, 1-00 ve 1-25 değiştiğinde otomatik olarak fabrika değerine dönmez."
+     ],
+     "page": 27
+    },
+    {
+     "code": "4-17",
+     "name": "Üretici modu tork limiti",
+     "range": "0-400",
+     "default": "100",
+     "unit": "%",
+     "description": "Üretici (generatör) modu için tork limitini belirler.",
+     "notes": [
+      "Ayar, 1-00 ve 1-25 değiştiğinde otomatik olarak fabrika değerine dönmez."
+     ],
+     "page": 27
+    },
+    {
+     "code": "4-40",
+     "name": "Uyarı frekansı alt",
+     "range": "0.0-4-41 değerine bağlı",
+     "default": "0.00",
+     "unit": "Hz",
+     "description": "Motor hızı bu değerin altına düşünce SPEED LOW uyarısı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 10 set edilir."
+     ],
+     "page": 28
+    },
+    {
+     "code": "4-41",
+     "name": "Uyarı frekansı üst",
+     "range": "4-40 değerine bağlı-400.0",
+     "default": "400.0",
+     "unit": "Hz",
+     "description": "Motor hızı bu değeri aşınca SPEED HIGH uyarısı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 9 set edilir."
+     ],
+     "page": 28
+    },
+    {
+     "code": "4-50",
+     "name": "Uyarı akımı alt",
+     "range": "0.00-26.00",
+     "default": "0.00",
+     "unit": "A",
+     "description": "Motor akımı bu değerin altına düşünce uyarı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 8 set edilir."
+     ],
+     "page": 28
+    },
+    {
+     "code": "4-51",
+     "name": "Uyarı akımı üst",
+     "range": "0.00-26.00",
+     "default": "26.00",
+     "unit": "A",
+     "description": "Motor akımı bu değeri aşınca uyarı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 7 set edilir."
+     ],
+     "page": 28
+    },
+    {
+     "code": "4-54",
+     "name": "Uyarı referansı alt",
+     "range": "-4999.000-4-55 değerine bağlı",
+     "default": "-4999.000",
+     "description": "Gerçek referans bu değerin altına düşünce uyarı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 20 set edilir."
+     ],
+     "page": 28
+    },
+    {
+     "code": "4-55",
+     "name": "Uyarı referansı üst",
+     "range": "4-54 değerine bağlı-4999.000",
+     "default": "4999.000",
+     "description": "Gerçek referans bu değeri aşınca uyarı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 19 set edilir."
+     ],
+     "page": 29
+    },
+    {
+     "code": "4-56",
+     "name": "Uyarı geri besleme alt",
+     "range": "-4999.000-4-57 değerine bağlı",
+     "default": "-4999.000",
+     "description": "Geri besleme bu değerin altına düşünce uyarı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 6 set edilir."
+     ],
+     "page": 29
+    },
+    {
+     "code": "4-57",
+     "name": "Uyarı geri besleme üst",
+     "range": "4-56 değerine bağlı-4999.000",
+     "default": "4999.000",
+     "description": "Geri besleme bu değeri aşınca uyarı verir.",
+     "notes": [
+      "16-94 Ext. Status Word bit 5 set edilir."
+     ],
+     "page": 29
+    },
+    {
+     "code": "4-58",
+     "name": "Eksik motor fazı fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Kapalı"
+      },
+      {
+       "value": "1",
+       "text": "Açık"
+      }
+     ],
+     "description": "Motor fazı eksikse motor torkunun düştüğünü izler ve alarm verir.",
+     "notes": [
+      "Motor çalışırken değiştirilemez. Kapatmak motoru aşırı ısındırabilir."
+     ],
+     "page": 29
+    },
+    {
+     "code": "4-61",
+     "name": "Hız atlama başlangıcı [Hz]",
+     "range": "0.0-400.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Kaçınılacak hız aralığının bir sınırını belirler.",
+     "notes": [
+      "Dizi [2], dizin 0-1. 4-63 ile ters sınır girilmelidir."
+     ],
+     "page": 29
+    },
+    {
+     "code": "4-63",
+     "name": "Hız atlama bitişi [Hz]",
+     "range": "0.0-400.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Kaçınılacak hız aralığının diğer sınırını belirler.",
+     "notes": [
+      "Dizi [2], dizin 0-1. 4-61 ile ters sınır girilmelidir."
+     ],
+     "page": 29
+    }
+   ]
+  },
+  {
+   "code": "5",
+   "name": "Dijital giriş/çıkış",
+   "parameters": [
+    {
+     "code": "5-10",
+     "name": "Terminal 18 dijital girişi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "8",
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlem yok"
+      },
+      {
+       "value": "1",
+       "text": "Reset"
+      },
+      {
+       "value": "2",
+       "text": "Serbest duruş ters"
+      },
+      {
+       "value": "3",
+       "text": "Serbest duruş ve reset ters"
+      },
+      {
+       "value": "4",
+       "text": "Hızlı durdurma ters"
+      },
+      {
+       "value": "5",
+       "text": "DC fren ters"
+      },
+      {
+       "value": "6",
+       "text": "Durdurma ters"
+      },
+      {
+       "value": "8",
+       "text": "Start"
+      },
+      {
+       "value": "9",
+       "text": "Kilitli start"
+      },
+      {
+       "value": "10",
+       "text": "Yön değiştirme"
+      },
+      {
+       "value": "11",
+       "text": "Start ve yön değiştirme"
+      },
+      {
+       "value": "12",
+       "text": "İleri yönde start etkin"
+      },
+      {
+       "value": "13",
+       "text": "Ters yönde start etkin"
+      },
+      {
+       "value": "14",
+       "text": "Jog"
+      },
+      {
+       "value": "16",
+       "text": "Önayar referans biti 0"
+      },
+      {
+       "value": "17",
+       "text": "Önayar referans biti 1"
+      },
+      {
+       "value": "18",
+       "text": "Önayar referans biti 2"
+      },
+      {
+       "value": "19",
+       "text": "Referansı dondur"
+      },
+      {
+       "value": "20",
+       "text": "Çıkış frekansını dondur"
+      },
+      {
+       "value": "21",
+       "text": "Hız artır"
+      },
+      {
+       "value": "22",
+       "text": "Hız azalt"
+      },
+      {
+       "value": "23",
+       "text": "Set-up seçimi bit 0"
+      },
+      {
+       "value": "26",
+       "text": "Hassas durdurma ters (yalnız terminal 33)"
+      },
+      {
+       "value": "27",
+       "text": "Start ve hassas durdurma (yalnız terminal 33)"
+      },
+      {
+       "value": "28",
+       "text": "Yakalama"
+      },
+      {
+       "value": "29",
+       "text": "Yavaşlatma"
+      },
+      {
+       "value": "32",
+       "text": "Darbe girişi (yalnız terminal 33)"
+      },
+      {
+       "value": "34",
+       "text": "Rampa bit 0"
+      },
+      {
+       "value": "60",
+       "text": "Sayıcı A yukarı"
+      },
+      {
+       "value": "61",
+       "text": "Sayıcı A aşağı"
+      },
+      {
+       "value": "62",
+       "text": "Sayıcı A reset"
+      },
+      {
+       "value": "63",
+       "text": "Sayıcı B yukarı"
+      },
+      {
+       "value": "64",
+       "text": "Sayıcı B aşağı"
+      },
+      {
+       "value": "65",
+       "text": "Sayıcı B reset"
+      }
+     ],
+     "description": "Terminal 18 için dijital giriş fonksiyonunu seçer.",
+     "page": 31
+    },
+    {
+     "code": "5-11",
+     "name": "Terminal 19 dijital girişi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "10",
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlem yok"
+      },
+      {
+       "value": "1",
+       "text": "Reset"
+      },
+      {
+       "value": "2",
+       "text": "Serbest duruş ters"
+      },
+      {
+       "value": "3",
+       "text": "Serbest duruş ve reset ters"
+      },
+      {
+       "value": "4",
+       "text": "Hızlı durdurma ters"
+      },
+      {
+       "value": "5",
+       "text": "DC fren ters"
+      },
+      {
+       "value": "6",
+       "text": "Durdurma ters"
+      },
+      {
+       "value": "8",
+       "text": "Start"
+      },
+      {
+       "value": "9",
+       "text": "Kilitli start"
+      },
+      {
+       "value": "10",
+       "text": "Yön değiştirme"
+      },
+      {
+       "value": "11",
+       "text": "Start ve yön değiştirme"
+      },
+      {
+       "value": "12",
+       "text": "İleri yönde start etkin"
+      },
+      {
+       "value": "13",
+       "text": "Ters yönde start etkin"
+      },
+      {
+       "value": "14",
+       "text": "Jog"
+      },
+      {
+       "value": "16",
+       "text": "Önayar referans biti 0"
+      },
+      {
+       "value": "17",
+       "text": "Önayar referans biti 1"
+      },
+      {
+       "value": "18",
+       "text": "Önayar referans biti 2"
+      },
+      {
+       "value": "19",
+       "text": "Referansı dondur"
+      },
+      {
+       "value": "20",
+       "text": "Çıkış frekansını dondur"
+      },
+      {
+       "value": "21",
+       "text": "Hız artır"
+      },
+      {
+       "value": "22",
+       "text": "Hız azalt"
+      },
+      {
+       "value": "23",
+       "text": "Set-up seçimi bit 0"
+      },
+      {
+       "value": "26",
+       "text": "Hassas durdurma ters (yalnız terminal 33)"
+      },
+      {
+       "value": "27",
+       "text": "Start ve hassas durdurma (yalnız terminal 33)"
+      },
+      {
+       "value": "28",
+       "text": "Yakalama"
+      },
+      {
+       "value": "29",
+       "text": "Yavaşlatma"
+      },
+      {
+       "value": "32",
+       "text": "Darbe girişi (yalnız terminal 33)"
+      },
+      {
+       "value": "34",
+       "text": "Rampa bit 0"
+      },
+      {
+       "value": "60",
+       "text": "Sayıcı A yukarı"
+      },
+      {
+       "value": "61",
+       "text": "Sayıcı A aşağı"
+      },
+      {
+       "value": "62",
+       "text": "Sayıcı A reset"
+      },
+      {
+       "value": "63",
+       "text": "Sayıcı B yukarı"
+      },
+      {
+       "value": "64",
+       "text": "Sayıcı B aşağı"
+      },
+      {
+       "value": "65",
+       "text": "Sayıcı B reset"
+      }
+     ],
+     "description": "Terminal 19 için dijital giriş fonksiyonunu seçer.",
+     "page": 31
+    },
+    {
+     "code": "5-12",
+     "name": "Terminal 27 dijital girişi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlem yok"
+      },
+      {
+       "value": "1",
+       "text": "Reset"
+      },
+      {
+       "value": "2",
+       "text": "Serbest duruş ters"
+      },
+      {
+       "value": "3",
+       "text": "Serbest duruş ve reset ters"
+      },
+      {
+       "value": "4",
+       "text": "Hızlı durdurma ters"
+      },
+      {
+       "value": "5",
+       "text": "DC fren ters"
+      },
+      {
+       "value": "6",
+       "text": "Durdurma ters"
+      },
+      {
+       "value": "8",
+       "text": "Start"
+      },
+      {
+       "value": "9",
+       "text": "Kilitli start"
+      },
+      {
+       "value": "10",
+       "text": "Yön değiştirme"
+      },
+      {
+       "value": "11",
+       "text": "Start ve yön değiştirme"
+      },
+      {
+       "value": "12",
+       "text": "İleri yönde start etkin"
+      },
+      {
+       "value": "13",
+       "text": "Ters yönde start etkin"
+      },
+      {
+       "value": "14",
+       "text": "Jog"
+      },
+      {
+       "value": "16",
+       "text": "Önayar referans biti 0"
+      },
+      {
+       "value": "17",
+       "text": "Önayar referans biti 1"
+      },
+      {
+       "value": "18",
+       "text": "Önayar referans biti 2"
+      },
+      {
+       "value": "19",
+       "text": "Referansı dondur"
+      },
+      {
+       "value": "20",
+       "text": "Çıkış frekansını dondur"
+      },
+      {
+       "value": "21",
+       "text": "Hız artır"
+      },
+      {
+       "value": "22",
+       "text": "Hız azalt"
+      },
+      {
+       "value": "23",
+       "text": "Set-up seçimi bit 0"
+      },
+      {
+       "value": "26",
+       "text": "Hassas durdurma ters (yalnız terminal 33)"
+      },
+      {
+       "value": "27",
+       "text": "Start ve hassas durdurma (yalnız terminal 33)"
+      },
+      {
+       "value": "28",
+       "text": "Yakalama"
+      },
+      {
+       "value": "29",
+       "text": "Yavaşlatma"
+      },
+      {
+       "value": "32",
+       "text": "Darbe girişi (yalnız terminal 33)"
+      },
+      {
+       "value": "34",
+       "text": "Rampa bit 0"
+      },
+      {
+       "value": "60",
+       "text": "Sayıcı A yukarı"
+      },
+      {
+       "value": "61",
+       "text": "Sayıcı A aşağı"
+      },
+      {
+       "value": "62",
+       "text": "Sayıcı A reset"
+      },
+      {
+       "value": "63",
+       "text": "Sayıcı B yukarı"
+      },
+      {
+       "value": "64",
+       "text": "Sayıcı B aşağı"
+      },
+      {
+       "value": "65",
+       "text": "Sayıcı B reset"
+      }
+     ],
+     "description": "Terminal 27 için dijital giriş fonksiyonunu seçer.",
+     "page": 31
+    },
+    {
+     "code": "5-13",
+     "name": "Terminal 29 dijital girişi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "14",
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlem yok"
+      },
+      {
+       "value": "1",
+       "text": "Reset"
+      },
+      {
+       "value": "2",
+       "text": "Serbest duruş ters"
+      },
+      {
+       "value": "3",
+       "text": "Serbest duruş ve reset ters"
+      },
+      {
+       "value": "4",
+       "text": "Hızlı durdurma ters"
+      },
+      {
+       "value": "5",
+       "text": "DC fren ters"
+      },
+      {
+       "value": "6",
+       "text": "Durdurma ters"
+      },
+      {
+       "value": "8",
+       "text": "Start"
+      },
+      {
+       "value": "9",
+       "text": "Kilitli start"
+      },
+      {
+       "value": "10",
+       "text": "Yön değiştirme"
+      },
+      {
+       "value": "11",
+       "text": "Start ve yön değiştirme"
+      },
+      {
+       "value": "12",
+       "text": "İleri yönde start etkin"
+      },
+      {
+       "value": "13",
+       "text": "Ters yönde start etkin"
+      },
+      {
+       "value": "14",
+       "text": "Jog"
+      },
+      {
+       "value": "16",
+       "text": "Önayar referans biti 0"
+      },
+      {
+       "value": "17",
+       "text": "Önayar referans biti 1"
+      },
+      {
+       "value": "18",
+       "text": "Önayar referans biti 2"
+      },
+      {
+       "value": "19",
+       "text": "Referansı dondur"
+      },
+      {
+       "value": "20",
+       "text": "Çıkış frekansını dondur"
+      },
+      {
+       "value": "21",
+       "text": "Hız artır"
+      },
+      {
+       "value": "22",
+       "text": "Hız azalt"
+      },
+      {
+       "value": "23",
+       "text": "Set-up seçimi bit 0"
+      },
+      {
+       "value": "26",
+       "text": "Hassas durdurma ters (yalnız terminal 33)"
+      },
+      {
+       "value": "27",
+       "text": "Start ve hassas durdurma (yalnız terminal 33)"
+      },
+      {
+       "value": "28",
+       "text": "Yakalama"
+      },
+      {
+       "value": "29",
+       "text": "Yavaşlatma"
+      },
+      {
+       "value": "32",
+       "text": "Darbe girişi (yalnız terminal 33)"
+      },
+      {
+       "value": "34",
+       "text": "Rampa bit 0"
+      },
+      {
+       "value": "60",
+       "text": "Sayıcı A yukarı"
+      },
+      {
+       "value": "61",
+       "text": "Sayıcı A aşağı"
+      },
+      {
+       "value": "62",
+       "text": "Sayıcı A reset"
+      },
+      {
+       "value": "63",
+       "text": "Sayıcı B yukarı"
+      },
+      {
+       "value": "64",
+       "text": "Sayıcı B aşağı"
+      },
+      {
+       "value": "65",
+       "text": "Sayıcı B reset"
+      }
+     ],
+     "description": "Terminal 29 için dijital giriş fonksiyonunu seçer.",
+     "page": 31
+    },
+    {
+     "code": "5-15",
+     "name": "Terminal 33 dijital girişi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "16",
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlem yok"
+      },
+      {
+       "value": "1",
+       "text": "Reset"
+      },
+      {
+       "value": "2",
+       "text": "Serbest duruş ters"
+      },
+      {
+       "value": "3",
+       "text": "Serbest duruş ve reset ters"
+      },
+      {
+       "value": "4",
+       "text": "Hızlı durdurma ters"
+      },
+      {
+       "value": "5",
+       "text": "DC fren ters"
+      },
+      {
+       "value": "6",
+       "text": "Durdurma ters"
+      },
+      {
+       "value": "8",
+       "text": "Start"
+      },
+      {
+       "value": "9",
+       "text": "Kilitli start"
+      },
+      {
+       "value": "10",
+       "text": "Yön değiştirme"
+      },
+      {
+       "value": "11",
+       "text": "Start ve yön değiştirme"
+      },
+      {
+       "value": "12",
+       "text": "İleri yönde start etkin"
+      },
+      {
+       "value": "13",
+       "text": "Ters yönde start etkin"
+      },
+      {
+       "value": "14",
+       "text": "Jog"
+      },
+      {
+       "value": "16",
+       "text": "Önayar referans biti 0"
+      },
+      {
+       "value": "17",
+       "text": "Önayar referans biti 1"
+      },
+      {
+       "value": "18",
+       "text": "Önayar referans biti 2"
+      },
+      {
+       "value": "19",
+       "text": "Referansı dondur"
+      },
+      {
+       "value": "20",
+       "text": "Çıkış frekansını dondur"
+      },
+      {
+       "value": "21",
+       "text": "Hız artır"
+      },
+      {
+       "value": "22",
+       "text": "Hız azalt"
+      },
+      {
+       "value": "23",
+       "text": "Set-up seçimi bit 0"
+      },
+      {
+       "value": "26",
+       "text": "Hassas durdurma ters (yalnız terminal 33)"
+      },
+      {
+       "value": "27",
+       "text": "Start ve hassas durdurma (yalnız terminal 33)"
+      },
+      {
+       "value": "28",
+       "text": "Yakalama"
+      },
+      {
+       "value": "29",
+       "text": "Yavaşlatma"
+      },
+      {
+       "value": "32",
+       "text": "Darbe girişi (yalnız terminal 33)"
+      },
+      {
+       "value": "34",
+       "text": "Rampa bit 0"
+      },
+      {
+       "value": "60",
+       "text": "Sayıcı A yukarı"
+      },
+      {
+       "value": "61",
+       "text": "Sayıcı A aşağı"
+      },
+      {
+       "value": "62",
+       "text": "Sayıcı A reset"
+      },
+      {
+       "value": "63",
+       "text": "Sayıcı B yukarı"
+      },
+      {
+       "value": "64",
+       "text": "Sayıcı B aşağı"
+      },
+      {
+       "value": "65",
+       "text": "Sayıcı B reset"
+      }
+     ],
+     "description": "Terminal 33 için dijital giriş fonksiyonunu seçer.",
+     "page": 31
+    },
+    {
+     "code": "5-34",
+     "name": "Terminal 42 dijital çıkış açılış gecikmesi",
+     "range": "0.00-600.00",
+     "default": "0.01",
+     "unit": "s",
+     "description": "Terminal 42 dijital çıkışının açılma gecikmesini belirler.",
+     "page": 31
+    },
+    {
+     "code": "5-35",
+     "name": "Terminal 42 dijital çıkış kapanış gecikmesi",
+     "range": "0.00-600.00",
+     "default": "0.01",
+     "unit": "s",
+     "description": "Terminal 42 dijital çıkışının kapanma gecikmesini belirler.",
+     "page": 31
+    },
+    {
+     "code": "5-40",
+     "name": "Röle fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "İşlem yok"
+      },
+      {
+       "value": "1",
+       "text": "Kontrol hazır"
+      },
+      {
+       "value": "2",
+       "text": "Sürücü hazır"
+      },
+      {
+       "value": "3",
+       "text": "Sürücü hazır, uzaktan"
+      },
+      {
+       "value": "4",
+       "text": "Etkinleştirme hazır, uyarı yok"
+      },
+      {
+       "value": "5",
+       "text": "Sürücü çalışıyor"
+      },
+      {
+       "value": "6",
+       "text": "Çalışıyor, uyarı yok"
+      },
+      {
+       "value": "7",
+       "text": "Aralıkta çalışıyor, uyarı yok"
+      },
+      {
+       "value": "8",
+       "text": "Referansta çalışıyor, uyarı yok"
+      },
+      {
+       "value": "9",
+       "text": "Alarm"
+      },
+      {
+       "value": "10",
+       "text": "Alarm veya uyarı"
+      },
+      {
+       "value": "12",
+       "text": "Akım aralık dışında"
+      },
+      {
+       "value": "13",
+       "text": "Akım düşük"
+      },
+      {
+       "value": "14",
+       "text": "Akım yüksek"
+      },
+      {
+       "value": "16",
+       "text": "Frekans düşük"
+      },
+      {
+       "value": "17",
+       "text": "Frekans yüksek"
+      },
+      {
+       "value": "19",
+       "text": "Geri besleme düşük"
+      },
+      {
+       "value": "20",
+       "text": "Geri besleme yüksek"
+      },
+      {
+       "value": "21",
+       "text": "Termal uyarı"
+      },
+      {
+       "value": "22",
+       "text": "Hazır, termal uyarı yok"
+      },
+      {
+       "value": "23",
+       "text": "Uzaktan hazır, termal uyarı yok"
+      },
+      {
+       "value": "24",
+       "text": "Hazır, gerilim uygun"
+      },
+      {
+       "value": "25",
+       "text": "Ters yönde"
+      },
+      {
+       "value": "26",
+       "text": "Bus aktif"
+      },
+      {
+       "value": "28",
+       "text": "Fren, uyarı yok"
+      },
+      {
+       "value": "29",
+       "text": "Fren hazır, hata yok"
+      },
+      {
+       "value": "30",
+       "text": "Fren hatası (IGBT)"
+      },
+      {
+       "value": "32",
+       "text": "Mekanik fren kontrolü"
+      },
+      {
+       "value": "36",
+       "text": "Kontrol kelimesi bit 11"
+      },
+      {
+       "value": "41",
+       "text": "Referans düşük"
+      },
+      {
+       "value": "42",
+       "text": "Referans yüksek"
+      },
+      {
+       "value": "51",
+       "text": "Yerel referans aktif"
+      },
+      {
+       "value": "52",
+       "text": "Uzak referans aktif"
+      },
+      {
+       "value": "53",
+       "text": "Alarm yok"
+      },
+      {
+       "value": "54",
+       "text": "Start komutu aktif"
+      },
+      {
+       "value": "55",
+       "text": "Ters yönde çalışıyor"
+      },
+      {
+       "value": "56",
+       "text": "El modunda sürücü"
+      },
+      {
+       "value": "57",
+       "text": "Otomatik modda sürücü"
+      },
+      {
+       "value": "60",
+       "text": "Karşılaştırıcı 0"
+      },
+      {
+       "value": "61",
+       "text": "Karşılaştırıcı 1"
+      },
+      {
+       "value": "62",
+       "text": "Karşılaştırıcı 2"
+      },
+      {
+       "value": "63",
+       "text": "Karşılaştırıcı 3"
+      },
+      {
+       "value": "70",
+       "text": "Mantık kuralı 0"
+      },
+      {
+       "value": "71",
+       "text": "Mantık kuralı 1"
+      },
+      {
+       "value": "72",
+       "text": "Mantık kuralı 2"
+      },
+      {
+       "value": "73",
+       "text": "Mantık kuralı 3"
+      },
+      {
+       "value": "81",
+       "text": "SL dijital çıkış"
+      }
+     ],
+     "description": "Röle çıkışının hangi olayda aktif olacağını seçer.",
+     "page": 32
+    },
+    {
+     "code": "5-41",
+     "name": "Röle açılış gecikmesi",
+     "range": "0.00-600.00",
+     "default": "0.01",
+     "unit": "s",
+     "description": "Röle açılma gecikmesini belirler.",
+     "page": 32
+    },
+    {
+     "code": "5-42",
+     "name": "Röle kapanış gecikmesi",
+     "range": "0.00-600.00",
+     "default": "0.01",
+     "unit": "s",
+     "description": "Röle kapanma gecikmesini belirler.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "code": "05",
+   "name": "Dijital giriş/çıkış",
+   "parameters": [
+    {
+     "code": "5-55",
+     "name": "Terminal 33 düşük frekans",
+     "range": "20-4999",
+     "default": "20",
+     "unit": "Hz",
+     "description": "Düşük motor hızına (düşük referans değeri) karşılık gelen düşük darbe frekansı.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 33
+    },
+    {
+     "code": "5-56",
+     "name": "Terminal 33 yüksek frekans",
+     "range": "21-5000",
+     "default": "5000",
+     "unit": "Hz",
+     "description": "Yüksek motor hızına (yüksek referans değeri) karşılık gelen yüksek darbe frekansı.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 33
+    },
+    {
+     "code": "5-57",
+     "name": "Terminal 33 düşük ref./geri besleme değeri",
+     "range": "-4999-4999",
+     "default": "0.000",
+     "description": "Düşük darbe frekansına karşılık gelen referans/geri besleme değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 33
+    },
+    {
+     "code": "5-58",
+     "name": "Terminal 33 yüksek ref./geri besleme değeri",
+     "range": "-4999-4999",
+     "default": "50.000",
+     "description": "Yüksek darbe frekansına karşılık gelen referans/geri besleme değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 33
+    }
+   ]
+  },
+  {
+   "code": "06",
+   "name": "Analog giriş/çıkış",
+   "parameters": [
+    {
+     "code": "6-00",
+     "name": "Canlı sıfır zaman aşımı süresi",
+     "range": "1-99",
+     "default": "10",
+     "unit": "s",
+     "description": "Canlı sıfır zaman aşımı fonksiyonunun uygulanmadan önceki gecikme süresi.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 34
+    },
+    {
+     "code": "6-01",
+     "name": "Canlı sıfır zaman aşımı fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Kapalı"
+      },
+      {
+       "value": "1",
+       "text": "Dondur"
+      },
+      {
+       "value": "2",
+       "text": "Dur"
+      },
+      {
+       "value": "3",
+       "text": "Jog"
+      },
+      {
+       "value": "4",
+       "text": "Maks. hız"
+      },
+      {
+       "value": "5",
+       "text": "Dur ve trip"
+      }
+     ],
+     "description": "Analog giriş sinyali kaybolduğunda uygulanacak işlemi seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 34
+    },
+    {
+     "code": "6-10",
+     "name": "Terminal 53 düşük gerilim",
+     "range": "0.00-9.90",
+     "default": "0.07",
+     "unit": "V",
+     "description": "Terminal 53 için düşük gerilim değerini tanımlar.",
+     "notes": [
+      "Canlı sıfır için en az 1 V"
+     ],
+     "page": 34
+    },
+    {
+     "code": "6-11",
+     "name": "Terminal 53 yüksek gerilim",
+     "range": "0.10-10.00",
+     "default": "10.0",
+     "unit": "V",
+     "description": "Terminal 53 için yüksek gerilim değerini tanımlar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-19",
+     "name": "Terminal 53 modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Gerilim modu"
+      },
+      {
+       "value": "1",
+       "text": "Akım modu"
+      }
+     ],
+     "description": "Terminal 53 girişinin tipini seçer.",
+     "notes": [
+      "Mikro anahtar 4 ayarıyla aynı olmalı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-12",
+     "name": "Terminal 53 düşük akım",
+     "range": "0.00-19.90",
+     "default": "0.14",
+     "unit": "mA",
+     "description": "Terminal 53 için düşük akım değerini tanımlar.",
+     "notes": [
+      "Canlı sıfır için en az 2 mA"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-13",
+     "name": "Terminal 53 yüksek akım",
+     "range": "0.10-20.00",
+     "default": "20.00",
+     "unit": "mA",
+     "description": "Terminal 53 için yüksek akım değerini tanımlar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-14",
+     "name": "Terminal 53 düşük ref./geri besleme değeri",
+     "range": "-4999-4999",
+     "default": "0.000",
+     "description": "Düşük gerilim/akıma karşılık gelen ölçekleme değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-15",
+     "name": "Terminal 53 yüksek ref./geri besleme değeri",
+     "range": "-4999.000-4999.000",
+     "default": "50.000",
+     "description": "Yüksek gerilim/akıma karşılık gelen ölçekleme değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-16",
+     "name": "Terminal 53 filtre zaman sabiti",
+     "range": "0.01-10.00",
+     "default": "0.01",
+     "unit": "s",
+     "description": "Terminal 53 gürültüsünü bastıran birinci dereceden dijital alçak geçiren filtrenin zaman sabiti.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-22",
+     "name": "Terminal 60 düşük akım",
+     "range": "0.00-19.90",
+     "default": "0.14",
+     "unit": "mA",
+     "description": "Terminal 60 için düşük akım değerini tanımlar.",
+     "notes": [
+      "Canlı sıfır için en az 2 mA"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-23",
+     "name": "Terminal 60 yüksek akım",
+     "range": "0.10-20.00",
+     "default": "20.00",
+     "unit": "mA",
+     "description": "Terminal 60 için yüksek akım değerini tanımlar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-24",
+     "name": "Terminal 60 düşük ref./geri besleme değeri",
+     "range": "-4999-4999",
+     "default": "0.000",
+     "description": "Düşük akıma karşılık gelen ölçekleme değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-25",
+     "name": "Terminal 60 yüksek ref./geri besleme değeri",
+     "range": "-4999-4999",
+     "default": "50.00",
+     "description": "Yüksek akıma karşılık gelen ölçekleme değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 35
+    },
+    {
+     "code": "6-26",
+     "name": "Terminal 60 filtre zaman sabiti",
+     "range": "0.01-10.00",
+     "default": "0.01",
+     "unit": "s",
+     "description": "Terminal 60 gürültüsünü bastıran birinci dereceden dijital alçak geçiren filtrenin zaman sabiti.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-90",
+     "name": "Terminal 42 modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "0-20 mA"
+      },
+      {
+       "value": "1",
+       "text": "4-20 mA"
+      },
+      {
+       "value": "2",
+       "text": "Dijital çıkış"
+      }
+     ],
+     "description": "Terminal 42 çıkış aralığını veya dijital çıkış modunu seçer.",
+     "notes": [
+      "Motor çalışırken değiştirilemez"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-91",
+     "name": "Terminal 42 analog çıkış",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Yok"
+      },
+      {
+       "value": "10",
+       "text": "Çıkış frekansı (0-100 Hz)"
+      },
+      {
+       "value": "11",
+       "text": "Referans (REF min-max)"
+      },
+      {
+       "value": "12",
+       "text": "Geri besleme (FB min-max)"
+      },
+      {
+       "value": "13",
+       "text": "Motor akımı (0-Imax)"
+      },
+      {
+       "value": "16",
+       "text": "Güç (0-Pnom)"
+      },
+      {
+       "value": "19",
+       "text": "DC bara gerilimi (0-1000 V)"
+      },
+      {
+       "value": "20",
+       "text": "Bus referansı"
+      }
+     ],
+     "description": "Terminal 42 analog çıkışının işlevini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-92",
+     "name": "Terminal 42 dijital çıkış",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Yok"
+      },
+      {
+       "value": "80",
+       "text": "SL dijital çıkış A"
+      }
+     ],
+     "description": "Terminal 42 dijital çıkış olarak kullanıldığında çıkış sinyalini seçer.",
+     "notes": [
+      "Seçenekler için 5-4* grubuna bakın"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-93",
+     "name": "Terminal 42 çıkış min. ölçeği",
+     "range": "0.00-200.0",
+     "default": "0.00",
+     "unit": "%",
+     "description": "Terminal 42 seçili sinyalin minimum çıkış ölçeğini maksimum sinyal değerinin yüzdesi olarak tanımlar.",
+     "notes": [
+      "6-94 değerinden büyük olamaz"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-80",
+     "name": "LCP potansiyometre etkinleştirme",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "LCP potansiyometresini etkinleştirir veya devre dışı bırakır.",
+     "notes": [
+      "Devre dışıyken yukarı/aşağı tuşları yerel referansı ayarlar"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-81",
+     "name": "LCP potansiyometre düşük ref. değeri",
+     "range": "-4999-4999",
+     "default": "0.000",
+     "description": "Potansiyometre tamamen saat yönünün tersine çevrildiğindeki (0 derece) referans değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-82",
+     "name": "LCP potansiyometre yüksek ref. değeri",
+     "range": "-4999-4999",
+     "default": "50.00",
+     "description": "Potansiyometre tamamen saat yönünde (200 derece) çevrildiğindeki referans değeri.",
+     "notes": [
+      "3-03 Maksimum referans ile eşleşir"
+     ],
+     "page": 36
+    },
+    {
+     "code": "6-94",
+     "name": "Terminal 42 çıkış max. ölçeği",
+     "range": "0.00-200.00",
+     "default": "100.00",
+     "unit": "%",
+     "description": "Terminal 42 seçili sinyalin maksimum çıkış ölçeğini yüzde olarak tanımlar.",
+     "notes": [
+      "Ör. 10 mA maksimum için 200"
+     ],
+     "page": 37
+    }
+   ]
+  },
+  {
+   "code": "07",
+   "name": "Kontrolörler",
+   "parameters": [
+    {
+     "code": "7-20",
+     "name": "Proses geri besleme kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Fonksiyon yok"
+      },
+      {
+       "value": "1",
+       "text": "Analog giriş 53"
+      },
+      {
+       "value": "2",
+       "text": "Analog giriş 60"
+      },
+      {
+       "value": "8",
+       "text": "Darbe girişi 33"
+      },
+      {
+       "value": "11",
+       "text": "Yerel bus referansı"
+      }
+     ],
+     "description": "Proses PI kontrolünde geri besleme sinyalinin kaynağını seçer.",
+     "notes": [
+      "Analog girişi kullanmak için 3-15 Referans 1 kaynağı Yok olmalı"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-38",
+     "name": "Proses ileri besleme faktörü",
+     "range": "0-400",
+     "default": "0",
+     "unit": "%",
+     "description": "Referansın bir kısmını PI kontrolcüyü atlayarak uygular, referans değişimlerinde aşımı azaltır.",
+     "notes": [
+      "1-00 = 3 (Proses) iken her zaman etkin"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-30",
+     "name": "Proses PI normal/ters kontrol",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal"
+      },
+      {
+       "value": "1",
+       "text": "Ters"
+      }
+     ],
+     "description": "Normal modda geri besleme referanstan büyükse hız düşer, ters modda artar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-31",
+     "name": "Proses PI anti-windup",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Devre dışı"
+      },
+      {
+       "value": "1",
+       "text": "Etkin"
+      }
+     ],
+     "description": "Çıkış frekansı artırılamaz veya azaltılamaz olduğunda PI regülasyonunu durdurur.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-32",
+     "name": "Proses PI başlangıç hızı",
+     "range": "0.0-200.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Motor bu hıza ulaşana kadar sürücü açık çevrim modunda çalışır.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-33",
+     "name": "Proses PI oransal kazancı",
+     "range": "0.00-10.00",
+     "default": "0.01",
+     "description": "P oransal kazancı, referans ile geri besleme arasındaki hatanın çarpanıdır.",
+     "notes": [
+      "0.00 değeri kapalıdır"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-34",
+     "name": "Proses PI integral süresi",
+     "range": "0.10-9999.00",
+     "default": "9999.00",
+     "unit": "s",
+     "description": "İntegratörün, oransal kazançla aynı kazanca ulaşması için geçen süredir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 38
+    },
+    {
+     "code": "7-39",
+     "name": "Referans üzerinde bant genişliği",
+     "range": "0-200",
+     "default": "5",
+     "unit": "%",
+     "description": "Hata bu değerden küçük olduğunda referans üzerinde durumu aktif olur.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 38
+    }
+   ]
+  },
+  {
+   "code": "08",
+   "name": "Haberleşme ve opsiyonlar",
+   "description": "Seri haberleşme portu, bus kontrol kaynağı ve teşhis parametreleri.",
+   "parameters": [
+    {
+     "code": "8-06",
+     "name": "Kontrol kelimesi zaman aşımını sıfırla",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Fonksiyon yok"
+      },
+      {
+       "value": "1",
+       "text": "Sıfırla"
+      }
+     ],
+     "description": "Kontrol kelimesi zaman aşımı fonksiyonunu sıfırlar.",
+     "notes": [
+      "Sıfırlanınca zaman aşımı fonksiyonu kaldırılır"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-01",
+     "name": "Kontrol yeri",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Dijital ve kontrol kelimesi"
+      },
+      {
+       "value": "1",
+       "text": "Yalnızca dijital"
+      },
+      {
+       "value": "2",
+       "text": "Yalnızca kontrol kelimesi"
+      }
+     ],
+     "description": "Kontrolün dijital girişlerden mi, kontrol kelimesinden mi yapılacağını seçer.",
+     "notes": [
+      "Bu ayar 8-50 ve 8-56 ayarlarını geçersiz kılar"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-30",
+     "name": "Protokol",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "FC"
+      },
+      {
+       "value": "2",
+       "text": "Modbus RTU"
+      }
+     ],
+     "description": "Kullanılacak haberleşme protokolünü seçer.",
+     "notes": [
+      "Değişiklik cihaz kapatılıp açıldıktan sonra etkili olur"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-02",
+     "name": "Kontrol kelimesi kaynağı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Yok"
+      },
+      {
+       "value": "1",
+       "text": "FC RS-485"
+      }
+     ],
+     "description": "Kontrol kelimesinin izleneceği kaynağı seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-03",
+     "name": "Kontrol kelimesi zaman aşımı süresi",
+     "range": "0.1-6500",
+     "default": "1.0",
+     "unit": "s",
+     "description": "Kontrol kelimesi gelmeden geçebilecek en fazla süre.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-04",
+     "name": "Kontrol kelimesi zaman aşımı fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Kapalı"
+      },
+      {
+       "value": "1",
+       "text": "Dondur"
+      },
+      {
+       "value": "2",
+       "text": "Dur (iletişim dönünce otomatik yeniden başlar)"
+      },
+      {
+       "value": "3",
+       "text": "Jog"
+      },
+      {
+       "value": "4",
+       "text": "Maks. hız"
+      },
+      {
+       "value": "5",
+       "text": "Dur ve trip"
+      }
+     ],
+     "description": "Zaman aşımında uygulanacak işlemi seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-31",
+     "name": "Adres",
+     "range": "1-126 (FC) / 1-247 (Modbus)",
+     "default": "1",
+     "description": "Veri yolundaki cihaz adresini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-32",
+     "name": "FC port baud hızı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "2 (FC) / 3 (Modbus)",
+     "unit": "baud",
+     "options": [
+      {
+       "value": "0",
+       "text": "2400 baud"
+      },
+      {
+       "value": "1",
+       "text": "4800 baud"
+      },
+      {
+       "value": "2",
+       "text": "9600 baud"
+      },
+      {
+       "value": "3",
+       "text": "19200 baud"
+      },
+      {
+       "value": "4",
+       "text": "38400 baud"
+      }
+     ],
+     "description": "Seri port baud hızını seçer.",
+     "notes": [
+      "Değişiklik devam eden istekler yanıtlanınca etkili olur"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-33",
+     "name": "FC port paritesi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Çift parite (1 stop bit)"
+      },
+      {
+       "value": "1",
+       "text": "Tek parite"
+      },
+      {
+       "value": "2",
+       "text": "Parite yok (1 stop bit)"
+      },
+      {
+       "value": "3",
+       "text": "Parite yok (2 stop bit)"
+      }
+     ],
+     "description": "FC port için parite ayarını seçer.",
+     "notes": [
+      "Yalnızca Modbus için geçerli, FC bus her zaman çift paritedir"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-35",
+     "name": "Minimum yanıt gecikmesi",
+     "range": "0.001-0.500",
+     "default": "0.010",
+     "unit": "s",
+     "description": "İstek alındıktan sonra yanıt gönderilmeden önceki minimum gecikme süresi.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 39
+    },
+    {
+     "code": "8-36",
+     "name": "Maks. yanıt gecikmesi",
+     "range": "0.010-10.00",
+     "default": "5.000",
+     "unit": "s",
+     "description": "İstek ile yanıt arasındaki en uzun izin verilen süre, aşılırsa kontrol kelimesi zaman aşımına uğrar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 40
+    },
+    {
+     "code": "8-43",
+     "name": "FC port PCD okuma yapılandırması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "None"
+      },
+      {
+       "value": "1",
+       "text": "1500 Operation Hours"
+      },
+      {
+       "value": "2",
+       "text": "1501 Running Hours"
+      },
+      {
+       "value": "3",
+       "text": "1502 kWh Counter"
+      },
+      {
+       "value": "4",
+       "text": "1600 Control Word"
+      },
+      {
+       "value": "5",
+       "text": "1601 Reference [Unit]"
+      },
+      {
+       "value": "6",
+       "text": "1602 Reference %"
+      },
+      {
+       "value": "7",
+       "text": "1603 Status Word"
+      },
+      {
+       "value": "8",
+       "text": "1605 Main Actual Value [%]"
+      },
+      {
+       "value": "9",
+       "text": "1609 Custom Readout"
+      },
+      {
+       "value": "10",
+       "text": "1610 Power [kW]"
+      },
+      {
+       "value": "11",
+       "text": "1611 Power [hp]"
+      },
+      {
+       "value": "12",
+       "text": "1612 Motor Voltage"
+      },
+      {
+       "value": "13",
+       "text": "1613 Frequency"
+      },
+      {
+       "value": "14",
+       "text": "1614 Motor Current"
+      },
+      {
+       "value": "15",
+       "text": "1615 Frequency [%]"
+      },
+      {
+       "value": "16",
+       "text": "1618 Motor Thermal"
+      },
+      {
+       "value": "17",
+       "text": "1630 DC Link Voltage"
+      },
+      {
+       "value": "18",
+       "text": "1634 Heatsink Temp."
+      },
+      {
+       "value": "19",
+       "text": "1635 Inverter Thermal"
+      },
+      {
+       "value": "20",
+       "text": "1638 SL Controller State"
+      },
+      {
+       "value": "21",
+       "text": "1650 External Reference"
+      },
+      {
+       "value": "22",
+       "text": "1651 Pulse Reference"
+      },
+      {
+       "value": "23",
+       "text": "1652 Feedback [Unit]"
+      },
+      {
+       "value": "24",
+       "text": "1660 Digital Input 18,19,27,33"
+      },
+      {
+       "value": "25",
+       "text": "1661 Digital Input 29"
+      },
+      {
+       "value": "26",
+       "text": "1662 Analog Input 53(V)"
+      },
+      {
+       "value": "27",
+       "text": "1663 Analog Input 53(mA)"
+      },
+      {
+       "value": "28",
+       "text": "1664 Analog Input 60"
+      },
+      {
+       "value": "29",
+       "text": "1665 Analog Output 42 [mA]"
+      },
+      {
+       "value": "30",
+       "text": "1668 Freq. Input 33 [Hz]"
+      },
+      {
+       "value": "31",
+       "text": "1671 Relay Output [bin]"
+      },
+      {
+       "value": "32",
+       "text": "1672 Counter A"
+      },
+      {
+       "value": "33",
+       "text": "1673 Counter B"
+      },
+      {
+       "value": "34",
+       "text": "1690 Alarm Word"
+      },
+      {
+       "value": "35",
+       "text": "1692 Warning Word"
+      },
+      {
+       "value": "36",
+       "text": "1694 Ext. Status Word"
+      }
+     ],
+     "description": "Bus telegramında PCD olarak okunacak parametreleri seçer.",
+     "notes": [
+      "Dizi [16]. Kılavuzdan okunamadı"
+     ],
+     "page": 40
+    },
+    {
+     "code": "8-50",
+     "name": "Serbest durma seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "Serbest durma (coasting) kontrolünü dijital giriş ve/veya bus üzerinden seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 40
+    },
+    {
+     "code": "8-51",
+     "name": "Hızlı durdurma seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "Hızlı durdurma (quick stop) kontrolünü dijital giriş ve/veya bus üzerinden seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 40
+    },
+    {
+     "code": "8-52",
+     "name": "DC fren seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "DC fren kontrolünü dijital giriş ve/veya bus üzerinden seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 40
+    },
+    {
+     "code": "8-53",
+     "name": "Başlatma seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "Başlatma kontrolünü dijital giriş ve/veya bus üzerinden seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-54",
+     "name": "Ters yön seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "Ters yön kontrolünü dijital giriş ve/veya bus üzerinden seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-55",
+     "name": "Set-up seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "Set-up seçimini dijital giriş ve/veya bus üzerinden yapar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-56",
+     "name": "Ön ayarlı referans seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "text": "Digital Input"
+      },
+      {
+       "value": "1",
+       "text": "Bus"
+      },
+      {
+       "value": "2",
+       "text": "LogicAnd"
+      },
+      {
+       "value": "3",
+       "text": "LogicOr"
+      }
+     ],
+     "description": "Ön ayarlı referans seçimini dijital giriş ve/veya bus üzerinden yapar.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-80",
+     "name": "Bus mesaj sayacı",
+     "range": "0-0 N/A",
+     "default": "0 N/A",
+     "description": "Bus üzerinde algılanan geçerli telegram sayısını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-81",
+     "name": "Bus hata sayacı",
+     "range": "0-0 N/A",
+     "default": "0 N/A",
+     "description": "CRC hatası gibi hatalı telegramların sayısını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-82",
+     "name": "Köle mesajı alım sayacı",
+     "range": "0-0 N/A",
+     "default": "0 N/A",
+     "description": "Frekans çeviriciye adreslenmiş geçerli telegram sayısını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-83",
+     "name": "Köle hata sayacı",
+     "range": "0-0 N/A",
+     "default": "0 N/A",
+     "description": "Frekans çevirici tarafından çalıştırılamayan hatalı telegram sayısını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    },
+    {
+     "code": "8-94",
+     "name": "Bus geri beslemesi 1",
+     "range": "0x8000-0x7FFF",
+     "default": "0",
+     "description": "Bus geri beslemesi bu parametreye değer yazılarak FC veya Modbus üzerinden iletilir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 41
+    }
+   ]
+  },
+  {
+   "code": "13",
+   "name": "Akıllı mantık (SLC)",
+   "description": "Olay, eylem, karşılaştırıcı, zamanlayıcı ve mantık kuralları.",
+   "parameters": [
+    {
+     "code": "13-00",
+     "name": "SL denetleyici modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Off"
+      },
+      {
+       "value": "1",
+       "text": "On"
+      }
+     ],
+     "description": "Akıllı mantık kontrolcüsünü (SLC) etkinleştirir veya devre dışı bırakır.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 42
+    },
+    {
+     "code": "13-01",
+     "name": "Başlatma olayı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "39",
+     "options": [
+      {
+       "value": "0",
+       "text": "False"
+      },
+      {
+       "value": "1",
+       "text": "True"
+      },
+      {
+       "value": "2",
+       "text": "Running"
+      },
+      {
+       "value": "3",
+       "text": "InRange"
+      },
+      {
+       "value": "4",
+       "text": "OnReference"
+      },
+      {
+       "value": "7",
+       "text": "Out of Current Range"
+      },
+      {
+       "value": "8",
+       "text": "BelowILow"
+      },
+      {
+       "value": "9",
+       "text": "AboveIHigh"
+      },
+      {
+       "value": "16",
+       "text": "ThermalWarning"
+      },
+      {
+       "value": "17",
+       "text": "MainsOutOfRange"
+      },
+      {
+       "value": "18",
+       "text": "Reversing"
+      },
+      {
+       "value": "19",
+       "text": "Warning"
+      },
+      {
+       "value": "20",
+       "text": "Alarm_Trip"
+      },
+      {
+       "value": "21",
+       "text": "Alarm_TripLock"
+      },
+      {
+       "value": "22",
+       "text": "Comparator 0"
+      },
+      {
+       "value": "23",
+       "text": "Comparator 1"
+      },
+      {
+       "value": "24",
+       "text": "Comparator 2"
+      },
+      {
+       "value": "25",
+       "text": "Comparator 3"
+      },
+      {
+       "value": "26",
+       "text": "LogicRule 0"
+      },
+      {
+       "value": "27",
+       "text": "LogicRule 1"
+      },
+      {
+       "value": "28",
+       "text": "LogicRule 2"
+      },
+      {
+       "value": "29",
+       "text": "LogicRule 3"
+      },
+      {
+       "value": "33",
+       "text": "DigitalInput_18"
+      },
+      {
+       "value": "34",
+       "text": "DigitalInput_19"
+      },
+      {
+       "value": "35",
+       "text": "DigitalInput_27"
+      },
+      {
+       "value": "36",
+       "text": "DigitalInput_29"
+      },
+      {
+       "value": "38",
+       "text": "DigitalInput_33"
+      },
+      {
+       "value": "39",
+       "text": "StartCommand"
+      },
+      {
+       "value": "40",
+       "text": "DriveStopped"
+      }
+     ],
+     "description": "SLC'yi başlatacak olayı seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 42
+    },
+    {
+     "code": "13-02",
+     "name": "Durdurma olayı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "40",
+     "options": [
+      {
+       "value": "0",
+       "text": "False"
+      },
+      {
+       "value": "1",
+       "text": "True"
+      },
+      {
+       "value": "2",
+       "text": "Running"
+      },
+      {
+       "value": "3",
+       "text": "InRange"
+      },
+      {
+       "value": "4",
+       "text": "OnReference"
+      },
+      {
+       "value": "7",
+       "text": "Out of Current Range"
+      },
+      {
+       "value": "8",
+       "text": "BelowILow"
+      },
+      {
+       "value": "9",
+       "text": "AboveIHigh"
+      },
+      {
+       "value": "16",
+       "text": "ThermalWarning"
+      },
+      {
+       "value": "17",
+       "text": "MainsOutOfRange"
+      },
+      {
+       "value": "18",
+       "text": "Reversing"
+      },
+      {
+       "value": "19",
+       "text": "Warning"
+      },
+      {
+       "value": "20",
+       "text": "Alarm_Trip"
+      },
+      {
+       "value": "21",
+       "text": "Alarm_TripLock"
+      },
+      {
+       "value": "22",
+       "text": "Comparator 0"
+      },
+      {
+       "value": "23",
+       "text": "Comparator 1"
+      },
+      {
+       "value": "24",
+       "text": "Comparator 2"
+      },
+      {
+       "value": "25",
+       "text": "Comparator 3"
+      },
+      {
+       "value": "26",
+       "text": "LogicRule 0"
+      },
+      {
+       "value": "27",
+       "text": "LogicRule 1"
+      },
+      {
+       "value": "28",
+       "text": "LogicRule 2"
+      },
+      {
+       "value": "29",
+       "text": "LogicRule 3"
+      },
+      {
+       "value": "30",
+       "text": "SL Timeout0"
+      },
+      {
+       "value": "31",
+       "text": "SL Timeout1"
+      },
+      {
+       "value": "32",
+       "text": "SL Timeout2"
+      },
+      {
+       "value": "33",
+       "text": "DigitalInput_18"
+      },
+      {
+       "value": "34",
+       "text": "DigitalInput_19"
+      },
+      {
+       "value": "35",
+       "text": "DigitalInput_27"
+      },
+      {
+       "value": "36",
+       "text": "DigitalInput_29"
+      },
+      {
+       "value": "40",
+       "text": "DriveStopped"
+      }
+     ],
+     "description": "SLC'yi durduracak olayı seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 43
+    },
+    {
+     "code": "13-03",
+     "name": "SLC sıfırlama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Do Not Reset"
+      },
+      {
+       "value": "1",
+       "text": "Reset SLC"
+      }
+     ],
+     "description": "Reset SLC seçilince grup 13 parametreleri varsayılan değerlere döner.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 43
+    },
+    {
+     "code": "13-10",
+     "name": "Karşılaştırıcı operandı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Disabled"
+      },
+      {
+       "value": "1",
+       "text": "Reference"
+      },
+      {
+       "value": "2",
+       "text": "Feedback"
+      },
+      {
+       "value": "3",
+       "text": "MotorSpeed"
+      },
+      {
+       "value": "4",
+       "text": "MotorCurrent"
+      },
+      {
+       "value": "6",
+       "text": "MotorPower"
+      },
+      {
+       "value": "7",
+       "text": "MotorVoltage"
+      },
+      {
+       "value": "8",
+       "text": "DCLinkVoltage"
+      },
+      {
+       "value": "12",
+       "text": "AnalogInput53"
+      },
+      {
+       "value": "13",
+       "text": "AnalogInput60"
+      },
+      {
+       "value": "18",
+       "text": "PulseInput33"
+      },
+      {
+       "value": "20",
+       "text": "AlarmNumber"
+      },
+      {
+       "value": "30",
+       "text": "CounterA"
+      },
+      {
+       "value": "31",
+       "text": "CounterB"
+      }
+     ],
+     "description": "Karşılaştırıcının izleyeceği değişkeni seçer.",
+     "notes": [
+      "Dizi [4]. Kılavuzdan okunamadı"
+     ],
+     "page": 43
+    },
+    {
+     "code": "13-11",
+     "name": "Karşılaştırıcı operatörü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Less Than <"
+      },
+      {
+       "value": "1",
+       "text": "Approximately equals ≈"
+      },
+      {
+       "value": "2",
+       "text": "Greater Than >"
+      }
+     ],
+     "description": "Karşılaştırmada kullanılacak operatörü seçer.",
+     "notes": [
+      "Dizi [4]. Kılavuzdan okunamadı"
+     ],
+     "page": 44
+    },
+    {
+     "code": "13-12",
+     "name": "Karşılaştırıcı değeri",
+     "range": "-9999-9999",
+     "default": "0.0",
+     "description": "Karşılaştırıcının izlediği değişken için tetik seviyesini girer.",
+     "notes": [
+      "Dizi [4]. Kılavuzdan okunamadı"
+     ],
+     "page": 44
+    },
+    {
+     "code": "13-20",
+     "name": "SLC zamanlayıcı",
+     "range": "0.0-3600",
+     "default": "0.0",
+     "unit": "s",
+     "description": "Zamanlayıcının False çıkış süresini tanımlar.",
+     "notes": [
+      "Dizi [3]. Kılavuzdan okunamadı"
+     ],
+     "page": 44
+    },
+    {
+     "code": "13-40",
+     "name": "Mantık kuralı boolean 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "False"
+      },
+      {
+       "value": "1",
+       "text": "True"
+      },
+      {
+       "value": "2",
+       "text": "Running"
+      },
+      {
+       "value": "3",
+       "text": "InRange"
+      },
+      {
+       "value": "4",
+       "text": "OnReference"
+      },
+      {
+       "value": "7",
+       "text": "Out of Current Range"
+      },
+      {
+       "value": "8",
+       "text": "BelowILow"
+      },
+      {
+       "value": "9",
+       "text": "AboveIHigh"
+      },
+      {
+       "value": "16",
+       "text": "ThermalWarning"
+      },
+      {
+       "value": "17",
+       "text": "MainsOutOfRange"
+      },
+      {
+       "value": "18",
+       "text": "Reversing"
+      },
+      {
+       "value": "19",
+       "text": "Warning"
+      },
+      {
+       "value": "20",
+       "text": "Alarm_Trip"
+      },
+      {
+       "value": "21",
+       "text": "Alarm_TripLock"
+      },
+      {
+       "value": "22",
+       "text": "Comparator 0"
+      },
+      {
+       "value": "23",
+       "text": "Comparator 1"
+      },
+      {
+       "value": "24",
+       "text": "Comparator 2"
+      },
+      {
+       "value": "25",
+       "text": "Comparator 3"
+      },
+      {
+       "value": "26",
+       "text": "LogicRule 0"
+      },
+      {
+       "value": "27",
+       "text": "LogicRule 1"
+      },
+      {
+       "value": "28",
+       "text": "LogicRule 2"
+      },
+      {
+       "value": "29",
+       "text": "LogicRule 3"
+      },
+      {
+       "value": "30",
+       "text": "SL Timeout0"
+      },
+      {
+       "value": "31",
+       "text": "SL Timeout1"
+      },
+      {
+       "value": "32",
+       "text": "SL Timeout2"
+      },
+      {
+       "value": "33",
+       "text": "DigitalInput_18"
+      },
+      {
+       "value": "34",
+       "text": "DigitalInput_19"
+      },
+      {
+       "value": "35",
+       "text": "DigitalInput_27"
+      },
+      {
+       "value": "36",
+       "text": "DigitalInput_29"
+      },
+      {
+       "value": "38",
+       "text": "DigitalInput_33"
+      },
+      {
+       "value": "39",
+       "text": "StartCommand"
+      },
+      {
+       "value": "40",
+       "text": "DriveStopped"
+      }
+     ],
+     "description": "Mantık kuralında kullanılacak ilk boolean girişi seçer.",
+     "notes": [
+      "Dizi [4]. Kılavuzdan okunamadı"
+     ],
+     "page": 45
+    },
+    {
+     "code": "13-41",
+     "name": "Mantık kuralı operatörü 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Disabled"
+      },
+      {
+       "value": "1",
+       "text": "And"
+      },
+      {
+       "value": "2",
+       "text": "Or"
+      },
+      {
+       "value": "3",
+       "text": "And not"
+      },
+      {
+       "value": "4",
+       "text": "Or not"
+      },
+      {
+       "value": "5",
+       "text": "Not and"
+      },
+      {
+       "value": "6",
+       "text": "Not or"
+      },
+      {
+       "value": "7",
+       "text": "Not and not"
+      },
+      {
+       "value": "8",
+       "text": "Not or not"
+      }
+     ],
+     "description": "İlk boolean girişler arasındaki mantıksal operatörü seçer.",
+     "notes": [
+      "Dizi [4]. Kılavuzdan okunamadı"
+     ],
+     "page": 45
+    },
+    {
+     "code": "13-42",
+     "name": "Mantık kuralı boolean 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "options": [
+      {
+       "value": "0",
+       "text": "False"
+      },
+      {
+       "value": "1",
+       "text": "True"
+      },
+      {
+       "value": "2",
+       "text": "Running"
+      },
+      {
+       "value": "3",
+       "text": "InRange"
+      },
+      {
+       "value": "4",
+       "text": "OnReference"
+      },
+      {
+       "value": "7",
+       "text": "Out of Current Range"
+      },
+      {
+       "value": "8",
+       "text": "BelowILow"
+      },
+      {
+       "value": "9",
+       "text": "AboveIHigh"
+      },
+      {
+       "value": "16",
+       "text": "ThermalWarning"
+      },
+      {
+       "value": "17",
+       "text": "MainsOutOfRange"
+      },
+      {
+       "value": "18",
+       "text": "Reversing"
+      },
+      {
+       "value": "19",
+       "text": "Warning"
+      },
+      {
+       "value": "20",
+       "text": "Alarm_Trip"
+      },
+      {
+       "value": "21",
+       "text": "Alarm_TripLock"
+      },
+      {
+       "value": "22",
+       "text": "Comparator 0"
+      },
+      {
+       "value": "23",
+       "text": "Comparator 1"
+      },
+      {
+       "value": "24",
+       "text": "Comparator 2"
+      },
+      {
+       "value": "25",
+       "text": "Comparator 3"
+      },
+      {
+       "value": "26",
+       "text": "LogicRule 0"
+      },
+      {
+       "value": "27",
+       "text": "LogicRule 1"
+      },
+      {
+       "value": "28",
+       "text": "LogicRule 2"
+      },
+      {
+       "value": "29",
+       "text": "LogicRule 3"
+      },
+      {
+       "value": "30",
+       "text": "SL Timeout0"
+      },
+      {
+       "value": "31",
+       "text": "SL Timeout1"
+      },
+      {
+       "value": "32",
+       "text": "SL Timeout2"
+      },
+      {
+       "value": "33",
+       "text": "DigitalInput_18"
+      },
+      {
+       "value": "34",
+       "text": "DigitalInput_19"
+      },
+      {
+       "value": "35",
+       "text": "DigitalInput_27"
+      },
+      {
+       "value": "36",
+       "text": "DigitalInput_29"
+      },
+      {
+       "value": "38",
+       "text": "DigitalInput_33"
+      },
+      {
+       "value": "39",
+       "text": "StartCommand"
+      },
+      {
+       "value": "40",
+       "text": "DriveStopped"
+      }
+     ],
+     "description": "Mantık kuralında kullanılacak ikinci boolean girişi seçer.",
+     "notes": [
+      "Dizi [4]",
+      "Fabrika kılavuzda belirtilmemiş. Kılavuzdan okunamadı"
+     ],
+     "page": 45
+    },
+    {
+     "code": "13-43",
+     "name": "Mantık kuralı operatörü 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Disabled"
+      },
+      {
+       "value": "1",
+       "text": "And"
+      },
+      {
+       "value": "2",
+       "text": "Or"
+      },
+      {
+       "value": "3",
+       "text": "And not"
+      },
+      {
+       "value": "4",
+       "text": "Or not"
+      },
+      {
+       "value": "5",
+       "text": "Not and"
+      },
+      {
+       "value": "6",
+       "text": "Not or"
+      },
+      {
+       "value": "7",
+       "text": "Not and not"
+      },
+      {
+       "value": "8",
+       "text": "Not or not"
+      }
+     ],
+     "description": "İkinci mantıksal operatörü seçer.",
+     "notes": [
+      "Dizi [4]. Kılavuzdan okunamadı"
+     ],
+     "page": 45
+    },
+    {
+     "code": "13-44",
+     "name": "Mantık kuralı boolean 3",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "options": [
+      {
+       "value": "0",
+       "text": "False"
+      },
+      {
+       "value": "1",
+       "text": "True"
+      },
+      {
+       "value": "2",
+       "text": "Running"
+      },
+      {
+       "value": "3",
+       "text": "InRange"
+      },
+      {
+       "value": "4",
+       "text": "OnReference"
+      },
+      {
+       "value": "7",
+       "text": "Out of Current Range"
+      },
+      {
+       "value": "8",
+       "text": "BelowILow"
+      },
+      {
+       "value": "9",
+       "text": "AboveIHigh"
+      },
+      {
+       "value": "16",
+       "text": "ThermalWarning"
+      },
+      {
+       "value": "17",
+       "text": "MainsOutOfRange"
+      },
+      {
+       "value": "18",
+       "text": "Reversing"
+      },
+      {
+       "value": "19",
+       "text": "Warning"
+      },
+      {
+       "value": "20",
+       "text": "Alarm_Trip"
+      },
+      {
+       "value": "21",
+       "text": "Alarm_TripLock"
+      },
+      {
+       "value": "22",
+       "text": "Comparator 0"
+      },
+      {
+       "value": "23",
+       "text": "Comparator 1"
+      },
+      {
+       "value": "24",
+       "text": "Comparator 2"
+      },
+      {
+       "value": "25",
+       "text": "Comparator 3"
+      },
+      {
+       "value": "26",
+       "text": "LogicRule 0"
+      },
+      {
+       "value": "27",
+       "text": "LogicRule 1"
+      },
+      {
+       "value": "28",
+       "text": "LogicRule 2"
+      },
+      {
+       "value": "29",
+       "text": "LogicRule 3"
+      },
+      {
+       "value": "30",
+       "text": "SL Timeout0"
+      },
+      {
+       "value": "31",
+       "text": "SL Timeout1"
+      },
+      {
+       "value": "32",
+       "text": "SL Timeout2"
+      },
+      {
+       "value": "33",
+       "text": "DigitalInput_18"
+      },
+      {
+       "value": "34",
+       "text": "DigitalInput_19"
+      },
+      {
+       "value": "35",
+       "text": "DigitalInput_27"
+      },
+      {
+       "value": "36",
+       "text": "DigitalInput_29"
+      },
+      {
+       "value": "38",
+       "text": "DigitalInput_33"
+      },
+      {
+       "value": "39",
+       "text": "StartCommand"
+      },
+      {
+       "value": "40",
+       "text": "DriveStopped"
+      }
+     ],
+     "description": "Mantık kuralında kullanılacak üçüncü boolean girişi seçer.",
+     "notes": [
+      "Dizi [4]",
+      "Fabrika kılavuzda belirtilmemiş. Kılavuzdan okunamadı"
+     ],
+     "page": 45
+    },
+    {
+     "code": "13-51",
+     "name": "SL denetleyici olayı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "options": [
+      {
+       "value": "0",
+       "text": "False"
+      },
+      {
+       "value": "1",
+       "text": "True"
+      },
+      {
+       "value": "2",
+       "text": "Running"
+      },
+      {
+       "value": "3",
+       "text": "InRange"
+      },
+      {
+       "value": "4",
+       "text": "OnReference"
+      },
+      {
+       "value": "7",
+       "text": "Out of Current Range"
+      },
+      {
+       "value": "8",
+       "text": "BelowILow"
+      },
+      {
+       "value": "9",
+       "text": "AboveIHigh"
+      },
+      {
+       "value": "16",
+       "text": "ThermalWarning"
+      },
+      {
+       "value": "17",
+       "text": "MainsOutOfRange"
+      },
+      {
+       "value": "18",
+       "text": "Reversing"
+      },
+      {
+       "value": "19",
+       "text": "Warning"
+      },
+      {
+       "value": "20",
+       "text": "Alarm_Trip"
+      },
+      {
+       "value": "21",
+       "text": "Alarm_TripLock"
+      },
+      {
+       "value": "22",
+       "text": "Comparator 0"
+      },
+      {
+       "value": "23",
+       "text": "Comparator 1"
+      },
+      {
+       "value": "24",
+       "text": "Comparator 2"
+      },
+      {
+       "value": "25",
+       "text": "Comparator 3"
+      },
+      {
+       "value": "26",
+       "text": "LogicRule 0"
+      },
+      {
+       "value": "27",
+       "text": "LogicRule 1"
+      },
+      {
+       "value": "28",
+       "text": "LogicRule 2"
+      },
+      {
+       "value": "29",
+       "text": "LogicRule 3"
+      },
+      {
+       "value": "30",
+       "text": "SL Timeout0"
+      },
+      {
+       "value": "31",
+       "text": "SL Timeout1"
+      },
+      {
+       "value": "32",
+       "text": "SL Timeout2"
+      },
+      {
+       "value": "33",
+       "text": "DigitalInput_18"
+      },
+      {
+       "value": "34",
+       "text": "DigitalInput_19"
+      },
+      {
+       "value": "35",
+       "text": "DigitalInput_27"
+      },
+      {
+       "value": "36",
+       "text": "DigitalInput_29"
+      },
+      {
+       "value": "38",
+       "text": "DigitalInput_33"
+      },
+      {
+       "value": "39",
+       "text": "StartCommand"
+      },
+      {
+       "value": "40",
+       "text": "DriveStopped"
+      }
+     ],
+     "description": "Akıllı mantık olayını tanımlayan boolean girişi seçer.",
+     "notes": [
+      "Dizi [20]",
+      "Fabrika kılavuzda belirtilmemiş. Kılavuzdan okunamadı"
+     ],
+     "page": 46
+    },
+    {
+     "code": "13-52",
+     "name": "SL denetleyici eylemi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Disabled"
+      },
+      {
+       "value": "1",
+       "text": "No Action"
+      },
+      {
+       "value": "2",
+       "text": "Select Set-up1"
+      },
+      {
+       "value": "3",
+       "text": "Select Set-up2"
+      },
+      {
+       "value": "10",
+       "text": "SelectPresetRef0"
+      },
+      {
+       "value": "11",
+       "text": "SelectPresetRef1"
+      },
+      {
+       "value": "12",
+       "text": "SelectPresetRef2"
+      },
+      {
+       "value": "13",
+       "text": "SelectPresetRef3"
+      },
+      {
+       "value": "14",
+       "text": "SelectPresetRef4"
+      },
+      {
+       "value": "15",
+       "text": "SelectPresetRef5"
+      },
+      {
+       "value": "16",
+       "text": "SelectPresetRef6"
+      },
+      {
+       "value": "17",
+       "text": "SelectPresetRef7"
+      },
+      {
+       "value": "18",
+       "text": "SelectRamp1"
+      },
+      {
+       "value": "19",
+       "text": "SelectRamp2"
+      },
+      {
+       "value": "22",
+       "text": "Run"
+      },
+      {
+       "value": "23",
+       "text": "RunReverse"
+      },
+      {
+       "value": "24",
+       "text": "Stop"
+      },
+      {
+       "value": "25",
+       "text": "Qstop"
+      },
+      {
+       "value": "26",
+       "text": "DCstop"
+      },
+      {
+       "value": "27",
+       "text": "Coast"
+      },
+      {
+       "value": "28",
+       "text": "Freeze Output"
+      },
+      {
+       "value": "29",
+       "text": "StartTimer0"
+      },
+      {
+       "value": "30",
+       "text": "StartTimer1"
+      },
+      {
+       "value": "31",
+       "text": "StartTimer2"
+      },
+      {
+       "value": "32",
+       "text": "SetDO42Low"
+      },
+      {
+       "value": "33",
+       "text": "SetRelayLow"
+      },
+      {
+       "value": "38",
+       "text": "SetDO42High"
+      },
+      {
+       "value": "39",
+       "text": "SetRelayHigh"
+      },
+      {
+       "value": "60",
+       "text": "ResetCounterA"
+      },
+      {
+       "value": "61",
+       "text": "ResetCounterB"
+      }
+     ],
+     "description": "Olay doğru olduğunda yapılacak eylemi seçer.",
+     "notes": [
+      "Dizi [20]. Kılavuzdan okunamadı"
+     ],
+     "page": 46
+    }
+   ]
+  },
+  {
+   "code": "14",
+   "name": "Özel fonksiyonlar",
+   "description": "Anahtarlama frekansı, aşırı modülasyon, şebeke izleme, reset ve AEO.",
+   "parameters": [
+    {
+     "code": "14-01",
+     "name": "Anahtarlama frekansı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "2 KHz"
+      },
+      {
+       "value": "1",
+       "text": "4 KHz"
+      },
+      {
+       "value": "2",
+       "text": "8 KHz"
+      },
+      {
+       "value": "4",
+       "text": "16 KHz"
+      }
+     ],
+     "description": "Gürültü, güç kaybı ve verimlilik arasında denge için anahtarlama frekansını seçer.",
+     "notes": [
+      "18.5 kW ve 22 kW'ta 16 KHz kullanılamaz. Kılavuzdan okunamadı"
+     ],
+     "page": 47
+    },
+    {
+     "code": "14-03",
+     "name": "Aşırı modülasyon",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Off"
+      },
+      {
+       "value": "1",
+       "text": "On"
+      }
+     ],
+     "description": "Açıkken çıkış gerilimi şebeke gerilimine göre yaklaşık %15 kadar yükselebilir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 47
+    },
+    {
+     "code": "14-12",
+     "name": "Şebeke dengesizliği fonksiyonu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Trip"
+      },
+      {
+       "value": "1",
+       "text": "Warning"
+      },
+      {
+       "value": "2",
+       "text": "Disabled"
+      }
+     ],
+     "description": "Ağır şebeke dengesizliğinde yapılacak işlemi seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 47
+    },
+    {
+     "code": "14-20",
+     "name": "Reset modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Manual Reset"
+      },
+      {
+       "value": "1",
+       "text": "AutoReset 1"
+      },
+      {
+       "value": "2",
+       "text": "AutoReset 2"
+      },
+      {
+       "value": "3",
+       "text": "AutoReset 3"
+      },
+      {
+       "value": "4",
+       "text": "AutoReset 4"
+      },
+      {
+       "value": "5",
+       "text": "AutoReset 5"
+      },
+      {
+       "value": "6",
+       "text": "AutoReset 6"
+      },
+      {
+       "value": "7",
+       "text": "AutoReset 7"
+      },
+      {
+       "value": "8",
+       "text": "AutoReset 8"
+      },
+      {
+       "value": "9",
+       "text": "AutoReset 9"
+      },
+      {
+       "value": "10",
+       "text": "AutoReset 10"
+      },
+      {
+       "value": "11",
+       "text": "AutoReset 15"
+      },
+      {
+       "value": "12",
+       "text": "AutoReset 20"
+      },
+      {
+       "value": "13",
+       "text": "Infinite auto reset"
+      },
+      {
+       "value": "14",
+       "text": "Reset at power-up"
+      }
+     ],
+     "description": "Trip sonrası reset yöntemini seçer.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 47
+    },
+    {
+     "code": "14-21",
+     "name": "Otomatik yeniden başlatma süresi",
+     "range": "0-600",
+     "default": "10",
+     "unit": "s",
+     "description": "Trip ile otomatik reset işlevinin başlaması arasındaki süreyi tanımlar.",
+     "notes": [
+      "14-20 değeri 1 ile 13 arasındayken etkin. Kılavuzdan okunamadı"
+     ],
+     "page": 47
+    },
+    {
+     "code": "14-22",
+     "name": "Çalışma modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Normal Operation"
+      },
+      {
+       "value": "2",
+       "text": "Initialization"
+      }
+     ],
+     "description": "Normal çalışma ile tüm parametrelerin (15-03, 15-04, 15-05 hariç) başlatılması arasında seçim yapar.",
+     "notes": [
+      "Başlatma sonrası değer 0'a döner. Kılavuzdan okunamadı"
+     ],
+     "page": 47
+    },
+    {
+     "code": "14-26",
+     "name": "Evirici arızasında işlem",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "text": "Trip"
+      },
+      {
+       "value": "1",
+       "text": "Warning"
+      }
+     ],
+     "description": "Aşırı gerilim algılandığında trip mi uyarı mı verileceğini seçer.",
+     "notes": [
+      "Kaldırma uygulamalarında Trip önerilir. Kılavuzdan okunamadı"
+     ],
+     "page": 48
+    },
+    {
+     "code": "14-41",
+     "name": "AEO minimum manyetizasyon",
+     "range": "40-75",
+     "default": "66",
+     "unit": "%",
+     "description": "AEO için izin verilen en düşük manyetizasyon seviyesini belirler.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 48
+    }
+   ]
+  },
+  {
+   "code": "15",
+   "name": "Sürücü bilgisi",
+   "description": "Çalışma süresi, arıza kaydı, donanım ve yazılım bilgileri.",
+   "parameters": [
+    {
+     "code": "15-00",
+     "name": "Çalışma süresi",
+     "range": "0-65535",
+     "default": "0",
+     "unit": "gün",
+     "description": "Frekans çeviricinin enerjili kaldığı gün sayısını gösterir.",
+     "notes": [
+      "Güç kapatılınca kaydedilir, sıfırlanamaz."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-01",
+     "name": "Çalışma saati",
+     "range": "0-2147483647",
+     "default": "0",
+     "unit": "saat",
+     "description": "Motorun toplam çalışma saatini gösterir.",
+     "notes": [
+      "Güç kapatılınca kaydedilir",
+      "15-07 ile sıfırlanır."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-02",
+     "name": "kWh sayacı",
+     "range": "0-65535",
+     "default": "0",
+     "unit": "kWh",
+     "description": "Tüketilen enerjiyi bir saatlik ortalama değer olarak gösterir.",
+     "notes": [
+      "15-06 ile sıfırlanır."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-03",
+     "name": "Enerjilenme sayısı",
+     "range": "0-2147483647",
+     "default": "0",
+     "description": "Frekans çeviricinin kaç kez enerjilendiğini gösterir.",
+     "notes": [
+      "Sayaç sıfırlanamaz."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-04",
+     "name": "Aşırı sıcaklık sayısı",
+     "range": "0-65535",
+     "default": "0",
+     "description": "Aşırı sıcaklık nedeniyle kaç kez trip olduğunu gösterir.",
+     "notes": [
+      "Sayaç sıfırlanamaz."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-05",
+     "name": "Aşırı gerilim sayısı",
+     "range": "0-65535",
+     "default": "0",
+     "description": "Aşırı gerilim nedeniyle kaç kez trip olduğunu gösterir.",
+     "notes": [
+      "Sayaç sıfırlanamaz."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-06",
+     "name": "kWh sayacını sıfırla",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Do Not Reset"
+      },
+      {
+       "value": "1",
+       "text": "Reset Counter"
+      }
+     ],
+     "description": "15-02 kWh sayacını sıfırlar.",
+     "page": 49
+    },
+    {
+     "code": "15-07",
+     "name": "Çalışma saati sayacını sıfırla",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "text": "Do Not Reset"
+      },
+      {
+       "value": "1",
+       "text": "Reset Counter"
+      }
+     ],
+     "description": "15-01 çalışma saati sayacını sıfırlar.",
+     "page": 49
+    },
+    {
+     "code": "15-30",
+     "name": "Arıza kaydı: hata kodu",
+     "range": "0-255",
+     "default": "0",
+     "description": "Son on arızanın hata kodunu gösterir; kodu Hızlı Kılavuzda (MG02B) arayın.",
+     "notes": [
+      "Dizi yapısı kılavuzda açık belirtilmemiş."
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-40",
+     "name": "FC tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Frekans çevirici tipini gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-41",
+     "name": "Güç bölümü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Frekans çeviricinin güç bölümünü gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-42",
+     "name": "Gerilim",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Frekans çeviricinin gerilimini gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-43",
+     "name": "Yazılım sürümü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Frekans çeviricinin yazılım sürümünü gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-46",
+     "name": "Sipariş numarası",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Aynı konfigürasyonda yeniden sipariş için sipariş numarasını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-48",
+     "name": "LCP kimlik numarası",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "LCP kimlik numarasını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    },
+    {
+     "code": "15-51",
+     "name": "Seri numarası",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "description": "Frekans çevirici seri numarasını gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 49
+    }
+   ]
+  },
+  {
+   "code": "16",
+   "name": "Veri okumaları",
+   "description": "Salt okunur çalışma değerleri, durum ve ölçüm verileri.",
+   "parameters": [
+    {
+     "code": "16-00",
+     "name": "Kontrol kelimesi",
+     "range": "0-65535",
+     "default": "0",
+     "description": "Seri haberleşme portundan alınan son geçerli kontrol kelimesini gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-01",
+     "name": "Referans [Birim]",
+     "range": "-4999.000-4999.000",
+     "default": "0.000",
+     "description": "Darbe, analog, ön ayarlı, LCP potansiyometre, yerel bus ve dondurma referanslarının toplamını gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-02",
+     "name": "Referans %",
+     "range": "-200.0-200.0",
+     "default": "0.0",
+     "unit": "%",
+     "description": "Toplam uzaktan referansı yüzde olarak gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-03",
+     "name": "Durum kelimesi",
+     "range": "0-65535",
+     "default": "0",
+     "description": "Seri haberleşme ile frekans çeviriciye gönderilen durum kelimesini gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-05",
+     "name": "Ana gerçek değer %",
+     "range": "-100.00-100.00",
+     "default": "0.00",
+     "unit": "%",
+     "description": "Durum kelimesiyle bus master'a bildirilen ana gerçek değeri gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-09",
+     "name": "Özel okuma",
+     "range": "0.00-9999.00",
+     "default": "0.00",
+     "unit": "%",
+     "description": "Özelleştirilmiş okuma değerini gösterir.",
+     "notes": [
+      "0-31, 0-32 ve 4-14 ayarlarına bağlı."
+     ],
+     "page": 50
+    },
+    {
+     "code": "16-10",
+     "name": "Güç [kW]",
+     "range": "0-99",
+     "default": "0",
+     "unit": "kW",
+     "description": "Çıkış gücünü kW olarak gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-11",
+     "name": "Güç [hp]",
+     "range": "0-99",
+     "default": "0",
+     "unit": "hp",
+     "description": "Çıkış gücünü hp olarak gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-12",
+     "name": "Motor gerilimi",
+     "range": "0.0-999.9",
+     "default": "0.0",
+     "unit": "V",
+     "description": "Motor faz gerilimini gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-13",
+     "name": "Frekans",
+     "range": "0.0-400.0",
+     "default": "0.0",
+     "unit": "Hz",
+     "description": "Çıkış frekansını Hz olarak gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-14",
+     "name": "Motor akımı",
+     "range": "0.00-655",
+     "default": "0.00",
+     "unit": "A",
+     "description": "Motor faz akımını gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-15",
+     "name": "Frekans [%]",
+     "range": "-100.00-100.00",
+     "default": "0.00",
+     "unit": "%",
+     "description": "Gerçek motor frekansını yüzde olarak bildirir.",
+     "notes": [
+      "Yüzde 4-14 Motor Speed High Limit değerine göre hesaplanır."
+     ],
+     "page": 50
+    },
+    {
+     "code": "16-18",
+     "name": "Motor termal yükü",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "description": "Hesaplanan motor termal yükünü yüzde olarak gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-30",
+     "name": "DC link gerilimi",
+     "range": "0-10000",
+     "default": "0",
+     "unit": "V",
+     "description": "DC link gerilimini gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-34",
+     "name": "Soğutucu sıcaklığı",
+     "range": "0-255",
+     "default": "0",
+     "unit": "°C",
+     "description": "Frekans çeviricinin soğutucu sıcaklığını gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-35",
+     "name": "Evirici termal yükü",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "description": "Tahmini termal limite göre evirici termal yükünü gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-36",
+     "name": "Evirici nominal akımı",
+     "range": "0.01-655",
+     "default": "0.00",
+     "unit": "A",
+     "description": "Sürekli nominal evirici akımını gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-37",
+     "name": "Evirici maks. akımı",
+     "range": "0.1-655",
+     "default": "0.00",
+     "unit": "A",
+     "description": "Aralıklı maksimum evirici akımını (nominalin %150'si) gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-38",
+     "name": "SL denetleyici durumu",
+     "range": "0-255",
+     "default": "0",
+     "description": "Aktif SLC durum numarasını gösterir.",
+     "page": 50
+    },
+    {
+     "code": "16-50",
+     "name": "Harici referans",
+     "range": "-200.0-200.0",
+     "default": "0.0",
+     "unit": "%",
+     "description": "Harici referansların toplamını yüzde olarak gösterir.",
+     "page": 50
+    }
+   ]
+  }
+ ],
+ "addressing": "Klemens, register ve şekil sayfaları işletme / hızlı kılavuzdandır.",
+ "terminals": [
+  {
+   "name": "L1/L",
+   "section": "power",
+   "description": "Şebeke girişi (3 fazlı veya tek fazlı besleme)",
+   "rating": "200-240 V ±10% veya 380-480 V ±10%, 50/60 Hz",
+   "page": 12
+  },
+  {
+   "name": "L2",
+   "section": "power",
+   "description": "Şebeke girişi (3 fazlı besleme)",
+   "rating": "200-240 V ±10% veya 380-480 V ±10%, 50/60 Hz",
+   "page": 12
+  },
+  {
+   "name": "L3/N",
+   "section": "power",
+   "description": "Şebeke girişi (3 fazlı veya tek fazlı besleme)",
+   "rating": "200-240 V ±10% veya 380-480 V ±10%, 50/60 Hz",
+   "page": 12
+  },
+  {
+   "name": "U",
+   "section": "power",
+   "description": "Motor çıkışı U fazı",
+   "rating": "Besleme geriliminin 0-100%'ü",
+   "page": 12
+  },
+  {
+   "name": "V",
+   "section": "power",
+   "description": "Motor çıkışı V fazı",
+   "rating": "Besleme geriliminin 0-100%'ü",
+   "page": 12
+  },
+  {
+   "name": "W",
+   "section": "power",
+   "description": "Motor çıkışı W fazı",
+   "rating": "Besleme geriliminin 0-100%'ü",
+   "page": 12
+  },
+  {
+   "name": "PE",
+   "section": "power",
+   "description": "Koruma toprağı",
+   "page": 12
+  },
+  {
+   "name": "-UDC",
+   "section": "power",
+   "description": "DC bara eksi ucu (yük paylaşımı)",
+   "rating": "850 V DC'ye kadar; kısa devre korumasız",
+   "page": 15
+  },
+  {
+   "name": "+UDC/+BR",
+   "section": "power",
+   "description": "DC bara artı ucu (yük paylaşımı ve fren direnci)",
+   "rating": "850 V DC'ye kadar; kısa devre korumasız",
+   "page": 15
+  },
+  {
+   "name": "-BR",
+   "section": "power",
+   "description": "Fren direnci ucu (M1 gövdede yok)",
+   "page": 15
+  },
+  {
+   "name": "12",
+   "section": "control",
+   "description": "24 V DC çıkışı",
+   "rating": "Azami yük: M1-M2 100 mA; M3 50 mA; M4-M5 80 mA",
+   "page": 28
+  },
+  {
+   "name": "18",
+   "section": "control",
+   "description": "Programlanabilir dijital giriş; start uygulanan klemens; PNP veya NPN",
+   "rating": "0-24 V DC, azami 28 V DC",
+   "page": 28
+  },
+  {
+   "name": "19",
+   "section": "control",
+   "description": "Programlanabilir dijital giriş; PNP veya NPN",
+   "rating": "0-24 V DC, azami 28 V DC",
+   "page": 28
+  },
+  {
+   "name": "27",
+   "section": "control",
+   "description": "Programlanabilir dijital giriş; PNP veya NPN",
+   "rating": "0-24 V DC, azami 28 V DC",
+   "page": 28
+  },
+  {
+   "name": "29",
+   "section": "control",
+   "description": "Programlanabilir dijital giriş; PNP veya NPN",
+   "rating": "0-24 V DC, azami 28 V DC",
+   "page": 28
+  },
+  {
+   "name": "33",
+   "section": "control",
+   "description": "Programlanabilir dijital / darbe (enkoder) girişi; PNP veya NPN",
+   "rating": "0-24 V DC, azami 28 V DC; darbe 20-5000 Hz",
+   "page": 28
+  },
+  {
+   "name": "42",
+   "section": "control",
+   "description": "Programlanabilir analog çıkış",
+   "rating": "0/4-20 mA; azami yük 500 Ω; azami 17 V",
+   "page": 28
+  },
+  {
+   "name": "50",
+   "section": "control",
+   "description": "10 V DC çıkışı",
+   "rating": "10.5 V ±0.5 V, azami 25 mA",
+   "page": 29
+  },
+  {
+   "name": "53",
+   "section": "control",
+   "description": "Analog giriş; gerilim veya akım modu (S200 anahtar 4)",
+   "rating": "0-10 V (azami 20 V) veya 0/4-20 mA (azami 30 mA)",
+   "page": 28
+  },
+  {
+   "name": "60",
+   "section": "control",
+   "description": "Analog giriş; akım",
+   "rating": "0/4-20 mA (azami 30 mA)",
+   "page": 28
+  },
+  {
+   "name": "61",
+   "section": "communication",
+   "description": "68 ve 69 klemensleri için ortak uç",
+   "page": 28
+  },
+  {
+   "name": "68",
+   "section": "communication",
+   "description": "RS485 seri haberleşme (P, TX+, RX+)",
+   "page": 28
+  },
+  {
+   "name": "69",
+   "section": "communication",
+   "description": "RS485 seri haberleşme (N, TX-, RX-)",
+   "page": 28
+  },
+  {
+   "name": "01",
+   "section": "control",
+   "description": "Programlanabilir röle 01 ortak ucu",
+   "rating": "250 V AC 2 A; 30 V DC 2 A (omik yük)",
+   "page": 29
+  },
+  {
+   "name": "02",
+   "section": "control",
+   "description": "Röle 01 normalde açık kontak (01-02)",
+   "rating": "250 V AC 2 A; 30 V DC 2 A (omik yük)",
+   "page": 29
+  },
+  {
+   "name": "03",
+   "section": "control",
+   "description": "Röle 01 normalde kapalı kontak (01-03)",
+   "rating": "250 V AC 2 A; 30 V DC 2 A (omik yük)",
+   "page": 29
+  }
+ ],
+ "registers": [],
+ "faults": [
+  {
+   "code": "Live zero error",
+   "name": "Canlı sıfır hatası",
+   "number": 2,
+   "causes": [
+    "Terminal 53 veya 60 sinyali, 6-10 / 6-12 / 6-22'de ayarlı değerin %50'sinin altında"
+   ],
+   "remedies": [],
+   "page": 67
+  },
+  {
+   "code": "Mains phase loss",
+   "name": "Şebeke faz kaybı",
+   "number": 4,
+   "causes": [
+    "Şebeke fazı eksik veya gerilim dengesizliği yüksek",
+    "giriş doğrultucu arızası"
+   ],
+   "remedies": [
+    "Besleme gerilimi ve akımlarını kontrol et",
+    "Danfoss hat filtresi kullan"
+   ],
+   "page": 67
+  },
+  {
+   "code": "DC over voltage",
+   "name": "DC bara aşırı gerilim",
+   "number": 7,
+   "causes": [
+    "DC bara gerilimi sınırı aştı"
+   ],
+   "remedies": [
+    "Fren direnci bağla",
+    "rampa süresini uzat",
+    "rampa tipini değiştir",
+    "2-10 fren fonksiyonunu etkinleştir",
+    "14-26 değerini artır"
+   ],
+   "page": 67
+  },
+  {
+   "code": "DC under voltage",
+   "name": "DC bara düşük gerilim",
+   "number": 8,
+   "causes": [
+    "DC bara gerilimi düşük limitin altında",
+    "24 V DC yedek besleme bağlı değil"
+   ],
+   "remedies": [
+    "Sürücü gerilimini şebeke gerilimiyle karşılaştır",
+    "giriş gerilim testi ve soft şarj devre testi yap"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Inverter overload",
+   "name": "İnverter aşırı yük",
+   "number": 9,
+   "causes": [
+    "Uzun süreli aşırı akım",
+    "termal sayaç %100'e ulaştı, %90'ın altına inmeden reset olmaz"
+   ],
+   "remedies": [
+    "LCP'deki çıkış akımını nominal akımla karşılaştır",
+    "motor akımını ölç",
+    "motor boyutunu sürücüyle uyumlu yap",
+    "1-20 - 1-25 motor verilerini kontrol et"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Motor ETR over temperature",
+   "name": "Motor ETR aşırı sıcaklık",
+   "number": 10,
+   "causes": [
+    "Motor, ETR'ye göre aşırı ısınmış",
+    "motor %100'ün üzerinde uzun süre yüklü"
+   ],
+   "remedies": [
+    "Motor ısınmasını kontrol et",
+    "motorun mekanik olarak aşırı yüklenip yüklenmediğine bak"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Motor thermistor over temperature",
+   "name": "Motor termistörü aşırı sıcaklık",
+   "number": 11,
+   "causes": [
+    "Termistör bağlantısı kopmuş olabilir",
+    "motor aşırı ısınmış"
+   ],
+   "remedies": [
+    "Motor ısınmasını kontrol et",
+    "motorun mekanik olarak aşırı yüklenip yüklenmediğine bak"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Torque limit",
+   "name": "Moment limiti",
+   "number": 12,
+   "causes": [],
+   "remedies": [],
+   "page": 65
+  },
+  {
+   "code": "Over Current",
+   "name": "Aşırı akım",
+   "number": 13,
+   "causes": [
+    "İnverter tepe akım limiti (yaklaşık %200) aşıldı"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "motor milinin elle dönebildiğini ve motor boyutunun sürücüyle uyumlu olduğunu kontrol et",
+    "1-20 - 1-25 motor verilerini doğrula"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Earth fault",
+   "name": "Toprak kaçağı",
+   "number": 14,
+   "causes": [
+    "Çıkış fazlarından toprağa kaçak var",
+    "kablo veya motor sargısında"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "toprak kaçağını gider",
+    "motor kablosu ve motor sargısının toprağa direncini megohmmetre ile ölç"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Short Circuit",
+   "name": "Kısa devre",
+   "number": 16,
+   "causes": [
+    "Motor veya motor kablosunda kısa devre"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "kısa devreyi gider"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Control word timeout",
+   "name": "Kontrol kelimesi zaman aşımı",
+   "number": 17,
+   "causes": [
+    "Seri haberleşmede iletişim yok (8-04 OFF değilse)"
+   ],
+   "remedies": [
+    "Haberleşme kablosunu kontrol et",
+    "8-03 zaman aşımı süresini artır",
+    "haberleşme ekipmanını kontrol et",
+    "EMC kurulumunu doğrula"
+   ],
+   "page": 68
+  },
+  {
+   "code": "Brake resistor short-circuited",
+   "name": "Fren direnci kısa devre",
+   "number": 25,
+   "causes": [
+    "Fren direnci kısa devre oldu",
+    "fren fonksiyonu devre dışı"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "fren direncini değiştir (2-15 Fren Kontrolü)"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Brake chopper short-circuited",
+   "name": "Fren chopper kısa devre",
+   "number": 27,
+   "causes": [
+    "Fren transistörü kısa devre",
+    "güç fren direncine aktarılıyor"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "fren direncini çıkar",
+    "servis veya Danfoss ile iletişime geç"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Brake Check",
+   "name": "Fren kontrolü hatası",
+   "number": 28,
+   "causes": [
+    "Fren direnci bağlı değil veya çalışmıyor"
+   ],
+   "remedies": [
+    "Fren direnci bağlantısını kontrol et"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Power board over temp",
+   "name": "Güç kartı aşırı sıcaklık",
+   "number": 29,
+   "causes": [
+    "Isı emici sıcaklık limiti aşıldı",
+    "ortam sıcaklığı yüksek, motor kablosu uzun, hava akışı kısıtlı, soğutma fanı hasarlı veya ısı emici kirli olabilir"
+   ],
+   "remedies": [
+    "Ortam sıcaklığını düşür",
+    "hava akışı açıklıklarını kontrol et",
+    "soğutma fanını ve ısı emiciyi kontrol et, gerekirse temizle"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Motor phase U missing",
+   "name": "Motor U fazı eksik",
+   "number": 30,
+   "causes": [
+    "Sürücü ile motor arasında U fazı kopuk"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "motor U fazını kontrol et"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Motor phase V missing",
+   "name": "Motor V fazı eksik",
+   "number": 31,
+   "causes": [
+    "Sürücü ile motor arasında V fazı kopuk"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "motor V fazını kontrol et"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Motor phase W missing",
+   "name": "Motor W fazı eksik",
+   "number": 32,
+   "causes": [
+    "Sürücü ile motor arasında W fazı kopuk"
+   ],
+   "remedies": [
+    "Gücü kes",
+    "motor W fazını kontrol et"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Internal fault",
+   "name": "İç hata",
+   "number": 38,
+   "causes": [
+    "Sürücü iç hatası"
+   ],
+   "remedies": [
+    "Gücü kapatıp aç",
+    "seçeneğin doğru takıldığını ve kablo bağlantılarını kontrol et",
+    "hata kodunu not alıp Danfoss servisine başvur"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Earth fault 2",
+   "name": "Toprak kaçağı 2",
+   "number": 44,
+   "causes": [],
+   "remedies": [],
+   "page": 65
+  },
+  {
+   "code": "Control Voltage Fault",
+   "name": "Kontrol gerilimi hatası",
+   "number": 47,
+   "causes": [
+    "24 V DC kontrol kartında ölçülür",
+    "harici 24 V yedek besleme aşırı yüklenmiş olabilir"
+   ],
+   "remedies": [
+    "Harici 24 V yedek besleme yükünü kontrol et",
+    "gerekirse Danfoss tedarikçisine başvur"
+   ],
+   "page": 69
+  },
+  {
+   "code": "AMT check Unom and Inom",
+   "name": "AMT Unom ve Inom kontrolü",
+   "number": 51,
+   "causes": [
+    "Motor gerilimi, akımı veya gücü ayarları hatalı"
+   ],
+   "remedies": [
+    "1-20 - 1-25 ayarlarını kontrol et"
+   ],
+   "page": 66
+  },
+  {
+   "code": "AMT low Inom",
+   "name": "AMT düşük Inom",
+   "number": 52,
+   "causes": [],
+   "remedies": [],
+   "page": 66
+  },
+  {
+   "code": "AMT motor too big",
+   "name": "AMT motor çok büyük",
+   "number": 53,
+   "causes": [],
+   "remedies": [],
+   "page": 66
+  },
+  {
+   "code": "AMT motor too small",
+   "name": "AMT motor çok küçük",
+   "number": 54,
+   "causes": [],
+   "remedies": [],
+   "page": 66
+  },
+  {
+   "code": "AMT Parameter out of range",
+   "name": "AMT parametre aralık dışı",
+   "number": 55,
+   "causes": [
+    "Motor parametre değerleri kabul edilebilir aralığın dışında",
+    "AMA çalışmaz"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "Current limit",
+   "name": "Akım limiti",
+   "number": 59,
+   "causes": [],
+   "remedies": [],
+   "page": 66
+  },
+  {
+   "code": "Mechanical Brake Low",
+   "name": "Mekanik fren düşük",
+   "number": 63,
+   "causes": [
+    "Başlatma gecikmesi süresi içinde motor akımı \"fren açma\" akımını aşmadı"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "Drive Initialized to Default Value",
+   "name": "Sürücü varsayılan değere döndürüldü",
+   "number": 80,
+   "causes": [
+    "Manuel reset sonrası parametreler fabrika ayarına döndü"
+   ],
+   "remedies": [
+    "Üniteyi resetle, alarmı temizle"
+   ],
+   "page": 69
+  },
+  {
+   "code": "The connection between drive and LCP is lost",
+   "name": "Sürücü ile LCP bağlantısı koptu",
+   "number": 84,
+   "causes": [
+    "LCP bağlantısı kesildi"
+   ],
+   "remedies": [
+    "LCP'yi dikkatlice yeniden tak"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Button disabled",
+   "name": "Tuş devre dışı",
+   "number": 85,
+   "causes": [
+    "Tuş devre dışı bırakılmış"
+   ],
+   "remedies": [
+    "0-4* LCP parametre grubunu kontrol et"
+   ],
+   "page": 69
+  },
+  {
+   "code": "Copy fail",
+   "name": "Kopyalama hatası",
+   "number": 86,
+   "causes": [
+    "LCP ile sürücü arasında kopyalama sırasında hata oluştu"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "LCP data invalid",
+   "name": "LCP verisi geçersiz",
+   "number": 87,
+   "causes": [
+    "LCP'den kopyalama sırasında LCP'deki veri hatalı veya LCP'ye hiç veri yüklenmemiş"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "LCP data not compatible",
+   "name": "LCP verisi uyumsuz",
+   "number": 88,
+   "causes": [
+    "Yazılım sürümleri çok farklı sürücüler arasında veri taşındı"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "Parameter read only",
+   "name": "Parametre salt okunur",
+   "number": 89,
+   "causes": [
+    "Salt okunur bir parametreye yazma denendi"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "Parameter database busy",
+   "name": "Parametre veritabanı meşgul",
+   "number": 90,
+   "causes": [
+    "LCP ve RS-485 bağlantısı aynı anda parametre güncellemeye çalışıyor"
+   ],
+   "remedies": [],
+   "page": 69
+  },
+  {
+   "code": "Parameter value is not valid in this mode",
+   "name": "Parametre bu modda geçersiz",
+   "number": 91,
+   "causes": [
+    "Bu modda geçersiz bir değer yazılmaya çalışıldı"
+   ],
+   "remedies": [
+    "Parametre yalnızca motor dururken değiştirilebilir"
+   ],
+   "page": 70
+  },
+  {
+   "code": "Parameter value exceeds the min/max limits",
+   "name": "Parametre min/max sınırını aşıyor",
+   "number": 92,
+   "causes": [
+    "Parametreye aralık dışında bir değer yazılmaya çalışıldı"
+   ],
+   "remedies": [],
+   "page": 70
+  },
+  {
+   "code": "Err",
+   "name": "Yanlış şifre",
+   "causes": [
+    "Şifre korumalı bir parametreyi değiştirmek için yanlış şifre girildi"
+   ],
+   "remedies": [],
+   "page": 70
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "L1/L",
+     "to": "Şebeke L1",
+     "via": "wire",
+     "label": "L1"
+    },
+    {
+     "from": "L2",
+     "to": "Şebeke L2",
+     "via": "wire",
+     "label": "L2"
+    },
+    {
+     "from": "L3/N",
+     "to": "Şebeke L3 veya N",
+     "via": "wire",
+     "label": "L3/N"
+    },
+    {
+     "from": "U",
+     "to": "Motor U",
+     "via": "wire",
+     "label": "U"
+    },
+    {
+     "from": "V",
+     "to": "Motor V",
+     "via": "wire",
+     "label": "V"
+    },
+    {
+     "from": "W",
+     "to": "Motor W",
+     "via": "wire",
+     "label": "W"
+    },
+    {
+     "from": "PE",
+     "to": "Koruma toprağı",
+     "via": "wire",
+     "label": "PE"
+    }
+   ],
+   "notes": [
+    "3 fazlı ve tek fazlı beslemede kullanılır",
+    "sigorta için sayfa 11",
+    "Yalnız 3 fazlı besleme",
+    "3 fazlıda L3, tek fazlıda N",
+    "Ekranlı veya zırhlı motor kablosu",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 12'deki şekille karşılaştır."
+   ],
+   "page": 12
+  },
+  {
+   "id": "sekil-2",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "68",
+     "to": "Haberleşme cihazı P (TX+, RX+)",
+     "via": "wire",
+     "label": "P"
+    },
+    {
+     "from": "69",
+     "to": "Haberleşme cihazı N (TX-, RX-)",
+     "via": "wire",
+     "label": "N"
+    },
+    {
+     "from": "61",
+     "to": "Haberleşme ortak ucu",
+     "via": "wire",
+     "label": "COM"
+    }
+   ],
+   "notes": [
+    "68 ve 69 için ortak uç",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 28'deki şekille karşılaştır."
+   ],
+   "page": 28
+  },
+  {
+   "id": "sekil-3",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "+UDC/+BR",
+     "to": "Fren direnci 1. uç",
+     "via": "resistor",
+     "label": "+BR"
+    },
+    {
+     "from": "-BR",
+     "to": "Fren direnci 2. uç",
+     "via": "resistor",
+     "label": "-BR"
+    }
+   ],
+   "notes": [
+    "M1 gövdede uygulanmaz",
+    "850 V DC'ye kadar gerilim",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 15'deki şekille karşılaştır."
+   ],
+   "page": 15
+  }
+ ]
+}
