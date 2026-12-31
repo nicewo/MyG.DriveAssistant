@@ -1,0 +1,4789 @@
+{
+ "schema": 1,
+ "driveId": "schneider-atv12",
+ "source": {
+  "title": "ATV12 User Manual (EN)",
+  "revision": "belirtilmemiş",
+  "url": "https://download.schneider-electric.com/doc/BBV28581/ATV12_user_manual_EN_BBV28581_05.pdf"
+ },
+ "complete": false,
+ "missing": [
+  "Register adresleri"
+ ],
+ "groups": [
+  {
+   "code": "rEF",
+   "name": "Referans modu",
+   "description": "Jog dial ile referans izleme ve ayar",
+   "parameters": [
+    {
+     "code": "FrH",
+     "name": "Hız referansı",
+     "range": "0 ile HSP",
+     "default": "—",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Aktif frekans referansının okunan değeri.",
+     "notes": [
+      "Salt okunur. MOn menüsünde de gösterilir (sayfa 39)."
+     ],
+     "page": 37
+    },
+    {
+     "code": "rPC",
+     "name": "PID referans değeri",
+     "range": "0 ile 100",
+     "default": "—",
+     "unit": "%",
+     "runChange": false,
+     "description": "PID referansını yüzde olarak gösterir.",
+     "notes": [
+      "MOn menüsünde de gösterilir (sayfa 39)."
+     ],
+     "page": 37
+    }
+   ]
+  },
+  {
+   "code": "MOn",
+   "name": "İzleme modu",
+   "description": "Çalışma sırasında izlenen değerler",
+   "parameters": [
+    {
+     "code": "rFr",
+     "name": "Çıkış frekansı",
+     "range": "-400 ile +400",
+     "default": "—",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor miline ait tahmini frekansı gösterir.",
+     "notes": [
+      "Standart yasada stator frekansına eşittir."
+     ],
+     "page": 39
+    },
+    {
+     "code": "LCr",
+     "name": "Motor akımı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "A",
+     "runChange": false,
+     "description": "Motor akımının tahmini efektif değerini gösterir.",
+     "notes": [
+      "Doğruluk yaklaşık %5. DC enjeksiyonda enjekte edilen maksimum akım gösterilir."
+     ],
+     "page": 39
+    },
+    {
+     "code": "rPE",
+     "name": "PID hatası",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "%",
+     "runChange": false,
+     "description": "PID hata değerini gösterir.",
+     "notes": [
+      "Kılavuzda PIF nO koşulu yazılı",
+      "PID tanımlıyken görünür."
+     ],
+     "page": 39
+    },
+    {
+     "code": "rPF",
+     "name": "PID geri beslemesi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "%",
+     "runChange": false,
+     "description": "PID geri besleme değerini gösterir.",
+     "notes": [
+      "Görünürlük rPE ile aynıdır."
+     ],
+     "page": 39
+    },
+    {
+     "code": "ULn",
+     "name": "Ana gerilim",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "V",
+     "runChange": false,
+     "description": "DC bara açısından hat gerilimini gösterir.",
+     "notes": [
+      "Kılavuzda birim sütunu bir satır kaymış görünüyor",
+      "birim V (sayfa 39)."
+     ],
+     "page": 39
+    },
+    {
+     "code": "tHr",
+     "name": "Motor termal durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "%",
+     "runChange": false,
+     "description": "Motor termal durumunu gösterir.",
+     "notes": [
+      "118 üzerinde OLF motor aşırı yük arızası oluşur."
+     ],
+     "page": 39
+    },
+    {
+     "code": "tHd",
+     "name": "Sürücü termal durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "unit": "%",
+     "runChange": false,
+     "description": "Sürücü termal durumunu gösterir.",
+     "notes": [
+      "118 üzerinde OHF sürücü aşırı ısınma arızası oluşur."
+     ],
+     "page": 39
+    },
+    {
+     "code": "Opr",
+     "name": "Çıkış gücü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Sürücünün tahmini motor şaft gücünü gösterir.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 39
+    },
+    {
+     "code": "StAt",
+     "name": "Ürün durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "rdY",
+       "text": "Sürücü hazır"
+      },
+      {
+       "value": "rUn",
+       "text": "Sürücü çalışıyor"
+      },
+      {
+       "value": "ACC",
+       "text": "Hızlanma"
+      },
+      {
+       "value": "dEC",
+       "text": "Yavaşlama"
+      },
+      {
+       "value": "dCb",
+       "text": "DC enjeksiyonla frenleme"
+      },
+      {
+       "value": "CLI",
+       "text": "Akım sınırı"
+      },
+      {
+       "value": "nSt",
+       "text": "Serbest durdurma"
+      },
+      {
+       "value": "Obr",
+       "text": "Otomatik yavaşlama"
+      },
+      {
+       "value": "CtL",
+       "text": "Faz kaybında kontrollü durdurma"
+      },
+      {
+       "value": "tUn",
+       "text": "Otomatik ayar sürüyor"
+      },
+      {
+       "value": "FSt",
+       "text": "Hızlı durdurma"
+      },
+      {
+       "value": "nLP",
+       "text": "Şebeke gücü yok"
+      },
+      {
+       "value": "FrF",
+       "text": "Geri çekme referansı LFF ile çalışıyor"
+      },
+      {
+       "value": "rEM",
+       "text": "Uzaktan yapılandırma"
+      },
+      {
+       "value": "LOC",
+       "text": "Yerel yapılandırma"
+      }
+     ],
+     "description": "Sürücü ve motor durumunu gösterir.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "code": "MAI-",
+   "name": "Bakım menüsü",
+   "description": "Çalışma süresi, arıza kayıtları ve iletişim durumu",
+   "parameters": [
+    {
+     "code": "LIS1",
+     "name": "LI1-LI4 giriş durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "1",
+       "text": "Durum 1"
+      },
+      {
+       "value": "0",
+       "text": "Durum 0"
+      }
+     ],
+     "description": "LI1 ile LI4 lojik giriş durumlarını gösterir.",
+     "notes": [
+      "Kılavuz örneği: LI1 ve LI3 1, LI2 ve LI4 0."
+     ],
+     "page": 41
+    },
+    {
+     "code": "LOS1",
+     "name": "LO1 ve R1 röle durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "1",
+       "text": "Durum 1"
+      },
+      {
+       "value": "0",
+       "text": "Durum 0"
+      }
+     ],
+     "description": "LO1 çıkışı ile R1 rölesinin durumunu gösterir.",
+     "page": 41
+    },
+    {
+     "code": "HSU",
+     "name": "Yüksek hız değeri",
+     "range": "LSP ile tFr arası",
+     "default": "—",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Yüksek hız değerini gösterir.",
+     "notes": [
+      "Yalnız SH2 veya SH4 atanmışsa görünür."
+     ],
+     "page": 41
+    },
+    {
+     "code": "nCU",
+     "name": "Sürücü güç sınıfı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "018",
+       "text": "0.18 kW (0.25 HP)"
+      },
+      {
+       "value": "037",
+       "text": "0.37 kW (0.50 HP)"
+      },
+      {
+       "value": "055",
+       "text": "0.55 kW (0.75 HP)"
+      },
+      {
+       "value": "075",
+       "text": "0.75 kW (1 HP)"
+      },
+      {
+       "value": "U15",
+       "text": "1.5 kW (2 HP)"
+      },
+      {
+       "value": "U22",
+       "text": "2.2 kW (3 HP)"
+      },
+      {
+       "value": "U30",
+       "text": "3 kW (3 HP)"
+      },
+      {
+       "value": "U40",
+       "text": "4 kW (5 HP)"
+      }
+     ],
+     "description": "Sürücü güç sınıfını gösterir.",
+     "notes": [
+      "Salt okunur bilgi."
+     ],
+     "page": 41
+    },
+    {
+     "code": "UCAL",
+     "name": "Sürücü gerilim sınıfı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "F1",
+       "text": "100-120 V 1 faz giriş, 200-240 V 3 faz çıkış"
+      },
+      {
+       "value": "M2",
+       "text": "200-240 V 1 faz giriş, 200-240 V 3 faz çıkış"
+      },
+      {
+       "value": "M3",
+       "text": "200-240 V 3 faz giriş, 200-240 V 3 faz çıkış"
+      }
+     ],
+     "description": "Sürücünün besleme gerilim sınıfını gösterir.",
+     "page": 41
+    },
+    {
+     "code": "SPn",
+     "name": "Özel ürün numarası",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Ürün özelliği belirleme numarasını gösterir.",
+     "notes": [
+      "Yalnız SPn sıfırdan farklıysa görünür."
+     ],
+     "page": 41
+    },
+    {
+     "code": "C1SU",
+     "name": "Kart 1 yazılım sürümü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Uygulama yazılım sürümünü gösterir.",
+     "notes": [
+      "Örnek 1105: 1.1 sürüm, 05 evrim numarası."
+     ],
+     "page": 41
+    },
+    {
+     "code": "C2SU",
+     "name": "Kart 2 yazılım sürümü",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Motor yazılım sürümünü gösterir.",
+     "notes": [
+      "Biçim C1SU ile aynıdır."
+     ],
+     "page": 41
+    },
+    {
+     "code": "rtHI",
+     "name": "Çalışma geçen süresi",
+     "range": "0 ile 65535",
+     "default": "—",
+     "unit": "h",
+     "runChange": false,
+     "description": "Motorun enerjili kalma süresini gösterir.",
+     "notes": [
+      "Ekran değeri saate göre ölçeklenir",
+      "servis sıfırlayabilir."
+     ],
+     "page": 42
+    },
+    {
+     "code": "PtH",
+     "name": "Güç açık süresi",
+     "range": "0 ile 65535",
+     "default": "—",
+     "unit": "h",
+     "runChange": false,
+     "description": "Sürücünün enerjili kalma süresini gösterir.",
+     "notes": [
+      "Ekran ölçeği rtHI ile aynıdır",
+      "servis sıfırlayabilir."
+     ],
+     "page": 42
+    },
+    {
+     "code": "FtH",
+     "name": "Fan süresi",
+     "range": "0 ile 65535",
+     "default": "—",
+     "unit": "h",
+     "runChange": false,
+     "description": "Fan çalışma süresini gösterir.",
+     "notes": [
+      "Müşteri tarafından sıfırlanabilir."
+     ],
+     "page": 42
+    },
+    {
+     "code": "PEt",
+     "name": "Proses geçen süresi",
+     "range": "0 ile 65535",
+     "default": "—",
+     "unit": "h",
+     "runChange": false,
+     "description": "Proses geçen süresini gösterir.",
+     "notes": [
+      "Müşteri tarafından sıfırlanabilir."
+     ],
+     "page": 42
+    },
+    {
+     "code": "COM1",
+     "name": "Modbus iletişim durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "options": [
+      {
+       "value": "r0t0",
+       "text": "Alım yok, iletim yok"
+      },
+      {
+       "value": "rOt1",
+       "text": "Alım yok, iletim var"
+      },
+      {
+       "value": "r1t0",
+       "text": "Alım var, iletim yok"
+      },
+      {
+       "value": "r1t1",
+       "text": "Alım ve iletim var"
+      }
+     ],
+     "description": "Modbus alım ve iletim durumunu gösterir.",
+     "page": 42
+    },
+    {
+     "code": "dP1",
+     "name": "Son algılanan arıza 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Son algılanan arızayı gösterir.",
+     "page": 42
+    },
+    {
+     "code": "EP1",
+     "name": "1. arızada sürücü durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "1. arıza anındaki sürücü durumunu bit olarak gösterir.",
+     "notes": [
+      "Bit tanımları kılavuz sayfa 42 tablosundadır."
+     ],
+     "page": 42
+    },
+    {
+     "code": "dP2",
+     "name": "Son algılanan arıza 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "İkinci algılanan arızayı gösterir.",
+     "page": 43
+    },
+    {
+     "code": "EP2",
+     "name": "2. arızada sürücü durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "2. arıza anındaki sürücü durumunu gösterir.",
+     "notes": [
+      "EP1 ile aynı bit yapısı."
+     ],
+     "page": 43
+    },
+    {
+     "code": "dP3",
+     "name": "Son algılanan arıza 3",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Üçüncü algılanan arızayı gösterir.",
+     "page": 43
+    },
+    {
+     "code": "EP3",
+     "name": "3. arızada sürücü durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "3. arıza anındaki sürücü durumunu gösterir.",
+     "notes": [
+      "EP1 ile aynı bit yapısı."
+     ],
+     "page": 43
+    },
+    {
+     "code": "dP4",
+     "name": "Son algılanan arıza 4",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "Dördüncü algılanan arızayı gösterir.",
+     "page": 43
+    },
+    {
+     "code": "EP4",
+     "name": "4. arızada sürücü durumu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "4. arıza anındaki sürücü durumunu gösterir.",
+     "notes": [
+      "EP1 ile aynı bit yapısı."
+     ],
+     "page": 43
+    },
+    {
+     "code": "COd",
+     "name": "HMI şifresi",
+     "range": "2 ile 9999",
+     "default": "OFF",
+     "runChange": false,
+     "options": [
+      {
+       "value": "OFF",
+       "text": "Kod devre dışı"
+      },
+      {
+       "value": "On",
+       "text": "Kod etkin"
+      }
+     ],
+     "description": "Sürücüye erişimi kısıtlamak için şifre belirler.",
+     "notes": [
+      "Şifre kaybında Schneider Electric ile iletişime geçilir."
+     ],
+     "page": 43
+    }
+   ]
+  },
+  {
+   "code": "MyMenu",
+   "name": "Kullanıcı menüsü",
+   "description": "Sık kullanılan temel parametreler",
+   "parameters": [
+    {
+     "code": "SCS",
+     "name": "Ayar kümesini sakla",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "İşlev pasif"
+      },
+      {
+       "value": "Str1",
+       "text": "Mevcut yapılandırmayı sürücü belleğine kaydeder"
+      }
+     ],
+     "description": "Mevcut yapılandırmanın yedeğini oluşturur.",
+     "notes": [
+      "Kaydetmeden sonra SCS otomatik nO olur."
+     ],
+     "page": 46
+    },
+    {
+     "code": "FCS",
+     "name": "Ayar kümesini geri yükle",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "İşlev pasif"
+      },
+      {
+       "value": "rEC1",
+       "text": "Mevcut yapılandırma yedekle aynı olur"
+      },
+      {
+       "value": "InI",
+       "text": "Mevcut yapılandırma fabrika ayarına döner"
+      },
+      {
+       "value": "InI1",
+       "text": "Mevcut yapılandırma SoMove yedeğine döner"
+      }
+     ],
+     "description": "Kayıtlı yapılandırmayı geri yükler.",
+     "notes": [
+      "İşlem sonrası FCS otomatik nO olur",
+      "rEC1 yalnızca yedek alındıysa görünür."
+     ],
+     "page": 46
+    }
+   ]
+  },
+  {
+   "code": "CFG-",
+   "name": "Makro yapılandırma",
+   "description": "Uygulama tipine göre hazır parametre ataması",
+   "parameters": [
+    {
+     "code": "CFG",
+     "name": "Makro yapılandırma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "StS",
+     "runChange": false,
+     "options": [
+      {
+       "value": "StS",
+       "text": "Start/stop, yalnız ileri yön atanır"
+      },
+      {
+       "value": "PId",
+       "text": "PID regülasyonu, AI1 geri besleme ve AIV1 referans"
+      },
+      {
+       "value": "SPd",
+       "text": "Hız, LI ile önceden tanımlı hızlar"
+      }
+     ],
+     "description": "Uygulamaya göre hazır parametre ataması yapar.",
+     "notes": [
+      "Kullanılan bağlantı şemasına uygun olmalıdır",
+      "atamalar diğer menülerden değiştirilebilir."
+     ],
+     "page": 47
+    }
+   ]
+  },
+  {
+   "code": "I_O-",
+   "name": "Giriş çıkış menüsü",
+   "description": "Kontrol tipi ve giriş çıkış ayarları",
+   "parameters": [
+    {
+     "code": "tCC",
+     "name": "Kontrol tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "2C",
+     "runChange": false,
+     "options": [
+      {
+       "value": "2C",
+       "text": "2 telli kontrol"
+      },
+      {
+       "value": "3C",
+       "text": "3 telli kontrol"
+      }
+     ],
+     "description": "Çalıştırma ve durdurma için kontrol tipini seçer.",
+     "notes": [
+      "Değişince tCt ve tüm lojik giriş atamaları varsayılana döner.",
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 48'den doğrula."
+     ],
+     "page": 48
+    },
+    {
+     "code": "tCt",
+     "name": "2 telli kontrol tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "trn",
+     "runChange": false,
+     "options": [
+      {
+       "value": "LEL",
+       "text": "Seviye"
+      },
+      {
+       "value": "trn",
+       "text": "Geçiş"
+      },
+      {
+       "value": "PFO",
+       "text": "Öncelikli ileri yön"
+      }
+     ],
+     "description": "İki telli kontrolde çalıştırma ve durdurma mantığını seçer.",
+     "notes": [
+      "tCC 2C iken erişilir (sayfa 48). Değişiklik bir sonraki kontrol gücü açılışında geçerli olur."
+     ],
+     "page": 51
+    },
+    {
+     "code": "nPL",
+     "name": "Lojik giriş tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "POS",
+     "runChange": false,
+     "options": [
+      {
+       "value": "POS",
+       "text": "Pozitif, 11 V üzeri aktif"
+      },
+      {
+       "value": "nEG",
+       "text": "Negatif, dahili besleme"
+      },
+      {
+       "value": "EnEG",
+       "text": "Negatif, harici besleme"
+      }
+     ],
+     "description": "Lojik girişlerin aktif seviye tipini seçer.",
+     "notes": [
+      "Değişiklik bir sonraki kontrol gücü açılışında geçerli olur."
+     ],
+     "page": 51
+    },
+    {
+     "code": "AI1t",
+     "name": "AI1 tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "5U",
+     "runChange": false,
+     "options": [
+      {
+       "value": "5U",
+       "text": "Gerilim 0-5 Vdc"
+      },
+      {
+       "value": "10U",
+       "text": "Gerilim 0-10 Vdc"
+      },
+      {
+       "value": "0A",
+       "text": "Akım, CrL1 ve CrH1 ile ölçeklenir"
+      }
+     ],
+     "description": "AI1 analog giriş tipini seçer.",
+     "page": 52
+    },
+    {
+     "code": "CrL1",
+     "name": "AI1 akım %0 değeri",
+     "range": "0 ile 20",
+     "default": "4",
+     "unit": "mA",
+     "runChange": false,
+     "description": "AI1 akım girişinin %0 ölçek değerini belirler.",
+     "notes": [
+      "AI1t 0A iken görünür."
+     ],
+     "page": 52
+    },
+    {
+     "code": "CrH1",
+     "name": "AI1 akım %100 değeri",
+     "range": "0 ile 20",
+     "default": "20",
+     "unit": "mA",
+     "runChange": false,
+     "description": "AI1 akım girişinin %100 ölçek değerini belirler.",
+     "notes": [
+      "AI1t 0A iken görünür."
+     ],
+     "page": 52
+    },
+    {
+     "code": "r1",
+     "name": "R1 atama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "FLt",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "FLt",
+       "text": "Hata yok"
+      },
+      {
+       "value": "rUn",
+       "text": "Sürücü çalışıyor"
+      },
+      {
+       "value": "FtA",
+       "text": "Frekans eşiğine ulaşıldı"
+      },
+      {
+       "value": "FLA",
+       "text": "HSP'ye ulaşıldı"
+      },
+      {
+       "value": "CtA",
+       "text": "I eşiğine ulaşıldı"
+      },
+      {
+       "value": "SrA",
+       "text": "Frekans referansına ulaşıldı"
+      },
+      {
+       "value": "tSA",
+       "text": "Motor termal eşiğine ulaşıldı"
+      },
+      {
+       "value": "ULA",
+       "text": "Düşük yük alarmı"
+      },
+      {
+       "value": "OLA",
+       "text": "Aşırı yük alarmı"
+      },
+      {
+       "value": "AP1",
+       "text": "AI1 4-20 alarmı"
+      }
+     ],
+     "description": "R1 röle çıkışının hangi sürücü durumunu göstereceğini seçer.",
+     "notes": [
+      "AP1 yalnız AI1t 0A iken görünür."
+     ],
+     "page": 52
+    },
+    {
+     "code": "LO1",
+     "name": "LO1 atama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "FLt",
+       "text": "Hata yok"
+      },
+      {
+       "value": "rUn",
+       "text": "Sürücü çalışıyor"
+      },
+      {
+       "value": "FtA",
+       "text": "Frekans eşiğine ulaşıldı"
+      },
+      {
+       "value": "FLA",
+       "text": "HSP'ye ulaşıldı"
+      },
+      {
+       "value": "CtA",
+       "text": "I eşiğine ulaşıldı"
+      },
+      {
+       "value": "SrA",
+       "text": "Frekans referansına ulaşıldı"
+      },
+      {
+       "value": "tSA",
+       "text": "Motor termal eşiğine ulaşıldı"
+      },
+      {
+       "value": "ULA",
+       "text": "Düşük yük alarmı"
+      },
+      {
+       "value": "OLA",
+       "text": "Aşırı yük alarmı"
+      },
+      {
+       "value": "AP1",
+       "text": "AI1 4-20 alarmı"
+      }
+     ],
+     "description": "LO1 lojik çıkışının hangi sürücü durumunu göstereceğini seçer.",
+     "notes": [
+      "Seçenekler r1 ile aynıdır (sayfa 52). MdE YES iken LO1 PMP olur (sayfa 78)."
+     ],
+     "page": 53
+    },
+    {
+     "code": "LO1S",
+     "name": "LO1 durum (aktif seviye)",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "POS",
+     "runChange": true,
+     "options": [
+      {
+       "value": "POS",
+       "text": "Pozitif, yüksek aktif"
+      },
+      {
+       "value": "nEG",
+       "text": "Negatif, düşük aktif"
+      }
+     ],
+     "description": "LO1 çıkışının aktif seviyesini seçer.",
+     "notes": [
+      "nEG ve LO1 FLt iken sürücü arıza algıladığında çıkış aktif olur. Kablolama hasarı durumu algılanmaz."
+     ],
+     "page": 53
+    },
+    {
+     "code": "Ftd",
+     "name": "Motor frekans eşiği",
+     "range": "0 ile 400",
+     "default": "50 veya 60",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Motor frekansı bu değere ulaştığında FtA çıkışını etkinleştirir.",
+     "notes": [
+      "r1 veya LO1 FtA iken görünür. Kılavuzda ayrıca 'sürücü gücüne göre' ifadesi var."
+     ],
+     "page": 55
+    },
+    {
+     "code": "Ctd",
+     "name": "Motor akım eşiği",
+     "range": "0 ile 1.5",
+     "default": "InV",
+     "unit": "In",
+     "runChange": true,
+     "description": "Motor akımı bu değere ulaştığında CtA çıkışını etkinleştirir.",
+     "notes": [
+      "r1 veya LO1 CtA iken görünür. In sürücü nominal akımıdır."
+     ],
+     "page": 55
+    },
+    {
+     "code": "ttd",
+     "name": "Motor termal durum eşiği",
+     "range": "0 ile 118",
+     "default": "100",
+     "unit": "%",
+     "runChange": true,
+     "description": "Motor termal durumu bu değeri aştığında tSA çıkışını etkinleştirir.",
+     "notes": [
+      "tHr değerinin yüzdesi olarak. r1 tSA iken görünür."
+     ],
+     "page": 55
+    },
+    {
+     "code": "AO1",
+     "name": "AO1 atama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "OCr",
+       "text": "Motor akımı 0 ile 2 In"
+      },
+      {
+       "value": "OFr",
+       "text": "Çıkış frekansı 0 ile tFr"
+      },
+      {
+       "value": "OrP",
+       "text": "Rampa çıkışı 0 ile tFr"
+      },
+      {
+       "value": "OPS",
+       "text": "PID referansı"
+      },
+      {
+       "value": "OPF",
+       "text": "PID geri beslemesi"
+      },
+      {
+       "value": "OPE",
+       "text": "PID hatası -5 ile +5 %"
+      },
+      {
+       "value": "OPr",
+       "text": "Çıkış gücü 0 ile 2.5 nPr"
+      },
+      {
+       "value": "tHr",
+       "text": "Motor termal durumu 0 ile 200 %"
+      },
+      {
+       "value": "tHd",
+       "text": "Sürücü termal durumu 0 ile 200 %"
+      }
+     ],
+     "description": "Analog çıkışın hangi değeri göstereceğini seçer.",
+     "notes": [
+      "OPS, OPF ve OPE yalnız PIF nO değilken görünür (sayfa 72). In sürücü nominal akımıdır."
+     ],
+     "page": 56
+    },
+    {
+     "code": "AO1t",
+     "name": "AO1 tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0A",
+     "runChange": false,
+     "options": [
+      {
+       "value": "10U",
+       "text": "Gerilim 0-10 Vdc"
+      },
+      {
+       "value": "OA",
+       "text": "Akım 0-20 mA"
+      },
+      {
+       "value": "4A",
+       "text": "Akım 4-20 mA"
+      }
+     ],
+     "description": "Analog çıkış sinyal tipini seçer.",
+     "notes": [
+      "Kılavuzda fabrika 0A, seçenek OA olarak yazılı."
+     ],
+     "page": 56
+    }
+   ]
+  },
+  {
+   "code": "drC-",
+   "name": "Motor kontrol menüsü",
+   "description": "Motor plaka verileri ve kontrol yasası",
+   "parameters": [
+    {
+     "code": "bFr",
+     "name": "Standart motor frekansı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor plakasındaki standart frekansı seçer.",
+     "notes": [
+      "Ayrıntı sayfa 45'te."
+     ],
+     "page": 57
+    },
+    {
+     "code": "nPr",
+     "name": "Motor nominal gücü",
+     "range": "NCV -5 ile NCV +2",
+     "default": "Sürücüye göre",
+     "runChange": false,
+     "description": "Motor plakasındaki nominal gücü girer.",
+     "notes": [
+      "MPC COS iken gizlenir ve yerine CoS görünür. Ayrıntı sayfa 46'da."
+     ],
+     "page": 57
+    },
+    {
+     "code": "CoS",
+     "name": "Motor nominal cos phi",
+     "range": "0.5 ile 1",
+     "default": "Sürücüye göre",
+     "runChange": false,
+     "description": "Motor plakasındaki güç faktörünü girer.",
+     "notes": [
+      "MPC COS iken görünür, nPr gizlenir. 1'e çok yakın değer motoru kötü çalıştırabilir. Plakada yoksa fabrika değeri yaklaşık 0.80 kalmalı."
+     ],
+     "page": 57
+    },
+    {
+     "code": "UnS",
+     "name": "Motor nominal gerilimi",
+     "range": "100 ile 480",
+     "default": "230",
+     "unit": "V",
+     "runChange": false,
+     "description": "Motor plakasındaki nominal gerilimi girer.",
+     "notes": [
+      "Hat gerilimi nominal değerden düşükse UnS hat gerilimine ayarlanmalıdır."
+     ],
+     "page": 57
+    },
+    {
+     "code": "nCr",
+     "name": "Motor nominal akımı",
+     "range": "0.25 ile 1.5",
+     "default": "Sürücüye göre",
+     "unit": "In",
+     "runChange": false,
+     "description": "Motor plakasındaki nominal akımı girer.",
+     "notes": [
+      "In sürücü nominal akımıdır. ItH termik akım ayarı buna bağlıdır (sayfa 94)."
+     ],
+     "page": 57
+    },
+    {
+     "code": "FrS",
+     "name": "Motor nominal frekansı",
+     "range": "10 ile 400",
+     "default": "50",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Motor plakasındaki nominal frekansı girer.",
+     "notes": [
+      "bFr 60 Hz ise fabrika değeri 60 Hz olur."
+     ],
+     "page": 57
+    },
+    {
+     "code": "nSP",
+     "name": "Motor nominal hızı",
+     "range": "0 ile 24000",
+     "default": "Sürücüye göre",
+     "unit": "rpm",
+     "runChange": false,
+     "description": "Motor plakasındaki nominal hızı girer.",
+     "notes": [
+      "Kılavuzda birim rpM olarak yazılı."
+     ],
+     "page": 57
+    },
+    {
+     "code": "tFr",
+     "name": "Maksimum frekans",
+     "range": "10 ile 400",
+     "default": "60",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Çıkabilecek en yüksek frekansı belirler.",
+     "notes": [
+      "HSP için üst değeri sınırlar. bFr 60 Hz ise fabrika değeri 72 Hz olur."
+     ],
+     "page": 57
+    },
+    {
+     "code": "Ctt",
+     "name": "Motor kontrol tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "Std",
+     "runChange": false,
+     "options": [
+      {
+       "value": "PErF",
+       "text": "Performans, SVCU sensörsüz vektör kontrol"
+      },
+      {
+       "value": "Std",
+       "text": "Standart U/F, iki nokta"
+      },
+      {
+       "value": "PUMP",
+       "text": "Pompa U²/F"
+      }
+     ],
+     "description": "Uygulamaya uygun motor kontrol yasasını seçer.",
+     "notes": [
+      "PErF yüksek kalkış performansı için, PUMP değişken momentli pompa ve fan için kullanılır."
+     ],
+     "page": 57
+    },
+    {
+     "code": "UFr",
+     "name": "IR kompanzasyonu (U/F)",
+     "range": "25 ile 200",
+     "default": "100",
+     "unit": "%",
+     "runChange": true,
+     "description": "Düşük hızda momenti iyileştirmek için IR kompanzasyonunu ayarlar.",
+     "notes": [
+      "Çok yüksek değer motorun kalkmamasına veya akım sınırına girmesine neden olabilir. Paralel motorlarda düşürülebilir."
+     ],
+     "page": 58
+    },
+    {
+     "code": "SLP",
+     "name": "Kayma kompanzasyonu",
+     "range": "0 ile 150",
+     "default": "100",
+     "unit": "%",
+     "runChange": true,
+     "description": "Motor nominal kaymasına göre kayma kompanzasyonunu ayarlar.",
+     "notes": [
+      "Ctt PUMP değilken görünür. Değer düşükse motor nominal hızın altında kalır."
+     ],
+     "page": 58
+    },
+    {
+     "code": "StA",
+     "name": "Frekans döngüsü kararlılığı",
+     "range": "0 ile 100",
+     "default": "20",
+     "unit": "%",
+     "runChange": true,
+     "description": "Hızlanma ve yavaşlama sonundaki aşımı ve salınımı azaltır.",
+     "notes": [
+      "Yalnız Ctt PErF iken görünür. Yüksek değer yanıt süresini uzatır, düşük değer aşıma ve kararsızlığa yol açar."
+     ],
+     "page": 58
+    },
+    {
+     "code": "FLG",
+     "name": "Frekans döngüsü kazancı",
+     "range": "0 ile 100",
+     "default": "20",
+     "unit": "%",
+     "runChange": true,
+     "description": "Hız artış eğimini makinenin ataletine göre ayarlar.",
+     "notes": [
+      "Yalnız Ctt PErF iken görünür. Yüksek değer aşıma ve kararsızlığa, düşük değer uzamış yanıt süresine yol açar."
+     ],
+     "page": 58
+    },
+    {
+     "code": "PFL",
+     "name": "Akı profili",
+     "range": "0 ile 100",
+     "default": "20",
+     "unit": "%",
+     "runChange": true,
+     "description": "Sıfır frekansta mıknatıslanma akımını nominal değerin yüzdesi olarak belirler.",
+     "notes": [
+      "Yalnız Ctt PUMP iken görünür. Pompa yasasının ayarıdır."
+     ],
+     "page": 59
+    },
+    {
+     "code": "SFr",
+     "name": "Anahtarlama frekansı",
+     "range": "2 ile 16",
+     "default": "4",
+     "unit": "kHz",
+     "runChange": true,
+     "description": "Sürücü anahtarlama frekansını belirler.",
+     "notes": [
+      "Aşırı ısınmada sürücü frekansı otomatik düşürür. ATV12 M2 modelde filtreler devre dışıyken 4 kHz değeri aşılmamalıdır."
+     ],
+     "page": 59
+    },
+    {
+     "code": "SFt",
+     "name": "Anahtarlama frekansı tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "HF1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "HF1",
+       "text": "Isınma optimizasyonu"
+      },
+      {
+       "value": "HF2",
+       "text": "Motor gürültü optimizasyonu"
+      }
+     ],
+     "description": "Motor anahtarlama frekansının davranışını seçer.",
+     "notes": [
+      "HF1 motor frekansına göre uyarlar. HF2 seçilen SFr değerini sabit tutar. Aşırı ısınmada her iki modda da frekans düşer."
+     ],
+     "page": 59
+    },
+    {
+     "code": "nrd",
+     "name": "Motor gürültü azaltma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "YES",
+       "text": "Evet"
+      }
+     ],
+     "description": "Rastgele frekans modülasyonuyla motor gürültüsünü azaltır.",
+     "notes": [
+      "Sabit frekansta oluşan rezonans seslerini önler."
+     ],
+     "page": 59
+    },
+    {
+     "code": "tUn",
+     "name": "Otomatik ayar",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "YES",
+       "text": "Evet, otomatik ayarı başlatır"
+      },
+      {
+       "value": "dOnE",
+       "text": "Daha önce yapıldı"
+      }
+     ],
+     "description": "Motor parametrelerinin sürücü tarafından otomatik ölçülmesini sağlar.",
+     "notes": [
+      "Motor bağlı ve soğuk olmalıdır. Ölçüm sırasında motor nominal akımda çalışır, motora dokunulmamalıdır. UnS, FrS, nCr, nSP, nPr veya CoS değişirse tUn tekrar nO olur."
+     ],
+     "page": 60
+    },
+    {
+     "code": "MPC",
+     "name": "Motor parametre seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nPr",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nPr",
+       "text": "Nominal motor gücü"
+      },
+      {
+       "value": "COS",
+       "text": "Nominal cos phi"
+      }
+     ],
+     "description": "Motor plakasından nPr veya CoS girişini seçer.",
+     "notes": [
+      "Seçim, sayfa 57'deki hangi motor parametresinin görüneceğini belirler."
+     ],
+     "page": 60
+    }
+   ]
+  },
+  {
+   "code": "CtL-",
+   "name": "Kontrol menüsü",
+   "description": "Komut ve referans kanalı ayarları",
+   "parameters": [
+    {
+     "code": "Fr1",
+     "name": "Referans kanalı 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "AI1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "AI1",
+       "text": "Terminal"
+      },
+      {
+       "value": "LCC",
+       "text": "Uzak ekran"
+      },
+      {
+       "value": "Mdb",
+       "text": "Modbus"
+      },
+      {
+       "value": "AIU1",
+       "text": "Entegre ekran ve jog dial"
+      }
+     ],
+     "description": "Hız referansının kaynağını seçer.",
+     "notes": [
+      "Kullanıcı menüsünde de yer alır (sayfa 45).",
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 62'den doğrula."
+     ],
+     "page": 62
+    },
+    {
+     "code": "LFr",
+     "name": "Harici referans değeri",
+     "range": "-400 ile 400",
+     "default": "—",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Harici hız referans değerini belirler.",
+     "notes": [
+      "Kullanıcı menüsünde de yer alır (sayfa 45)."
+     ],
+     "page": 62
+    },
+    {
+     "code": "AIU1",
+     "name": "Analog giriş sanal değeri",
+     "range": "0 ile 100",
+     "default": "—",
+     "unit": "%",
+     "runChange": true,
+     "description": "Analog giriş sanal değerini yüzde olarak belirler.",
+     "notes": [
+      "Kullanıcı menüsünde de yer alır (sayfa 45)."
+     ],
+     "page": 62
+    },
+    {
+     "code": "rIn",
+     "name": "Ters yön engeli",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "YES",
+       "text": "Evet"
+      }
+     ],
+     "description": "Ters yön hareketini engeller.",
+     "notes": [
+      "Lojik giriş ters yön isteklerine uygulanmaz. Ekran ve ağ (hat) ters yön istekleri yok sayılır. PID vb. ters hız referansı 0 Hz kabul edilir."
+     ],
+     "page": 62
+    },
+    {
+     "code": "PSt",
+     "name": "Stop tuşu önceliği",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Stop pasif"
+      },
+      {
+       "value": "YES",
+       "text": "Stop aktif"
+      }
+     ],
+     "description": "Sürücü ve uzak ekran üzerindeki Stop tuşunu etkinleştirir veya devre dışı bırakır.",
+     "notes": [
+      "Devre dışı bırakma, aktif komut kanalı tuş takımı veya uzak ekran değilse etkili olur. nO yalnız dışarıdan durdurma yöntemi varsa seçilmelidir."
+     ],
+     "page": 62
+    },
+    {
+     "code": "CHCF",
+     "name": "Kanal yapılandırması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "SIM",
+     "runChange": true,
+     "options": [
+      {
+       "value": "SIM",
+       "text": "Ayrık olmayan mod"
+      },
+      {
+       "value": "SEP",
+       "text": "Ayrık mod"
+      }
+     ],
+     "description": "Komut ve referansın aynı kanaldan mı ayrı kanallardan mı geleceğini seçer.",
+     "notes": [
+      "ENT tuşuna 2 saniye basılarak değiştirilir."
+     ],
+     "page": 62
+    },
+    {
+     "code": "Cd1",
+     "name": "Komut kanalı 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "tEr",
+     "runChange": false,
+     "options": [
+      {
+       "value": "tEr",
+       "text": "Terminaller"
+      },
+      {
+       "value": "LOC",
+       "text": "Yerel"
+      },
+      {
+       "value": "LCC",
+       "text": "Uzak ekran"
+      },
+      {
+       "value": "Mdb",
+       "text": "Modbus"
+      }
+     ],
+     "description": "Komut kanalını seçer.",
+     "notes": [
+      "CHCF SEP iken görünür."
+     ],
+     "page": 63
+    },
+    {
+     "code": "FLO",
+     "name": "Zorunlu yerel atama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 1 iken aktif"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 1 iken aktif"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 1 iken aktif"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 1 iken aktif"
+      }
+     ],
+     "description": "Zorunlu yerel modu bir lojik girişle etkinleştirir.",
+     "page": 63
+    },
+    {
+     "code": "FLOC",
+     "name": "Zorunlu yerel referans",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "AI1",
+       "text": "Terminal"
+      },
+      {
+       "value": "LCC",
+       "text": "Uzak ekran"
+      },
+      {
+       "value": "AIU1",
+       "text": "Entegre ekran ve jog dial"
+      }
+     ],
+     "description": "Zorunlu yerel modda hız referansının kaynağını seçer.",
+     "notes": [
+      "FLO atanmışsa görünür."
+     ],
+     "page": 63
+    }
+   ]
+  },
+  {
+   "code": "FUn-",
+   "name": "Fonksiyon menüsü (devam)",
+   "parameters": [
+    {
+     "code": "ACC",
+     "name": "Hızlanma süresi",
+     "range": "0.0 ile 999.9",
+     "default": "3.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "0 Hz ile nominal motor frekansı FrS arasındaki hızlanma süresini belirler.",
+     "notes": [
+      "Değer sürülen yükün ataletiyle uyumlu olmalıdır."
+     ],
+     "page": 64
+    },
+    {
+     "code": "dEC",
+     "name": "Yavaşlama süresi",
+     "range": "0.0 ile 999.9",
+     "default": "3.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "FrS frekansından 0 Hz'e inme süresini belirler.",
+     "notes": [
+      "Değer sürülen yükün ataletiyle uyumlu olmalıdır."
+     ],
+     "page": 64
+    },
+    {
+     "code": "rPt",
+     "name": "Rampa şekli",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "Lin",
+     "runChange": true,
+     "options": [
+      {
+       "value": "LIn",
+       "text": "Doğrusal"
+      },
+      {
+       "value": "S",
+       "text": "S şekli"
+      },
+      {
+       "value": "U",
+       "text": "U şekli"
+      }
+     ],
+     "description": "Hızlanma ve yavaşlama rampasının şeklini seçer.",
+     "notes": [
+      "Kılavuzda fabrika Lin, seçenek LIn olarak yazılı. Yuvarlama katsayısı S ve U şekillerinde sabittir."
+     ],
+     "page": 64
+    },
+    {
+     "code": "rPS",
+     "name": "Rampa değiştirme atama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "LIH",
+       "text": "LI1 yüksek aktif"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek aktif"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek aktif"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek aktif"
+      },
+      {
+       "value": "LIL",
+       "text": "LI1 düşük aktif"
+      },
+      {
+       "value": "L2L",
+       "text": "LI2 düşük aktif"
+      },
+      {
+       "value": "L3L",
+       "text": "LI3 düşük aktif"
+      },
+      {
+       "value": "L4L",
+       "text": "LI4 düşük aktif"
+      }
+     ],
+     "description": "Hangi lojik girişle ikinci rampaya geçileceğini belirler.",
+     "notes": [
+      "Kılavuzda kod LIH, açıklamada L1H olarak yazılı. LI atama bilgisi sayfa 46'dadır."
+     ],
+     "page": 64
+    },
+    {
+     "code": "dE2",
+     "name": "Yavaşlama 2",
+     "range": "0.0 ile 999.9",
+     "default": "5.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "İkinci yavaşlama rampası süresini belirler.",
+     "notes": [
+      "rPS nO değilse görünür."
+     ],
+     "page": 65
+    },
+    {
+     "code": "brA",
+     "name": "Yavaşlama rampası uyarlama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "YES",
+       "text": "Yavaşlama süresini otomatik uzatır"
+      },
+      {
+       "value": "dYnA",
+       "text": "Motor frenlemesi"
+      }
+     ],
+     "description": "Yüksek ataletli yüklerde DC bara aşırı gerilimini önlemek için yavaşlamayı uzatır.",
+     "notes": [
+      "dYnA fren direnci olmadan motor kayıplarıyla frenler. Fren direnci kullanılırken brA nO yapılmalıdır."
+     ],
+     "page": 65
+    },
+    {
+     "code": "rrS",
+     "name": "Ters yön",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "LIH",
+       "text": "L1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "L2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "L3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "L4 yüksek seviyede"
+      }
+     ],
+     "description": "LI1-LI4 girişinden ters yön komutu atar.",
+     "notes": [
+      "Kılavuzda L1 seçeneği kodu LIH olarak yazılı",
+      "aynen alındı."
+     ],
+     "page": 66
+    },
+    {
+     "code": "JOG",
+     "name": "Jog ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Logic girişle adım adım (jog) motor çalıştırır.",
+     "notes": [
+      "Jog frekansı 5 Hz",
+      "metin jog rampasını 0.1 s, şemayı 0,5 s gösterir",
+      "L3h kılavuzda LI2 yazılı, LI3 alındı."
+     ],
+     "page": 68
+    },
+    {
+     "code": "JPF",
+     "name": "Atlama frekansı",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Rezonans yaratan kritik hız çevresinde uzun süre çalışmayı önler.",
+     "notes": [
+      "0 yapıldığında fonksiyon pasif olur."
+     ],
+     "page": 70
+    }
+   ]
+  },
+  {
+   "code": "Stt-",
+   "name": "Durdurma yapılandırma menüsü",
+   "parameters": [
+    {
+     "code": "Stt",
+     "name": "Durdurma tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "rMP",
+     "runChange": false,
+     "options": [
+      {
+       "value": "rMP",
+       "text": "Rampa ile durdurma"
+      },
+      {
+       "value": "FSt",
+       "text": "Hızlı durdurma"
+      },
+      {
+       "value": "nSt",
+       "text": "Serbest dönüş"
+      }
+     ],
+     "description": "Komut kesildiğinde uygulanacak durdurma modunu seçer.",
+     "notes": [
+      "tCC 2C ve tCt LEL veya PFO ise giriş geri geldiğinde yeniden başlar",
+      "değilse yeni çalıştırma komutu gerekir."
+     ],
+     "page": 66
+    },
+    {
+     "code": "nSt",
+     "name": "Serbest dönüş durdurma ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "L1L",
+       "text": "LI1 düşük seviyede durdurma"
+      },
+      {
+       "value": "L2L",
+       "text": "LI2 düşük seviyede durdurma"
+      },
+      {
+       "value": "L3L",
+       "text": "LI3 düşük seviyede durdurma"
+      },
+      {
+       "value": "L4L",
+       "text": "LI4 düşük seviyede durdurma"
+      }
+     ],
+     "description": "Serbest dönüş durdurmasını başlatan logic girişi atar.",
+     "page": 66
+    },
+    {
+     "code": "FSt",
+     "name": "Hızlı durdurma ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "L1L",
+       "text": "LI1 düşük seviyede durdurma"
+      },
+      {
+       "value": "L2L",
+       "text": "LI2 düşük seviyede durdurma"
+      },
+      {
+       "value": "L3L",
+       "text": "LI3 düşük seviyede durdurma"
+      },
+      {
+       "value": "L4L",
+       "text": "LI4 düşük seviyede durdurma"
+      }
+     ],
+     "description": "Hızlı durdurma komutunu başlatan logic girişi atar.",
+     "page": 66
+    },
+    {
+     "code": "dCF",
+     "name": "Rampa bölücü",
+     "range": "1-10",
+     "default": "4",
+     "runChange": true,
+     "description": "Durdurma isteğinde etkin yavaşlama rampasını bu katsayıya böler.",
+     "notes": [
+      "FSt nO değilse veya Stt değeri FSt ise görünür",
+      "10 minimum rampa süresine karşılık gelir."
+     ],
+     "page": 66
+    }
+   ]
+  },
+  {
+   "code": "AdC-",
+   "name": "Otomatik DC enjeksiyon menüsü",
+   "parameters": [
+    {
+     "code": "AdC",
+     "name": "Otomatik DC enjeksiyon",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif, DC akım yok"
+      },
+      {
+       "value": "YES",
+       "text": "Süreli DC enjeksiyon"
+      },
+      {
+       "value": "Ct",
+       "text": "Sürekli DC enjeksiyon"
+      }
+     ],
+     "description": "Durdurmada DC enjeksiyon frenleme modunu seçer.",
+     "notes": [
+      "Ct seçildiğinde çalıştırma komutu olmadan da akım verilir",
+      "DC frenleme sıfır hızda tutma torku sağlamaz",
+      "kılavuzdaki güvenlik uyarılarına bakın."
+     ],
+     "page": 67
+    },
+    {
+     "code": "SdC1",
+     "name": "Otomatik DC enjeksiyon akımı",
+     "range": "0-120% nCr",
+     "default": "70",
+     "unit": "%",
+     "runChange": true,
+     "description": "Durdurmada ve sürekli DC enjeksiyonda kullanılan akım.",
+     "notes": [
+      "AdC nO değilse görünür",
+      "motorun bu akıma dayanabildiği doğrulanmalı."
+     ],
+     "page": 67
+    },
+    {
+     "code": "tdC1",
+     "name": "Otomatik DC enjeksiyon süresi",
+     "range": "0.1-30",
+     "default": "0.5",
+     "unit": "s",
+     "runChange": true,
+     "description": "Durdurmada DC enjeksiyonun süresi.",
+     "notes": [
+      "AdC nO değilse görünür",
+      "uzun DC frenleme motoru aşırı ısıtabilir."
+     ],
+     "page": 67
+    }
+   ]
+  },
+  {
+   "code": "PSS-",
+   "name": "Önayarlı hız menüsü",
+   "parameters": [
+    {
+     "code": "PS2",
+     "name": "2 önayarlı hız",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Logic girişle 2 önayarlı hız seçimini atar.",
+     "page": 70
+    },
+    {
+     "code": "PS4",
+     "name": "4 önayarlı hız",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Logic girişle 4 önayarlı hız seçimini atar.",
+     "notes": [
+      "Seçenekler kılavuzda PS2 ile aynı yazılı."
+     ],
+     "page": 70
+    },
+    {
+     "code": "PS8",
+     "name": "8 önayarlı hız",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Logic girişle 8 önayarlı hız seçimini atar.",
+     "notes": [
+      "Seçenekler kılavuzda PS2 ile aynı yazılı."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP2",
+     "name": "2. önayarlı hız",
+     "range": "0-400",
+     "default": "10",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "2. önayarlı hız referansı.",
+     "notes": [
+      "PS2 nO değilse görünür."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP3",
+     "name": "3. önayarlı hız",
+     "range": "0-400",
+     "default": "15",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "3. önayarlı hız referansı.",
+     "notes": [
+      "PS4 nO değilse görünür."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP4",
+     "name": "4. önayarlı hız",
+     "range": "0-400",
+     "default": "20",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "4. önayarlı hız referansı.",
+     "notes": [
+      "PS2 ve PS4 nO değilse görünür."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP5",
+     "name": "5. önayarlı hız",
+     "range": "0-400",
+     "default": "25",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "5. önayarlı hız referansı.",
+     "notes": [
+      "PS8 nO değilse görünür."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP6",
+     "name": "6. önayarlı hız",
+     "range": "0-400",
+     "default": "30",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "6. önayarlı hız referansı.",
+     "notes": [
+      "PS2 ve PS8 nO değilse görünür."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP7",
+     "name": "7. önayarlı hız",
+     "range": "0-400",
+     "default": "35",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "7. önayarlı hız referansı.",
+     "notes": [
+      "PS4 ve PS8 nO değilse görünür."
+     ],
+     "page": 70
+    },
+    {
+     "code": "SP8",
+     "name": "8. önayarlı hız",
+     "range": "0-400",
+     "default": "40",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "8. önayarlı hız referansı.",
+     "notes": [
+      "PS2, PS4 ve PS8 nO değilse görünür."
+     ],
+     "page": 70
+    }
+   ]
+  },
+  {
+   "code": "PId-",
+   "name": "PID menüsü",
+   "parameters": [
+    {
+     "code": "PIF",
+     "name": "PID geri besleme ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Atanmamış"
+      },
+      {
+       "value": "A11",
+       "text": "Terminal"
+      }
+     ],
+     "description": "PID geri besleme girişini atar.",
+     "notes": [
+      "Fr1 AI1 ise A11 seçilemez."
+     ],
+     "page": 72
+    },
+    {
+     "code": "rPG",
+     "name": "PID orantısal kazancı",
+     "range": "0.01-100",
+     "default": "1",
+     "runChange": true,
+     "description": "PID orantısal kazancını belirler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 72
+    },
+    {
+     "code": "rIG",
+     "name": "PID integral kazancı",
+     "range": "0.01-100",
+     "default": "1",
+     "runChange": true,
+     "description": "PID integral kazancını belirler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 72
+    },
+    {
+     "code": "rdG",
+     "name": "PID türev kazancı",
+     "range": "0.00-100.00",
+     "default": "0.00",
+     "runChange": true,
+     "description": "PID türev kazancını belirler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 72
+    },
+    {
+     "code": "FbS",
+     "name": "PID geri besleme ölçek katsayısı",
+     "range": "0.1-100.0",
+     "default": "1.0",
+     "runChange": true,
+     "description": "Proses aralığı ile geri besleme aralığı arasındaki oranı verir.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 72
+    },
+    {
+     "code": "PII",
+     "name": "Dahili PID referansı etkinleştirme",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "YES",
+       "text": "Evet"
+      }
+     ],
+     "description": "Dahili PID referansını etkinleştirir.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 72
+    },
+    {
+     "code": "Pr2",
+     "name": "2 önayarlı PID ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "2 önayarlı PID referansı için logic giriş atar.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 72
+    },
+    {
+     "code": "Pr4",
+     "name": "4 önayarlı PID ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "4 önayarlı PID referansı için logic giriş atar.",
+     "notes": [
+      "PIF nO değilse görünür",
+      "önce Pr2 atanmalıdır."
+     ],
+     "page": 73
+    },
+    {
+     "code": "rP2",
+     "name": "2 önayarlı PID referansı",
+     "range": "0-100",
+     "default": "25",
+     "unit": "%",
+     "runChange": true,
+     "description": "2. önayarlı PID referansı.",
+     "notes": [
+      "PIF ve Pr2 nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "rP3",
+     "name": "3 önayarlı PID referansı",
+     "range": "0-100",
+     "default": "50",
+     "unit": "%",
+     "runChange": true,
+     "description": "3. önayarlı PID referansı.",
+     "notes": [
+      "PIF ve Pr4 nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "rP4",
+     "name": "4 önayarlı PID referansı",
+     "range": "0-100",
+     "default": "75",
+     "unit": "%",
+     "runChange": true,
+     "description": "4. önayarlı PID referansı.",
+     "notes": [
+      "PIF ve Pr2 ile Pr4 nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "rPI",
+     "name": "Dahili PID referansı",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "Dahili PID referansını belirler.",
+     "notes": [
+      "PIF nO değilse görünür",
+      "PII evet ise veya Fr1 LCC ise görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "PrP",
+     "name": "PID referans rampası",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "PID referansının değişim rampasını belirler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "rPL",
+     "name": "PID minimum referans değeri",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "PID referansının alt sınırını belirler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "rPH",
+     "name": "PID maksimum referans değeri",
+     "range": "0-100",
+     "default": "100",
+     "unit": "%",
+     "runChange": true,
+     "description": "PID referansının üst sınırını belirler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "SFS",
+     "name": "PID öngörülü hız",
+     "range": "0.1-400",
+     "default": "nO",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "Belirli bir hız referansına doğrudan gitmeyi sağlar.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 73
+    },
+    {
+     "code": "AC2",
+     "name": "Hızlanma süresi 2",
+     "range": "0.0-999.9",
+     "default": "5.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Sistem kalkarken kullanılan ikinci hızlanma rampası süresini belirler.",
+     "notes": [
+      "0'dan motor nominal frekansına (FrS) çıkış süresi",
+      "eylemsizliğe uygun seçilmeli. PIF ve SFS nO değilse görünür."
+     ],
+     "page": 74
+    },
+    {
+     "code": "PIC",
+     "name": "PID düzeltme tersleme",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "YES",
+       "text": "Evet"
+      }
+     ],
+     "description": "PID iç hata değerini tersler.",
+     "notes": [
+      "PIF nO değilse görünür."
+     ],
+     "page": 74
+    },
+    {
+     "code": "PAU",
+     "name": "PID otomatik/manuel ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Girişle PID ile manuel çalışma arasında seçim yapar.",
+     "notes": [
+      "Giriş 0 iken PID aktif, 1 iken manuel çalışma aktif",
+      "PIF nO değilse görünür."
+     ],
+     "page": 74
+    },
+    {
+     "code": "PIM",
+     "name": "PID manuel referansı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "A11",
+       "text": "Terminal"
+      },
+      {
+       "value": "A1U1",
+       "text": "AIV1"
+      }
+     ],
+     "description": "PID'i devre dışı bırakıp standart manuel sistemde çalışmayı sağlar.",
+     "notes": [
+      "PIF ve PAU nO değilse görünür."
+     ],
+     "page": 74
+    },
+    {
+     "code": "rSL",
+     "name": "PID uyanma seviyesi",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "runChange": false,
+     "description": "LSP'de uzun süre durduktan sonra yeniden başlamak için minimum PID hata eşiğini belirler.",
+     "notes": [
+      "tLS ve PIF nO değilse görünür",
+      "istenmeyen yeniden başlatma tehlikesi için kılavuz uyarısına bakın."
+     ],
+     "page": 75
+    },
+    {
+     "code": "UPP",
+     "name": "Uyanma eşiği",
+     "range": "0-100",
+     "default": "0",
+     "unit": "%",
+     "runChange": true,
+     "description": "Düşük hızda durduktan sonra PID'in yeniden etkinleşeceği geri besleme eşiğini belirler.",
+     "notes": [
+      "PIC nO ise eşik aşılınca, YES ise eşiğin üzerinde yeniden etkinleşir",
+      "PIF ve tLS nO değilse görünür."
+     ],
+     "page": 75
+    },
+    {
+     "code": "SLE",
+     "name": "Uyku eşik ofseti",
+     "range": "0-HSP",
+     "default": "1",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Düşük hızda uzun çalışma sonrası yeniden başlatma ofsetini belirler.",
+     "notes": [
+      "tLS ve PIF nO değilse görünür",
+      "çalıştırma komutu sürmelidir."
+     ],
+     "page": 75
+    },
+    {
+     "code": "LPI",
+     "name": "PI geri besleme izleme eşiği",
+     "range": "nO-100",
+     "default": "nO",
+     "unit": "%",
+     "runChange": true,
+     "description": "Geri besleme izleme alarm eşiğini belirler.",
+     "notes": [
+      "PIF nO değilse görünür",
+      "alarm röleye veya lojik çıkışa atanabilir."
+     ],
+     "page": 76
+    },
+    {
+     "code": "tPI",
+     "name": "PI geri besleme izleme gecikmesi",
+     "range": "0-600",
+     "default": "0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Eşik aşıldıktan sonra izleme fonksiyonunun gecikme süresini belirler.",
+     "notes": [
+      "LPI nO değilse görünür."
+     ],
+     "page": 76
+    },
+    {
+     "code": "AP0",
+     "name": "Maksimum frekans algılama histerezisi",
+     "range": "0-HSP",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Maksimum frekans algılama histerezisini belirler.",
+     "notes": [
+      "LPI nO değilse görünür."
+     ],
+     "page": 76
+    },
+    {
+     "code": "MPI",
+     "name": "PI geri besleme izleme modu",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": false,
+     "options": [
+      {
+       "value": "YES",
+       "text": "Serbest durdurma"
+      },
+      {
+       "value": "LFF",
+       "text": "Yedek hıza geçiş"
+      }
+     ],
+     "description": "Geri besleme izleme hatasında yedek modu seçer.",
+     "notes": [
+      "LPI nO değilse görünür",
+      "LFF seçildiğinde hata sürdükçe ve çalıştırma komutu iptal edilmediyse LFF hızına geçilir."
+     ],
+     "page": 76
+    },
+    {
+     "code": "LFF",
+     "name": "Yedek hız",
+     "range": "0-HSP",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": false,
+     "description": "PID geri besleme izleme hatası için yedek hızı belirler.",
+     "notes": [
+      "LPI nO değilse görünür (MPI=LFF ise kullanılır)."
+     ],
+     "page": 76
+    }
+   ]
+  },
+  {
+   "code": "PMP-",
+   "name": "Pompa alt menüsü",
+   "parameters": [
+    {
+     "code": "tOL",
+     "name": "Uygulama aşırı yük gecikmesi",
+     "range": "0-100",
+     "default": "0",
+     "unit": "s",
+     "runChange": false,
+     "description": "Aşırı yük algılanması ile otomatik yeniden başlatma arasındaki minimum süreyi belirler.",
+     "notes": [
+      "PIF nO değilse görünür",
+      "ayrıntı sayfa 54."
+     ],
+     "page": 77
+    },
+    {
+     "code": "LOC",
+     "name": "Uygulama aşırı yük eşiği",
+     "range": "70-150% nCr",
+     "default": "90",
+     "unit": "%",
+     "runChange": true,
+     "description": "Uygulama aşırı yük eşiğini nominal akımın yüzdesi olarak belirler.",
+     "notes": [
+      "tOL nO değilse görünür",
+      "ayrıntı sayfa 54."
+     ],
+     "page": 77
+    },
+    {
+     "code": "FtO",
+     "name": "Otomatik başlatma gecikmesi (aşırı yük)",
+     "range": "0-6",
+     "default": "0",
+     "unit": "dk",
+     "runChange": true,
+     "description": "Aşırı yük arızasından sonra otomatik başlatma için bekleme süresini belirler.",
+     "notes": [
+      "tOL nO değilse görünür",
+      "Atr YES ise OLC arızasından sonra yeniden başlatır",
+      "tAr bu süreden en az 1 dakika büyük olmalı (sayfa 91)."
+     ],
+     "page": 77
+    },
+    {
+     "code": "ULt",
+     "name": "Uygulama düşük yük gecikmesi",
+     "range": "0-100",
+     "default": "0",
+     "unit": "s",
+     "runChange": false,
+     "description": "Uygulama düşük yük gecikmesini belirler.",
+     "notes": [
+      "PIF nO değilse görünür",
+      "ayrıntı sayfa 55."
+     ],
+     "page": 77
+    },
+    {
+     "code": "LUL",
+     "name": "Uygulama düşük yük eşiği",
+     "range": "20-100% nCr",
+     "default": "60",
+     "unit": "%",
+     "runChange": true,
+     "description": "Uygulama düşük yük eşiğini nominal akımın yüzdesi olarak belirler.",
+     "notes": [
+      "ULt nO değilse görünür",
+      "ayrıntı sayfa 55."
+     ],
+     "page": 77
+    },
+    {
+     "code": "FtU",
+     "name": "Alt yük hatası için otomatik başlatma gecikmesi",
+     "range": "0-6",
+     "default": "0",
+     "unit": "dk",
+     "runChange": true,
+     "description": "Alt yük hatasından sonra otomatik yeniden başlatmadan önce beklenecek süre.",
+     "notes": [
+      "Atr YES iken etkin",
+      "ULt nO değilse görünür",
+      "tAr bu süreden en az 1 dakika büyük olmalı."
+     ],
+     "page": 78
+    },
+    {
+     "code": "MdE",
+     "name": "Çalışma modu seçimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Tek değişkenli mod"
+      },
+      {
+       "value": "YES",
+       "text": "Tek değişkenli mod ve yardımcı pompa"
+      }
+     ],
+     "description": "Tek pompa ile yardımcı pompalı çalışma modu arasında seçim yapar.",
+     "notes": [
+      "PIF nO değilse görünür",
+      "YES seçildiğinde LO1 çıkışı PMP olarak zorlanır."
+     ],
+     "page": 78
+    },
+    {
+     "code": "FOn",
+     "name": "Yardımcı pompa başlatma frekansı",
+     "range": "0-tFr",
+     "default": "HSP",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Bu frekansın üzerinde ve tOn gecikmesinden sonra yardımcı pompa başlar.",
+     "notes": [
+      "MdE nO değilse görünür."
+     ],
+     "page": 78
+    },
+    {
+     "code": "tOn",
+     "name": "Yardımcı pompa başlatma gecikmesi",
+     "range": "0-999.9",
+     "default": "2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Geçici basınç dalgalanmalarının neden olduğu salınımı önleyen gecikme.",
+     "notes": [
+      "MdE nO değilse görünür."
+     ],
+     "page": 78
+    },
+    {
+     "code": "rOn",
+     "name": "Yardımcı pompanın nominal hıza çıkış rampası",
+     "range": "0-999.9",
+     "default": "2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yardımcı pompa başlatılırken değişken pompa referansının rampa süresi.",
+     "notes": [
+      "MdE nO değilse görünür."
+     ],
+     "page": 78
+    },
+    {
+     "code": "FOF",
+     "name": "Yardımcı pompa durdurma frekansı",
+     "range": "0-tFr",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Bu frekansın altında ve tOF gecikmesinden sonra yardımcı pompa durur.",
+     "notes": [
+      "MdE nO değilse görünür."
+     ],
+     "page": 78
+    },
+    {
+     "code": "tOF",
+     "name": "Yardımcı pompa durdurma komutu gecikmesi",
+     "range": "0-999.9",
+     "default": "2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Geçici akış dalgalanmalarında yardımcı pompanın gereksiz durmasını önleyen gecikme.",
+     "notes": [
+      "MdE nO değilse görünür."
+     ],
+     "page": 79
+    },
+    {
+     "code": "rOF",
+     "name": "Yardımcı pompa durdurma rampası",
+     "range": "0-999.9",
+     "default": "2",
+     "unit": "s",
+     "runChange": true,
+     "description": "Yardımcı pompa durdurulurken değişken pompa referansının rampa süresi.",
+     "notes": [
+      "MdE nO değilse görünür."
+     ],
+     "page": 79
+    },
+    {
+     "code": "nFd",
+     "name": "Sıfır akış algılama periyodu",
+     "range": "nO-20",
+     "default": "nO",
+     "unit": "dk",
+     "runChange": false,
+     "description": "Sıfır akış testi için referansın periyodik olarak LSP+LFd değerine zorlandığı aralık.",
+     "notes": [
+      "0 değeri fonksiyonu devre dışı bırakır",
+      "PIF nO değilse görünür."
+     ],
+     "page": 79
+    },
+    {
+     "code": "FFd",
+     "name": "Sıfır akış algılama aktivasyon eşiği",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Yardımcı pompa durmuşken motor frekansı bu eşiğin altına inerse sıfır akış algılama devreye girer.",
+     "notes": [
+      "nFd nO değilse görünür."
+     ],
+     "page": 79
+    },
+    {
+     "code": "LFd",
+     "name": "Sıfır akış algılama ofseti",
+     "range": "0-400",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Sıfır akış testinde referans LSP+LFd değerine zorlanır.",
+     "notes": [
+      "nFd nO değilse görünür."
+     ],
+     "page": 79
+    }
+   ]
+  },
+  {
+   "code": "CLI-",
+   "name": "Akım sınırlama menüsü",
+   "parameters": [
+    {
+     "code": "LC2",
+     "name": "İkinci akım sınırı anahtarlama ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      },
+      {
+       "value": "L1L",
+       "text": "LI1 düşük seviyede"
+      },
+      {
+       "value": "L2L",
+       "text": "LI2 düşük seviyede"
+      },
+      {
+       "value": "L3L",
+       "text": "LI3 düşük seviyede"
+      },
+      {
+       "value": "L4L",
+       "text": "LI4 düşük seviyede"
+      }
+     ],
+     "description": "Seçilen girişe göre birinci veya ikinci akım sınırını etkinleştirir.",
+     "notes": [
+      "Giriş 0 iken birinci, 1 iken ikinci akım sınırı aktiftir",
+      "LI atamaları sayfa 46'dadır."
+     ],
+     "page": 88
+    },
+    {
+     "code": "CLI",
+     "name": "Birinci akım sınırı",
+     "range": "0.25-1.5",
+     "default": "1.5",
+     "unit": "In",
+     "runChange": true,
+     "description": "Sürücü nominal akımının katı olarak birinci akım sınırı.",
+     "notes": [
+      "In sürücü nominal akımıdır",
+      "motorun bu akıma dayanabildiği ve görev profilinin derating eğrisine uyduğu kontrol edilmeli."
+     ],
+     "page": 88
+    },
+    {
+     "code": "CL2",
+     "name": "İkinci akım sınırı",
+     "range": "0.25-1.5",
+     "default": "1.5",
+     "unit": "In",
+     "runChange": true,
+     "description": "İkinci akım sınırı, sürücü akım limitini düşürmek için kullanılır.",
+     "notes": [
+      "LC2 nO değilse görünür",
+      "motor ve sürücü için kılavuzdaki risk uyarılarına uyulmalı."
+     ],
+     "page": 88
+    }
+   ]
+  },
+  {
+   "code": "SPL-",
+   "name": "Hız sınırı menüsü",
+   "parameters": [
+    {
+     "code": "LSP",
+     "name": "Düşük hız",
+     "range": "0-HSP",
+     "default": "0",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Minimum referansta motor frekansı.",
+     "notes": [
+      "Ayrıca my menu bölümünde yer alır (sayfa 45)."
+     ],
+     "page": 89
+    },
+    {
+     "code": "tLS",
+     "name": "Düşük hız çalışma süresi",
+     "range": "0.1-999.9",
+     "default": "nO",
+     "unit": "s",
+     "runChange": true,
+     "description": "LSP hızında belirli bir süre çalışıldıktan sonra motor otomatik olarak durdurulur.",
+     "notes": [
+      "nO sınırsız süre anlamına gelir",
+      "referans LSP üzerine çıkar ve çalışma komutu sürerse motor yeniden başlar."
+     ],
+     "page": 89
+    },
+    {
+     "code": "HSP",
+     "name": "Yüksek hız",
+     "range": "LSP-tFr",
+     "default": "50 veya 60",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "Maksimum referansta motor frekansı; LSP ile tFr arasında ayarlanır.",
+     "notes": [
+      "Fabrika değeri BFr'ye ve en yüksek TFr'ye göre belirlenir",
+      "tFr düşürülürse HSP otomatik olarak yeni tFr değerine iner",
+      "my menu sayfa 45'te."
+     ],
+     "page": 90
+    },
+    {
+     "code": "SH2",
+     "name": "2 HSP ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Yok"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "HSP2 seçimi için kullanılacak logic girişi atar.",
+     "notes": [
+      "SH2 atanmış ve SH4 nO ise HSP2 seçilir",
+      "ikisi de atanmışsa HSP4 seçilir",
+      "tablo sayfa 90'dadır."
+     ],
+     "page": 90
+    },
+    {
+     "code": "SH4",
+     "name": "4 HSP ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Yok"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "HSP3 ve HSP4 seçimi için kullanılacak logic girişi atar.",
+     "notes": [
+      "SH4 atanmış ve SH2 nO ise HSP3 seçilir",
+      "ikisi de atanmışsa HSP4 seçilir."
+     ],
+     "page": 90
+    },
+    {
+     "code": "HSP2",
+     "name": "2. yüksek hız",
+     "range": "LSP-tFr",
+     "default": "HSP",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "SH2 atandığında kullanılacak ikinci yüksek hız referansı.",
+     "notes": [
+      "SH2 nO değilse görünür."
+     ],
+     "page": 90
+    },
+    {
+     "code": "HSP3",
+     "name": "3. yüksek hız",
+     "range": "LSP-tFr",
+     "default": "HSP",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "SH4 atandığında kullanılacak üçüncü yüksek hız referansı.",
+     "notes": [
+      "SH4 nO değilse görünür."
+     ],
+     "page": 90
+    },
+    {
+     "code": "HSP4",
+     "name": "4. yüksek hız",
+     "range": "LSP-tFr",
+     "default": "HSP",
+     "unit": "Hz",
+     "runChange": true,
+     "description": "SH2 ve SH4 birlikte atandığında kullanılacak dördüncü yüksek hız referansı.",
+     "notes": [
+      "SH2 ve SH4 nO değilse görünür."
+     ],
+     "page": 90
+    }
+   ]
+  },
+  {
+   "code": "FLt-",
+   "name": "Hata yönetimi menüsü (devam)",
+   "parameters": [
+    {
+     "code": "rSF",
+     "name": "Algılanan hata sıfırlama ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Manuel hata sıfırlama girişini atar.",
+     "notes": [
+      "Atanan giriş veya bit 1 olduğunda ve hatanın nedeni ortadan kalktıysa hatalar sıfırlanır. STOP/RESET tuşu da aynı işlevi görür",
+      "hata teşhisi sayfa 107'dedir."
+     ],
+     "page": 91
+    },
+    {
+     "code": "FLr",
+     "name": "Yakalayarak yeniden başlatma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "YES",
+       "text": "Fonksiyon aktif"
+      }
+     ],
+     "description": "Hat kesintisi, hata sıfırlama veya serbest dönüş sonrası çalışma komutu sürerse motoru tahmini hızından yumuşak başlatır.",
+     "notes": [
+      "Yalnızca 2 telli seviye kontrolünde çalışır."
+     ],
+     "page": 92
+    },
+    {
+     "code": "OPL",
+     "name": "Çıkış faz kaybı algılama",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "YES",
+       "text": "OPF1 (1 faz) veya OPF2 (3 faz) hatasında serbest dönüşle durdurma"
+      }
+     ],
+     "description": "Motor kablosundaki faz kaybını algılar.",
+     "notes": [
+      "nO seçilirse kablo kaybı algılanmaz",
+      "alternatif koruma sağlanmalı."
+     ],
+     "page": 94
+    },
+    {
+     "code": "IPL",
+     "name": "Giriş faz kaybı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "Sürücü nominaline göre",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hata yok sayılır (tek fazlı besleme için)"
+      },
+      {
+       "value": "YES",
+       "text": "Serbest dönüşle hata"
+      }
+     ],
+     "description": "Giriş faz kaybında hata davranışını belirler.",
+     "notes": [
+      "Yalnızca 3 fazlı sürücülerde bu menüde görünür",
+      "1 faz kaybında IPL hatası verir, 2 veya 3 faz kaybında düşük gerilim hatasına kadar çalışmaya devam eder."
+     ],
+     "page": 94
+    },
+    {
+     "code": "USb",
+     "name": "Düşük gerilim hatası yönetimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "options": [
+      {
+       "value": "0",
+       "text": "Algılanan hata ve R1 rölesi açık"
+      },
+      {
+       "value": "1",
+       "text": "Algılanan hata ve R1 rölesi kapalı"
+      }
+     ],
+     "description": "Düşük gerilim durumunda sürücünün R1 röle davranışını belirler.",
+     "notes": [
+      "Kılavuzda 0 seçeneği O olarak yazılı",
+      "0 alındı."
+     ],
+     "page": 95
+    },
+    {
+     "code": "Strt",
+     "name": "IGBT testi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Test yok"
+      },
+      {
+       "value": "YES",
+       "text": "Açılışta ve her çalışma komutunda IGBT testi yapılır"
+      }
+     ],
+     "description": "IGBT ve çıkış kısa devrelerini test eder.",
+     "notes": [
+      "Test birkaç ms gecikme getirir",
+      "hata durumunda sürücü kilitlenir",
+      "hata kodları SCF (çıkış kısa devre) ile xtF veya x2F (x. IGBT)."
+     ],
+     "page": 95
+    },
+    {
+     "code": "LFL1",
+     "name": "4-20 mA kayıp davranışı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hata yok sayılır"
+      },
+      {
+       "value": "YES",
+       "text": "Serbest dönüşle durdurma"
+      }
+     ],
+     "description": "AI1 akım girişi kaybolduğunda sürücünün davranışını belirler.",
+     "notes": [
+      "CrL1 3 mA'dan büyük değilse veya AI1t 10U ise yalnızca nO seçilebilir."
+     ],
+     "page": 95
+    },
+    {
+     "code": "InH",
+     "name": "Algılanan hata inhibisyon ataması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "L1H",
+       "text": "LI1 yüksek seviyede"
+      },
+      {
+       "value": "L2H",
+       "text": "LI2 yüksek seviyede"
+      },
+      {
+       "value": "L3H",
+       "text": "LI3 yüksek seviyede"
+      },
+      {
+       "value": "L4H",
+       "text": "LI4 yüksek seviyede"
+      }
+     ],
+     "description": "Atanan giriş aktifken belirli hataların algılanmasını engeller.",
+     "notes": [
+      "Tehlikeli",
+      "yalnızca risk analizi ile olağanüstü durumlarda kullanılmalı. Atama değiştirmek için ENT tuşuna 2 s basılır",
+      "inhibe edilebilen hatalar InFb, SOF, tnF, OHF, OLF, OPF1, OPF2, OSF, SLF1, SLF2, SLF3, tJF, USF."
+     ],
+     "page": 95
+    },
+    {
+     "code": "SLL",
+     "name": "Modbus hata yönetimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hata yok sayılır"
+      },
+      {
+       "value": "YES",
+       "text": "Serbest dönüşle durdurma"
+      }
+     ],
+     "description": "Modbus iletişim hatasında sürücünün davranışını belirler.",
+     "notes": [
+      "nO seçilirse iletişim kontrolü devre dışı kalır",
+      "yalnızca ayar veya özel uygulamalar için."
+     ],
+     "page": 96
+    },
+    {
+     "code": "drn",
+     "name": "Düşük hat beslemesinde çalışma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hayır"
+      },
+      {
+       "value": "YES",
+       "text": "Evet"
+      }
+     ],
+     "description": "USF hata eşiğini düşürerek nominal hat geriliminin %50'sine kadar çalışmaya izin verir.",
+     "notes": [
+      "YES iken hat bobini kullanılmalı",
+      "bu durumda sürücü performansı garanti edilmez."
+     ],
+     "page": 96
+    },
+    {
+     "code": "rPr",
+     "name": "Güç çalışma sıfırlaması",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": true,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Yok"
+      },
+      {
+       "value": "FtH",
+       "text": "Fan süre göstergesini sıfırla"
+      }
+     ],
+     "description": "Bu sıfırlama MOn bölümü MAI- menüsündeki ayarları başlatır.",
+     "notes": [
+      "FtH için ENT tuşuna 2 s basılır",
+      "sayfa 41."
+     ],
+     "page": 96
+    }
+   ]
+  },
+  {
+   "code": "Atr-",
+   "name": "Otomatik yeniden başlatma menüsü",
+   "parameters": [
+    {
+     "code": "Atr",
+     "name": "Otomatik yeniden başlatma",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Fonksiyon pasif"
+      },
+      {
+       "value": "YES",
+       "text": "Hata nedeni kalktığında otomatik yeniden başlatma, denemeler 1 s, 5 s, 10 s ve sonra 1 dk aralıklarla yapılır"
+      }
+     ],
+     "description": "Hata kilidinden sonra sürücünün otomatik yeniden başlatılmasını etkinleştirir.",
+     "notes": [
+      "Tehlikeli makinelerde kullanılmamalı",
+      "2 telli kontrol (tCC 2C ve tCt LEL) gerekir",
+      "tAr süresi dolarsa sürücü kilitli kalır."
+     ],
+     "page": 91
+    },
+    {
+     "code": "tAr",
+     "name": "Maksimum otomatik yeniden başlatma süresi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "5",
+     "unit": "dk",
+     "runChange": false,
+     "options": [
+      {
+       "value": "5",
+       "text": "5 dk"
+      },
+      {
+       "value": "10",
+       "text": "10 dk"
+      },
+      {
+       "value": "30",
+       "text": "30 dk"
+      },
+      {
+       "value": "1H",
+       "text": "1 saat"
+      },
+      {
+       "value": "2H",
+       "text": "2 saat"
+      },
+      {
+       "value": "3H",
+       "text": "3 saat"
+      },
+      {
+       "value": "Ct",
+       "text": "Sonsuz"
+      }
+     ],
+     "description": "Otomatik yeniden başlatma denemelerinin toplam süresini sınırlar.",
+     "notes": [
+      "Atr nO değilse görünür",
+      "tekrarlayan hatalarda art arda yeniden başlatma sayısını da sınırlar."
+     ],
+     "page": 91
+    }
+   ]
+  },
+  {
+   "code": "tHt-",
+   "name": "Motor termik koruma menüsü",
+   "parameters": [
+    {
+     "code": "ItH",
+     "name": "Motor termik akımı",
+     "range": "0.2-1.5",
+     "default": "Sürücü nominaline göre",
+     "unit": "In",
+     "runChange": true,
+     "description": "Motor termik algılaması için kullanılan akım; motor plakasındaki nominal akıma ayarlanır.",
+     "notes": [
+      "In sürücü nominal akımıdır."
+     ],
+     "page": 94
+    },
+    {
+     "code": "tHt",
+     "name": "Motor koruma tipi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "ACL",
+     "runChange": false,
+     "options": [
+      {
+       "value": "ACL",
+       "text": "Kendinden havalandırmalı"
+      },
+      {
+       "value": "FCL",
+       "text": "Harici fanla havalandırmalı"
+      }
+     ],
+     "description": "Motor soğutma tipine göre termik koruma eğrisini seçer.",
+     "page": 94
+    },
+    {
+     "code": "OLL",
+     "name": "Aşırı yük hatası yönetimi",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "YES",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Hata yok sayılır"
+      },
+      {
+       "value": "YES",
+       "text": "Serbest dönüşle durdurma"
+      }
+     ],
+     "description": "Motor termik hatasında sürücünün durdurma tipini belirler.",
+     "notes": [
+      "nO seçilirse OLF hatası devre dışı kalır ve motor koruması için harici önlem gerekir."
+     ],
+     "page": 94
+    },
+    {
+     "code": "MtM",
+     "name": "Motor termik durum hafızası",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "Kapatmada motor termik durumu saklanmaz"
+      },
+      {
+       "value": "YES",
+       "text": "Kapatmada motor termik durumu saklanır"
+      }
+     ],
+     "description": "Kontrol gücü kapatıldığında motor termik durumunun saklanıp saklanmayacağını belirler.",
+     "notes": [
+      "Termik durum hafızası olmadığından yeniden enerjilemede harici koruma gerekebilir."
+     ],
+     "page": 94
+    }
+   ]
+  },
+  {
+   "code": "USb-",
+   "name": "Düşük gerilim menüsü",
+   "parameters": [
+    {
+     "code": "StP",
+     "name": "Düşük gerilim önleme",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "nO",
+     "runChange": false,
+     "options": [
+      {
+       "value": "nO",
+       "text": "İşlem yok (serbest dönüş)"
+      },
+      {
+       "value": "rMP",
+       "text": "Ayarlanabilir rampa ile durdurma"
+      }
+     ],
+     "description": "Düşük gerilim önleme seviyesine ulaşıldığında uygulanacak davranışı seçer.",
+     "notes": [
+      "rMP seçildiğinde yavaşlama süresi StM kullanılır."
+     ],
+     "page": 95
+    },
+    {
+     "code": "StM",
+     "name": "Düşük gerilim rampa yavaşlama süresi",
+     "range": "0.0-10.0",
+     "default": "1.0",
+     "unit": "s",
+     "runChange": true,
+     "description": "Düşük gerilim önleme rampasının yavaşlama süresi.",
+     "notes": [
+      "StP rMP ise görünür."
+     ],
+     "page": 95
+    }
+   ]
+  },
+  {
+   "code": "COM-",
+   "name": "İletişim menüsü",
+   "parameters": [
+    {
+     "code": "Add",
+     "name": "Modbus adresi",
+     "range": "OFF-247",
+     "default": "OFF",
+     "runChange": false,
+     "description": "Sürücünün Modbus adresi; OFF iken iletişim etkin değildir.",
+     "notes": [
+      "Yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "tbr",
+     "name": "Modbus baud hızı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "19.2",
+     "unit": "kbps",
+     "runChange": false,
+     "options": [
+      {
+       "value": "4.8",
+       "text": "4.8 kbps"
+      },
+      {
+       "value": "9.6",
+       "text": "9.6 kbps"
+      },
+      {
+       "value": "19.2",
+       "text": "19.2 kbps"
+      },
+      {
+       "value": "38.4",
+       "text": "38.4 kbps"
+      }
+     ],
+     "description": "Modbus iletişim hızını seçer.",
+     "notes": [
+      "Yeni değer bir sonraki kontrol gücü açılışında etkinleşir.",
+      "Bu satır kılavuzla otomatik eşleşmedi; sayfa 97'den doğrula."
+     ],
+     "page": 97
+    },
+    {
+     "code": "tFO",
+     "name": "Modbus formatı",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "8E1",
+     "runChange": false,
+     "options": [
+      {
+       "value": "8o1",
+       "text": "8o1"
+      },
+      {
+       "value": "8E1",
+       "text": "8E1"
+      },
+      {
+       "value": "8n1",
+       "text": "8N1"
+      },
+      {
+       "value": "8n2",
+       "text": "8N2"
+      }
+     ],
+     "description": "Veri biti, parite ve durdurma biti formatını seçer.",
+     "notes": [
+      "Yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "ttO",
+     "name": "Modbus zaman aşımı",
+     "range": "0.1-30",
+     "default": "10",
+     "unit": "s",
+     "runChange": false,
+     "description": "Sürücü bu süre içinde kendi adresine Modbus isteği almazsa iletişim hatası algılar.",
+     "notes": [
+      "Yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    }
+   ]
+  },
+  {
+   "code": "ICS-",
+   "name": "Giriş tarayıcı menüsü",
+   "parameters": [
+    {
+     "code": "nMA1",
+     "name": "İletişim tarayıcı okuma adresi 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0C81",
+     "runChange": false,
+     "description": "1. giriş kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "nMA2",
+     "name": "İletişim tarayıcı okuma adresi 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "219C",
+     "runChange": false,
+     "description": "2. giriş kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "nMA3",
+     "name": "İletişim tarayıcı okuma adresi 3",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "description": "3. giriş kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "nMA4",
+     "name": "İletişim tarayıcı okuma adresi 4",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "description": "4. giriş kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    }
+   ]
+  },
+  {
+   "code": "OCS-",
+   "name": "Çıkış tarayıcı menüsü",
+   "parameters": [
+    {
+     "code": "nCA1",
+     "name": "İletişim tarayıcı yazma adresi 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "2135",
+     "runChange": false,
+     "description": "1. çıkış kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "nCA2",
+     "name": "İletişim tarayıcı yazma adresi 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "219A",
+     "runChange": false,
+     "description": "2. çıkış kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "nCA3",
+     "name": "İletişim tarayıcı yazma adresi 3",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "description": "3. çıkış kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    },
+    {
+     "code": "nCA4",
+     "name": "İletişim tarayıcı yazma adresi 4",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "0",
+     "runChange": false,
+     "description": "4. çıkış kelimesinin adresi (onaltılık).",
+     "notes": [
+      "Onaltılık değer",
+      "yeni değer bir sonraki kontrol gücü açılışında etkinleşir."
+     ],
+     "page": 97
+    }
+   ]
+  },
+  {
+   "code": "ISA-",
+   "name": "Giriş tarayıcı erişim menüsü",
+   "parameters": [
+    {
+     "code": "nM1",
+     "name": "M Com tarayıcı okuma adresi değeri 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "RFRD value",
+     "runChange": false,
+     "description": "1. giriş kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    },
+    {
+     "code": "nM2",
+     "name": "M Com tarayıcı okuma adresi değeri 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "8000",
+     "runChange": false,
+     "description": "2. giriş kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    },
+    {
+     "code": "nM3",
+     "name": "M Com tarayıcı okuma adresi değeri 3",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "8000",
+     "runChange": false,
+     "description": "3. giriş kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    },
+    {
+     "code": "nM4",
+     "name": "M Com tarayıcı okuma adresi değeri 4",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": false,
+     "description": "4. giriş kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    }
+   ]
+  },
+  {
+   "code": "OSA-",
+   "name": "Çıkış tarayıcı erişim menüsü",
+   "parameters": [
+    {
+     "code": "nC1",
+     "name": "M Com tarayıcı yazma adresi değeri 1",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "LFRD value",
+     "runChange": true,
+     "description": "1. çıkış kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    },
+    {
+     "code": "nC2",
+     "name": "M Com tarayıcı yazma adresi değeri 2",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "8000",
+     "runChange": true,
+     "description": "2. çıkış kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    },
+    {
+     "code": "nC3",
+     "name": "M Com tarayıcı yazma adresi değeri 3",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "8000",
+     "runChange": true,
+     "description": "3. çıkış kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    },
+    {
+     "code": "nC4",
+     "name": "M Com tarayıcı yazma adresi değeri 4",
+     "range": "Kılavuzda belirtilmemiş",
+     "default": "—",
+     "runChange": true,
+     "description": "4. çıkış kelimesinin değeri.",
+     "notes": [
+      "Kılavuzdan okunamadı"
+     ],
+     "page": 98
+    }
+   ]
+  }
+ ],
+ "terminals": [
+  {
+   "name": "t",
+   "section": "power",
+   "description": "Toprak klemensi",
+   "rating": "Tüm güçler",
+   "page": 21
+  },
+  {
+   "name": "R/L1 - S/L2/N",
+   "section": "power",
+   "description": "Besleme girişi (1 fazlı modeller)",
+   "rating": "1 faz 100…120 V veya 1 faz 200…240 V",
+   "page": 21
+  },
+  {
+   "name": "R/L1 - S/L2 - T/L3",
+   "section": "power",
+   "description": "Besleme girişi (3 fazlı modeller)",
+   "rating": "3 faz 200…240 V",
+   "page": 21
+  },
+  {
+   "name": "PA/+",
+   "section": "power",
+   "description": "Frenleme modülüne DC bara artı çıkışı",
+   "rating": "Tüm güçler",
+   "page": 21
+  },
+  {
+   "name": "PC/-",
+   "section": "power",
+   "description": "Frenleme modülüne DC bara eksi çıkışı",
+   "rating": "Tüm güçler",
+   "page": 21
+  },
+  {
+   "name": "PO",
+   "section": "power",
+   "description": "Kullanılmaz",
+   "page": 21
+  },
+  {
+   "name": "U/T1 - V/T2 - W/T3",
+   "section": "power",
+   "description": "Motor çıkışları",
+   "rating": "Tüm güçler",
+   "page": 21
+  },
+  {
+   "name": "R1A",
+   "section": "control",
+   "description": "Röle normalde açık kontağı",
+   "rating": "En çok 2 A endüktif; dirençli yükte 3 A 250 V AC, 4 A 30 V DC; en az 5 mA 24 V DC",
+   "page": 24
+  },
+  {
+   "name": "R1B",
+   "section": "control",
+   "description": "Röle normalde kapalı kontağı",
+   "rating": "En çok 2 A endüktif; dirençli yükte 3 A 250 V AC, 4 A 30 V DC; en az 5 mA 24 V DC",
+   "page": 24
+  },
+  {
+   "name": "R1C",
+   "section": "control",
+   "description": "Röle ortak ucu",
+   "rating": "En çok 2 A endüktif; dirençli yükte 3 A 250 V AC, 4 A 30 V DC; en az 5 mA 24 V DC",
+   "page": 24
+  },
+  {
+   "name": "COM",
+   "section": "control",
+   "description": "Analog ve lojik giriş çıkışların ortak ucu",
+   "page": 24
+  },
+  {
+   "name": "AI1",
+   "section": "control",
+   "description": "Gerilim veya akım analog girişi",
+   "rating": "0…5 V veya 0…10 V (en çok 30 V), 30 kΩ; akım girişinde 250 Ω",
+   "page": 24
+  },
+  {
+   "name": "5V",
+   "section": "control",
+   "description": "Referans potansiyometresi beslemesi",
+   "rating": "+5 V DC ±5%, en çok 10 mA",
+   "page": 24
+  },
+  {
+   "name": "AO1",
+   "section": "control",
+   "description": "Gerilim veya akım analog çıkışı",
+   "rating": "0…10 V, en az 470 Ω; akım çıkışı 20 mA'e kadar, en çok 800 Ω",
+   "page": 24
+  },
+  {
+   "name": "LO+",
+   "section": "control",
+   "description": "Lojik çıkış (kollektör)",
+   "rating": "24 V (en çok 30 V), 1 kΩ, en çok 10 mA (açık kollektörde 100 mA)",
+   "page": 24
+  },
+  {
+   "name": "LO-",
+   "section": "control",
+   "description": "Lojik çıkış ortak ucu (emiter)",
+   "page": 24
+  },
+  {
+   "name": "LI1",
+   "section": "control",
+   "description": "Programlanabilir lojik giriş 1",
+   "rating": "24 V DC (en çok 30 V), 3.5 kΩ",
+   "page": 24
+  },
+  {
+   "name": "LI2",
+   "section": "control",
+   "description": "Programlanabilir lojik giriş 2",
+   "rating": "24 V DC (en çok 30 V), 3.5 kΩ",
+   "page": 24
+  },
+  {
+   "name": "LI3",
+   "section": "control",
+   "description": "Programlanabilir lojik giriş 3",
+   "rating": "24 V DC (en çok 30 V), 3.5 kΩ",
+   "page": 24
+  },
+  {
+   "name": "LI4",
+   "section": "control",
+   "description": "Programlanabilir lojik giriş 4",
+   "rating": "24 V DC (en çok 30 V), 3.5 kΩ",
+   "page": 24
+  },
+  {
+   "name": "+24V",
+   "section": "control",
+   "description": "Sürücünün sağladığı 24 V DC besleme",
+   "rating": "+24 V DC -15% +20%, en çok 100 mA",
+   "page": 24
+  },
+  {
+   "name": "RJ45",
+   "section": "communication",
+   "description": "SoMove yazılımı, Modbus ağı veya uzak ekran bağlantısı",
+   "page": 23
+  }
+ ],
+ "registers": [],
+ "faults": [
+  {
+   "code": "CrF1",
+   "name": "Ön şarj hatası",
+   "causes": [
+    "Ön şarj rölesi kontrol arızası veya şarj direnci hasarlı"
+   ],
+   "remedies": [
+    "İnverteri kapatıp tekrar aç",
+    "Bağlantıları kontrol et",
+    "Ana besleme kararlılığını kontrol et",
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InFI",
+   "name": "Bilinmeyen inverter gücü",
+   "causes": [
+    "Güç kartı, kontrol kartında saklanan karttan farklı"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InF2",
+   "name": "Bilinmeyen veya uyumsuz güç kartı",
+   "causes": [
+    "Güç kartı kontrol kartıyla uyumsuz"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InF3",
+   "name": "Dahili seri haberleşme hatası",
+   "causes": [
+    "Dahili kartlar arasında haberleşme kesintisi"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InF4",
+   "name": "Geçersiz endüstrileşme bölgesi",
+   "causes": [
+    "Dahili veriler tutarsız"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InF9",
+   "name": "Akım ölçüm devresi hatası",
+   "causes": [
+    "Donanım devresi nedeniyle akım ölçümü doğru değil"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "----",
+   "name": "Uygulama yazılımı güncelleme hatası",
+   "causes": [
+    "Geçersiz uygulama yazılımı"
+   ],
+   "remedies": [
+    "Uygulama yazılımını Multi-Loader aracıyla yeniden yükle"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InFb",
+   "name": "Dahili sıcaklık sensörü arızası",
+   "causes": [
+    "Sıcaklık sensörü düzgün çalışmıyor",
+    "Sürücü kısa devre veya açık devrede"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "InFE",
+   "name": "Dahili CPU hatası",
+   "causes": [
+    "Dahili mikroişlemci arızası"
+   ],
+   "remedies": [
+    "İnverteri kapatıp tekrar aç",
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 107
+  },
+  {
+   "code": "OCF",
+   "name": "Aşırı akım",
+   "causes": [
+    "drC- menüsündeki motor kontrol parametreleri yanlış",
+    "Motor/sürücü/yük boyutu uygun değil",
+    "Mekanizma durumu",
+    "Atalet veya yük çok yüksek",
+    "Mekanik kilitlenme"
+   ],
+   "remedies": [
+    "Parametreleri kontrol et",
+    "Motor/sürücü/yük boyutunu kontrol et",
+    "Mekanizmayı kontrol et",
+    "Hat bobini bağla",
+    "Anahtarlama frekansını (SFr) azalt",
+    "Topraklamayı ve motor yalıtımını kontrol et"
+   ],
+   "page": 108
+  },
+  {
+   "code": "SCF1",
+   "name": "Motor kısa devresi",
+   "causes": [
+    "Sürücü çıkışında kısa devre veya toprak kaçağı"
+   ],
+   "remedies": [
+    "Sürücüyü motora bağlayan kabloları ve motor yalıtımını kontrol et"
+   ],
+   "page": 108
+  },
+  {
+   "code": "SCF3",
+   "name": "Toprak kısa devresi",
+   "causes": [
+    "Çalışma sırasında toprak kaçağı",
+    "Çalışma sırasında motor değiştirme",
+    "Paralel motorlarda yüksek toprak kaçak akımı"
+   ],
+   "remedies": [
+    "Motor bobini bağla"
+   ],
+   "page": 108
+  },
+  {
+   "code": "SCF4",
+   "name": "IGBT kısa devresi",
+   "causes": [
+    "Güç elemanında enerjilenme sırasında iç kısa devre"
+   ],
+   "remedies": [
+    "Schneider Electric temsilcisine başvur"
+   ],
+   "page": 108
+  },
+  {
+   "code": "SOF",
+   "name": "Aşırı hız",
+   "causes": [
+    "Kararsızlık",
+    "Uygulama ataleti nedeniyle aşırı hız"
+   ],
+   "remedies": [
+    "Motoru kontrol et",
+    "Maksimum frekansı (tFr) ayarla",
+    "Fren direnci ekle",
+    "Motor/sürücü/yük boyutunu kontrol et",
+    "Hız döngüsü parametrelerini kontrol et"
+   ],
+   "page": 108
+  },
+  {
+   "code": "tnF",
+   "name": "Otomatik ayar hatası",
+   "causes": [
+    "Motor sürücüye bağlı değil",
+    "Motor faz kaybı",
+    "Özel motor",
+    "Motor yük tarafından döndürülüyor"
+   ],
+   "remedies": [
+    "Motor/sürücü uyumluluğunu kontrol et",
+    "Otomatik ayar sırasında motorun bağlı olduğunu kontrol et",
+    "Çıkış kontaktörü varsa otomatik ayar sırasında kapat",
+    "Motorun tamamen durduğunu kontrol et"
+   ],
+   "page": 108
+  },
+  {
+   "code": "LFFI",
+   "name": "AI akım kaybı",
+   "causes": [
+    "AI1 akım girişi bağlantısı kopuk veya akım 2 mA altında"
+   ],
+   "remedies": [
+    "Terminal bağlantısını kontrol et"
+   ],
+   "page": 109
+  },
+  {
+   "code": "ObF",
+   "name": "Aşırı frenleme",
+   "causes": [
+    "Frenleme çok ani veya yük çok yüksek"
+   ],
+   "remedies": [
+    "Yavaşlama süresini artır",
+    "Gerekirse fren dirençli modül ünitesi tak",
+    "Hat gerilimini kontrol et"
+   ],
+   "page": 109
+  },
+  {
+   "code": "OHF",
+   "name": "İnverter aşırı ısınma",
+   "causes": [
+    "Sürücü sıcaklığı çok yüksek",
+    "Motor yükü, havalandırma veya ortam sıcaklığı uygun değil"
+   ],
+   "remedies": [
+    "Motor yükünü, havalandırmayı ve ortam sıcaklığını kontrol et",
+    "Soğumasını bekle"
+   ],
+   "page": 109
+  },
+  {
+   "code": "OLC",
+   "name": "Proses aşırı yükü",
+   "causes": [
+    "Proses aşırı yüklü"
+   ],
+   "remedies": [
+    "Prosesi ve sürücü parametrelerini kontrol et"
+   ],
+   "page": 109
+  },
+  {
+   "code": "OLF",
+   "name": "Motor aşırı yükü",
+   "causes": [
+    "Motor akımı aşırı"
+   ],
+   "remedies": [
+    "Motor termal koruma ayarını ve motor yükünü kontrol et"
+   ],
+   "page": 109
+  },
+  {
+   "code": "OPF1",
+   "name": "Çıkış 1 faz kaybı",
+   "causes": [
+    "Sürücü çıkışında bir faz kaybı",
+    "Çıkışta kontaktör kullanılıyorsa bağlantı, kablo veya kontaktör hatalı"
+   ],
+   "remedies": [
+    "Sürücüden motora bağlantıları kontrol et",
+    "Kontaktör, kablo ve bağlantıyı kontrol et"
+   ],
+   "page": 109
+  },
+  {
+   "code": "OPF2",
+   "name": "Çıkış 3 faz kaybı",
+   "causes": [
+    "Motor bağlı değil",
+    "Motor gücü nominal akımın %6'sının altında",
+    "Çıkış kontaktörü açık",
+    "Motor akımında anlık kararsızlık"
+   ],
+   "remedies": [
+    "Bağlantıları kontrol et",
+    "Test için düşük güçlü motor kullan veya OPL = nO yap",
+    "UFr, UnS, nCr parametrelerini kontrol et ve tUn otomatik ayarı yap"
+   ],
+   "page": 109
+  },
+  {
+   "code": "OSF",
+   "name": "Ana aşırı gerilim",
+   "causes": [
+    "Hat gerilimi yüksek (açılışta %10, çalışma komutu yokken %20 üstü)",
+    "Hat gerilimi bozuk"
+   ],
+   "remedies": [
+    "Hat gerilimini kontrol et"
+   ],
+   "page": 109
+  },
+  {
+   "code": "PHF",
+   "name": "Giriş faz kaybı",
+   "causes": [
+    "Sürücü yanlış beslenmiş veya sigorta atmış",
+    "Bir faz arızalı",
+    "3 fazlı sürücü tek fazlı hatta",
+    "Dengesiz yük"
+   ],
+   "remedies": [
+    "Güç bağlantısını ve sigortaları kontrol et",
+    "3 fazlı hat kullan",
+    "Gerekirse IPL = nO ile devre dışı bırak"
+   ],
+   "page": 110
+  },
+  {
+   "code": "SCF5",
+   "name": "Yük kısa devresi",
+   "causes": [
+    "Sürücü çıkışında kısa devre",
+    "Çalışma veya DC enjeksiyon komutunda kısa devre algılandı"
+   ],
+   "remedies": [
+    "Sürücüyü motora bağlayan kabloları ve motor yalıtımını kontrol et"
+   ],
+   "page": 110
+  },
+  {
+   "code": "SLF1",
+   "name": "Modbus haberleşme hatası",
+   "causes": [
+    "Modbus ağında haberleşme kesintisi"
+   ],
+   "remedies": [
+    "Haberleşme bağlantılarını kontrol et",
+    "Zaman aşımını (ttO) kontrol et",
+    "Modbus kullanım kılavuzuna bak"
+   ],
+   "page": 110
+  },
+  {
+   "code": "SLF2",
+   "name": "SoMove haberleşme hatası",
+   "causes": [
+    "SoMove ile haberleşme kesintisi"
+   ],
+   "remedies": [
+    "SoMove bağlantı kablosunu kontrol et",
+    "Zaman aşımını kontrol et"
+   ],
+   "page": 110
+  },
+  {
+   "code": "SLF3",
+   "name": "HMI haberleşme hatası",
+   "causes": [
+    "Harici ekran terminaliyle haberleşme kesintisi"
+   ],
+   "remedies": [
+    "Terminal bağlantısını kontrol et"
+   ],
+   "page": 110
+  },
+  {
+   "code": "SPIF",
+   "name": "PI geri besleme hatası",
+   "causes": [
+    "PID geri besleme alt sınırın altında"
+   ],
+   "remedies": [
+    "PID geri besleme fonksiyonunu kontrol et",
+    "LPI eşiğini ve tPI süresini kontrol et"
+   ],
+   "page": 110
+  },
+  {
+   "code": "ULF",
+   "name": "Proses düşük yük hatası",
+   "causes": [
+    "Proses düşük yükte",
+    "Motor akımı alt yük eşiğinin altında"
+   ],
+   "remedies": [
+    "Prosesi ve sürücü parametrelerini kontrol et"
+   ],
+   "page": 110
+  },
+  {
+   "code": "tJF",
+   "name": "IGBT aşırı ısınma",
+   "causes": [
+    "Sürücü aşırı ısınmış",
+    "IGBT iç sıcaklığı ortam ve yüke göre yüksek"
+   ],
+   "remedies": [
+    "Yük/motor/sürücü boyutunu kontrol et",
+    "Anahtarlama frekansını (SFr) azalt",
+    "Soğumasını bekle"
+   ],
+   "page": 110
+  },
+  {
+   "code": "CFF",
+   "name": "Yanlış konfigürasyon",
+   "causes": [
+    "HMI bloğu farklı güçteki sürücüye takılmış",
+    "Müşteri parametrelerinin mevcut konfigürasyonu tutarsız"
+   ],
+   "remedies": [
+    "Fabrika ayarlarına dön veya geçerli yedek konfigürasyonu geri yükle",
+    "Sorun sürerse Schneider Electric temsilcisine başvur"
+   ],
+   "page": 111
+  },
+  {
+   "code": "CFI",
+   "name": "Geçersiz konfigürasyon",
+   "causes": [
+    "Bus veya haberleşme ağıyla yüklenen konfigürasyon tutarsız",
+    "Konfigürasyon yüklemesi kesilmiş"
+   ],
+   "remedies": [
+    "Daha önce yüklenen konfigürasyonu kontrol et",
+    "Uyumlu bir konfigürasyon yükle"
+   ],
+   "page": 111
+  },
+  {
+   "code": "CFI2",
+   "name": "Konfigürasyon indirme hatası",
+   "causes": [
+    "Konfigürasyon indirme işlemi kesilmiş"
+   ],
+   "remedies": [
+    "Loader veya SoMove bağlantısını kontrol et",
+    "İndirmeyi yeniden başlat veya fabrika ayarını geri yükle"
+   ],
+   "page": 111
+  },
+  {
+   "code": "USF",
+   "name": "Düşük gerilim",
+   "causes": [
+    "Hat gerilimi düşük",
+    "Geçici gerilim düşümü"
+   ],
+   "remedies": [
+    "Gerilimi ve USb- menüsündeki Undervoltage Phase Loss parametrelerini kontrol et"
+   ],
+   "page": 111
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "sekil-1",
+   "title": "Ana devre",
+   "rows": [
+    {
+     "from": "R/L1",
+     "to": "Şebeke L1",
+     "via": "wire"
+    },
+    {
+     "from": "S/L2/N",
+     "to": "Şebeke N veya ikinci besleme ucu",
+     "via": "wire"
+    },
+    {
+     "from": "S/L2",
+     "to": "Şebeke L2",
+     "via": "wire"
+    },
+    {
+     "from": "T/L3",
+     "to": "Şebeke L3",
+     "via": "wire"
+    },
+    {
+     "from": "U/T1",
+     "to": "Motor U",
+     "via": "wire"
+    },
+    {
+     "from": "V/T2",
+     "to": "Motor V",
+     "via": "wire"
+    },
+    {
+     "from": "W/T3",
+     "to": "Motor W",
+     "via": "wire"
+    },
+    {
+     "from": "t",
+     "to": "Koruma toprağı",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Tüm modellerde besleme girişi",
+    "Yalnız 1 fazlı modeller (F1, M2)",
+    "Yalnız 3 fazlı modeller (M3)",
+    "Şebeke gerilimi çıkış klemenslerine uygulanırsa sürücü hasar görür (sayfa 17)",
+    "3 fazlı motor",
+    "Güç klemenslerinden önce bağlanır",
+    "toprak direnci en çok 1 ohm",
+    "sürücüler seri veya halka bağlanmaz",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 21'deki şekille karşılaştır."
+   ],
+   "page": 21
+  },
+  {
+   "id": "sekil-2",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "LI1",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "LI2",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "LI3",
+     "to": "COM",
+     "via": "contact"
+    },
+    {
+     "from": "LI4",
+     "to": "COM",
+     "via": "contact"
+    }
+   ],
+   "notes": [
+    "Sink, dahili besleme",
+    "nPL = nEG. Harici beslemede ortak uç kaynağın 0 V ucu ve COM, nPL = EnEG",
+    "nPL = nEG",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-3",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "LI1",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "LI2",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "LI3",
+     "to": "+24V",
+     "via": "contact"
+    },
+    {
+     "from": "LI4",
+     "to": "+24V",
+     "via": "contact"
+    }
+   ],
+   "notes": [
+    "Source, dahili besleme",
+    "nPL = POS (fabrika ayarı). Harici beslemede kontak ortak ucu kaynağın +24 V ucuna, 0 V ucu COM klemensine",
+    "nPL = POS",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-4",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "5V",
+     "to": "Potansiyometre üst ucu",
+     "via": "pot"
+    },
+    {
+     "from": "AI1",
+     "to": "Potansiyometre orta ucu",
+     "via": "pot"
+    },
+    {
+     "from": "COM",
+     "to": "Potansiyometre alt ucu",
+     "via": "pot"
+    }
+   ],
+   "notes": [
+    "SZ1RV1202 2.2 kohm veya benzeri, en çok 10 kohm (sayfa 18)",
+    "Blendajlı bükümlü kablo önerilir (sayfa 16)",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-5",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "AO1",
+     "to": "Ölçü cihazı artı ucu",
+     "via": "wire"
+    },
+    {
+     "from": "COM",
+     "to": "Ölçü cihazı eksi ucu",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Gerilim veya akım çıkışı",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-6",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "R1C",
+     "to": "Harici sinyal devresi ortak ucu",
+     "via": "wire"
+    },
+    {
+     "from": "R1A",
+     "to": "Harici sinyal devresi NO ucu",
+     "via": "wire"
+    },
+    {
+     "from": "R1B",
+     "to": "Harici sinyal devresi NC ucu",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Sürücü durumunu uzaktan bildirmek için (sayfa 18)",
+    "R1C ile normalde açık kontak",
+    "R1C ile normalde kapalı kontak",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 25'deki şekille karşılaştır."
+   ],
+   "page": 25
+  },
+  {
+   "id": "sekil-7",
+   "title": "RS-485",
+   "rows": [
+    {
+     "from": "RJ45",
+     "to": "Modbus ağı",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Aynı konnektör SoMove ve uzak ekran için de kullanılır",
+    "pin dizilişi bu tabloda yok",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 23'deki şekille karşılaştır."
+   ],
+   "page": 23
+  },
+  {
+   "id": "sekil-8",
+   "title": "Fren direnci",
+   "rows": [
+    {
+     "from": "PA/+",
+     "to": "Frenleme modülü VW3A7005 artı ucu",
+     "via": "wire"
+    },
+    {
+     "from": "PC/-",
+     "to": "Frenleme modülü VW3A7005 eksi ucu",
+     "via": "wire"
+    }
+   ],
+   "notes": [
+    "Fren direnci sürücüye doğrudan değil, opsiyonel modüle bağlanır (sayfa 18)",
+    "Opsiyonel modül",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 21'deki şekille karşılaştır."
+   ],
+   "page": 21
+  }
+ ]
+}
