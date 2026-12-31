@@ -28,3 +28,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:46, haiku)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-el-w_104.txt (yeni; 42 parametre satırı, 1 grup satırı). Geçici üretim betiği repo dışında: C:/Users/myusu/AppData/Local/Temp/t373_gen.py.
+Build/Test: `python logs/kilavuz/tablo.py sayfa delta-vfd-el-w 58 60` (okundu); `python -I C:/Users/myusu/AppData/Local/Temp/t373_gen.py` (çıktı: 42); `python logs/kilavuz/tablo.py kontrol delta-vfd-el-w 58 60` → "beklenen 42, eksik 0", HATA/SUPHELI yok; `git status --short` → boş (çıktı dosyası git tarafından izlenmiyor görünüyor, Glob ile var olduğu doğrulandı).
+Remaining:
+- Çalışırken: sayfa 58 başındaki "You can set this parameter during operation." ibaresinin kapsamı metinde açık değil. 06.00–06.07 "evet" yapıldı, diğerleri "hayır" (kılavuzda işaret yoksa). Doğrulanmalı.
+- Arıza kayıtları (06.08–06.12, 06.21–06.25) ve çıktı arıza kayıtları (06.26–06.41) salt okunur mu, metinde belirtilmiyor; "hayır" bırakıldı.
+- Birim sadece kılavuzda yazılan yerlerde dolduruldu (Hz, %, V, s); diğerleri "-".
+- Açıklamalar genel bilgiye dayalı kısa cümleler; kılavuz metninde ayrıntı yok.
+- Donanımda doğrulanmadı.
