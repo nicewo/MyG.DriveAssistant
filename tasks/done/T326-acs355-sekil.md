@@ -23,3 +23,16 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 04:50, sonnet)
+Local build: dotnet ok
+
+Şekil tablosunu `logs/kilavuz/tablo/abb-acs355_95.txt` dosyasına yazdım. Ana devre, fren direnci, NPN ve PNP dijital girişler, potansiyometre, analog çıkış, röle çıkışı ve STO var.
+- **RS-485 yazılmadı:** okuduğum 313–314. sayfalar yalnız FMBA-01 adaptörünü (X3) anıyor, klemens bağlantısı göstermiyor.
+- **STO köprüsü:** 56. sayfadaki şekilde OUT1–IN1 ve OUT2–IN2 köprülü görünüyor. Fabrikada takılı gelip gelmediğini teyit edemedim; Not sütununa böyle yazdım.
+- **Röle çıkışı:** 56. sayfanın resmi düşük çözünürlüklü. Lamba hattının hangi beslemeye gittiğini (ROCOM → +24V, RONO → GND) gözle kontrol etmekte fayda var.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/abb-acs355_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş (dosya git'te görünmüyor); derleme/test yapılmadı (`src/` değişmedi)
+Remaining: RS-485 şekli yok; STO köprüsünün fabrika durumu ve röle hattı teyit edilmeli
