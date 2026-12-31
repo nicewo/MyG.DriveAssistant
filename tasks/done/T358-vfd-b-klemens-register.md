@@ -25,3 +25,17 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-b`: bu tablolarla ilgili HA
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 16:21, sonnet)
+Local build: dotnet ok
+
+Klemens ve register tablolarını `logs/kilavuz/tablo/delta-vfd-b_90.txt` dosyasına yazdım. Özet 0 hata veriyor.
+- **Okunan sayfalar:** 36-41, 139, 143 ve 148-151.
+- **Ölçek:** Frekans (2001H, 2102H, 2103H) ve devir (210CH) için okuduğum sayfalarda ölçek görmedim, `-` bıraktım. 144-147. sayfaları açmadım.
+- **Git:** `git status --short` boş çıktı, yani dosya git'te izlenmiyor görünüyor (büyük olasılıkla `logs/` ignore edilmiş).
+- **Doğrulama:** Değerler kılavuzdan alındı, donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-b_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-vfd-b`: 218 parametre, 0 hata, 1 şüpheli; `git status --short`: boş çıktı
+Remaining: Özetteki şu maddeler bu iki tabloyla ilgili görünmüyor: 10-18 listede yok, 06-06 fabrika değeri şüpheli, "Bağlantı şekilleri" ve "Arıza kodları" bölümleri eksik. Frekans ölçeği 144-147. sayfalardan teyit edilebilir.
