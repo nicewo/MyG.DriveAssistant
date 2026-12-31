@@ -22,3 +22,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 23:06, sonnet)
+Local build: dotnet ok
+
+Şekil tablosu yazıldı, ama yalnızca iki şekil çıkarılabildi: Ana devre (s.275) ve Dijital girişler PNP (s.229). Diyagram görselleri alınamadığı için satırlar o sayfaların metnine dayanıyor; donanimda dogrulanmadi.
+- **Yazılmayanlar:** Dijital girişler NPN, analog giriş (potansiyometre), analog çıkış, röle çıkışı, RS-485 ve emniyet (STO) için baktığım sayfalarda net bir bağlantı bulamadım. STO şekli olmadığı için fabrika köprüsü notu da yok.
+- **Fren direnci:** Kılavuz bağlantı şemasını ayrı bir belgeye (NHA87388) bırakıyor (s.238).
+- **PNP tablosu:** Yalnızca `DI1` satırı var; örnekteki `LIx` ve `LIy` belirli bir klemense karşılık gelmiyor.
+- **Görseller:** s.28 ve s.31 grafik terminali anlatıyor, s.325 ise sadece klemens yerleşimini gösteriyor. s.146 için hazır resim yok.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/schneider-atv320_95.txt
+Build/Test: `git status --short`, çıktı boş (`logs/` değişikliği git durumunda görünmüyor); `src/` değişmedi
+Remaining: NPN, analog giriş/çıkış, röle, RS-485, STO ve fren direnci şekilleri için kurulum kılavuzu gerekiyor
