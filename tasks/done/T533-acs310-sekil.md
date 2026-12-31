@@ -22,3 +22,18 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 00:25, sonnet)
+Local build: dotnet ok
+
+`logs/kilavuz/tablo/abb-acs310_95.txt` dosyasını yazdım. Ana devre, NPN, PNP, potansiyometre, analog çıkış, röle ve RS-485 satırları var.
+- **Fren direnci ve STO:** Klemens tablosunda bunlara ait bir uç yok, bu yüzden yazmadım.
+- **Röle çıkışı:** Harici besleme ve yük uçları 43. sayfadaki koruma şeklinden ve klemens işlevlerinden çıkarıldı. NO/NC ayrımıyla çizilmiş ayrı bir röle şekline bakmadım.
+- **Harici 24 V:** Dijital girişler için sayfa 50'deki bu seçeneği tabloya eklemedim.
+- **`git status`:** Çıktı boş; dosya büyük olasılıkla git'in yok saydığı `logs/` altında olduğu için görünmüyor.
+- **Donanım:** Bağlantılar donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/abb-acs310_95.txt
+Build/Test: `git status --short` çalıştı, çıktı boş; `src/` değişmediği için derleme yapılmadı
+Remaining: röle yük ve besleme satırları elle kontrol edilebilir; bağlantılar donanimda dogrulanmadi
