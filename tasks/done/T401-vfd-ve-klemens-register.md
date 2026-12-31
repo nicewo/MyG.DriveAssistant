@@ -25,3 +25,20 @@ Bitince `python logs/kilavuz/tablo.py ozet delta-vfd-ve`: bu tablolarla ilgili H
 
 ## Verify
 `git status --short`
+
+
+## Result (2026-12-31 18:05, sonnet)
+Local build: dotnet ok
+
+`logs/kilavuz/tablo/delta-vfd-ve_90.txt` dosyasına klemens ve register tablolarını yazdım. `ozet` 438 parametre, 0 hata, 0 şüpheli veriyor. Kalan eksik bölümler ("Bağlantı şekilleri", "Arıza kodları") bu görevin kapsamında değil.
+Kontrol etmen gerekenler:
+- **Durum register'ı:** çıkarılan metinde adres `2119H` olarak görünüyor, ben de öyle yazdım. Delta'da durum register'ı genelde `2101H` olduğundan bunu PDF'in 219. sayfasından doğrula. Bit 3 ve bit 4 de metinde aynı ("REV command") görünüyor.
+- **Devir:** register listesinde ayrı bir devir register'ı görmedim. `2116H` çok fonksiyonlu göstergeyi veriyor ve neyi gösterdiği `Pr.00-04` ile seçiliyor.
+- **Frekans ölçeği:** `2001H`, `2102H`, `2103H` ve `211AH` için okuduğum sayfalarda ölçek görmedim, `-` bıraktım.
+- **Parametre adresi (`GGnnH`):** kontrol betiği bunu adres olarak kabul etmediği için tabloya satır olarak koymadım. Kılavuza göre `Pr.04-01` adresi `0401H` ve `03H` ile tek seferde bir parametre okunuyor.
+- **Sayfa sınırı:** 16 sayfa sınırını biraz aştım.
+Değerler kılavuz metninden alındı, donanımda doğrulanmadı.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/delta-vfd-ve_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet delta-vfd-ve`: 0 hata; `git status --short`: çıktı boş
+Remaining: `2119H` adresi PDF'ten doğrulanmalı; devir register'ı ve frekans ölçeği bulunamadı
