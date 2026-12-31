@@ -22,3 +22,15 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 01:18, sonnet)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/yaskawa-ga500_95.txt` (yeni)
+Build/Test: `git status --short` çalıştı, çıktı boş; `src/` değişmedi, derleme gerekmiyor. Bağlantılar donanimda dogrulanmadi.
+Remaining:
+- Analog giriş (potansiyometre) ve röle çıkışı şekilleri yazılmadı. Kablolama şemasının olduğu sayfanın resmi yoktu (sayfa 52 için alınamadı), bağlantılar net görülemedi.
+- Ana devrede şalter ve kontaktör yazılmadı, aynı nedenle.
+- Fren direnci, RS-485, analog çıkış ve ana devre satırları şema yerine kılavuzun metnine ve klemens tablolarına dayanıyor.
