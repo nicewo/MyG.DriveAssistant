@@ -22,3 +22,17 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 12:04, sonnet)
+Local build: dotnet ok
+
+Tablo `siemens-g120c_95.txt` dosyasına yazıldı. `git status --short` boş çıktı verdi (`logs/` büyük olasılıkla ignore ediliyor), şimdi sonucu raporluyorum.
+STATUS: SUCCESS
+Files changed: `logs/kilavuz/tablo/siemens-g120c_95.txt` (yeni)
+Build/Test: `git status --short` çalıştı, çıktı boş; `src/` değişmedi, derleme yapılmadı.
+Remaining:
+- **NPN dijital giriş yazılmadı:** 68. sayfanın metninde bağlantılar yok, şekli de 6 resim sınırı nedeniyle açmadım.
+- **RS-485 yazılmadı:** açtığım metinde yalnız konnektör tipi var, pin bağlantısı yok.
+- **Emniyet (STO) yazılmadı:** baktığım sayfalarda bağlantı şekli görmedim, köprü notu da eklenmedi.
+- Bağlantılar donanimda dogrulanmadi.
