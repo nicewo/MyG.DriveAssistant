@@ -70,7 +70,7 @@ public class ManualViewModelTests
     [Fact]
     public void Opens_with_selected_drive_and_says_the_list_is_basic()
     {
-        var (w, m) = Real("siemens-g120c");
+        var (w, m) = Real("siemens-g120-cu240e2");
         m.OpenCommand.Execute(null);
         Assert.True(m.IsOpen);
         Assert.Equal(w.SelectedDrive!.ToString(), m.Title);
