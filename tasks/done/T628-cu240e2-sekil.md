@@ -22,3 +22,18 @@ Kurallar
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 13:34, sonnet)
+Local build: dotnet ok
+
+Şekil tablosu `logs/kilavuz/tablo/siemens-g120-cu240e2_95.txt` dosyasına yazıldı. Kapsadığı şekiller: ana devre, NPN ve PNP dijital girişler, potansiyometreli analog giriş, analog çıkış, röle çıkışı ve RS-485. Bağlantılar donanimda dogrulanmadi.
+- **Emniyet (STO):** Yazılmadı. Kılavuzda yalnızca DI4/DI5'in F-DI0 olarak eşlendiği geçiyor (PDF s.48). Baktığım sayfalarda bağlantı çizimi ya da fabrika köprüsü bilgisi görmedim.
+- **Fren direnci:** Yazılmadı. PDF s.36'daki şema metin olarak bozuk çıkıyor ve bu sayfanın hazır resmi yok.
+- **Ana devre:** Şalter ve kontaktör satırı eklenmedi, çünkü açtığım sayfada bunlar geçmiyor.
+- **RS-485:** Kılavuz pin 2 ve 3 için A/B adı vermiyor, bu yüzden tabloda da yok.
+- **Resimler:** s.7 yerine metnine baktım (içindekiler sayfası). s.47'nin okunması için `logs/kilavuz/resim/` altına büyütülmüş bir kırpma kaydettim.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/siemens-g120-cu240e2_95.txt
+Build/Test: `git status --short` çalıştırıldı, çıktı boş (`logs/` altı git'te görünmüyor); derleme/test gerekmiyor
+Remaining: STO ve fren direnci şekilleri yok (yukarıdaki nedenlerle)
