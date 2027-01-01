@@ -26,3 +26,19 @@ Bitince `python logs/kilavuz/tablo.py ozet siemens-g120-cu240e2`: bu tablolarla 
 
 ## Verify
 `git status --short`
+
+
+## Result (2027-01-01 13:25, sonnet)
+Local build: dotnet ok
+
+İki tablo `logs/kilavuz/tablo/siemens-g120-cu240e2_90.txt` dosyasına yazıldı: klemens tablosu (güç, kumanda, haberleşme) ve 40100–40522 Modbus register tablosu.
+- **Ölçek:** kılavuz "scaling factor" basıyor (ham = gerçek × katsayı). Dosyadaki biçime uyması için çarpana çevirdim (100 → 0.01, 10 → 0.1, 1000 → 0.001, 0.0001 → 10000). 24 satır değişti.
+- **Özet kontrolü:** 5 HATA (p0500, p1802, p1803) ve 2 şüpheli kayıt (p2020, p2021) parametre tablosuna ait. Bu iki tabloyla ilgili HATA yok.
+- **RS485 konnektörü:** kontak numaraları metin çıkarımında bozuk geldiği için yazılmadı, notu satırda duruyor. Bütün klemenslerin yazılması kuralı bu konnektörün kontakları için karşılanmadı.
+- **Klemens listesi:** s. 45 ve 47'deki çizim metni bozuk çıkıyor. Numara ve adları okunabilen kısımdan aldım, klemens şemasıyla bir kez gözle karşılaştırın.
+- **40402 / 40403:** kılavuz ikisine de "Index 2" basmış. Adları basıldığı gibi bıraktım.
+- **Belge sürümü:** register adresleri FW 4.4 (01/2011) kılavuzundan, donanimda dogrulanmadi.
+STATUS: SUCCESS
+Files changed: logs/kilavuz/tablo/siemens-g120-cu240e2_90.txt
+Build/Test: `python logs/kilavuz/tablo.py ozet siemens-g120-cu240e2` → bu tablolarda HATA yok (parametre tablosunda 5 HATA duruyor); `git status --short` → çıktı boş
+Remaining: RS485 konnektör kontakları okunamadı; klemens adları şemayla gözle kontrol edilmeli
