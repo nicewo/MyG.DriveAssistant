@@ -34,3 +34,7 @@ STATUS: BLOCKED
 Files changed: logs/kilavuz/tablo/danfoss-fc51_95.txt (yeni, kısmi; `git status` çıktısında görünmüyor)
 Build/Test: `git status --short` çalıştı, çıktı boş; derleme/test yok (`src/` değişmedi). Bağlantılar donanimda dogrulanmadi.
 Remaining: 13. ve 14. sayfa resimleri gerekli; Dijital girişler NPN/PNP, Analog giriş, Analog çıkış ve Röle çıkışı satırları yazılmadı
+
+
+## Yerine
+T638-fc51-e700-cu240e2-programa

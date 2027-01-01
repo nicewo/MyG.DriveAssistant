@@ -27,3 +27,7 @@ STATUS: BLOCKED
 Files changed: none
 Build/Test: `python logs/kilavuz/tablo.py ozet mitsubishi-fr-e700` → 267 parametre, 0 hata, 127 şüpheli; `python logs/kilavuz/tablo.py yaz mitsubishi-fr-e700` → YAZILMADI (çıkış kodu 1); `dotnet test --solution MyG.DriveAssistant.slnx -v q` → 641 başarılı, 0 başarısız
 Remaining: `tablo.py` FR-E700 regex'i için sahip kararı; Pr.178-181 ve 184 seçenekleri; Pr.343, 502 ve 564 açıklamaları; "Kılavuzdan okunamadı" ve "Sayfa düzeni bozuk" işaretli satırlar
+
+
+## Yerine
+T638-fc51-e700-cu240e2-programa

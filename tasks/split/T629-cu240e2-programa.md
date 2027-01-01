@@ -28,3 +28,7 @@ STATUS: BLOCKED
 Files changed: none
 Build/Test: `python logs/kilavuz/tablo.py ozet siemens-g120-cu240e2` → 5 hata, 3 şüpheli; `python logs/kilavuz/tablo.py yaz siemens-g120-cu240e2` → YAZILMADI (exit 1); `dotnet test --solution MyG.DriveAssistant.slnx -v q --nologo` → 641 başarılı, 0 başarısız
 Remaining: yazılmadı; PM modülü ve protokol kararı, RS-485 klemens eşlemesi, 17 eksik kod ve p2031 bölümü
+
+
+## Yerine
+T638-fc51-e700-cu240e2-programa

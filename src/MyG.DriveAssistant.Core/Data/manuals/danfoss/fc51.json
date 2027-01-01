@@ -5589,6 +5589,12 @@
    "page": 28
   },
   {
+   "name": "20",
+   "section": "control",
+   "description": "Dijital girişlerin ortak ucu (GND)",
+   "page": 14
+  },
+  {
    "name": "42",
    "section": "control",
    "description": "Programlanabilir analog çıkış",
@@ -5608,6 +5614,12 @@
    "description": "Analog giriş; gerilim veya akım modu (S200 anahtar 4)",
    "rating": "0-10 V (azami 20 V) veya 0/4-20 mA (azami 30 mA)",
    "page": 28
+  },
+  {
+   "name": "55",
+   "section": "control",
+   "description": "Analog giriş ve çıkışın ortak ucu (GND)",
+   "page": 14
   },
   {
    "name": "60",
@@ -6245,6 +6257,177 @@
     "Tablodan çizildi: bağlamadan önce kılavuz sayfa 15'deki şekille karşılaştır."
    ],
    "page": 15
+  },
+  {
+   "id": "sekil-4",
+   "title": "Dijital girişler NPN",
+   "rows": [
+    {
+     "from": "18",
+     "to": "20",
+     "via": "contact",
+     "label": "Start"
+    },
+    {
+     "from": "19",
+     "to": "20",
+     "via": "contact",
+     "label": "Ters yön"
+    },
+    {
+     "from": "27",
+     "to": "20",
+     "via": "contact",
+     "label": "Reset"
+    },
+    {
+     "from": "29",
+     "to": "20",
+     "via": "contact",
+     "label": "Jog"
+    },
+    {
+     "from": "33",
+     "to": "20",
+     "via": "contact",
+     "label": "Ön ayarlı hız bit 0"
+    }
+   ],
+   "notes": [
+    "S200 anahtar 2 ON",
+    "anahtar enerji altında değiştirilmez",
+    "S200 anahtar 1 ON",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 12'deki şekille karşılaştır."
+   ],
+   "page": 12
+  },
+  {
+   "id": "sekil-5",
+   "title": "Dijital girişler PNP",
+   "rows": [
+    {
+     "from": "18",
+     "to": "12",
+     "via": "contact",
+     "label": "Start"
+    },
+    {
+     "from": "19",
+     "to": "12",
+     "via": "contact",
+     "label": "Ters yön"
+    },
+    {
+     "from": "27",
+     "to": "12",
+     "via": "contact",
+     "label": "Reset"
+    },
+    {
+     "from": "29",
+     "to": "12",
+     "via": "contact",
+     "label": "Jog"
+    },
+    {
+     "from": "33",
+     "to": "12",
+     "via": "contact",
+     "label": "Ön ayarlı hız bit 0"
+    }
+   ],
+   "notes": [
+    "S200 anahtar 2 OFF (fabrika)",
+    "S200 anahtar 1 OFF (fabrika)",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 12'deki şekille karşılaştır."
+   ],
+   "page": 12
+  },
+  {
+   "id": "sekil-6",
+   "title": "Analog giriş (potansiyometre)",
+   "rows": [
+    {
+     "from": "50",
+     "to": "Potansiyometre üst uç",
+     "via": "pot",
+     "label": "+10 V"
+    },
+    {
+     "from": "53",
+     "to": "Potansiyometre orta uç",
+     "via": "pot",
+     "label": "0-10 V"
+    },
+    {
+     "from": "55",
+     "to": "Potansiyometre alt uç",
+     "via": "pot",
+     "label": "GND"
+    }
+   ],
+   "notes": [
+    "1 kohm potansiyometre",
+    "S200 anahtar 4 OFF (gerilim, fabrika)",
+    "6-19 ile uyumlu olmalı",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 13'deki şekille karşılaştır."
+   ],
+   "page": 13
+  },
+  {
+   "id": "sekil-7",
+   "title": "Analog çıkış",
+   "rows": [
+    {
+     "from": "42",
+     "to": "Gösterge 1. uç",
+     "via": "wire",
+     "label": "0/4-20 mA"
+    },
+    {
+     "from": "55",
+     "to": "Gösterge 2. uç",
+     "via": "wire",
+     "label": "GND"
+    }
+   ],
+   "notes": [
+    "Azami yük 500 ohm",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 14'deki şekille karşılaştır."
+   ],
+   "page": 14
+  },
+  {
+   "id": "sekil-8",
+   "title": "Röle çıkışı",
+   "rows": [
+    {
+     "from": "01",
+     "to": "Harici devre ortak ucu",
+     "via": "relay",
+     "label": "Ortak"
+    },
+    {
+     "from": "02",
+     "to": "Harici devre",
+     "via": "relay",
+     "label": "NO"
+    },
+    {
+     "from": "03",
+     "to": "Harici devre",
+     "via": "relay",
+     "label": "NC"
+    }
+   ],
+   "notes": [
+    "250 V AC 2 A",
+    "30 V DC 2 A (omik yük)",
+    "Normalde açık kontak (01-02)",
+    "Normalde kapalı kontak (01-03)",
+    "Tablodan çizildi: bağlamadan önce kılavuz sayfa 14'deki şekille karşılaştır."
+   ],
+   "page": 14
   }
  ]
 }
