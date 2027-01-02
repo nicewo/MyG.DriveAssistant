@@ -550,9 +550,58 @@ body:has(.result) .top {
     font-size: 1.05rem;
 }
 
+/* Dikey ortalama iç boşlukla: açılır ok (list-item) korunur */
 .result summary {
     min-height: 44px;
+    padding: 10px 0;
+    line-height: 24px;
     cursor: pointer;
+}
+
+.result details.param {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.result details.param[open] {
+    padding-bottom: 12px;
+}
+
+.advice {
+    margin: 12px 0;
+}
+
+.result .advice h2 {
+    margin: 0;
+}
+
+.advice .messages {
+    margin: 8px 0 0;
+}
+
+.advice .messages + .messages {
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.report-fields {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+    .report-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wizard-nav .button:only-child {
+        flex: 0 1 240px;
+    }
+}
+
+@media (min-width: 1000px) {
+    .report-fields {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 .progress {
@@ -605,6 +654,7 @@ body:has(.result) .top {
 
 .registers {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
 }
 
@@ -613,6 +663,47 @@ body:has(.result) .top {
     border: 1px solid var(--line);
     text-align: left;
     vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+/* İki tabloda aynı sütun genişlikleri */
+.result .registers th:nth-child(1) {
+    width: 34%;
+}
+
+.result .registers th:nth-child(2) {
+    width: 24%;
+}
+
+.result .registers th:nth-child(3) {
+    width: 42%;
+}
+
+@media (max-width: 599.98px) {
+    .result .registers th:nth-child(1) {
+        width: 32%;
+    }
+
+    .result .registers th:nth-child(2),
+    .result .registers th:nth-child(3) {
+        width: 34%;
+    }
+
+    .result .registers th, .result .registers td {
+        padding: 6px 4px;
+    }
+
+    .result .address-copy {
+        font-size: .85rem;
+    }
+
+    .report-actions {
+        flex-wrap: wrap;
+    }
+
+    .report-actions .button:first-child {
+        flex-basis: 100%;
+    }
 }
 
 .address-copy {
@@ -670,11 +761,11 @@ body:has(.result) .top {
 }
 
 /* Sürücüye bağlantı paneli (yalnız mobil) */
-.link {
+.link-panel {
     margin-top: 12px;
 }
 
-.link h2 {
+.link-panel h2 {
     margin-top: 0;
 }
 
@@ -698,11 +789,11 @@ body:has(.result) .top {
     border-radius: 8px;
 }
 
-.link .button {
+.link-panel .button {
     min-height: 44px;
 }
 
-.link .button:disabled {
+.link-panel .button:disabled {
     opacity: .45;
     cursor: default;
 }

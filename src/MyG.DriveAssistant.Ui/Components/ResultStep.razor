@@ -20,12 +20,27 @@
     {
         @if (Wizard.Advice.Count > 0)
         {
-            <ul class="messages">
-                @foreach (var m in Wizard.Advice)
+            <section class="card param advice">
+                <h2>Başlamadan önce</h2>
+                @if (Wizard.Advice.Any(m => m.Level == MessageLevel.Warning))
                 {
-                    <li class="@(m.Level == MessageLevel.Warning ? "warn" : "muted")">@m.Text</li>
+                    <ul class="messages">
+                        @foreach (var m in Wizard.Advice.Where(m => m.Level == MessageLevel.Warning))
+                        {
+                            <li class="warn">@m.Text</li>
+                        }
+                    </ul>
                 }
-            </ul>
+                @if (Wizard.Advice.Any(m => m.Level != MessageLevel.Warning))
+                {
+                    <ul class="messages">
+                        @foreach (var m in Wizard.Advice.Where(m => m.Level != MessageLevel.Warning))
+                        {
+                            <li class="muted">@m.Text</li>
+                        }
+                    </ul>
+                }
+            </section>
         }
 
         <details class="card param">
@@ -44,47 +59,49 @@
 
         <LinkPanel Wizard="Wizard" Changed="StateHasChanged" />
 
-        <h2>Parametreler</h2>
-        <p class="progress" role="status">@Wizard.ProgressText</p>
-        <div class="cards">
-            @foreach (var row in Wizard.Rows)
-            {
-                var item = row.Item;
-                <button type="button" class="card param row-pick @(row.IsDone ? "done" : "")" @key="row"
-                        aria-pressed="@(row.IsDone ? "true" : "false")" @onclick="() => row.IsDone = !row.IsDone">
-                    <span class="param-head">
-                        <span class="param-code">@item.Code</span>
-                        <span class="card-title">@item.Name</span>
-                    </span>
-                    <span class="row-value">@item.ValueText</span>
-                    @if (item.Meaning.Length > 0)
-                    {
-                        <span>@item.Meaning</span>
-                    }
-                    <span class="muted small">Fabrika: @item.DefaultText</span>
-                    @if (row.CurrentText.Length > 0 || row.LinkState.Length > 0)
-                    {
-                        <span>Sürücüde: @row.CurrentText</span>
-                        <span class="row-state @(row.IsFailed ? "failed" : row.IsVerified ? "verified" : row.LinkState == "yazılacak" ? "pending" : "")">@row.LinkState</span>
-                    }
-                    @if (item.Parameter.EnterFirst)
-                    {
-                        <span class="row-flag">Önce bunu gir</span>
-                    }
-                    @if (item.Parameter.PanelOnly)
-                    {
-                        <span class="row-flag">Yalnız panelden girilir</span>
-                    }
-                    @if (!string.IsNullOrEmpty(item.Note))
-                    {
-                        <span class="muted small">@item.Note</span>
-                    }
-                </button>
-            }
-        </div>
-        <div class="actions">
-            <button type="button" class="button" @onclick="CopyList">Listeyi kopyala</button>
-        </div>
+        <section>
+            <h2>Parametreler</h2>
+            <p class="progress" role="status">@Wizard.ProgressText</p>
+            <div class="cards">
+                @foreach (var row in Wizard.Rows)
+                {
+                    var item = row.Item;
+                    <button type="button" class="card param row-pick @(row.IsDone ? "done" : "")" @key="row"
+                            aria-pressed="@(row.IsDone ? "true" : "false")" @onclick="() => row.IsDone = !row.IsDone">
+                        <span class="param-head">
+                            <span class="param-code">@item.Code</span>
+                            <span class="card-title">@item.Name</span>
+                        </span>
+                        <span class="row-value">@item.ValueText</span>
+                        @if (item.Meaning.Length > 0)
+                        {
+                            <span>@item.Meaning</span>
+                        }
+                        <span class="muted small">Fabrika: @item.DefaultText</span>
+                        @if (row.CurrentText.Length > 0 || row.LinkState.Length > 0)
+                        {
+                            <span>Sürücüde: @row.CurrentText</span>
+                            <span class="row-state @(row.IsFailed ? "failed" : row.IsVerified ? "verified" : row.LinkState == "yazılacak" ? "pending" : "")">@row.LinkState</span>
+                        }
+                        @if (item.Parameter.EnterFirst)
+                        {
+                            <span class="row-flag">Önce bunu gir</span>
+                        }
+                        @if (item.Parameter.PanelOnly)
+                        {
+                            <span class="row-flag">Yalnız panelden girilir</span>
+                        }
+                        @if (!string.IsNullOrEmpty(item.Note))
+                        {
+                            <span class="muted small">@item.Note</span>
+                        }
+                    </button>
+                }
+            </div>
+            <div class="actions">
+                <button type="button" class="button" @onclick="CopyList">Listeyi kopyala</button>
+            </div>
+        </section>
 
         <h2>Bağlantı şeması</h2>
         <div class="drawing">
@@ -108,13 +125,13 @@
         }
 
         <h2>Rapor</h2>
-        <div class="fields">
+        <div class="fields report-fields">
             <div class="field"><label>Müşteri <input type="text" @bind="Wizard.Customer" @bind:event="oninput" /></label></div>
             <div class="field"><label>Makine <input type="text" @bind="Wizard.Machine" @bind:event="oninput" /></label></div>
             <div class="field"><label>Sürücü seri no <input type="text" @bind="Wizard.DriveSerial" @bind:event="oninput" /></label></div>
             <div class="field"><label>Devreye alan <input type="text" @bind="Wizard.Technician" @bind:event="oninput" /></label></div>
         </div>
-        <div class="actions">
+        <div class="actions report-actions">
             <button type="button" class="button primary" @onclick="Share">Paylaş</button>
             <button type="button" class="button" @onclick="Print">Yazdır / PDF</button>
             <button type="button" class="button" @onclick="SaveSetup">Ayarı kaydet</button>
