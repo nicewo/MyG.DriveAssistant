@@ -13,10 +13,9 @@
 
 <h1 class="sr-only">Sürücü seç</h1>
 
-<input class="search" type="search" placeholder="Marka veya seri ara" aria-label="Marka veya seri ara"
-       @bind="search" @bind:event="oninput" />
-
-<div class="actions">
+<div class="open-row">
+    <input class="search" type="search" placeholder="Marka veya seri ara" aria-label="Marka veya seri ara"
+           @bind="search" @bind:event="oninput" />
     <label class="button">
         Ayar dosyası aç
         <InputFile @key="picker" class="sr-only" accept="@Accept" OnChange="OpenSetup" />
@@ -61,8 +60,19 @@
                     </div>
                     <div class="actions">
                         <a class="button" href="kilavuz">Kılavuz</a>
-                        <a class="button primary" href="sihirbaz">Devreye al</a>
+                        @if (Wizard.SelectedSupply is null)
+                        {
+                            <button type="button" class="button primary" disabled>Devreye al</button>
+                        }
+                        else
+                        {
+                            <a class="button primary" href="sihirbaz">Devreye al</a>
+                        }
                     </div>
+                    @if (Wizard.SelectedSupply is null)
+                    {
+                        <p class="muted small">Önce besleme sınıfını seç</p>
+                    }
                 </div>
             }
         </article>

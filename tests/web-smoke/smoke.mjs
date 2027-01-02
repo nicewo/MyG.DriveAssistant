@@ -72,6 +72,8 @@ try {
     await page.locator('.bottom a', { hasText: 'Sihirbaz' }).click();
     await page.locator('.card-pick').first().click();
     await page.getByRole('button', { name: 'İleri' }).click();
+    const frequency = await page.getByLabel('Frekans (Hz)').inputValue();
+    if (frequency !== '50') throw new Error(`Frekans (Hz) varsayılanı 50 olmalı, gelen: "${frequency}"`);
     for (const [label, value] of [['Güç (kW)', '1,5'], ['Gerilim (V)', '400'], ['Akım (A)', '3,5'],
         ['Frekans (Hz)', '50'], ['Devir (d/dk)', '1420']]) {
         await page.getByLabel(label).fill(value);

@@ -41,6 +41,7 @@ a {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 4px 12px;
     padding: max(12px, env(safe-area-inset-top)) max(16px, calc((100% - 1100px) / 2 + 16px)) 12px;
     background: var(--card);
@@ -191,6 +192,47 @@ a {
 .actions {
     display: flex;
     gap: 8px;
+    margin-top: 16px;
+}
+
+.card-more .actions {
+    margin-top: 0;
+}
+
+.actions .button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.fields + .button {
+    margin-top: 12px;
+}
+
+.open-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.open-row .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 600px) {
+    .open-row {
+        flex-direction: row;
+    }
+
+    .open-row .search {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .open-row .button {
+        flex: none;
+    }
 }
 
 .actions .button {

@@ -11,8 +11,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 // Bağlantısız sürüm: sürücüye erişen hiçbir servis kaydedilmez
 builder.Services.AddSingleton(_ => DriveCatalog.LoadEmbedded());
 builder.Services.AddSingleton(sp => ManualCatalog.LoadEmbedded(sp.GetRequiredService<DriveCatalog>()));
-// Web'de motor alanlarının hepsi boş başlar (frekans dahil)
-builder.Services.AddSingleton(sp => new WizardViewModel(sp.GetRequiredService<DriveCatalog>()) { MotorFrequency = "" });
+builder.Services.AddSingleton(sp => new WizardViewModel(sp.GetRequiredService<DriveCatalog>()));
 builder.Services.AddSingleton(sp => new ManualViewModel(
     sp.GetRequiredService<WizardViewModel>(), sp.GetRequiredService<ManualCatalog>()));
 

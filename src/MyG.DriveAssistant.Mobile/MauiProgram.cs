@@ -19,8 +19,7 @@ public static class MauiProgram
         builder.Services.AddSingleton(sp => ManualCatalog.LoadEmbedded(sp.GetRequiredService<DriveCatalog>()));
         builder.Services.AddSingleton(sp => new WizardViewModel(
             sp.GetRequiredService<DriveCatalog>(),
-            new VerificationStore(Path.Combine(FileSystem.AppDataDirectory, VerificationStore.FileName)))
-        { MotorFrequency = "" });
+            new VerificationStore(Path.Combine(FileSystem.AppDataDirectory, VerificationStore.FileName))));
         builder.Services.AddSingleton(sp => new ManualViewModel(
             sp.GetRequiredService<WizardViewModel>(), sp.GetRequiredService<ManualCatalog>()));
 
